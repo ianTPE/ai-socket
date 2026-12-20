@@ -1,0 +1,137 @@
+<!doctype html>
+<html lang="zh-Hant-TW">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>互動實驗｜AI Socket</title>
+  <meta name="description" content="用四堂虛構攝影課，實際篩選 64 種清單，切換是否採用難度排序，並枚舉 81 組評分，觀察前三名的變化。">
+  <link rel="icon" href="./assets/mark.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="./assets/site.css">
+  <script defer src="./assets/lab.js"></script>
+</head>
+<body id="top">
+  <a class="skip" href="#main">跳到主要內容</a>
+  <header class="mast">
+    <div class="wrap bar">
+      <a class="brand" href="./index.html" aria-label="AI Socket 首頁"><img src="./assets/mark.svg" width="34" height="36" alt="">AI Socket</a>
+      <nav aria-label="主選單">
+        <a href="./index.html">首頁</a>
+        <a href="./framework.html">研究架構</a>
+        <a href="./essays.html">隨筆導讀</a>
+        <a href="./lab.html" aria-current="page">互動實驗</a>
+        <a href="./questions.html">未解問題</a>
+      </nav>
+    </div>
+  </header>
+  <main id="main" class="wrap inside flask-page">
+    <header class="intro">
+      <p class="eyebrow">互動實驗　／　攝影課排序</p>
+      <h1>只准評分，還是可以拿來排名？</h1>
+      <p class="lead">四堂虛構的攝影課，兩個小實驗。先找出一句指令允許幾種答案，再改變排序器能採用的資料，看看哪堂課會被擠出前三名。</p>
+    </header>
+    <div class="reading lab-layout">
+      <aside class="toc" aria-label="實驗步驟">
+        <h2>實驗步驟</h2>
+        <a href="#lists"><span class="num">01</span>縮小清單範圍</a>
+        <a href="#ranking"><span class="num">02</span>切換採用權限</a>
+        <a href="#verify"><span class="num">03</span>驗算所有組合</a>
+        <a href="#evidence"><span class="num">04</span>如何解讀</a>
+      </aside>
+      <div class="prose">
+        <noscript><p class="note">目前以靜態方式閱讀。下方保留規則、範例與驗算結果，啟用 JavaScript 就能操作清單和評分。</p></noscript>
+        <section id="lists">
+          <h2><span class="num">01</span>從 64 種清單縮到 1 種</h2>
+          <p>先看同一天的四堂課。代號代表不同課程，這一步只列出順序，不必真的去上課，所以同時開課也可以一起列入。</p>
+          <ul class="courses" aria-label="攝影課表">
+            <li><strong>A</strong> <time>09:00</time></li>
+            <li><strong>B</strong> <time>09:00</time></li>
+            <li><strong>C</strong> <time>13:00</time></li>
+            <li><strong>D</strong> <time>15:30</time></li>
+          </ul>
+          <p>只要清單不空、每課最多出現一次，就能列出 4 種單堂、12 種兩堂、24 種三堂、24 種四堂的排法。試著逐步加上限制。</p>
+          <ol class="stages" id="stages">
+            <li><strong>64</strong>非空且不重複</li>
+            <li><strong>19</strong>時間不倒退</li>
+            <li><strong>2</strong>四堂都要列</li>
+            <li><strong>1</strong>同時段按代號</li>
+          </ol>
+          <div hidden id="list-panel" class="panel">
+            <p id="list-caption" role="status"></p>
+            <ul class="sequences" id="sequences"></ul>
+          </div>
+          <p>要求四堂都在、時間不倒退，還剩 <b>ABCD</b> 和 <b>BACD</b>，因為 A、B 都在九點開始。再規定同時段按代號排，答案才只剩 <b>ABCD</b>。</p>
+        </section>
+        <section id="ranking">
+          <h2><span class="num">02</span>讓難度影響前三名嗎？</h2>
+          <p>現在換個任務，從四堂課挑出前三名。預設依時間、代號排序，得到 <b>ABC</b>。若准許採用難度，就改成<strong>難度由低到高，接著比時間，再比代號</strong>。此時不再要求時間不倒退。</p>
+          <div hidden id="rank-panel" class="panel">
+            <fieldset>
+              <legend>設定示範分數</legend>
+              <p class="hint">1 最容易，3 最難。可套用一組分數，或自行調整。</p>
+              <div class="presets">
+                <button type="button" data-preset="3121">範例一　3, 1, 2, 1</button>
+                <button type="button" data-preset="3131">範例二　3, 1, 3, 1</button>
+                <button type="button" data-preset="1111">全部同分</button>
+              </div>
+              <div class="scores">
+                <label for="score-A">A <time>09:00</time>
+                  <select id="score-A" aria-label="課程 A 的難度"><option>1</option><option>2</option><option selected>3</option></select>
+                </label>
+                <label for="score-B">B <time>09:00</time>
+                  <select id="score-B" aria-label="課程 B 的難度"><option selected>1</option><option>2</option><option>3</option></select>
+                </label>
+                <label for="score-C">C <time>13:00</time>
+                  <select id="score-C" aria-label="課程 C 的難度"><option>1</option><option selected>2</option><option>3</option></select>
+                </label>
+                <label for="score-D">D <time>15:30</time>
+                  <select id="score-D" aria-label="課程 D 的難度"><option selected>1</option><option>2</option><option>3</option></select>
+                </label>
+              </div>
+            </fieldset>
+            <label class="permit">
+              <input type="checkbox" id="permit" autocomplete="off">
+              <span>授權排序器採用難度<small>關閉時，排序器只取得課程代號與時間。</small></span>
+            </label>
+            <div role="status" aria-atomic="true" class="result">
+              <div><span>前三名</span><strong id="top-three"></strong></div>
+              <div><span>本次排序讀取評分</span><strong id="reads"></strong></div>
+              <p id="reason"></p>
+            </div>
+          </div>
+          <h3>兩個可以對照的結果</h3>
+          <p>按 A、B、C、D 的順序，範例一的分數是 <b>[3, 1, 2, 1]</b>。採用後 B 和 D 同為 1 分，B 較早開課，C 以 2 分排第三，得到 <b>BDC</b>。</p>
+          <p>範例二只把 C 改成 3 分，成了 <b>[3, 1, 3, 1]</b>。A 和 C 同分，A 較早開課，結果變成 <b>BDA</b>。關閉授權，兩組都回到 <b>ABC</b>，讀取評分的次數都是 0。</p>
+        </section>
+        <section id="verify">
+          <h2><span class="num">03</span>驗算全部 81 組評分</h2>
+          <p>每堂課有三種難度，四堂共 3 × 3 × 3 × 3 ＝ 81 組。每組都比較「未採用」和「採用」兩次排序，名次或成員有任何不同就算改變。</p>
+          <dl class="totals">
+            <div><dt>與 ABC 不同</dt><dd>66 <small>組</small></dd></div>
+            <div><dt>與 ABC 相同</dt><dd>15 <small>組</small></dd></div>
+            <div><dt>前三名排法</dt><dd>23 <small>種</small></dd></div>
+          </dl>
+          <div hidden id="verify-panel">
+            <p class="hint">下方驗算使用獨立產生的假分數，不會更改上面的授權設定。</p>
+            <button class="button primary" type="button" id="calculate">逐組驗算並看分布 <svg class="icon right" aria-hidden="true" focusable="false" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.7"><path d="M4 12h16m-7-7 7 7-7 7"/></svg></button>
+            <p id="report" role="status"></p>
+            <ol id="distribution" aria-label="前三名結果及出現的組數"></ol>
+          </div>
+        </section>
+        <section id="evidence">
+          <h2><span class="num">04</span>相同的結果，能說明什麼？</h2>
+          <p>把分數設成全部相同，再切換授權，兩邊都會是 ABC。兩次一樣的答案，背後可能走了兩條路。要知道評分有沒有參與決定，還得觀察資料是怎麼被取用的。</p>
+          <p class="note"><strong>實驗界線</strong><br>這裡用假分數模擬評分，沒有呼叫模型。讀取次數只計算排序器經由指定函式取得一堂課分數的次數。這是可觀察的輸入與操作測試，同一個網頁內的程式並未真正隔離。</p>
+          <p><a href="./framework.html#rating">回顧產生、顯示、採用、保存及重用的差異</a></p>
+        </section>
+      </div>
+    </div>
+    <div class="continue"><a href="./questions.html"><span>接著讀</span> 未解問題<svg class="icon right" aria-hidden="true" focusable="false" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.7"><path d="M4 12h16m-7-7 7 7-7 7"/></svg></a></div>
+  </main>
+  <footer class="foot">
+    <div class="wrap">
+      <a class="brand" href="./index.html" aria-label="AI Socket 首頁"><img src="./assets/mark.svg" width="34" height="36" alt="">AI Socket</a>
+      <a href="#top">回到頁首 <svg class="icon up" aria-hidden="true" focusable="false" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.7"><path d="M12 20V4m-7 7 7-7 7 7"/></svg></a>
+    </div>
+  </footer>
+</body>
+</html>

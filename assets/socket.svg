@@ -1,0 +1,122 @@
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" width="600" height="520" viewBox="0 0 600 520" fill="none">
+  <title>AI 插座的四個授權面向</title>
+  <defs>
+    <pattern id="grid" width="74" height="38" patternUnits="userSpaceOnUse">
+      <path d="M0 0 74 38M0 38 74 0" stroke="#759df4" stroke-width=".7" opacity=".42"/>
+    </pattern>
+    <radialGradient id="fade">
+      <stop offset=".5" stop-color="white"/>
+      <stop offset="1" stop-color="white" stop-opacity="0"/>
+    </radialGradient>
+    <mask id="edge"><ellipse cx="293" cy="273" rx="320" ry="261" fill="url(#fade)"/></mask>
+    <linearGradient id="surface" x2=".45" y2="1">
+      <stop stop-color="#f1f6ff"/><stop offset=".6" stop-color="white"/><stop offset="1" stop-color="#e8f1ff"/>
+    </linearGradient>
+    <linearGradient id="ceramic">
+      <stop stop-color="#c3d8ff"/><stop offset=".05" stop-color="#ecf5ff"/><stop offset=".46" stop-color="#fafdff"/><stop offset=".52" stop-color="#c1d6ff"/><stop offset=".95" stop-color="#98b8fe"/><stop offset="1" stop-color="#cbdfff"/>
+    </linearGradient>
+    <linearGradient id="blue">
+      <stop stop-color="#1a4ade"/><stop offset=".07" stop-color="#3676ff"/><stop offset=".38" stop-color="#2966ff"/><stop offset=".55" stop-color="#0b41e4"/><stop offset=".96" stop-color="#0e33ad"/><stop offset="1" stop-color="#2357f6"/>
+    </linearGradient>
+    <linearGradient id="glass" x2=".3" y2="1">
+      <stop stop-color="#2456ea"/><stop offset=".65" stop-color="#6694ff"/><stop offset="1" stop-color="#ccdeff"/>
+    </linearGradient>
+    <linearGradient id="body">
+      <stop stop-color="#143cc5"/><stop offset=".045" stop-color="#2663fc"/><stop offset=".23" stop-color="#508cff"/><stop offset=".45" stop-color="#2162ff"/><stop offset=".69" stop-color="#134bf0"/><stop offset=".96" stop-color="#092fae"/><stop offset="1" stop-color="#316efe"/>
+    </linearGradient>
+    <linearGradient id="lid" x2=".9" y2=".5">
+      <stop stop-color="#85b4ff"/><stop offset=".35" stop-color="#538cff"/><stop offset="1" stop-color="#2355ff"/>
+    </linearGradient>
+    <linearGradient id="wire" x1="0" x2="1" y2=".4">
+      <stop stop-color="#0b3cdb"/><stop offset=".33" stop-color="#397aff"/><stop offset=".65" stop-color="#1246fb"/><stop offset="1" stop-color="#397aff"/>
+    </linearGradient>
+    <pattern id="hatch" width="4" height="4" patternUnits="userSpaceOnUse" patternTransform="rotate(24)">
+      <path d="M0 0v4" stroke="#143fcc" stroke-width="1"/>
+    </pattern>
+    <path id="tile" d="M238 202Q260 191 282 202L408 267Q434 280 408 293L282 358Q260 369 238 358L112 293Q86 280 112 267Z"/>
+    <path id="rim" d="M99 280v21q0 7 13 13l126 65q22 11 44 0l126-65q13-6 13-13v-21"/>
+    <path id="lip" d="M99 280q0 7 13 13l126 65q22 11 44 0l126-65q13-6 13-13"/>
+    <path id="cross" d="M-6 0H6M0-6V6"/>
+    <g id="circuit" stroke="#fff" stroke-width="1.4">
+      <path d="m126 282 36 18h29l27 14h23l48 25M172 309h15l26 14h24l34 18M399 278l-41 22h-18l-26 13h-23l-12 6M368 303l-45 23h-14l-17-9"/>
+      <g fill="#fff" stroke="none"><circle cx="126" cy="282" r="3"/><circle cx="172" cy="309" r="3"/><circle cx="309" cy="326" r="3"/><circle cx="279" cy="319" r="3"/></g>
+    </g>
+    <g id="level">
+      <use xlink:href="#rim" fill="url(#ceramic)"/>
+      <use xlink:href="#tile" fill="url(#glass)"/>
+      <use xlink:href="#lip" transform="translate(0 4)" stroke="white" stroke-width="1.2"/>
+      <use xlink:href="#circuit"/>
+      <path d="m126 310 21 11m6 3 5 2" stroke-width="3.5" stroke-linecap="round"/>
+    </g>
+    <path id="cable" d="M260 91V82C260 34 306 29 347 47L414 75Q446 91 478 74L549 37"/>
+    <g id="grip">
+      <path d="M228 66v10c0 21 64 21 64 0V66" fill="url(#body)"/>
+      <ellipse cx="260" cy="66" rx="32" ry="15" fill="url(#lid)"/>
+    </g>
+    <g id="blade">
+      <path d="M-12-62V-5L-6-2 12-12V-69Z" fill="#9abaff"/>
+      <path d="M-6-58V-2L12-12V-68Z" fill="url(#surface)"/>
+      <ellipse cx="3" cy="-17" rx="3" ry="4.3" fill="#b1caff" transform="rotate(20 3 -17)"/>
+    </g>
+    <g id="slot">
+      <path d="m-17 4 24-13 11 6L-6 10Z" fill="#092a92"/>
+      <path d="M7-9v7l5 2.8" stroke="#608aff"/>
+    </g>
+    <g id="leader">
+      <path d="M379 317h57l23-23h29"/>
+      <circle cx="379" cy="317" r="4" fill="#1d55f7" stroke="#fff" stroke-width="1.6"/>
+      <circle cx="488" cy="294" r="2" fill="#1d55f7" stroke="none"/>
+    </g>
+  </defs>
+  <path fill="url(#grid)" mask="url(#edge)" d="M0 0h600v520H0z"/>
+  <g stroke="#608fff" stroke-width="1.2">
+    <use xlink:href="#cross" x="75" y="114"/><use xlink:href="#cross" x="445" y="152"/>
+    <use xlink:href="#cross" x="38" y="360"/><use xlink:href="#cross" x="445" y="456"/>
+    <path stroke-dasharray="4 5" d="M99 231v216m322-216v216M260 174v336M50 255l404 208m-404 0 404-208" opacity=".65"/>
+  </g>
+  <g stroke="#153dac" stroke-width="1.7" stroke-linejoin="round">
+    <use xlink:href="#tile" y="149" fill="url(#hatch)" stroke="none" opacity=".38"/>
+    <g transform="translate(0 117)">
+      <use xlink:href="#rim" fill="url(#blue)"/>
+      <use xlink:href="#tile" fill="url(#lid)"/>
+      <use xlink:href="#lip" y="3" stroke="#84afff"/>
+      <use xlink:href="#circuit" opacity=".7"/>
+      <path d="m126 310 21 11m6 3 5 2" stroke="white" stroke-width="3.5" stroke-linecap="round"/>
+    </g>
+    <use xlink:href="#level" y="78"/>
+    <use xlink:href="#level" y="39"/>
+    <use xlink:href="#rim" fill="url(#ceramic)"/>
+    <use xlink:href="#tile" fill="url(#surface)"/>
+    <use xlink:href="#lip" y="5" stroke="white"/>
+    <path d="m126 310 21 11m6 3 5 2" stroke-width="3.5" stroke-linecap="round"/>
+    <ellipse cx="260" cy="280" rx="86" ry="45" fill="url(#ceramic)"/>
+    <ellipse cx="260" cy="283" rx="82" ry="41" fill="url(#surface)" stroke="#89adff" stroke-width="1"/>
+    <use xlink:href="#slot" x="226" y="266"/>
+    <use xlink:href="#slot" x="294" y="300"/>
+    <path d="M226 213v52m68-26v60" stroke-dasharray="4 4" stroke="#3875ff"/>
+    <use xlink:href="#blade" x="226" y="241"/>
+    <use xlink:href="#blade" x="294" y="273"/>
+    <path d="M184 114v67a76 37 0 0 0 152 0v-67" fill="url(#body)"/>
+    <path d="M184 169a76 37 0 0 0 152 0" stroke="#0a2ea5"/>
+    <path d="M185 171a75 37 0 0 0 150 0" stroke="#74a8ff" stroke-width="1.3"/>
+    <path d="M209 147v30m9-26v30m9-26v30m9-27v30m9-26v28" stroke-width="3" stroke-linecap="round" opacity=".68"/>
+    <path d="M211 147v29m9-25v29m9-25v29m9-26v29m9-26v28" stroke="#85b0ff" stroke-width="1.5"/>
+    <path d="M288 161v26m9-29v26m9-30v26m9-31v26" stroke-width="3" stroke-linecap="round"/>
+    <ellipse cx="260" cy="114" rx="76" ry="37" fill="url(#lid)"/>
+    <path d="M186 114a74 35 0 0 0 148 0" stroke="#9bc4ff"/>
+    <ellipse cx="260" cy="111" rx="49" ry="24" stroke="#1d52e6"/>
+    <use xlink:href="#grip" y="32"/><use xlink:href="#grip" y="21"/><use xlink:href="#grip" y="10"/>
+    <use xlink:href="#cable" stroke="#103fc9" stroke-width="29" transform="translate(0 -17)"/>
+    <use xlink:href="#cable" stroke="url(#wire)" stroke-width="24" transform="translate(0 -19)"/>
+    <use xlink:href="#cable" stroke="#7ab1ff" stroke-width="3.5" transform="translate(-5 -24)" opacity=".85"/>
+    <ellipse cx="549" cy="20" rx="8" ry="14.4" transform="rotate(-27 549 20)" fill="#2161f9"/>
+  </g>
+  <g stroke="#2964e8" stroke-width="1.25">
+    <use xlink:href="#leader"/><use xlink:href="#leader" y="39"/>
+    <use xlink:href="#leader" y="78"/><use xlink:href="#leader" y="117"/>
+  </g>
+  <g fill="#173269" font-family="system-ui,sans-serif" font-size="21" font-weight="600" letter-spacing="2">
+    <text x="503" y="300">工作</text><text x="503" y="339">資訊</text>
+    <text x="503" y="378">推論</text><text x="503" y="417">記憶</text>
+  </g>
+</svg>

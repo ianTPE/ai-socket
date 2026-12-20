@@ -1,0 +1,63 @@
+"""只在本機提供 AI Socket 靜態檔案，保留專案子路徑。"""
+
+import argparse
+from http.server import BaseHTTPRequestHandler, ThreadingHTTPServer
+from pathlib import Path
+from urllib.parse import urlsplit
+
+ROOT = Path(__file__).resolve().parents[1]
+PREFIX = "/ai-socket/"
+PAGES = ("index.html", "framework.html", "essays.html", "lab.html", "questions.html")
+FILES = {
+    **{page: "text/html; charset=utf-8" for page in PAGES},
+    "assets/mark.svg": "image/svg+xml",
+    "assets/socket.svg": "image/svg+xml",
+    "assets/site.css": "text/css; charset=utf-8",
+    "assets/lab.js": "text/javascript; charset=utf-8",
+}
+
+
+class Preview(BaseHTTPRequestHandler):
+    def do_GET(self):
+        self.serve(send_body=True)
+
+    def do_HEAD(self):
+        self.serve(send_body=False)
+
+    def serve(self, send_body):
+        path = urlsplit(self.path).path
+        if path in ("/", PREFIX.rstrip("/")):
+            self.send_response(302)
+            self.send_header("Location", PREFIX)
+            self.end_headers()
+            return
+
+        name = path[len(PREFIX):] or "index.html"
+        if not path.startswith(PREFIX) or name not in FILES:
+            self.send_error(404)
+            return
+
+        try:
+            data = (ROOT / name).read_bytes()
+        except OSError:
+            self.send_error(404)
+            return
+        self.send_response(200)
+        self.send_header("Content-Type", FILES[name])
+        self.send_header("Content-Length", str(len(data)))
+        self.send_header("Cache-Control", "no-store")
+        self.end_headers()
+        if send_body:
+            self.wfile.write(data)
+
+
+if __name__ == "__main__":
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument("--port", type=int, default=8000)
+    args = parser.parse_args()
+    with ThreadingHTTPServer(("127.0.0.1", args.port), Preview) as httpd:
+        print(f"http://127.0.0.1:{httpd.server_port}{PREFIX}", flush=True)
+        try:
+            httpd.serve_forever()
+        except KeyboardInterrupt:
+            pass

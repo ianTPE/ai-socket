@@ -4,7 +4,7 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>研究架構｜AI Socket</title>
-  <meta name="description" content="AI 插座第一階段架構基線：將授權治理與獨立執行驗證分離，從食譜撤銷反例確立推論授權獨立，重新拆解 48 個授權檢查項目的七種性質與衍生結果生命週期。">
+  <meta name="description" content="AI 插座整體架構藍圖與第一階段基線：從兩岸雙底座、跨主體互動橫樑、機構不對稱後台框與社會法律底網定位 13 個插座，再聚焦左岸「人 → 單一 AI」的四種授權、治理與執行分離。">
   <link rel="icon" href="./assets/mark.svg" type="image/svg+xml">
   <link rel="stylesheet" href="./assets/site.css">
 </head>
@@ -24,26 +24,161 @@
   </header>
   <main id="main" class="wrap inside layers-page">
     <header class="intro">
-      <p class="eyebrow">研究架構　／　第一階段架構基線</p>
-      <h1>一句「交給你」，授權了什麼？</h1>
-      <p class="lead">第一階段集中在「人 → 單一 AI」的委託。經過兩輪多模型交叉檢查，四家 AI 一致支持保留工作、資訊、推論、記憶四種授權，並補上獨立的「授權執行與驗證」層，將原先的 48 個項目重整為檢查清單。</p>
+      <p class="eyebrow">研究架構　／　整體藍圖與第一階段基線</p>
+      <h1>不只管住自己的替身，還要接上對岸的世界</h1>
+      <p class="lead">AI 插座要處理的不只是「一個人與自己的 AI 替身」。只要替身跨出門外查資料、和朋友的 AI 約時間，或向握有後台規則的大機構送件，對面就有另一個主體的底座與資源執行點，底下還需要人工與法律制度兜底。因此，研究架構必須先攤開整體藍圖，再說明第一階段為何先把左岸的「人 → 單一 AI」底座做紮實。</p>
     </header>
     <div class="reading">
       <aside class="toc" aria-label="本頁目錄">
         <h2>本頁目錄</h2>
-        <a href="#architecture"><span class="num">01</span>治理與執行分離</a>
-        <a href="#rating"><span class="num">02</span>為何推論值得獨立</a>
-        <a href="#dimensions"><span class="num">03</span>重整 48 個檢查項</a>
-        <a href="#lifecycle"><span class="num">04</span>撤銷與衍生生命週期</a>
-        <a href="#limits"><span class="num">05</span>基線總表與把關邊界</a>
+        <a href="#blueprint"><span class="num">01</span>整體藍圖與對岸</a>
+        <a href="#sockets"><span class="num">02</span>十三個插座與斷層</a>
+        <a href="#architecture"><span class="num">03</span>左岸底座：治理與執行</a>
+        <a href="#rating"><span class="num">04</span>為何推論值得獨立</a>
+        <a href="#dimensions"><span class="num">05</span>重整 48 個檢查項</a>
+        <a href="#lifecycle"><span class="num">06</span>撤銷與衍生生命週期</a>
+        <a href="#limits"><span class="num">07</span>基線總表與把關邊界</a>
       </aside>
       <div class="prose">
+        <section id="blueprint">
+          <h2>為什麼整體架構不能只看單一 AI，也不能畫成同心圓？</h2>
+          <p>若只畫「人類 → 自己的 AI 替身」，看起來就像替身活在與世隔絕的房間裡；而若從個人往外畫成四層同心圓，又會把「我」當成全世界唯一的圓心，忽略了<strong>門外對面也站著另一個主人、另一個替身，或是握有規則與真實資源的機構</strong>。</p>
+          <p>經過五家 AI（Codex、Claude、Pi、Kilo、agy）兩輪獨立切分與交叉挑錯，整體架構收斂為<strong>「兩岸雙底座＋門外互動橫樑＋機構後台框＋貫穿煞車＋社會與法律底網」</strong>：</p>
+
+          <figure class="blueprint-card" aria-labelledby="bp-title">
+            <figcaption class="bp-head">
+              <h3 id="bp-title">AI 插座整體架構藍圖</h3>
+              <p>兩岸各有主體底座與執行關卡；對等朋友與大機構共用對接通道，以右岸外掛框標示權力不對等</p>
+            </figcaption>
+            <div class="bp-top">
+              <div class="bp-col">
+                <div class="bp-box bp-shore mine">
+                  <span class="bp-kicker">左岸｜第一階段聚焦此處</span>
+                  <h4>我方門內底座（本體 → 替身）</h4>
+                  <p>授權治理＋工作、資訊、推論、記憶四面向＋本機執行驗證；從門內起記錄外來輸入。</p>
+                  <ul class="bp-chips">
+                    <li>③ 有限委託</li>
+                    <li>⑤ 少交資料</li>
+                    <li>⑪ 忠實義務與換 AI</li>
+                    <li>⑥ 門內來源紀錄</li>
+                  </ul>
+                </div>
+                <div class="bp-box bp-hook">
+                  <span class="bp-kicker">左岸預留接口｜防選項被收窄</span>
+                  <h4>候選來源單（資訊 → 推論入口）</h4>
+                  <p>記下原始需求、查過與未查來源、排除項與來源身分，防舊記憶或單一外部源偷換題目。</p>
+                </div>
+              </div>
+
+              <div class="bp-box bp-bridge">
+                <div>
+                  <span class="bp-kicker">中間橫樑｜門外通道</span>
+                  <div class="bp-arrows" aria-hidden="true">⇄ 委託・主張・雙邊收據</div>
+                  <h4>跨主體互動與履約協定</h4>
+                  <p>只交換受限欄位；他方 AI 的話一律先標為「外部主張」，不直接寫入本方記憶或推論。</p>
+                  <ul class="bp-chips">
+                    <li>① 代理鏈出示</li>
+                    <li>② 雙向驗明</li>
+                    <li>⑥ 雙邊收據與外部指紋</li>
+                    <li>⑫ AI 間履約</li>
+                  </ul>
+                </div>
+                <div class="bp-subnote">
+                  門口可做<strong>反事實重算</strong>：把外來那句話拿掉重跑，結論若改變就先問本人。
+                </div>
+              </div>
+
+              <div class="bp-col">
+                <div class="bp-box bp-shore theirs">
+                  <span class="bp-kicker">右岸｜對等朋友或資源端</span>
+                  <h4>對方的底座與資源執行點</h4>
+                  <p>掌握日曆、扣款、交貨的一方，必須在<strong>自己的執行點再次驗權</strong>，確認授權與效期。</p>
+                  <ul class="bp-chips">
+                    <li>③ 對方執行點再驗權</li>
+                    <li>⑫ 真實資源寫入確認</li>
+                  </ul>
+                </div>
+                <div class="bp-box bp-inst">
+                  <span class="bp-kicker">右岸外掛｜權力不對等時必備</span>
+                  <h4>握有後台規則的大機構</h4>
+                  <p>當對方能單方改規則、拒談或獨占紀錄時，須公開可重跑規則並接受外部抽查。</p>
+                  <ul class="bp-chips">
+                    <li>⑦ 機器可讀後台規則</li>
+                    <li>⑬ 外部查核與整批補救</li>
+                  </ul>
+                </div>
+              </div>
+            </div>
+
+            <div class="bp-brake">
+              <strong>⑧ 煞車（橫貫全段）：</strong>從門內推論、門口送出到門外排隊履約，任何一步都能隨時喊停、設上限或撤回委託
+            </div>
+
+            <div class="bp-net">
+              <div class="bp-net-head">
+                <strong>底層｜社會與法律制度底網</strong>
+                <span>程式只能留下證據，無法單方創造法定身分或賠償義務；出事後由人與制度接手</span>
+              </div>
+              <ul class="bp-net-grid">
+                <li><b>① 法定真人身分根</b>自然人或法人憑證根基</li>
+                <li><b>④ 跨主體掛失復原</b>憑證失竊後跨機構止血</li>
+                <li><b>⑨ 人工與離線管道</b>斷網或高風險時真人接手</li>
+                <li><b>⑩ 越權／詐騙誰先賠</b>制度先行賠付與責任歸屬</li>
+              </ul>
+            </div>
+          </figure>
+
+          <h3>這張藍圖釐清的三條結構界線</h3>
+          <ol class="steps">
+            <li><strong>沒有雙邊再驗權，就只是「兩台 AI 很安全地交換假話」。</strong>我方底座只能證明「本人准過」，無法證明對方有空、後台沒偷改門檻，或便當真的送齊五個。跨出門外後，掌握真實資源的一方必須在自己的執行點再次驗權，並靠雙邊互簽收據對齊狀態。</li>
+            <li><strong>朋友 AI 與大機構 AI 不必拆成兩套協定，差別在權力對不對稱。</strong>判斷右岸是否需要外掛監督框，看三件事：誰能單方改規則、誰能不談就走、出事時誰握有紀錄。朋友約時間兩邊對稱；面對銀行、公所或大型平台時三項都偏向對方，右岸就必須補上 <strong>⑦ 機器可讀規則</strong> 與 <strong>⑬ 外部查核與整批補救</strong>。</li>
+            <li><strong>忠實義務只對自己人成立，賠償責任不能塞進個人程式。</strong><strong>⑪ 忠實義務與換一家 AI</strong> 只存在於左岸「本體與自己的替身」之間，替身對別人的 AI 沒有忠實義務；而 <strong>⑩ 誰先賠</strong> 也無法靠本機程式碼解決——程式能留證據，卻逼不了對方賠錢，必須落在底層的契約與法律制度網。</li>
+          </ol>
+        </section>
+
+        <section id="sockets">
+          <h2>十三個插座的歸位，與「消失的折疊鍵盤」斷層</h2>
+          <p>早在討論四種授權之前，AI 插座最初先從現實社會整理出「AI 到每個人手上之前的十三個插座」。放回上面的整體藍圖後，每個插座由哪一塊負責、哪些橫跨技術與制度兩半，就能清楚對照：</p>
+          <div class="table-wrap">
+            <table class="data-table">
+              <thead>
+                <tr><th>整體藍圖位置</th><th>對應插座</th><th>負責守住的邊界</th></tr>
+              </thead>
+              <tbody>
+                <tr><td><strong>左岸｜我方門內底座</strong></td><td>③ 有限委託（生成與綁定）<br>⑤ 少交資料（出門前裁剪）<br>⑪ 忠實義務與換一家 AI<br>⑥ 收據的門內起點</td><td>本體對替身的四種授權（工作、資訊、推論、記憶），確保替身不越權、能先記下外來輸入，且隨時可帶走資料換一家。</td></tr>
+                <tr><td><strong>中間橫樑｜門口與互動協定</strong></td><td>① 代理鏈出示<br>② 雙向驗明對方<br>③ 有限委託出示<br>⑥ 雙邊收據與外部指紋<br>⑫ AI 間履約協定</td><td>驗明雙方代理關係、限制只交換必要欄位、將對方的話標為「外部主張」隔離降權，並留下雙方事後賴不掉的收據與外部雜湊指紋。</td></tr>
+                <tr><td><strong>右岸｜對方資源執行點</strong></td><td>③ 資源端再驗權<br>⑫ 真實狀態寫入與確認</td><td>日曆、付款、出貨等資源持有者在自己的執行點再次檢查委託範圍、次數與效期。</td></tr>
+                <tr><td><strong>右岸外掛｜大機構後台框</strong></td><td>⑦ 機器可讀且可重跑的規則<br>⑬ 外部獨立查核與整批補救</td><td>防止大機構在後台偷改審查門檻卡件；出事時能依當時規則版本重跑查驗，並整批退費或重審，不必人人各自打官司。</td></tr>
+                <tr><td><strong>橫貫全段</strong></td><td>⑧ 煞車</td><td>門內推論、門口送出到門外排隊履約，任何一步皆可喊停、撤回或觸發異常上限。</td></tr>
+                <tr><td><strong>底層｜社會與法律制度網</strong></td><td>① 法定真人身分的根<br>④ 跨主體掛失與復原<br>⑨ 人工與離線管道<br>⑩ 越權／盜用／詐騙誰先賠</td><td>處理純技術解不了的事：金鑰遺失後的跨機構止血、斷網或談不攏時找得到真人、系統出錯或被詐時先賠再追償。</td></tr>
+              </tbody>
+            </table>
+          </div>
+
+          <h3>底座全做對、往外一步照樣破功：候選清單是怎麼被偷換的？</h3>
+          <p>對照上表會發現，原先十三個插座多半在管「身分、權限、收據、賠錢」，著墨最少的是<strong>「AI 如何認識外面的世界、如何形成候選方案」</strong>。數位簽章只能證明這句話是誰說的，既不證明內容為真，更不證明沒有藏起別的選項。</p>
+          <p>當我方替身接收外部資訊或與他方 AI 互動時，判斷被悄悄帶偏有兩種完全不同的路徑：</p>
+          <div class="table-wrap">
+            <table class="data-table">
+              <thead>
+                <tr><th>跨 AI 影響型態</th><th>具體例子</th><th>架構能做的防線與做不到的極限</th></tr>
+              </thead>
+              <tbody>
+                <tr><td><strong>多塞一句話帶風向</strong><br>（強化或虛構限制）</td><td>對方 AI 說「只剩星期三，其他人都同意了」，我方替身於是在合法授權內選了星期三。</td><td><strong>能做：</strong>外來話一律標為「對方聲稱」，不直接改寫本方記憶或底線；門口執行<strong>反事實重算</strong>（拿掉那句外來話重跑，結論若改變就先問本人）。</td></tr>
+                <tr><td><strong>沉默收窄候選集</strong><br>（「消失的折疊鍵盤」）</td><td>人想解決「外出用手機連回家裡電腦難操作」，外部卻只餵各種小平板比較，讓折疊藍牙鍵盤從未進入候選清單。</td><td><strong>極限：</strong>「拿掉重算」抓不到沒出現過的選項；若多方抄同一上游，技術上無法證明零遺漏。<br><strong>能做：</strong>先依本人原始目標寫下條件再看外部資料；單一來源時發出提醒、換獨立途徑重找，並允許本人手動補題。</td></tr>
+              </tbody>
+            </table>
+          </div>
+
+          <p class="note"><strong>為什麼第一階段先做左岸底座，現在又要預留哪一個最小接口？</strong><br>看清整座橋之後，第一階段先把範圍收在左岸「人 → 單一 AI」，是為了先把自己的橋墩打穩。但五家 AI 在第二輪一致建議，現在就先在左岸的「資訊授權 → 推論授權」之間預留一張<strong>候選來源單（候選集入口）</strong>：固定記下<strong>① 本人原始需求、② 查過與已知未查的來源、③ 篩選條件與被排除項、④ 資訊來源標記（本人提供／本機推論／外來聲稱）</strong>。單機時可防替身拿舊記憶偷偷替人縮題；將來往外接上橫樑時，不必打掉底座就能直接對接外部收據與多源比對。（但須留意隱私邊界：對公開商業查詢可要求列出排除理由，對私人朋友協調若強索排除理由，反而會洩露對方行程並撞上 <strong>⑤ 少交資料</strong>。）</p>
+        </section>
+
         <section id="architecture">
-          <h2>架構需要補上獨立的執行機制</h2>
-          <p>授權治理（「誰能建立、修改、轉授、撤銷規則」）和實際執行限制（「動作發生當下誰來攔截與稽核」）必須分開考慮，不能把規則表直接交給語言模型自己守規矩。</p>
+          <h2>第一階段聚焦左岸底座：治理與執行分離</h2>
+          <p>走進全圖左岸的「本體 → 自己的 AI 替身」。在單一主體內部，授權治理（「誰能建立、修改、轉授、撤銷規則」）和實際執行限制（「動作發生當下誰來攔截與稽核」）必須分開考慮，不能把規則表直接交給語言模型自己守規矩。</p>
           <div class="arch-card" style="margin-block: 24px;">
-            <div class="arch-diagram" role="img" aria-label="五層邏輯架構圖：最上方為人類，向下接授權治理（建立、修改、轉授、撤銷），中層平行展開工作授權、資訊授權、推論授權、記憶授權（各含多個檢查項目），再匯入授權執行與驗證（檢查、允許、拒絕、稽核），最下方連接 AI Agent。">
-              <div class="arch-node principal"><strong>人類</strong></div>
+            <div class="arch-diagram" role="img" aria-label="左岸五層邏輯架構圖：最上方為人類（本體），向下接授權治理（建立、修改、轉授、撤銷），中層平行展開工作授權、資訊授權、推論授權、記憶授權（各含多個檢查項目），再匯入授權執行與驗證（檢查、允許、拒絕、稽核），最下方連接 AI Agent（替身）。">
+              <div class="arch-node principal"><strong>人類（本體）</strong></div>
               <div class="arch-stem" aria-hidden="true"></div>
               <div class="arch-node gov">
                 <strong>授權治理</strong>
@@ -62,14 +197,14 @@
                 <span>檢查・允許・拒絕・稽核</span>
               </div>
               <div class="arch-stem" aria-hidden="true"></div>
-              <div class="arch-node agent"><strong>AI Agent</strong></div>
+              <div class="arch-node agent"><strong>AI Agent（替身）</strong></div>
             </div>
           </div>
           <p>這是一張邏輯架構圖。實際運作時，執行機制需要分別部署在<strong>資料存取、工具呼叫、推論功能、記憶讀寫</strong>等不同位置。</p>
           <p><strong>四個授權面向沒有固定的執行次序。</strong>例如人類只是打開先前的收藏，可能只涉及記憶與資訊；人類要求分析一份臨時文件，則可能涉及資訊、推論與工作，完全不需要長期記憶。</p>
 
           <h3>四家 AI 兩輪交叉評議的收斂</h3>
-          <p>將最初的「1 治理＋4 授權＋48 候選維度」交給四家 AI 獨立挑戰兩輪後，各方立場變化如下：</p>
+          <p>將左岸底座最初的「1 治理＋4 授權＋48 候選維度」交給四家 AI 獨立挑戰兩輪後，各方立場變化如下：</p>
           <div class="table-wrap">
             <table class="data-table">
               <thead>
@@ -203,28 +338,29 @@
         </section>
 
         <section id="limits">
-          <h2>目前確立到什麼程度？</h2>
-          <p>綜合第一階段討論，目前可確立的架構基線與待證項目如下：</p>
+          <h2>第一階段目前確立到什麼程度？</h2>
+          <p>綜合上述整體藍圖與第一階段左岸討論，目前可確立的架構基線與待證項目如下：</p>
           <div class="table-wrap">
             <table class="data-table">
               <thead>
                 <tr><th>架構項目</th><th>討論結果</th></tr>
               </thead>
               <tbody>
-                <tr><td>一個授權治理機制</td><td><span class="tag ok">支持保留</span></td></tr>
-                <tr><td>四個平行授權面向</td><td><span class="tag ok">四家支持保留</span></td></tr>
-                <tr><td>四者可以分別設定</td><td><span class="tag ok">支持</span></td></tr>
-                <tr><td>四者執行時存在交叉依賴</td><td><span class="tag ok">支持</span></td></tr>
-                <tr><td>48 個獨立授權維度</td><td><span class="tag hold">尚未成立，保留為檢查清單</span></td></tr>
+                <tr><td>兩岸雙底座、互動橫樑與制度底網的整體定位</td><td><span class="tag ok">五家收斂採用</span></td></tr>
+                <tr><td>左岸底座：一個授權治理機制</td><td><span class="tag ok">支持保留</span></td></tr>
+                <tr><td>左岸底座：四個平行授權面向</td><td><span class="tag ok">四家支持保留</span></td></tr>
+                <tr><td>四者可以分別設定，執行時存在交叉依賴</td><td><span class="tag ok">支持</span></td></tr>
                 <tr><td>獨立的授權執行與驗證機制</td><td><span class="tag add">建議加入</span></td></tr>
+                <tr><td>資訊與推論之間預留「候選來源單」接口</td><td><span class="tag add">建議預留</span></td></tr>
+                <tr><td>48 個獨立授權維度</td><td><span class="tag hold">尚未成立，保留為檢查清單</span></td></tr>
                 <tr><td>四種授權已經完整涵蓋所有可能性</td><td><span class="tag open">尚未證明</span></td></tr>
               </tbody>
             </table>
           </div>
 
           <h3>一般程式能把關到哪裡？</h3>
-          <p>當推論、工具呼叫、資料讀取與記憶寫入是獨立可控的程式介面時，「授權執行與驗證」層可以在呼叫前攔截並留下稽核紀錄。但這只對程式掌控的資料路徑有效：攔下一次外部呼叫或寫入，仍無法完全驗證通用語言模型在內部自行產生的聯想，也無法單靠本機紀錄證明外部服務已徹底遺忘，或阻止旁人從公開結果反推私事。</p>
-          <p class="note"><strong>下一個最值得深入討論的環節：</strong><br>人類說出一句自然語言的工作委託之後，AI 如何理解它，如何展開這四種授權，又如何向人類回覆自己的理解，讓雙方確認這份委託成立？</p>
+          <p>當推論、工具呼叫、資料讀取與記憶寫入是獨立可控的程式介面時，「授權執行與驗證」層可以在呼叫前攔截並留下稽核紀錄。但這只對程式掌控的資料路徑有效：攔下一次外部呼叫或寫入，仍無法完全驗證通用語言模型在內部自行產生的聯想，無法單靠本機資料證明外部候選清單「零遺漏」，也無法替代右岸資源持有者的再驗權與底層法律制度的賠付責任。</p>
+          <p class="note"><strong>下一個最值得深入討論的環節：</strong><br>人類說出一句自然語言的工作委託之後，左岸的 AI 如何理解它、展開這四種授權、填出候選來源單，並向人類回述自己的理解，讓雙方確認這份委託成立？</p>
         </section>
       </div>
     </div>

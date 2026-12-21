@@ -141,6 +141,92 @@ nav a[aria-current]::after {
 .arch-facet small { display: block; font-size: .79rem; color: var(--muted); margin-top: 3px; line-height: 1.35; white-space: nowrap; }
 .arch-caption { margin-top: 18px; padding-top: 14px; border-top: 1px solid var(--line); font-size: .9rem; color: var(--muted); line-height: 1.7; }
 
+/* 研究架構頁：兩岸雙底座整體藍圖 */
+.blueprint-card {
+  margin-block: 24px 28px; background: linear-gradient(180deg, #f7faff 0%, #ffffff 100%);
+  border: 1px solid var(--line); border-radius: 14px; padding: clamp(18px, 2.3vw, 26px);
+  box-shadow: 0 6px 22px #10244909;
+}
+.bp-head { margin-bottom: 16px; }
+.bp-head h3 { font-size: 1.16rem; margin: 0 0 4px; }
+.bp-head p { font-size: .9rem; color: var(--muted); line-height: 1.6; }
+.bp-top {
+  display: grid; grid-template-columns: 1fr .96fr 1fr; gap: 12px; align-items: stretch;
+}
+.bp-col { display: flex; flex-direction: column; gap: 10px; }
+.bp-col > .bp-box:last-child { flex: 1; }
+.bp-box {
+  background: var(--paper); border: 1.5px solid #c5d4ee; border-radius: 11px;
+  padding: 13px 13px 14px; font-size: .89rem; line-height: 1.58;
+}
+.bp-box h4 { font-size: .97rem; color: var(--ink); margin-bottom: 4px; line-height: 1.38; }
+.bp-box p { font-size: .85rem; color: var(--body); line-height: 1.55; margin: 0; }
+.bp-kicker {
+  display: inline-block; font-size: .75rem; font-weight: 700; letter-spacing: .02em;
+  padding: 2px 8px; border-radius: 99px; margin-bottom: 7px;
+  background: var(--tint); color: var(--muted);
+}
+.bp-shore.mine {
+  background: #f3f7ff; border: 2px solid var(--blue); box-shadow: 0 3px 12px #184fe312;
+}
+.bp-shore.mine .bp-kicker { background: var(--blue); color: #fff; }
+.bp-bridge {
+  background: var(--paper); border-color: #9ab5ef;
+  display: flex; flex-direction: column; gap: 10px;
+}
+.bp-bridge .bp-kicker { background: var(--pale); color: var(--blue-dark); }
+.bp-arrows {
+  margin-bottom: 7px; padding: 4px 6px; border-radius: 6px; background: var(--pale);
+  color: var(--blue-dark); font: 650 .76rem/1.4 var(--mono); text-align: center;
+  white-space: nowrap;
+}
+.bp-subnote {
+  margin-top: auto; padding-top: 9px; border-top: 1px dashed #cad7ef;
+  font-size: .82rem; color: var(--muted); line-height: 1.5;
+}
+.bp-hook {
+  background: #f8fbff; border: 1.5px dashed #5d87e8;
+}
+.bp-hook .bp-kicker { background: #e4edff; color: var(--blue-dark); }
+.bp-inst {
+  background: #fbfcfe; border: 1.5px dashed #7a93c4;
+}
+.bp-inst .bp-kicker { background: #fff3e0; color: #8c4600; }
+.bp-chips {
+  display: flex; flex-wrap: wrap; gap: 5px; list-style: none; padding: 0; margin: 9px 0 0;
+}
+.bp-chips li {
+  font-size: .79rem; line-height: 1.4; padding: 2px 7px; border-radius: 5px;
+  background: var(--pale); color: #173d85; font-weight: 550;
+}
+.bp-shore.mine .bp-chips li { background: #ffffff; border: 1px solid #c9dafc; }
+.bp-inst .bp-chips li { background: #eef2f9; color: #2b3e5e; }
+.bp-brake {
+  margin-top: 12px; padding: 9px 14px; border-radius: 9px;
+  background: #fff6e8; border: 1.5px solid #e7be7e; text-align: center;
+  font-size: .88rem; color: #5f3600; line-height: 1.55;
+}
+.prose .bp-brake strong, .bp-brake strong { color: #783f00; }
+.bp-net {
+  margin-top: 10px; padding: 13px 15px 15px; border-radius: 11px;
+  background: var(--ink); color: #e8eef9;
+}
+.bp-net-head {
+  display: flex; flex-wrap: wrap; justify-content: space-between; align-items: baseline;
+  gap: 6px 14px; margin-bottom: 10px;
+}
+.prose .bp-net-head strong, .bp-net-head strong { color: #ffffff; font-size: .96rem; }
+.bp-net-head span { color: #b9c9e6; font-size: .83rem; }
+.bp-net-grid {
+  display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 8px;
+  list-style: none; padding: 0; margin: 0;
+}
+.bp-net-grid li {
+  background: #1a2b4a; border: 1px solid #304770; border-radius: 7px;
+  padding: 7px 9px; font-size: .81rem; line-height: 1.45; color: #e5edfb;
+}
+.bp-net-grid b { display: block; color: #9ec0ff; font-size: .82rem; margin-bottom: 2px; }
+
 /* 共用資料表與狀態標籤 */
 .table-wrap { overflow-x: auto; margin-block: 18px 22px; border: 1px solid var(--line); border-radius: 10px; background: var(--paper); }
 .data-table { width: 100%; border-collapse: collapse; font-size: .96rem; line-height: 1.6; text-align: left; }
@@ -350,6 +436,8 @@ select { width: 100%; margin-top: 5px; padding: 5px 10px; min-height: 44px; font
   nav { width: 100%; height: 45px; justify-content: space-between; gap: 0; font-size: clamp(.82rem, 3.8vw, 1rem); }
   nav a { white-space: nowrap; }
   .hero { grid-template-columns: minmax(0, 1fr); padding-block: 44px 22px; gap: 28px; }
+  .bp-top { grid-template-columns: minmax(0, 1fr); }
+  .bp-net-grid { grid-template-columns: 1fr 1fr; }
   .hero-copy { max-width: 480px; margin-inline: auto; }
   .hero h1 { font-size: clamp(2rem, 10.2vw, 3.54rem); margin-block: 16px; }
   .hero .eyebrow { font-size: clamp(.73rem, 3.24vw, .9rem); }

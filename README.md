@@ -19,7 +19,7 @@ python3 tools/preview.py
 | 檔案 | 用途 |
 | --- | --- |
 | `index.html` | 入口、閱讀路徑與研究現況 |
-| `framework.html` | 委託流程、四個面向、48 個候選檢查項與限制 |
+| `framework.html` | 整體架構藍圖（兩岸雙底座與 13 個插座）、第一階段四種授權基線、48 個檢查項與限制 |
 | `essays.html` | 分輯目錄與 22 篇導讀，可用 `#essay-01` 到 `#essay-22` 定位 |
 | `lab.html`、`assets/lab.js` | 清單篩選、授權切換與全部評分組合的驗算 |
 | `questions.html` | 私密資訊、衍生記憶、反推風險及後續研究 |

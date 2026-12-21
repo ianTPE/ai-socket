@@ -93,8 +93,16 @@ nav a[aria-current]::after {
   border-top: 1px solid var(--line);
   padding-block: 56px 64px;
 }
-.baseline-head { max-width: 48em; margin-bottom: 34px; }
+.baseline-head { max-width: 52em; margin-bottom: 28px; }
 .baseline-head h2 { font-size: clamp(1.7rem, 2.7vw, 2.25rem); margin-block: 10px 12px; letter-spacing: -.025em; }
+.home-bp { margin-block: 0 44px; background: var(--paper); }
+.home-bp .bp-box p { font-size: .88rem; line-height: 1.62; }
+.home-bp .bp-chips li { font-size: .82rem; padding: 3px 8px; }
+.phase1-head {
+  max-width: 52em; margin-bottom: 26px; padding-top: 36px;
+  border-top: 1px dashed #c5d3ea;
+}
+.phase1-head h2 { font-size: clamp(1.48rem, 2.3vw, 1.92rem); margin-block: 10px 10px; letter-spacing: -.02em; }
 .baseline-grid {
   display: grid; grid-template-columns: 1.05fr .95fr; gap: clamp(24px, 3.2vw, 44px); align-items: start;
 }

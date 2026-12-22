@@ -110,6 +110,13 @@ def check_site():
                 anchors += 1
             links += 1
     assert referenced == {PREFIX + name for name in FILES}
+    home, course = pages[PREFIX + "index.html"], pages[PREFIX + "learn.html"]
+    for n in range(1, 10):
+        assert f"./learn.html#lesson-{n}" in home.links
+        assert f"#lesson-{n}" in course.links
+    assert {"send", "disclose", "infer", "remember", "reveal", "reset"} <= course.ids
+    assert course.tags.count("input") == 4
+    print("九堂課都可以從首頁及課內導覽直達，第一課的四個選擇、揭曉與重選皆存在。")
     essays = pages[PREFIX + "essays.html"]
     assert essays.tags.count("article") == 22
     for n in range(1, 23):

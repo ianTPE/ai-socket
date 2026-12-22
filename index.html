@@ -3,8 +3,8 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>AI Socket｜AI 插座・從個人替身到跨主體協作的授權架構</title>
-  <meta name="description" content="AI 插座探索人如何在多 AI 與機構互動的世界裡保住決定權：以兩岸雙底座、跨主體互動橫樑、機構後台查核與社會法律底網構成整體藍圖，並從左岸「人 → 單一 AI」的四種授權基線起步。">
+  <title>AI Socket｜AI 插座・把工作交給 AI，也交出決定權嗎？</title>
+  <meta name="description" content="假如你有一個 AI 替身，哪些事可以交給它做？先試著約一杯咖啡，再用九堂入門課、隨筆和實驗認識 AI 插座。">
   <link rel="icon" href="./assets/mark.svg" type="image/svg+xml">
   <link rel="stylesheet" href="./assets/site.css">
 </head>
@@ -15,9 +15,10 @@
       <a class="brand" href="./index.html" aria-label="AI Socket 首頁"><img src="./assets/mark.svg" width="34" height="36" alt="">AI Socket</a>
       <nav aria-label="主選單">
         <a href="./index.html" aria-current="page">首頁</a>
+        <a href="./learn.html">入門課</a>
+        <a href="./essays.html">隨筆<span>導讀</span></a>
+        <a href="./lab.html"><span>互動</span>實驗</a>
         <a href="./framework.html">研究架構</a>
-        <a href="./essays.html">隨筆導讀</a>
-        <a href="./lab.html">互動實驗</a>
         <a href="./questions.html">未解問題</a>
       </nav>
     </div>
@@ -25,23 +26,73 @@
   <main id="main" class="home">
     <section class="wrap hero" aria-labelledby="headline">
       <div class="hero-copy">
-        <p class="eyebrow" lang="en">Human–AI Authorization &amp; Cross-Agent Architecture</p>
+        <p class="eyebrow">AI 插座　／　從你和自己的 AI 開始</p>
         <h1 id="headline">把工作交給 AI，<br>也交出<em>決定權</em>嗎？</h1>
-        <p class="lead">AI Agent 是替你出手的替身，但替身不會只待在房間裡——它會跨出門外查資料、和朋友的 AI 約時間，也會面對握有後台規則的大機構。AI Socket 要接起來的，是從「管住自己的替身」到「跨出門外不被偷換選項、出事找得到人與制度」的整套插座架構。</p>
+        <p class="lead">想像你有一個 AI 替身。你說「幫我約小安喝咖啡」，它會把訊息寫好等你看，還是直接傳出去？</p>
         <div class="actions">
-          <a class="button primary" href="./framework.html">閱讀整體架構藍圖 <svg class="icon right" aria-hidden="true" focusable="false" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.7"><path d="M4 12h16m-7-7 7 7-7 7"/></svg></a>
-          <a class="button" href="./lab.html"><svg class="icon play" aria-hidden="true" focusable="false" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.7"><path d="M6 4.5a.7.7 0 0 1 1-.6l13 7.5a.7.7 0 0 1 0 1.2L7 20.1a.7.7 0 0 1-1-.6z"/></svg>試做排序實驗</a>
+          <a class="button primary" href="./learn.html#lesson-1">試著約杯咖啡 <svg class="icon right" aria-hidden="true" focusable="false" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.7"><path d="M4 12h16m-7-7 7 7-7 7"/></svg></a>
+          <a class="button" href="#lessons">看九堂課</a>
         </div>
       </div>
       <img class="hero-art" src="./assets/hero.webp" width="600" height="520" alt="人站在授權範圍圓環中心手握金色的決定權鑰匙，背後浮現多隻手的藍色 AI 替身幫忙整理卡片、擋掉雜訊，並低頭等待本人點頭確認。">
     </section>
 
+    <section class="explore" aria-labelledby="paths">
+      <div class="wrap">
+        <h2 id="paths">你想從哪裡開始？</h2>
+        <div class="paths">
+          <a class="card" href="./learn.html#lesson-1">
+            <svg class="icon question" aria-hidden="true" focusable="false" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.7"><path fill="#e3eeff" d="M12 2a9.5 9.5 0 1 1-4 18.1L2.5 22 4 16.6A9.5 9.5 0 0 1 12 2Z"/><path d="M9.4 9a2.6 2.6 0 1 1 4 2.3c-.9.6-1.4 1-1.4 2M12 16.6h.01" stroke-width="1.9"/></svg><svg class="icon diag" aria-hidden="true" focusable="false" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.7"><path d="M5 19 19 5M6 5h13v13"/></svg>
+            <h3>第一次認識</h3>
+            <p>先自己選一次，再跟旁邊的人比一比。同一句「幫我約」，你們讓 AI 做的事一樣嗎？</p>
+          </a>
+          <a class="card" href="./essays.html">
+            <svg class="icon book" aria-hidden="true" focusable="false" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.7"><path fill="#e3eeff" d="M12 6Q8.5 3 2 4v15q6.5-1 10 2m0-15q3.5-3 10-2v15q-6.5-1-10 2z"/><path d="M12 6v15M5.5 8.5l3 .6M5.5 12l3 .6m7-3.5 3-.6m-3 4.1 3-.6"/></svg><svg class="icon diag" aria-hidden="true" focusable="false" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.7"><path d="M5 19 19 5M6 5h13v13"/></svg>
+            <h3>我想深入理解</h3>
+            <p>從 22 篇隨筆導讀挑一個故事。想動手試試，可以去互動實驗替四堂攝影課排名。</p>
+          </a>
+          <a class="card" href="./framework.html">
+            <svg class="icon layers" aria-hidden="true" focusable="false" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.7"><path fill="#dceaff" d="m12 2 10.5 5.5L12 13 1.5 7.5z"/><path d="M1.5 12 12 17.5 22.5 12m-21 4.5L12 22l10.5-5.5"/></svg><svg class="icon diag" aria-hidden="true" focusable="false" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.7"><path d="M5 19 19 5M6 5h13v13"/></svg>
+            <h3>我想參與研究</h3>
+            <p>對照 13 個插座和 48 個檢查項，從未解問題中找出一個讓架構失效的反例。</p>
+          </a>
+        </div>
+      </div>
+    </section>
+
+    <section class="wrap course-index" aria-labelledby="lessons">
+      <p class="eyebrow">AI 插座入門</p>
+      <h2 id="lessons">九堂課，每次只談一個問題</h2>
+      <div class="syllabus">
+        <div>
+          <h3>我和我的 AI</h3>
+          <a href="./learn.html#lesson-1"><span>01</span>約咖啡，誰按傳送？</a>
+          <a href="./learn.html#lesson-2"><span>02</span>昨天同意，今天能反悔嗎？</a>
+          <a href="./learn.html#lesson-3"><span>03</span>AI 失控了，誰能攔住它？</a>
+        </div>
+        <div>
+          <h3>當 AI 走出門</h3>
+          <a href="./learn.html#lesson-4"><span>04</span>兩個 AI 都說好，就約成了嗎？</a>
+          <a href="./learn.html#lesson-5"><span>05</span>折疊鍵盤怎麼消失了？</a>
+          <a href="./learn.html#lesson-6"><span>06</span>五個便當只到四個，怎麼簽收？</a>
+        </div>
+        <div>
+          <h3>當事情出了錯</h3>
+          <a href="./learn.html#lesson-7"><span>07</span>銀行說不行，誰能查原因？</a>
+          <a href="./learn.html#lesson-8"><span>08</span>多扣了一筆錢，誰先墊？</a>
+          <a href="./learn.html#lesson-9"><span>09</span>回到那杯咖啡，誰要把關？</a>
+        </div>
+      </div>
+    </section>
+
+    <details class="research-notes">
+      <summary class="wrap">研究筆記　／　展開完整架構圖與研究進度</summary>
     <section class="baseline-band" aria-labelledby="blueprint-title">
       <div class="wrap">
         <div class="baseline-head">
           <p class="eyebrow">AI 插座整體藍圖　／　十三個插座的全圖定位</p>
           <h2 id="blueprint-title">底座之外還有對岸：從自己的替身，接到門外的世界</h2>
-          <p class="lead">只管住自己的 AI 還不夠。跨出門外後，對方可能說假話、外部資訊源可能只餵單一類商品讓更合適的解法從未進入候選（「消失的折疊鍵盤」）、大機構可能在後台改規則卡件，而掛失與誰先賠更不是個人程式能單方決定的。經過五家 AI 兩輪交叉挑錯，整體架構收斂為以下全圖：</p>
+          <p class="lead">只管住自己的 AI 還不夠。跨出門外後，對方可能說假話、外部資訊源可能只餵單一類商品讓更合適的解法從未進入候選（「消失的折疊鍵盤」）、大機構可能在後台改規則卡件，而掛失與誰先賠更不是個人程式能單方決定的。這張圖整理了目前的設計構想，還有許多地方需要驗證。</p>
         </div>
 
         <figure class="blueprint-card home-bp" aria-labelledby="home-bp-title">
@@ -191,43 +242,7 @@
         </div>
       </div>
     </section>
-
-    <section class="explore" aria-labelledby="paths">
-      <div class="wrap">
-        <h2 id="paths">深入各個環節</h2>
-        <div class="paths">
-          <a class="card" href="./framework.html">
-            <svg class="icon layers" aria-hidden="true" focusable="false" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.7"><path fill="#dceaff" d="m12 2 10.5 5.5L12 13 1.5 7.5z"/><path d="M1.5 12 12 17.5 22.5 12m-21 4.5L12 22l10.5-5.5"/></svg><svg class="icon diag" aria-hidden="true" focusable="false" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.7"><path d="M5 19 19 5M6 5h13v13"/></svg>
-            <h3>研究架構</h3>
-            <p>從兩岸雙底座與 13 個插座的整體藍圖，走到左岸推論獨立反例、48 項拆解與撤銷生命週期。</p>
-          </a>
-          <a class="card" href="./lab.html">
-            <svg class="icon flask" aria-hidden="true" focusable="false" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.7"><path fill="#dceaff" stroke="none" d="M7 14q2-2 5 0t5 0l3 6H4z"/><path d="M8 2h8m-6 0v7L3.8 19.1A1.85 1.85 0 0 0 5.4 22h13.2a1.85 1.85 0 0 0 1.6-2.9L14 9V2M7 14q2-2 5 0t5 0M10 17h.15M14 18.7h.1"/></svg><svg class="icon diag" aria-hidden="true" focusable="false" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.7"><path d="M5 19 19 5M6 5h13v13"/></svg>
-            <h3>互動實驗</h3>
-            <p>替四堂攝影課排序，切換「推論採用權」，驗算全部 81 組結果如何改變。</p>
-          </a>
-          <a class="card" href="./essays.html">
-            <svg class="icon book" aria-hidden="true" focusable="false" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.7"><path fill="#e3eeff" d="M12 6Q8.5 3 2 4v15q6.5-1 10 2m0-15q3.5-3 10-2v15q-6.5-1-10 2z"/><path d="M12 6v15M5.5 8.5l3 .6M5.5 12l3 .6m7-3.5 3-.6m-3 4.1 3-.6"/></svg><svg class="icon diag" aria-hidden="true" focusable="false" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.7"><path d="M5 19 19 5M6 5h13v13"/></svg>
-            <h3>隨筆導讀</h3>
-            <p>三輯 22 篇導讀，從兩個人的半小時與診所便當，談到 AI 猜對了能不能替你決定。</p>
-          </a>
-          <a class="card" href="./questions.html">
-            <svg class="icon question" aria-hidden="true" focusable="false" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.7"><path fill="#e3eeff" d="M12 2a9.5 9.5 0 1 1-4 18.1L2.5 22 4 16.6A9.5 9.5 0 0 1 12 2Z"/><path d="M9.4 9a2.6 2.6 0 1 1 4 2.3c-.9.6-1.4 1-1.4 2M12 16.6h.01" stroke-width="1.9"/></svg><svg class="icon diag" aria-hidden="true" focusable="false" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.7"><path d="M5 19 19 5M6 5h13v13"/></svg>
-            <h3>未解問題</h3>
-            <p>第一句私話已說出口、衍生規則的殘留，與跨出門外後多 AI 互相影響的邊界。</p>
-          </a>
-        </div>
-      </div>
-    </section>
-
-    <section class="wrap status">
-      <h2>整體藍圖與階段進度</h2>
-      <dl>
-        <div><dt>整體藍圖</dt><dd>以兩岸雙底座、跨主體互動橫樑、大機構後台規則查核（⑦⑬）與社會法律底網（①④⑨⑩）定位 13 個插座，並將「候選清單如何形成」納入防線。</dd></div>
-        <div><dt>第一階段（左岸）</dt><dd>先打穩「人 → 單一 AI」橋墩：將授權治理與執行驗證分離，由工作、資訊、推論、記憶四面向平行把關，並以假資料驗算全部 81 組推論採用分布。</dd></div>
-        <div><dt>下一步接通</dt><dd>補齊自然語言委託展開、回述確認與左岸「候選來源單」接口後，往外接通兩個私人 AI 的雙邊再驗權與跨主體候選收窄測試。</dd></div>
-      </dl>
-    </section>
+    </details>
   </main>
   <footer class="foot">
     <div class="wrap">

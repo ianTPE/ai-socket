@@ -7,12 +7,13 @@ from urllib.parse import urlsplit
 
 ROOT = Path(__file__).resolve().parents[1]
 PREFIX = "/ai-socket/"
-PAGES = ("index.html", "framework.html", "essays.html", "lab.html", "questions.html")
+PAGES = ("index.html", "learn.html", "framework.html", "essays.html", "lab.html", "questions.html")
 FILES = {
     **{page: "text/html; charset=utf-8" for page in PAGES},
     "assets/mark.svg": "image/svg+xml",
     "assets/hero.webp": "image/webp",
     "assets/site.css": "text/css; charset=utf-8",
+    "assets/learn.js": "text/javascript; charset=utf-8",
     "assets/lab.js": "text/javascript; charset=utf-8",
 }
 

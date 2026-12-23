@@ -44,6 +44,10 @@ class Page(HTMLParser):
         super().__init__()
         self.ids = set()
         self.links = []
+        self.sources = []
+        self.inputs = {}
+        self.examples = set()
+        self.lesson = None
         self.labels = []
         self.tags = []
         self.stack = []
@@ -65,7 +69,18 @@ class Page(HTMLParser):
             self.ids.add(attrs["id"])
         for attr in ("aria-labelledby", "for", "aria-controls"):
             self.labels.extend(attrs.get(attr, "").split())
-        if tag in ("a", "link"):
+        if tag == "section" and attrs.get("class") == "lesson":
+            self.lesson = attrs["id"]
+        if tag == "input":
+            self.inputs[attrs.get("id") or attrs.get("value")] = attrs["type"]
+        if tag == "a" and attrs["href"].startswith("https://"):
+            # 外部資料只作為讀者可點選的來源。所有載入的資產仍須在站內。
+            url = urlsplit(attrs["href"])
+            assert url.netloc in {"about.fb.com", "muse.ai", "support.google.com"} and url.path, url
+            self.sources.append(attrs["href"])
+            if self.lesson:
+                self.examples.add(self.lesson)
+        elif tag in ("a", "link"):
             self.links.append(attrs["href"])
         if tag in ("img", "script"):
             self.links.append(attrs["src"])
@@ -78,6 +93,8 @@ class Page(HTMLParser):
 
     def handle_endtag(self, tag):
         assert self.stack.pop() == tag, (self.path, tag, self.stack)
+        if tag == "section":
+            self.lesson = None
 
 
 def check_site():
@@ -114,15 +131,19 @@ def check_site():
     for n in range(1, 10):
         assert f"./learn.html#lesson-{n}" in home.links
         assert f"#lesson-{n}" in course.links
-    assert {"send", "disclose", "infer", "remember", "reveal", "reset"} <= course.ids
-    assert course.tags.count("input") == 4
-    print("九堂課都可以從首頁及課內導覽直達，第一課的四個選擇、揭曉與重選皆存在。")
+    assert course.examples == {f"lesson-{n}" for n in range(1, 10)}
+    assert {"reveal", "reset", "preference", "offered", "match", "instructions"} <= course.ids
+    assert all(course.inputs[key] == "checkbox" for key in ("send", "disclose", "infer", "remember"))
+    assert all(course.inputs[key] == "radio" for key in ("filter", "suggest", "skip"))
+    assert "./questions.html#cases" in home.links and "./questions.html#cases" in course.links
+    print("九堂課都有直達連結與產品來源。第一課四個選擇、第五課三種選法、第九課回顧皆存在。")
     essays = pages[PREFIX + "essays.html"]
     assert essays.tags.count("article") == 22
     for n in range(1, 23):
         assert essays.links.count(f"#essay-{n:02}") >= 2, n
     assert pages[PREFIX + "framework.html"].groups == [13, 12, 9, 14]
-    print(f"{len(pages)} 頁、{links} 處連結與資產引用，含 {anchors} 個錨點連結，全部通過。")
+    print(f"{len(pages)} 頁、{links} 處站內連結與資產引用，含 {anchors} 個錨點連結，全部通過。")
+    print(f"{sum(len(page.sources) for page in pages.values())} 處外部引用只檢查網址，不連線。")
     print("22 篇導讀可定位，四個面向各有 13、12、9、14 項。")
 
 

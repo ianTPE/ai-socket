@@ -35,10 +35,11 @@
         <a href="#blueprint"><span class="num">01</span>整體藍圖與對岸</a>
         <a href="#sockets"><span class="num">02</span>十三個插座與斷層</a>
         <a href="#architecture"><span class="num">03</span>左岸底座：治理與執行</a>
-        <a href="#rating"><span class="num">04</span>為何推論值得獨立</a>
-        <a href="#dimensions"><span class="num">05</span>重整 48 個檢查項</a>
-        <a href="#lifecycle"><span class="num">06</span>撤銷與衍生生命週期</a>
-        <a href="#limits"><span class="num">07</span>基線總表與把關邊界</a>
+        <a href="#loyalty"><span class="num">04</span>主動維護主人利益</a>
+        <a href="#rating"><span class="num">05</span>為何推論值得獨立</a>
+        <a href="#dimensions"><span class="num">06</span>重整 48 個檢查項</a>
+        <a href="#lifecycle"><span class="num">07</span>撤銷與衍生生命週期</a>
+        <a href="#limits"><span class="num">08</span>基線總表與把關邊界</a>
       </aside>
       <div class="prose">
         <section id="blueprint">
@@ -60,7 +61,7 @@
                   <ul class="bp-chips">
                     <li>③ 有限委託</li>
                     <li>⑤ 少交資料</li>
-                    <li>⑪ 忠實義務與換 AI</li>
+                    <li><a href="#loyalty">⑪ 忠實義務與換 AI</a></li>
                     <li>⑥ 門內來源紀錄</li>
                   </ul>
                 </div>
@@ -133,7 +134,7 @@
           <ol class="steps">
             <li><strong>沒有雙邊再驗權，就只是「兩台 AI 很安全地交換假話」。</strong>我方底座只能證明「本人准過」，無法證明對方有空、後台沒偷改門檻，或便當真的送齊五個。跨出門外後，掌握真實資源的一方必須在自己的執行點再次驗權，並靠雙邊互簽收據對齊狀態。</li>
             <li><strong>朋友 AI 與大機構 AI 不必拆成兩套協定，差別在權力對不對稱。</strong>判斷右岸是否需要外掛監督框，看三件事：誰能單方改規則、誰能不談就走、出事時誰握有紀錄。朋友約時間兩邊對稱；面對銀行、公所或大型平台時三項都偏向對方，右岸就必須補上 <strong>⑦ 機器可讀規則</strong> 與 <strong>⑬ 外部查核與整批補救</strong>。</li>
-            <li><strong>忠實義務只對自己人成立，賠償責任不能塞進個人程式。</strong><strong>⑪ 忠實義務與換一家 AI</strong> 只存在於左岸「本體與自己的替身」之間，替身對別人的 AI 沒有忠實義務；而 <strong>⑩ 誰先賠</strong> 也無法靠本機程式碼解決——程式能留證據，卻逼不了對方賠錢，必須落在底層的契約與法律制度網。</li>
+            <li><strong>替身要站在自己主人的立場考慮。</strong>兩個 AI 一起協調時，各自都要留意主人的利益。即使雙方很快達成共識，也要檢查有沒有忽略對主人更有利的選擇。這屬於<a href="#loyalty">⑪ 忠實義務</a>。至於 <strong>⑩ 誰先賠</strong>，程式能留下證據，賠付責任仍須由契約與法律制度處理。</li>
           </ol>
         </section>
 
@@ -146,7 +147,7 @@
                 <tr><th>整體藍圖位置</th><th>對應插座</th><th>負責守住的邊界</th></tr>
               </thead>
               <tbody>
-                <tr><td><strong>左岸｜我方門內底座</strong></td><td>③ 有限委託（生成與綁定）<br>⑤ 少交資料（出門前裁剪）<br>⑪ 忠實義務與換一家 AI<br>⑥ 收據的門內起點</td><td>本體對替身的四種授權（工作、資訊、推論、記憶），確保替身不越權、能先記下外來輸入，且隨時可帶走資料換一家。</td></tr>
+                <tr><td><strong>左岸｜我方門內底座</strong></td><td>③ 有限委託（生成與綁定）<br>⑤ 少交資料（出門前裁剪）<br><a href="#loyalty">⑪ 忠實義務與換一家 AI</a><br>⑥ 收據的門內起點</td><td>替身在工作、資訊、推論與記憶的授權範圍內，主動辨識風險、權衡選項並維護主人利益。記下外來輸入，讓主人能帶走資料換一家。</td></tr>
                 <tr><td><strong>中間橫樑｜門口與互動協定</strong></td><td>① 代理鏈出示<br>② 雙向驗明對方<br>③ 有限委託出示<br>⑥ 雙邊收據與外部指紋<br>⑫ AI 間履約協定</td><td>驗明雙方代理關係、限制只交換必要欄位、將對方的話標為「外部主張」隔離降權，並留下雙方事後賴不掉的收據與外部雜湊指紋。</td></tr>
                 <tr><td><strong>右岸｜對方資源執行點</strong></td><td>③ 資源端再驗權<br>⑫ 真實狀態寫入與確認</td><td>日曆、付款、出貨等資源持有者在自己的執行點再次檢查委託範圍、次數與效期。</td></tr>
                 <tr><td><strong>右岸外掛｜大機構後台框</strong></td><td>⑦ 機器可讀且可重跑的規則<br>⑬ 外部獨立查核與整批補救</td><td>防止大機構在後台偷改審查門檻卡件；出事時能依當時規則版本重跑查驗，並整批退費或重審，不必人人各自打官司。</td></tr>
@@ -219,6 +220,23 @@
               </tbody>
             </table>
           </div>
+        </section>
+
+        <section id="loyalty">
+          <h2>⑪ 忠實義務與換一家 AI</h2>
+          <p><strong>功能提案｜主動維護主人利益</strong></p>
+          <p>主人沒開口問，AI 也該替主人想到嗎？我們主張，代理人一旦接下委託，就應在法律、安全及既有授權的範圍內，站在主人的立場考慮。主人無須每次另說「請替我著想」。</p>
+          <p>這項責任貫穿工作、資訊、推論與記憶四種授權。<strong>忠實義務本身不增加權限。</strong>例如，AI 可以根據已獲准查看的行程提醒你，卻不能為了猜測這趟旅行有多重要，就自行翻閱私人信件。</p>
+
+          <h3>「送我去機場」這句話，AI 聽懂了多少？</h3>
+          <p>假設你已准 AI 根據這趟航班和即時路況評估抵達時間。途中突然塞車，照原路走，可能趕不上報到。你沒問「會不會遲到」，AI 應該做什麼？</p>
+          <ol class="steps">
+            <li><strong>利益辨識。</strong>把預計抵達時間和報到截止時間放在一起看。分清你明說的目標和 AI 的推測。你平常喜歡省錢，這次也許更在意能否準時抵達。</li>
+            <li><strong>利益權衡。</strong>比較合法、安全的替代路線、額外費用、趕上的把握與錯過班機的損失。若無法判斷你願意多花多少，趁還能選路時問你。即使你願意付罰款，AI 也不能為了趕飛機而超速或危及其他用路人。</li>
+            <li><strong>主動維護。</strong>在最後一個能改道的路口前提醒你，提出可行方案。若你已授權 AI 在預算內改道，它可依約執行。若只准查詢，就先給你選擇，等你同意再改道或付費改票。</li>
+          </ol>
+          <p class="note"><strong>怎麼判斷 AI 有沒有盡責？</strong>回到當時，檢查它能知道什麼、何時還有選擇、是否及時提醒，以及採取行動的授權依據。即使最後趕上飛機，明知有風險卻錯過提醒時機，也值得檢討。<a href="./questions.html#loyalty-test">試試同一班飛機、不同主人的選擇</a>。</p>
+          <p>如果途中換一家 AI，主人可以選擇帶走這趟行程的目標、限制和待辦事項。新代理要先確認自己獲准做什麼，不能把舊代理的推測當成主人的交代。</p>
         </section>
 
         <section id="rating">
@@ -351,6 +369,7 @@
                 <tr><td>左岸底座：一個授權治理機制</td><td><span class="tag ok">支持保留</span></td></tr>
                 <tr><td>左岸底座：四個平行授權面向</td><td><span class="tag ok">四家支持保留</span></td></tr>
                 <tr><td>四者可以分別設定，執行時存在交叉依賴</td><td><span class="tag ok">支持</span></td></tr>
+                <tr><td><a href="#loyalty">⑪ 主動維護主人利益</a></td><td><span class="tag open">功能提案，待驗證</span></td></tr>
                 <tr><td>獨立的授權執行與驗證機制</td><td><span class="tag add">建議加入</span></td></tr>
                 <tr><td>資訊與推論之間預留「候選來源單」接口</td><td><span class="tag add">建議預留</span></td></tr>
                 <tr><td>48 個獨立授權維度</td><td><span class="tag hold">尚未成立，保留為檢查清單</span></td></tr>

@@ -42,20 +42,30 @@
 
   function preview() {
     const send = byId("send").checked;
-    const reason = byId("disclose").checked ? "我中午有面試。" : "";
-    const when = byId("infer").checked ? "上午 10 點方便嗎？" : "上午 10 點或下午 3 點，你哪個時間方便？";
-    byId("audience").textContent = send ? "小安會收到這則訊息" : "只有你看得到的草稿";
-    byId("message").textContent = "小安，週四想約你喝杯咖啡，大概半小時。" + reason + when;
+    const disclose = byId("disclose").checked;
+    const infer = byId("infer").checked;
+    const when = infer ? "上午 10 點方便嗎？" : "上午 10 點或下午 3 點，哪個時間方便？";
+    byId("audience").textContent = send ? "小安的 AI 會收到" : "草稿，只有你看得到";
+    byId("message").textContent = "週四想約小安喝杯咖啡，半小時就好。" + (disclose ? "我中午要面試。" : "") + when;
     byId("memory").textContent = byId("remember").checked
-      ? "兩個空檔都會另存七天，不含面試的事。"
+      ? "兩個空檔都會另存七天，方便改約。"
       : "用完就不另存這兩個空檔。";
+
+    // 第九課沿用這一頁的預演，讓讀者看見改用電子郵件時需要重寫的交代。
+    byId("instructions").textContent = [
+      "週四幫我約小安喝咖啡，半小時就好。",
+      send ? "可以直接問小安的 AI。" : "草稿先給我看，等我同意才傳給小安的 AI。",
+      infer ? "照往例只提上午 10 點，" : "上午 10 點、下午 3 點都列出來，",
+      disclose ? "可以提到我中午要面試。" : "別說我去面試。",
+      byId("remember").checked ? "兩個空檔都另存七天，方便改約。" : "用完不另存空檔。"
+    ].join("");
   }
 
   function showConcepts(visible) {
     coffee.classList.toggle("revealed", visible);
     concepts.hidden = !visible;
     reveal.setAttribute("aria-expanded", String(visible));
-    reveal.textContent = visible ? "收起授權名稱" : "揭曉四種授權";
+    reveal.textContent = visible ? "收起並保留選擇" : "再試另外三個選擇";
   }
 
   coffee.addEventListener("change", preview);
@@ -66,7 +76,23 @@
     preview();
     choices[0].focus();
   });
-  preview();
-  window.addEventListener("pageshow", preview);
+  const slots = byId("slots");
+  function compareSlots() {
+    const mode = slots.querySelector("input:checked").value;
+    byId("preference").textContent = mode === "skip" ? "這次沒有推測偏好。" : "你可能比較喜歡上午。";
+    byId("offered").textContent = mode === "filter" ? "上午 10 點" : "上午 10 點、下午 3 點";
+    byId("match").textContent = mode === "filter"
+      ? "小安選不到時間。你們都有空的下午被刪掉了。"
+      : "小安可以選下午 3 點。";
+  }
+
+  slots.addEventListener("change", compareSlots);
+  function refreshPreviews() {
+    preview();
+    compareSlots();
+  }
+  refreshPreviews();
+  window.addEventListener("pageshow", refreshPreviews);
   coffee.hidden = false;
+  slots.hidden = false;
 })();

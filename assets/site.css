@@ -522,7 +522,9 @@ select { width: 100%; margin-top: 5px; padding: 5px 10px; min-height: 44px; font
 
 /* 入門課表與研究入口 */
 .course-index { padding-block: 54px 62px; }
-.course-index h2 { margin-block: 8px 28px; scroll-margin-top: 40px; }
+.course-index h2 { margin-block: 8px; scroll-margin-top: 40px; }
+.course-guide { margin-bottom: 28px; font-size: 1.06rem; }
+.course-research { margin-top: 24px; }
 .syllabus { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: clamp(22px, 3vw, 44px); }
 .syllabus h3 { border-bottom: 2px solid var(--ink); padding-bottom: 12px; }
 .syllabus a { display: flex; align-items: baseline; padding-block: 14px; border-bottom: 1px solid var(--line); }
@@ -558,30 +560,39 @@ select { width: 100%; margin-top: 5px; padding: 5px 10px; min-height: 44px; font
 .lesson h2 { font-size: clamp(1.55rem, 3vw, 2.28rem); letter-spacing: -.027em; margin-block: 8px 14px; }
 .lesson h2:focus { outline: none; }
 .scene { max-width: 43em; font-size: clamp(1.06rem, 1.65vw, 1.23rem); line-height: 1.8; margin-bottom: 24px; }
-.invitation { display: grid; grid-template-columns: 1fr 1fr; align-items: start; gap: clamp(24px, 4vw, 55px); }
+.product { margin-bottom: 26px; max-width: 54em; font-size: 1.06rem; }
+.product strong { color: #106455; font-size: .93rem; margin-right: .75em; white-space: nowrap; }
+.invitation, .practice { display: grid; grid-template-columns: 1fr 1fr; align-items: start; gap: clamp(24px, 4vw, 55px); }
 .invitation legend, .prompt { font-size: 1.22rem; margin: 0 0 10px; }
 .invitation label {
   display: flex; align-items: center; gap: .7em; min-height: 55px; padding-block: 11px;
   line-height: 1.5; font-size: 1.05rem; cursor: pointer; border-top: 1px solid var(--line);
 }
-.invitation label:last-child { border-bottom: 1px solid var(--line); }
-.invitation input {
+.invitation label:last-of-type { border-bottom: 1px solid var(--line); }
+.invitation input[type="radio"] { accent-color: var(--blue); width: 22px; height: 22px; margin: 0; cursor: pointer; }
+#coffee input {
   appearance: none; flex: none; width: 41px; height: 24px; border-radius: 15px;
   background: #75839b; margin: 0; padding: 3px;
 }
-.invitation input::before {
+#coffee input::before {
   content: ""; display: block; border-radius: 50%; width: 18px; height: 18px; background: white;
 }
-.invitation input:checked { background: var(--blue); }
-.invitation input:checked::before { transform: translateX(17px); }
+#coffee input:checked { background: var(--blue); }
+#coffee input:checked::before { transform: translateX(17px); }
 .invitation small { display: none; flex: none; color: var(--blue-dark); margin-left: auto; font-weight: 600; }
 .revealed small { display: block; }
 .preview { background: var(--pale); padding: clamp(17px, 2.4vw, 28px); border-radius: 16px; }
-.preview-heading { font-weight: 650; color: var(--blue-dark); gap: 10px; }
+.preview-heading { font-size: 1rem; font-weight: 650; color: var(--blue-dark); gap: 10px; }
 .preview-heading span { margin-left: auto; color: var(--muted); font-size: .86rem; font-weight: 400; }
-.preview h3 { margin-block: 19px 9px; font-size: 1.1rem; }
-#message { font-size: 1.08rem; line-height: 1.7; color: var(--ink); background: white; padding: 15px 18px; border-radius: 3px 14px 14px; }
-#memory { font-size: .95rem; margin-top: 14px; }
+#audience { margin-block: 19px 9px; font-size: 1.1rem; }
+.preview dt { font-size: .94rem; font-weight: 600; color: var(--body); margin-block: 14px 4px; }
+.preview dd, #message, #instructions {
+  font-size: 1.08rem; line-height: 1.7; color: var(--ink);
+  background: white; padding: 11px 16px; border-radius: 3px 14px 14px;
+}
+#memory, #match { font-size: .96rem; margin-top: 14px; }
+#instructions { margin-block: 14px; }
+.recap { margin-top: 18px; }
 .lesson-actions { gap: 24px; margin-top: 18px; }
 .lesson-actions .button { color: var(--blue-dark); border-color: #93acf0; }
 .text-btn { color: var(--muted); border: none; background: none; min-height: 44px; padding: 4px; }
@@ -600,12 +611,11 @@ select { width: 100%; margin-top: 5px; padding: 5px 10px; min-height: 44px; font
   background: var(--tint); border: none; border-radius: 10px;
   margin-top: 20px; padding-inline: 22px;
 }
-#concepts, .lesson .takeaway[open] { padding-bottom: 18px; }
-#concepts { padding-top: 18px; }
+.lesson .takeaway[open] { padding-bottom: 18px; }
+.takeaway summary small { flex: none; font-weight: 600; }
+#concepts p { margin-block: 16px 10px; }
 .lesson .takeaway p { margin-block: 6px; }
 .takeaway .ask { color: var(--blue-dark); font-weight: 600; }
-.takeaway a { display: inline-block; margin-top: 8px; }
-.map-intro { margin-bottom: 16px; }
 .finish { margin-block: 20px 12px; }
 .turn-page { border-top: 1px solid var(--line); margin-top: 30px; padding-top: 20px; }
 .turn-page a:not(.button) { padding-block: 10px; }
@@ -617,7 +627,7 @@ select { width: 100%; margin-top: 5px; padding: 5px 10px; min-height: 44px; font
   .lesson { padding-top: 26px; }
 }
 @media (max-width: 740px) {
-  .syllabus, .invitation { grid-template-columns: minmax(0, 1fr); gap: 22px; }
+  .syllabus, .invitation, .practice { grid-template-columns: minmax(0, 1fr); gap: 22px; }
   .course-index { padding-block: 36px; }
   .syllabus a { font-size: 1rem; }
   .course-bar { flex-wrap: wrap; padding-block: 12px; gap: 8px; }
@@ -626,25 +636,27 @@ select { width: 100%; margin-top: 5px; padding: 5px 10px; min-height: 44px; font
   .course-steps a { width: min(9.55vw, 40px); height: min(9.55vw, 40px); font-size: .94rem; }
   .lesson { padding-top: 20px; }
   .lesson h2 { text-wrap: balance; }
-  .invitation { gap: 16px; }
+  .product, .scene { font-size: 1rem; margin-bottom: 18px; }
+  .invitation, .practice { gap: 16px; }
+  .invitation legend, .prompt { font-size: 1.09rem; }
+  .responses .prompt { margin-bottom: 0; }
   .invitation label { min-height: 49px; font-size: 1rem; }
   .preview-heading { flex-wrap: wrap; }
   .lesson summary { font-size: 1rem; gap: 10px; }
   .lesson details, .lesson .takeaway { padding-inline: 14px; }
   .responses details > p { margin-left: 0; }
-  .lesson-actions { gap: 14px; }
+  .lesson-actions { gap: 14px; flex-wrap: wrap; }
   .lesson-actions .button, .turn-page .button { padding-inline: 14px; }
   .turn-page { margin-top: 24px; }
 }
 @media (forced-colors: active) {
-  .invitation input { appearance: auto; }
-  .invitation input::before { display: none; }
+  #coffee input { appearance: auto; }
+  #coffee input::before { display: none; }
 }
 .teaching .lesson { scroll-margin-top: 125px; }
-#topic-1 span { white-space: nowrap; }
 .teaching-tip { display: none; }
 @media print {
-  .course-bar, .turn-page, .lesson-actions, .lesson summary::after { display: none; }
+  .course-bar, .turn-page, .lesson-actions, .lesson summary::after, .revise { display: none; }
   .lesson, .school { padding: 0; }
   .lesson + .lesson { break-before: page; }
   .teaching .lesson:not(.current), .invitation small, #concepts[hidden] { display: block !important; }
@@ -656,14 +668,22 @@ select { width: 100%; margin-top: 5px; padding: 5px 10px; min-height: 44px; font
     font-size: .87rem; letter-spacing: .02em; color: var(--muted);
   }
   .teaching-tip {
-    display: block; margin-top: 25px; padding-top: 13px; border-top: 1px solid var(--line);
-    color: var(--body); line-height: 1.7;
+    display: block; padding-top: 13px; border-top: 1px solid var(--line); color: var(--body);
   }
   .teaching-tip strong { margin-right: 14px; color: var(--blue-dark); }
   .lesson summary, .lesson details > p { font-size: 1.07rem; }
-  .recap { gap: 8px; }
-  .recap summary { padding-block: 8px; }
-  .recap details > p { margin-bottom: 9px; font-size: 1rem; line-height: 1.62; }
-  .invitation input { appearance: auto; width: 1.15em; height: 1.15em; }
-  .invitation input::before { display: none; }
+  .lesson .product, .lesson .scene { line-height: 1.6; margin-bottom: 14px; font-size: 1rem; }
+  .lesson .preview { padding: 14px 18px; }
+  .lesson .takeaway { margin-top: 12px; }
+  .lesson .takeaway[open] { padding-bottom: 10px; }
+  .lesson .takeaway summary { padding-block: 10px; }
+  .lesson .takeaway p { max-width: none; font-size: 1rem; line-height: 1.55; margin-block: 4px; }
+  #instructions { font-size: 1rem; line-height: 1.55; margin-block: 8px 0; padding: 8px 12px; }
+  .finish, .teaching-tip { margin-top: 12px; line-height: 1.55; }
+  .recap { gap: 6px; margin-top: 10px; }
+  .recap summary { padding-block: 5px; }
+  .recap details > p { margin: 0 0 7px; font-size: .98rem; line-height: 1.5; }
+  #lesson-9 .takeaway p:last-child { display: none; }
+  #coffee input { appearance: auto; width: 1.15em; height: 1.15em; }
+  #coffee input::before { display: none; }
 }

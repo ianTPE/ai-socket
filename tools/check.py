@@ -132,11 +132,11 @@ def check_site():
         assert f"./learn.html#lesson-{n}" in home.links
         assert f"#lesson-{n}" in course.links
     assert course.examples == {f"lesson-{n}" for n in range(1, 10)}
-    assert {"reveal", "reset", "preference", "offered", "match", "instructions"} <= course.ids
-    assert all(course.inputs[key] == "checkbox" for key in ("send", "disclose", "infer", "remember"))
+    assert {"start", "after", "more", "yours", "theirs", "verdict", "preference", "offered", "match", "instructions"} <= course.ids
+    assert all(course.inputs[key] == "checkbox" for key in ("draft", "disclose"))
     assert all(course.inputs[key] == "radio" for key in ("filter", "suggest", "skip"))
     assert "./questions.html#cases" in home.links and "./questions.html#cases" in course.links
-    print("九堂課都有直達連結與產品來源。第一課四個選擇、第五課三種選法、第九課回顧皆存在。")
+    print("九堂課都有直達連結與產品來源。第一課兩個選擇、第五課三種選法、第九課回顧皆存在。")
     essays = pages[PREFIX + "essays.html"]
     assert essays.tags.count("article") == 22
     for n in range(1, 23):

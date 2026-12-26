@@ -8,7 +8,7 @@ Copyright (c) 2026 Ian (ianTPE). AI Socket Original Research. All rights reserve
 
 ## 1. Origin in the AI Socket architecture
 
-When an assistant says “Alex approved the final order,” what could it substantiate at the time of that report? AI Socket asks who delegated the work, which decision the evidence covers, and who can speak for the result.
+When an AI agent or a platform claims “the principal approved this final order,” what evidence actually supports that statement at the time of the report? AI Socket asks who delegated the work, which decision the evidence covers, and who can speak for the result.
 
 This is the first mechanically checkable specification extracted from the independent [AI Socket architecture](../framework.html#blueprint). Its rules originate in that research. External proposals appear solely as comparisons in §11. No external commercial specification is a prerequisite or parent of this work.
 

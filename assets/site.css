@@ -84,6 +84,7 @@ nav a[aria-current]::after {
 .hero em { color: var(--blue); font-style: normal; }
 .lead { font-size: 1.125rem; line-height: 1.9; }
 .hero .lead { max-width: 27em; }
+.lead + .lead { margin-top: .85em; }
 .hero-art { min-width: 0; width: 100%; height: auto; display: block; mix-blend-mode: multiply; }
 .actions { display: flex; flex-wrap: wrap; gap: 16px; margin-top: 32px; }
 .button {

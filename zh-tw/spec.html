@@ -52,22 +52,22 @@
           <h2><span class="num">1.</span> AI 插座的原創架構與本規格的由來</h2>
           <p>助理說「小安已經核准最後這筆訂單」時，手上有哪些證據支持這句話？AI 插座關心誰把工作交給誰、證據對應哪一次決定，以及誰有能力證實結果。</p>
           <p>這是從 <a href="./framework.html#blueprint">AI 插座獨立原創研究架構</a>抽出的第一份可機械查驗規格。判讀規則源自這項研究。第 11 節引用外部提案，僅供比較。本規格獨立成立，未從任何外部商業規格衍生，也不以採用這些規格為前提。</p>
-          <p>母體架構採用兩岸雙底座、門外橫樑、大機構後台框、貫穿煞車與制度底網。<a href="./framework.html#sockets">13 個插座</a>標示各環節的責任，同一插座可以出現在多個位置。</p>
+          <p>母體架構採用兩岸雙底座、門外橫樑、大機構後台框、貫穿煞車、制度底網與跨層標準治理外框。<a href="./framework.html#sockets">16 個插座</a>標示各邊界環節的協定介面與制度分工，同一插座可以出現在多個位置。</p>
           <div class="table-wrap">
             <table class="data-table stacked" role="table">
               <thead role="rowgroup"><tr role="row"><th scope="col" role="columnheader">位置</th><th scope="col" role="columnheader">責任</th></tr></thead>
               <tbody role="rowgroup">
-                <tr role="row"><td role="cell" data-label="位置">左岸底座，從本人到自己的代理人</td><td role="cell" data-label="責任">③ 有限委託、⑤ 少交資料、⑥ 門內來源紀錄、⑪ 忠實義務與換一家 AI</td></tr>
-                <tr role="row"><td role="cell" data-label="位置">門外橫樑，連接雙方</td><td role="cell" data-label="責任">① 代理鏈出示、② 雙向驗明、③ 有限委託出示、⑥ 雙邊收據與外部雜湊指紋、⑫ AI 間履約</td></tr>
-                <tr role="row"><td role="cell" data-label="位置">右岸底座，對方的資源執行點</td><td role="cell" data-label="責任">③ 執行前再驗權、⑫ 確認資源的實際變動</td></tr>
-                <tr role="row"><td role="cell" data-label="位置">大機構後台框</td><td role="cell" data-label="責任">⑦ 機器可讀且可重跑的規則、⑬ 外部獨立查核與整批補救</td></tr>
+                <tr role="row"><td role="cell" data-label="位置">左岸底座，從本人到自己的代理人</td><td role="cell" data-label="責任">③ 有限委託、⑤ 少交資料、⑥ 門內與人機收據、⑪ 忠實義務、⑭ 獨立門牌與收據保險箱、⑮ 候選來源與排除紀錄</td></tr>
+                <tr role="row"><td role="cell" data-label="位置">門外橫樑，連接雙方</td><td role="cell" data-label="責任">① 代理鏈出示、② 雙向驗明、③ 有限委託出示、⑥ 雙邊加鹽收據與選擇性揭露、⑫ AI 間對稱履約、⑭ 未結移交與退場聲明</td></tr>
+                <tr role="row"><td role="cell" data-label="位置">右岸底座，對方的資源執行點</td><td role="cell" data-label="責任">③ 執行前再驗權、⑫ 確認資源的實際變動與對稱時效</td></tr>
+                <tr role="row"><td role="cell" data-label="位置">大機構後台框</td><td role="cell" data-label="責任">⑤ 超額索資簽章與用途鎖定、⑦ 機器可讀且可重跑的審核與排序規則、⑬ 外部獨立查核與整批補救</td></tr>
                 <tr role="row"><td role="cell" data-label="位置">貫穿煞車</td><td role="cell" data-label="責任">⑧ 從門內推論到門外排隊履約，沿途可以設上限、喊停或撤回委託</td></tr>
-                <tr role="row"><td role="cell" data-label="位置">社會與法律制度底網</td><td role="cell" data-label="責任">① 法定身分根、④ 跨主體掛失與復原、⑨ 人工與離線管道、⑩ 誰先賠</td></tr>
+                <tr role="row"><td role="cell" data-label="位置">社會與法律制度底網</td><td role="cell" data-label="責任">① 法定身分根與令狀分層、④ 跨主體止血與限時封存、⑨ 人工離線與普遍接入、⑩ 誰先賠與第三人救濟、⑯ 公法與行政命令版本查證（外加管轄全部插座的跨層標準治理外框）</td></tr>
               </tbody>
             </table>
           </div>
           <p>左岸底座把<strong>工作、資訊、推論、記憶</strong>視為四種平行授權。取得其中一種授權，不會自動取得其他授權。依<a href="./framework.html#loyalty">第 ⑪ 號插座</a>的忠實義務，代理人應在既有權限內辨識風險、維護本人的選擇。忠實義務本身不增加權限。</p>
-          <p>「消失的折疊鍵盤」說明了問題。本人想在外用手機操作家中電腦，搜尋結果卻只有小平板。還沒開始排序，折疊鍵盤就已經消失了。因此，從資訊進入推論之前，<strong>候選來源單</strong>記下本人原始需求、查過和已知沒查的來源、篩選條件與排除項，以及資訊來自本人、本機推論或外部主張。這張單子無法保證零遺漏。涉及隱私的排除理由，未經授權應留在門內。</p>
+          <p>「消失的折疊鍵盤」說明了問題。本人想在外用手機操作家中電腦，搜尋結果卻只有小平板。還沒開始排序，折疊鍵盤就已經消失了。因此，從資訊進入推論之前，<strong>第 ⑮ 號插座（候選來源與排除紀錄）</strong>記下本人原始需求、查過和已知沒查的來源、篩選條件與排除項，以及資訊來自本人、本機推論或外部主張。這張單子無法保證零遺漏。涉及隱私的排除理由，未經授權應留在門內。</p>
         </section>
         <section id="section-2">
           <h2><span class="num">2.</span> 範圍與符合性</h2>

@@ -4,7 +4,7 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Research framework · AI Socket</title>
-  <meta name="description" content="Explore the AI Socket blueprint and Phase 1 baseline. The 13 sockets span two foundations, a crossbeam between parties, back-office controls for powerful institutions, and a social and legal safety net. Phase 1 separates governance from enforcement across four dimensions of authority for one person and one AI agent on the left.">
+  <meta name="description" content="Explore the AI Socket blueprint and Phase 1 baseline: 16 boundary sockets across two foundations, a crossbeam, platform controls, a public-law safety net, and a cross-cutting governance frame—separating what protocols check from what law enforces.">
   <link rel="icon" href="./assets/mark.svg" type="image/svg+xml">
   <link rel="stylesheet" href="./assets/site.css">
 </head>
@@ -27,21 +27,23 @@
   </header>
   <main id="main" class="wrap inside layers-page">
     <header class="intro">
-      <p class="eyebrow">Research framework / The blueprint and Phase 1 baseline</p>
-      <h1>Governing your AI agent and connecting it to the world</h1>
-      <p class="lead">AI Socket starts with a person and their AI agent. As soon as the agent looks up information, arranges a meeting with a friend’s agent, or files an application with a large institution that controls its own back-office rules, another party enters the picture. That party has its own foundation and controls where changes to its resources take effect. People and legal institutions must also be ready to step in. We’ll map the whole system first, then explain why Phase 1 starts by building a solid foundation on the left, where one person delegates to one AI agent.</p>
+      <p class="eyebrow">Research framework / Working back from 30-year adoption</p>
+      <h1>When AI is already smart enough, what foundations make it safe to plug in?</h1>
+      <p class="lead">Commercial markets will keep advancing AI intelligence and features on their own. Yet thirty years from now, if households and small businesses are to plug into AI as naturally as plugging an appliance into wall power, smart models alone will not suffice. Before anything goes wrong, people need circuit breakers and open entry points that do not silently narrow their options. Midstream, they must be able to switch providers without lock-in and cooperate across small and large firms without black-box bullying. When disputes or harm occur, society needs fast loss containment and portable evidence verifiable across courts, executive rules, regulators, police, and public scrutiny. Here we map the full bridge and its 30-year stress test first, then explain why Phase 1 starts with the left-bank foundation.</p>
     </header>
     <div class="reading">
       <aside class="toc" aria-label="On this page">
         <h2>On this page</h2>
         <a href="#blueprint"><span class="num">01</span>The blueprint and the other party</a>
-        <a href="#sockets"><span class="num">02</span>The 13 sockets and a blind spot</a>
-        <a href="#architecture"><span class="num">03</span>Governance and enforcement on the left</a>
-        <a href="#loyalty"><span class="num">04</span>Protecting the principal’s interests</a>
-        <a href="#rating"><span class="num">05</span>Why inference stands on its own</a>
-        <a href="#dimensions"><span class="num">06</span>Revisiting the 48 checks</a>
-        <a href="#lifecycle"><span class="num">07</span>Revocation and derived results</a>
-        <a href="#limits"><span class="num">08</span>The baseline and its limits</a>
+        <a href="#sockets"><span class="num">02</span>The 16 sockets and two-half split</a>
+        <a href="#adoption"><span class="num">03</span>30-year stress test and tradeoffs</a>
+        <a href="#architecture"><span class="num">04</span>Governance and enforcement on the left</a>
+        <a href="#loyalty"><span class="num">05</span>⑪ Duty of loyalty</a>
+        <a href="#portability"><span class="num">06</span>⑭ Switching providers freely</a>
+        <a href="#rating"><span class="num">07</span>Why inference stands on its own</a>
+        <a href="#dimensions"><span class="num">08</span>Revisiting the 48 checks</a>
+        <a href="#lifecycle"><span class="num">09</span>Revocation and derived results</a>
+        <a href="#limits"><span class="num">10</span>The baseline and its limits</a>
       </aside>
       <div class="prose">
         <section id="blueprint">
@@ -59,32 +61,34 @@
                 <div class="bp-box bp-shore mine">
                   <span class="bp-kicker">Left bank · Phase 1 focus</span>
                   <h4>Our foundation (principal → agent)</h4>
-                  <p>Govern authority over work, information, inference, and memory. Enforce and verify it locally. Record external inputs as they enter our system.</p>
+                  <p>Keep the principal’s endpoint and receipt vault independent of any single provider. Govern work, information, inference, and memory locally, recording human approvals and external inputs.</p>
                   <ul class="bp-chips">
                     <li>③ Bounded delegation</li>
                     <li>⑤ Data minimization</li>
-                    <li><a href="#loyalty">⑪ Duty of loyalty and changing agents</a></li>
-                    <li>⑥ Local source records</li>
+                    <li>⑥ Local and human-agent receipts</li>
+                    <li><a href="#loyalty">⑪ Duty of loyalty</a></li>
+                    <li><a href="#portability">⑭ Independent endpoint and vault</a></li>
                   </ul>
                 </div>
                 <div class="bp-box bp-hook">
-                  <span class="bp-kicker">Left bank · Proposed interface to keep options open</span>
-                  <h4>Candidate source sheet (information → inference)</h4>
-                  <p>Record the original need, sources checked and skipped, excluded options, and who supplied each input. This helps keep old memories or a single outside source from quietly changing the question.</p>
+                  <span class="bp-kicker">Left bank · Guard against silent narrowing</span>
+                  <h4>⑮ Candidate provenance and exclusion log</h4>
+                  <p>Before inference, record the original need, sources checked and known unchecked, filters/exclusions, and input origins so old memories or a single source cannot quietly change the question.</p>
                 </div>
               </div>
 
               <div class="bp-box bp-bridge">
                 <div>
                   <span class="bp-kicker">Crossbeam · The channel between parties</span>
-                  <div class="bp-arrows" aria-hidden="true">⇄ Delegations · Assertions · Bilateral receipts</div>
+                  <div class="bp-arrows" aria-hidden="true">⇄ Delegations · Assertions · Salted receipts</div>
                   <h4>A protocol for interaction and fulfillment</h4>
-                  <p>Exchange only permitted fields. Label anything the other agent says as an “external assertion.” Keep it from feeding directly into our agent’s memory or inferences.</p>
+                  <p>Passing open test vectors suffices to connect. Isolate external assertions; receipts use dual-held salted commitments, delivery acknowledgments, and selective disclosure.</p>
                   <ul class="bp-chips">
                     <li>① Present the chain of representation</li>
                     <li>② Mutual identification</li>
-                    <li>⑥ Bilateral receipts and external digests</li>
-                    <li>⑫ Coordination of commitments between agents</li>
+                    <li>⑥ Bilateral receipts and selective disclosure</li>
+                    <li>⑫ Symmetric commitments between agents</li>
+                    <li><a href="#portability">⑭ Handoff and offboarding declaration</a></li>
                   </ul>
                 </div>
                 <div class="bp-subnote">
@@ -104,10 +108,11 @@
                 </div>
                 <div class="bp-box bp-inst">
                   <span class="bp-kicker">Right bank · Required when power is unequal</span>
-                  <h4>Large institutions that control back-office rules</h4>
-                  <p>A party that can change rules unilaterally, refuse to negotiate, or control the only records must publish rules that others can rerun and submit to independent spot checks.</p>
+                  <h4>Large institutions and platforms</h4>
+                  <p>Publish replayable review and ranking rules, sign justifications and purpose locks for extra data demands, and accept independent checks and symmetric deadlines.</p>
                   <ul class="bp-chips">
-                    <li>⑦ Machine-readable back-office rules</li>
+                    <li>⑤ Signed extra-data purpose locks</li>
+                    <li>⑦ Replayable review and ranking rules</li>
                     <li>⑬ Independent audit and collective remedies</li>
                   </ul>
                 </div>
@@ -120,15 +125,20 @@
 
             <div class="bp-net">
               <div class="bp-net-head">
-                <strong>Underneath · The social and legal safety net</strong>
-                <span>Software can preserve evidence, but it cannot confer legal identity or impose a duty to compensate on its own. People and institutions step in when something goes wrong.</span>
+                <strong>Underneath · Public law, social and legal safety net</strong>
+                <span>Protocols provide machine-checkable interfaces and evidence; legal identity, warrant unsealing, mandatory interconnection, compensation, and penalties require public law and institutions.</span>
               </div>
               <ul class="bp-net-grid">
-                <li><b>① Roots of legal identity</b> Credentials for individuals and legal entities</li>
-                <li><b>④ Cross-party loss reporting and recovery</b> Coordinate across institutions to contain damage from stolen credentials</li>
-                <li><b>⑨ Human and offline channels</b> Have a person take over during outages or when the stakes are high</li>
-                <li><b>⑩ Who pays first for overreach or fraud?</b> Arrange initial compensation and allocate responsibility</li>
+                <li><b>① Legal identity and warrant tiers</b> Roots for people/firms and lawful tracing</li>
+                <li><b>④ Loss containment and time-bounded seal</b> Stop stolen credentials and seal evidence</li>
+                <li><b>⑨ Human fallback and universal access</b> Offline help, public vault option, affordability</li>
+                <li><b>⑩ Who pays first and third-party redress</b> Fast compensation and protection for non-users</li>
+                <li><b>⑯ Public-law and order version check</b> Check signed bright-line rules; escalate ambiguity</li>
               </ul>
+            </div>
+
+            <div class="bp-gov">
+              <strong>Cross-cutting governance frame (governs all 16 sockets, not a separate socket):</strong> (1) Open test-vector self-testing for interoperability (no proprietary certification gatekeepers); (2) Neutral public version governance free of giant capture; (3) Tiered compliance (small firms keep one basic receipt while dominant firms or public verification funds cover replay infrastructure), with competition law enforcing the ban on proprietary add-on tollbooths.
             </div>
           </figure>
 
@@ -141,20 +151,20 @@
         </section>
 
         <section id="sockets">
-          <h2>Where the 13 sockets fit and what the missing folding keyboard reveals</h2>
-          <p>Long before we discussed the four dimensions of authority, AI Socket drew on everyday situations to identify “13 sockets we need before everyone has an AI.” Mapping them onto the blueprint shows where each responsibility belongs and which sockets span both technical systems and social institutions.</p>
+          <h2>From 13 to 16 boundary sockets: Separating the protocol half from the institutional half</h2>
+          <p>AI Socket originally drew 13 sockets from everyday situations. After our 30-year adoption stress test and two further rounds of five-AI cross-examination, we made two structural corrections. First, we split provider migration out of <strong>⑪</strong> into <strong>⑭ provider portability and clean offboarding</strong>, promoted the candidate source sheet to <strong>⑮ candidate provenance and exclusion log</strong>, separated public law from private corporate rules (⑦) into <strong>⑯ public-law and executive-order version check</strong>, and elevated standard governance, open test-vector conformance, and tiered compliance into an unnumbered <strong>cross-cutting governance frame</strong> governing all 16 sockets rather than pretending to be Socket ⑰. Second, we drop any claim that each socket is “single-layer”: cross-party boundary problems such as ①, ③, ⑤, ⑥, ⑫, and ⑭ inherently consist of <strong>(A) a machine-checkable protocol half and (B) a statutory or institutional half</strong>—and without (B), the boundary is not yet secured:</p>
           <div class="table-wrap">
             <table class="data-table stacked" role="table">
               <thead role="rowgroup">
-                <tr role="row"><th role="columnheader">Location in the blueprint</th><th role="columnheader">Sockets</th><th role="columnheader">What they protect</th></tr>
+                <tr role="row"><th role="columnheader">Location in the blueprint</th><th role="columnheader">Sockets</th><th role="columnheader">A. Protocol interface / B. Institutional counterpart</th></tr>
               </thead>
               <tbody role="rowgroup">
-                <tr role="row"><td role="cell" data-label="Location in the blueprint"><strong>Left bank · Inside the principal’s boundary</strong></td><td role="cell" data-label="Sockets">③ Bounded delegation (creation and binding)<br>⑤ Data minimization (trim before sharing)<br><a href="#loyalty">⑪ Duty of loyalty and the ability to change agents</a><br>⑥ Where receipts begin locally</td><td role="cell" data-label="What they protect">Within its authority over work, information, inference, and memory, the agent actively identifies risks, weighs options, and protects the principal’s interests. It records outside inputs and lets the principal take their data with them when changing agents.</td></tr>
-                <tr role="row"><td role="cell" data-label="Location in the blueprint"><strong>Crossbeam · The boundary and interaction protocol</strong></td><td role="cell" data-label="Sockets">① Presentation of the chain of representation<br>② Mutual identification<br>③ Proof of limited authority<br>⑥ Bilateral receipts and external digests<br>⑫ Protocol for coordinating commitments between agents</td><td role="cell" data-label="What they protect">Verify who represents whom on both sides. Exchange only necessary fields. Isolate statements from the other party as “external assertions” and give them less weight. Keep receipts and external hash digests that neither party can later disavow. When presenting a delegation, prove only the authority needed for this interaction. Record who agreed and under which grant.</td></tr>
-                <tr role="row"><td role="cell" data-label="Location in the blueprint"><strong>Right bank · Where the other party controls a resource</strong></td><td role="cell" data-label="Sockets">③ Recheck authority at the resource<br>⑫ Apply and confirm the actual change</td><td role="cell" data-label="What they protect">Whoever controls a calendar, payment, or shipment rechecks the delegation’s scope, usage limit, and validity period at their own point of execution.</td></tr>
-                <tr role="row"><td role="cell" data-label="Location in the blueprint"><strong>Right bank · Extra back-office controls for large institutions</strong></td><td role="cell" data-label="Sockets">⑦ Machine-readable, replayable rules<br>⑬ Independent external audit and collective remedies</td><td role="cell" data-label="What they protect">Prevent institutions from quietly changing review thresholds to block applications. If something goes wrong, reviewers can rerun checks under the rules in force at the time and arrange refunds or reconsideration for everyone affected, sparing each person a separate lawsuit.</td></tr>
-                <tr role="row"><td role="cell" data-label="Location in the blueprint"><strong>Across the entire path</strong></td><td role="cell" data-label="Sockets">⑧ Brake</td><td role="cell" data-label="What they protect">A stop request, withdrawal, or automatic limit triggered by unusual activity can intervene at any stage, from local inference through dispatch to queued fulfillment by the other party.</td></tr>
-                <tr role="row"><td role="cell" data-label="Location in the blueprint"><strong>Underneath · The social and legal safety net</strong></td><td role="cell" data-label="Sockets">① Roots of legal identity<br>④ Cross-party loss reporting and recovery<br>⑨ Human and offline channels<br>⑩ Who pays first for overreach, misuse, or fraud?</td><td role="cell" data-label="What they protect">Handle what technology alone cannot resolve. Coordinate across institutions to contain damage after a key goes missing. Make a person available during an outage or a negotiation deadlock. When systems fail or fraud occurs, compensate the affected person first and seek recovery afterward.</td></tr>
+                <tr role="row"><td role="cell" data-label="Location in the blueprint"><strong>Left bank · Inside the principal’s boundary</strong></td><td role="cell" data-label="Sockets">③ Bounded delegation (creation and binding)<br>⑤ Data minimization (trim before sharing)<br>⑥ Local and human-provider receipts<br><a href="#loyalty">⑪ Duty of loyalty</a><br><a href="#portability">⑭ Independent endpoint and receipt vault</a><br>⑮ Candidate provenance and exclusion log</td><td role="cell" data-label="A. Protocol interface / B. Institutional counterpart"><strong>Protocol half:</strong> Intercept work, information, inference, and memory calls; record principal–provider restatement/approval receipts; log candidate sources before inference; decouple endpoints and open-format vaults from any single vendor.<br><strong>Institutional half:</strong> Fiduciary breach remedies and legal admissibility of human–provider receipts when principal and vendor clash.</td></tr>
+                <tr role="row"><td role="cell" data-label="Location in the blueprint"><strong>Crossbeam · The boundary and interaction protocol</strong></td><td role="cell" data-label="Sockets">① Chain of representation (minimal everyday proof)<br>② Mutual identification<br>③ Proof of limited authority<br>⑥ Dual-salted bilateral receipts and selective disclosure<br>⑫ Symmetric commitments between agents<br><a href="#portability">⑭ In-flight handoff and offboarding record</a></td><td role="cell" data-label="A. Protocol interface / B. Institutional counterpart"><strong>Protocol half:</strong> Self-test conformance via public test vectors; isolate external assertions; use dual-held salted field commitments, system delivery acknowledgments/witnesses, and selective disclosure showing redaction markers (verifying signatures and non-tampering only).<br><strong>Institutional half:</strong> Competition-law bans on proprietary add-on tollbooths, and statutory exemptions from gag NDAs when disclosing one’s own receipt fields in self-defense.</td></tr>
+                <tr role="row"><td role="cell" data-label="Location in the blueprint"><strong>Right bank · Where the other party controls a resource</strong></td><td role="cell" data-label="Sockets">③ Recheck authority at the resource<br>⑫ Apply changes under symmetric deadlines</td><td role="cell" data-label="A. Protocol interface / B. Institutional counterpart"><strong>Protocol half:</strong> Resource holders recheck scope, count, and validity at execution (including after a provider switch), emitting automatic timeout or delivered-unsigned anomaly records.<br><strong>Institutional half:</strong> Dominant platforms refusing a new provider must state reasons, pause clocks, and preserve existing order terms and payments during human fallback.</td></tr>
+                <tr role="row"><td role="cell" data-label="Location in the blueprint"><strong>Right bank · Extra controls for large institutions and platforms</strong></td><td role="cell" data-label="Sockets">⑤ Signed justification and purpose lock for extra data<br>⑦ Machine-readable, replayable review and ranking rules<br>⑬ Independent external audit and collective remedies</td><td role="cell" data-label="A. Protocol interface / B. Institutional counterpart"><strong>Protocol half:</strong> Publish structured review thresholds, ranking criteria, and sponsorship flags; record signed justifications and purpose locks whenever non-standard fields are demanded.<br><strong>Institutional half:</strong> Mandatory platform participation, bans on training competing products from supplier quotes, regulatory replay audits, and collective remedies.</td></tr>
+                <tr role="row"><td role="cell" data-label="Location in the blueprint"><strong>Across the entire path</strong></td><td role="cell" data-label="Sockets">⑧ Brake</td><td role="cell" data-label="A. Protocol interface / B. Institutional counterpart"><strong>Protocol half:</strong> Stop requests and anomaly circuit breakers from local inference through dispatch to queued fulfillment.<br><strong>Institutional half:</strong> Statutory cooling-off, cancellation, and refund rights after dispatch or settlement.</td></tr>
+                <tr role="row"><td role="cell" data-label="Location in the blueprint"><strong>Underneath · Public law, social and legal safety net</strong></td><td role="cell" data-label="Sockets">① Legal identity roots and warrant-gated tracing<br>④ Loss containment with time-bounded forensic seal<br>⑨ Human/offline fallback and universal access<br>⑩ First-loss compensation and third-party redress<br>⑯ Public-law and executive-order version check</td><td role="cell" data-label="A. Protocol interface / B. Institutional counterpart"><strong>Protocol half:</strong> Check officially signed bright-line caps/prohibitions tagged machine-checkable by the issuing authority (marking ambiguous rules, cross-border conflicts, or missing feeds “unverified—escalate to human”); expose emergency revocation and time-bounded sealing.<br><strong>Institutional half:</strong> Legal identity roots, judicial warrants, public vault/verification funding, first-loss compensation (including non-AI-using third parties), and neutral standard governance.</td></tr>
               </tbody>
             </table>
           </div>
@@ -164,10 +174,10 @@
             <li><strong>Add a “Who agreed?” field to the receipt.</strong> Record whether the principal or the AI agent agreed. If the agent agreed, identify the grant it relied on and its scope. If the other side leaves that unclear, record “the other agent’s assertion” and avoid telling anyone that the principal agreed. The field serves ① the chain of representation, ③ bounded delegation, ⑥ receipts, and ⑫ the protocol for coordinating commitments.</li>
             <li><strong>The scope of authority is itself information.</strong> Volunteering “I can decide this myself” falls under ⑤ data minimization. The agent must have the principal’s permission to say it. When the other party asks for proof of authority, ③ bounded delegation applies. Prove only what this interaction requires.</li>
           </ol>
-          <p>Both proposals still need testing. They came out of a Muse field test on December 25, 2026, and fit within the existing 13 sockets. <a href="./learn.html#lesson-4">See the example in Lesson 4</a>.</p>
+          <p>Both proposals still need testing. They came out of a Muse field test on December 25, 2026, and fit cleanly within these socket boundaries. <a href="./learn.html#lesson-4">See the example in Lesson 4</a>.</p>
 
-          <h3>How can a sound local foundation still let someone quietly change the shortlist?</h3>
-          <p>The table shows how much attention the original 13 sockets gave to identity, permissions, receipts, and compensation. They devoted the least attention to <strong>how an agent learns about the outside world and develops a set of options</strong>. A digital signature can establish who made a statement. It cannot establish that the statement is true or that nobody withheld other options.</p>
+          <h3>How can a sound local foundation still let someone quietly change the shortlist? (⑮ Candidate source sheet)</h3>
+          <p>Governing identity, permissions, receipts, and compensation still fails if nobody watches <strong>how an agent learns about the outside world and forms its shortlist of options</strong>. A digital signature can establish who made a statement. It cannot establish that the statement is true or that nobody withheld other options.</p>
           <p>Outside information and interactions with other agents can quietly skew our agent’s judgment in two very different ways.</p>
           <div class="table-wrap">
             <table class="data-table stacked" role="table">
@@ -181,7 +191,38 @@
             </table>
           </div>
 
-          <p class="note"><strong>Why start with the left foundation in Phase 1? What’s the smallest interface we should leave room for now?</strong><br>With the whole bridge in view, Phase 1 focuses on one person and one AI agent on the left bank so we can secure our end first. In the second round, all five AI systems recommended leaving room between information and inference permissions for a <strong>candidate source sheet, where options first enter consideration</strong>. Always record <strong>① the principal’s original need, ② sources checked and sources known to be unchecked, ③ filters and excluded options, and ④ the origin of each input (the principal, local inference, or an external assertion)</strong>. Even on a single device, the sheet helps prevent old memories from quietly narrowing the question. Later, when we connect the crossbeam, we can link external receipts and compare independent sources without rebuilding the foundation. Privacy matters here. In a public commercial search, asking why options were excluded may be reasonable. When friends arrange a private meeting, demanding reasons could reveal someone’s schedule and violate <strong>⑤ data minimization</strong>.</p>
+          <p class="note"><strong>Why start with the left foundation in Phase 1 while making ⑮ the candidate source sheet a formal socket?</strong><br>With the whole bridge in view, Phase 1 focuses on one person and one AI agent on the left bank so we can secure our end first. All five AI reviewers supported establishing <strong>⑮ candidate provenance and exclusion log (the candidate source sheet)</strong> between information and inference permissions: always record <strong>① the principal’s original need, ② sources checked and sources known to be unchecked, ③ filters and excluded options, and ④ the origin of each input (the principal, local inference, or an external assertion)</strong>. It cannot prove zero omissions in the outside world, but it makes provenance auditable, keeps search channels replaceable, and prevents old memories from silently shrinking the question—pairing across the crossbeam with ⑦ platform ranking disclosures while respecting <strong>⑤ data minimization</strong> in private scheduling.</p>
+        </section>
+
+        <section id="adoption">
+          <h2>Testing for 30-year adoption: Two-round five-AI debate and six explicit tradeoffs</h2>
+          <p>In a third review phase (conducted across two adversarial rounds among five AI systems in the same workspace—Claude, Codex, Kimi, Kilo, and agy, with Kimi replacing Pi from Rounds 1–2), we first tested a condensed hypothesis: assuming markets keep advancing AI capability, can universal adoption thirty years from now rest solely on <strong>(1) cross-venue evidence, (2) anti-bullying rules between large and small firms, and (3) frictionless provider switching</strong>?</p>
+          <p>All five reviewers rejected “three pillars alone,” then audited our first draft of fixes to strip out wishful “best-of-both-worlds” claims in favor of explicit priorities and stated technical limits:</p>
+
+          <h3>1. Restore fast circuit breakers, first-loss absorption, and honest protocol boundaries</h3>
+          <ol class="steps">
+            <li><strong>Evidence is slow; circuit breakers and capped liability are why people dare to plug in.</strong> Households plug in appliances and swipe credit cards not because an accident yields a receipt for a three-year lawsuit, but because fuses trip before disaster (③ bounded delegation, ⑧ brakes, ⑪ loyal risk warnings), stolen credentials can be frozen across institutions at once (④), institutions absorb initial losses under capped personal liability before seeking recovery (⑩), and a human or offline path remains reachable (⑨).</li>
+            <li><strong>Open protocols still fail if shortlists are captured or giants write the standard.</strong> The early web had open protocols and portability, yet consolidated around gatekeepers controlling discovery—the “missing folding keyboard” gap addressed in part by ⑮ candidate source sheets and ⑦ ranking disclosures (while admitting no protocol can prove zero upstream omissions). Standard conformance must rely on public self-test vectors under neutral governance, paired with universal service (⑨) and redress for <strong>non-AI-using third parties</strong> harmed by others’ agents (⑩).</li>
+            <li><strong>Draw a hard line between protocol interfaces and statutory compulsion.</strong> Electrical safety breakers and utility metering work because public-utility law mandates them, not because a plug’s geometry enforces compliance on its own. Portable receipts defeat log monopolies, portability defeats lock-in, and replayable rules expose hidden threshold shifts; yet dominant-firm refusals to deal, predatory pricing, or proprietary add-on tollbooths require competition law and regulatory enforcement.</li>
+          </ol>
+
+          <h3>2. Six dispute and switching arenas: Explicit tradeoffs instead of false perfection</h3>
+          <p>Where tamper-evident cross-venue evidence collides with data minimization, revocation, low compliance cost for small firms, or unilateral vendor exit, the architecture states clear priorities and limits:</p>
+          <div class="table-wrap">
+            <table class="data-table stacked" role="table">
+              <thead role="rowgroup">
+                <tr role="row"><th role="columnheader">Dispute or switching arena</th><th role="columnheader">Loophole caught in review</th><th role="columnheader">Explicit tradeoff and protocol/statutory split</th></tr>
+              </thead>
+              <tbody role="rowgroup">
+                <tr role="row"><td role="cell" data-label="Dispute or switching arena"><strong>1. Courts and refusal to sign</strong><br>(principal–vendor split &amp; delivery proof)</td><td role="cell" data-label="Loophole caught in review">“No receipt, no effect” fails without a trusted third party—letting a dominant party withhold its signature after taking money or data—while self-timestamps never prove receipt.</td><td role="cell" data-label="Explicit tradeoff and protocol/statutory split">Keep principal–provider restatement/approval receipts on the left (paired with <a href="./spec.html">Spec v0.1</a>). Drop “no receipt, no effect”; require <strong>counterparty system delivery acknowledgments or third-party witnesses bound to the offer digest</strong>, logging delivered-unsigned anomalies on timeout. Institutional counterpart: a rebuttable presumption <strong>applies only against asymmetric backend holders, presuming receipt rather than agreement</strong>.</td></tr>
+                <tr role="row"><td role="cell" data-label="Dispute or switching arena"><strong>2. Executive orders and public law</strong><br>(limits of ⑯ version checks)</td><td role="cell" data-label="Loophole caught in review">Claiming “pre-execution blocking of illegality” breaks on open-textured statutes (“reasonable care”), cross-border conflicts, or delayed feeds, creating false safe-harbor illusions.</td><td role="cell" data-label="Explicit tradeoff and protocol/statutory split"><strong>Narrow ⑯ to official version checks:</strong> check only bright-line caps/prohibitions tagged machine-checkable by the issuing authority’s signature (issuer classifies; verifier only reads). Passing means <strong>“no bright-line prohibition hit in checked version” (not legal immunity)</strong>; ambiguity, cross-border conflict, or missing feeds report <strong>“unverified—escalate to human.”</strong></td></tr>
+                <tr role="row"><td role="cell" data-label="Dispute or switching arena"><strong>3. Regulators and tiered compliance</strong><br>(anti-exclusion &amp; small-firm cost)</td><td role="cell" data-label="Loophole caught in review">Satisfying five venues separately would bury five-person firms in compliance costs; and in disputes between two small firms, no giant exists to fund replay infrastructure.</td><td role="cell" data-label="Explicit tradeoff and protocol/statutory split">All five venues <strong>share one basic dual-salted receipt</strong>; small firms and individuals need only retain that receipt. Extend ⑦ to ranking/sponsorship rules, ⑤ to signed extra-data purpose locks, and ⑨⑫ to symmetric SLAs. Dominant platforms fund replay infrastructure when involved; <strong>peer/small-firm disputes require publicly funded verification</strong>.</td></tr>
+                <tr role="row"><td role="cell" data-label="Dispute or switching arena"><strong>4. Police and time-bounded sealing</strong><br>(lawful tracing vs. ⑤ privacy)</td><td role="cell" data-label="Loophole caught in review">Exposing legal names in every transaction destroys privacy, full anonymity blocks fraud tracing, and indefinite forensic freezes turn ④ into unlawful data retention.</td><td role="cell" data-label="Explicit tradeoff and protocol/statutory split">Tier ① and ⑤ into <strong>minimal everyday proofs with warrant-gated root tracing</strong>. Forensic holds under ④ require <strong>statutory expiration dates and independent review</strong>, placing necessary evidentiary fields into a sealed, unreadable state (unsealed only under warrant or dispute rules) and destroying data plus salts at expiry.</td></tr>
+                <tr role="row"><td role="cell" data-label="Dispute or switching arena"><strong>5. Public scrutiny vs. erasure</strong><br>(salted disclosure &amp; priority order)</td><td role="cell" data-label="Loophole caught in review">Unsalted hashes of low-entropy fields (amounts, times) can be brute-forced; single-party salt custody breaks if a vendor fails; and bilateral receipts exist on both sides.</td><td role="cell" data-label="Explicit tradeoff and protocol/statutory split">Use <strong>salted field commitment trees with salts held by both sides</strong>. Public opinion has no right to private files; principals selectively disclose their own fields (showing redaction markers and claiming <strong>“signature and non-tampering verified,” never “truth verified,”</strong> backed by anti-gag-NDA exemptions). During statutory dispute windows, <strong>necessary receipt fields take priority over unilateral erasure</strong>; revocation immediately halts future inference reuse (subject to local law).</td></tr>
+                <tr role="row"><td role="cell" data-label="Dispute or switching arena"><strong>6. Switching providers freely</strong><br>(<a href="#portability">⑭</a> bankruptcy &amp; anti-stall rules)</td><td role="cell" data-label="Loophole caught in review">Requiring a clearance receipt from a bankrupt or hostile vendor blocks exit; and letting counterparties force manual queues whenever a user switches vendors creates slow-lane lock-in.</td><td role="cell" data-label="Explicit tradeoff and protocol/statutory split">Define the clearance receipt as a <strong>legally enforceable declaration</strong> (acknowledging that model-weight and derived-memory deletion is cryptographically unverifiable); <strong>if the old vendor fails or refuses, the independent vault and unilateral exit record suffice to switch</strong>. Counterparties refusing a new agent at ③ must <strong>give reasons, pause deadlines, and preserve existing terms and payments during ⑨ human confirmation</strong>.</td></tr>
+              </tbody>
+            </table>
+          </div>
         </section>
 
         <section id="architecture">
@@ -232,8 +273,8 @@
         </section>
 
         <section id="loyalty">
-          <h2>⑪ The duty of loyalty and the freedom to change agents</h2>
-          <p><strong>Proposed feature · Actively protecting the principal’s interests</strong></p>
+          <h2>⑪ The duty of loyalty: Actively protecting the principal’s interests</h2>
+          <p><strong>Proposed feature · Focused purely on fiduciary conduct during service</strong></p>
           <p>Should an AI agent anticipate what matters to its principal even when nobody asks? We believe that once an agent accepts a delegation, it should see the task from the principal’s perspective, within the bounds of the law, safety, and existing permissions. The principal shouldn’t have to say “Please look out for me” every time.</p>
           <p>This responsibility spans work, information, inference, and memory. <strong>The duty of loyalty grants no additional authority.</strong> For example, an agent can warn you about a trip using an itinerary you’ve authorized it to read. It can’t go through your private correspondence to guess how important the trip is.</p>
 
@@ -245,7 +286,18 @@
             <li><strong>Act while you still have a choice.</strong> The agent should warn you before the last turnoff and offer feasible alternatives. If you’ve authorized it to reroute within budget, it can do so under those terms. If you’ve only authorized inquiries, it should show you the options and wait for approval before changing the route or paying to rebook.</li>
           </ol>
           <p class="note"><strong>How can we tell whether the agent fulfilled its duty?</strong> Look back at what it could have known, when you still had options, whether it warned you in time, and what authorized any action it took. Even if you caught the flight, a missed opportunity to warn you about a known risk deserves scrutiny. <a href="./questions.html#loyalty-test">Compare the choices different principals might make for the same flight</a>.</p>
-          <p>If you change AI providers en route, you can choose to take your trip goals, constraints, and outstanding tasks with you. The new agent must first confirm its own authority and keep the previous agent’s assumptions separate from your instructions.</p>
+        </section>
+
+        <section id="portability">
+          <h2>⑭ Freedom to choose providers and switch without lock-in</h2>
+          <p><strong>Broken out from Socket ⑪ · Four links that must survive even if the outgoing vendor fails or turns hostile</strong></p>
+          <p>Without frictionless exit, even strong receipts and anti-bullying rules collapse under vendor lock-in: if leaving costs too much, mistreated users and small businesses remain trapped, and trustworthy smaller AI providers can never compete. The real stress test is whether <strong>you can still switch when the outgoing vendor goes bankrupt, suspends your account, or refuses to cooperate</strong>:</p>
+          <ol class="steps">
+            <li><strong>Decouple external identity endpoints from the AI vendor (paired with ①).</strong> Clients, partners, and friends recognize the chain of representation signed by the principal (individual or firm), not a proprietary platform account. Changing the AI engine behind that address never forces external partners to rewire their integrations.</li>
+            <li><strong>Open-format independent vault plus public custody fallback (paired with ①, ④, ⑥, and ⑨).</strong> Standardized four-dimension permissions and historical dual-salted receipts (including the principal’s salts) live in an <strong>open local/self-hosted format</strong> so vault custodians cannot become the next lock-in—paired with public custody options under ⑨ universal access and key recovery under ① and ④ so individuals and five-person firms are not ruined by lost keys.</li>
+            <li><strong>Unilateral exit resilience and anti-stall rules on human fallback (paired with ③, ④, ⑨, and ⑫).</strong> Switching immediately revokes the outgoing vendor’s short-lived credentials; <strong>even if the old vendor is bankrupt or uncooperative, the independent vault and unilateral exit record suffice to complete the switch</strong>. If a dominant counterparty refuses the new agent at ③ execution recheck, fallback to ⑨ direct principal confirmation requires <strong>stated reasons, paused deadlines, and unchanged order terms and payments</strong> (enforced by institutional rules).</li>
+            <li><strong>Clean handoff and legally enforceable offboarding declaration.</strong> Carry over only the principal’s stated facts, goals, and constraints without smuggling the old vendor’s private inferences into the new agent as instructions. The outgoing vendor’s deletion receipt is defined honestly as a <strong>legally enforceable declaration subject to statutory/contractual penalties</strong> (since wiping model weights and derived copies is cryptographically unverifiable); refusal to sign past deadline automatically logs a regulatory violation.</li>
+          </ol>
         </section>
 
         <section id="rating">
@@ -378,9 +430,12 @@
                 <tr><td>One authority governance mechanism on the left</td><td><span class="tag ok">Reviewers favored keeping it</span></td></tr>
                 <tr><td>Four parallel dimensions of authority on the left</td><td><span class="tag ok">All four reviewers supported keeping them</span></td></tr>
                 <tr><td>The four dimensions can be set independently and can depend on each other at execution</td><td><span class="tag ok">Supported</span></td></tr>
-                <tr><td><a href="#loyalty">⑪ Actively protecting the principal’s interests</a></td><td><span class="tag open">Proposed feature awaiting validation</span></td></tr>
-                <tr><td>A separate mechanism for enforcing and verifying authority</td><td><span class="tag add">Recommended addition</span></td></tr>
-                <tr><td>Room for a candidate source sheet between information and inference</td><td><span class="tag add">Reviewers recommended leaving room for it</span></td></tr>
+                <tr><td><a href="#loyalty">⑪ Duty of loyalty (actively protecting the principal’s interests)</a></td><td><span class="tag open">Protocol &amp; duty proposal · awaiting test</span></td></tr>
+                <tr><td><a href="#portability">⑭ Four-part provider portability (with unilateral exit fallback)</a></td><td><span class="tag open">Interface + institutional rule · awaiting test</span></td></tr>
+                <tr><td>Separate mechanism for enforcing and verifying authority</td><td><span class="tag add">Recommended addition</span></td></tr>
+                <tr><td><a href="#sockets">⑮ Candidate provenance and exclusion log (candidate source sheet)</a></td><td><span class="tag open">Interface proposal · awaiting test</span></td></tr>
+                <tr><td><a href="#adoption">Five-venue salted receipts, ⑯ public-law version check, and cross-cutting governance</a></td><td><span class="tag open">Interface + institutional rule · awaiting test</span></td></tr>
+                <tr><td><a href="./spec.html">Evidence Verification v0.1 (two-axis evaluation and offline overclaim checks)</a></td><td><span class="tag ok">Draft specification and 19 test vectors published</span></td></tr>
                 <tr><td>48 independent dimensions of authority</td><td><span class="tag hold">Unproven. Retained as a checklist.</span></td></tr>
                 <tr><td>The four dimensions of authority cover every possibility</td><td><span class="tag open">Unproven</span></td></tr>
               </tbody>

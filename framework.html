@@ -1,402 +1,404 @@
 <!doctype html>
-<html lang="zh-Hant-TW">
+<html lang="en">
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>研究架構｜AI Socket</title>
-  <meta name="description" content="AI 插座整體架構藍圖與第一階段基線：從兩岸雙底座、跨主體互動橫樑、機構不對稱後台框與社會法律底網定位 13 個插座，再聚焦左岸「人 → 單一 AI」的四種授權、治理與執行分離。">
+  <title>Research framework · AI Socket</title>
+  <meta name="description" content="Explore the AI Socket blueprint and Phase 1 baseline. The 13 sockets span two foundations, a crossbeam between parties, back-office controls for powerful institutions, and a social and legal safety net. Phase 1 separates governance from enforcement across four dimensions of authority for one person and one AI agent on the left.">
   <link rel="icon" href="./assets/mark.svg" type="image/svg+xml">
   <link rel="stylesheet" href="./assets/site.css">
 </head>
 <body id="top">
-  <a class="skip" href="#main">跳到主要內容</a>
+  <a class="skip" href="#main">Skip to main content</a>
   <header class="mast">
     <div class="wrap bar">
-      <a class="brand" href="./index.html" aria-label="AI Socket 首頁"><img src="./assets/mark.svg" width="34" height="36" alt="">AI Socket</a>
-      <nav aria-label="主選單">
-        <a href="./index.html">首頁</a>
-        <a href="./learn.html">入門課</a>
-        <a href="./essays.html">隨筆<span>導讀</span></a>
-        <a href="./lab.html"><span>互動</span>實驗</a>
-        <a href="./framework.html" aria-current="page">研究架構</a>
-        <a href="./questions.html">未解問題</a>
+      <a class="brand" href="./index.html" aria-label="AI Socket home"><img src="./assets/mark.svg" width="34" height="36" alt="">AI Socket</a>
+      <nav aria-label="Main menu">
+        <a href="./index.html">Home</a>
+        <a href="./learn.html"><span>9 </span>Lessons</a>
+        <a href="./essays.html">Essays</a>
+        <a href="./lab.html"><span>Interactive </span>Lab</a>
+        <a href="./framework.html" aria-current="page">Architecture</a>
+        <a href="./questions.html"><span>Open </span>Questions</a>
+        <a href="./spec.html">Spec<span> v0.1</span></a>
       </nav>
+      <a class="lang-switch" href="./zh-tw/framework.html" lang="zh-Hant-TW" hreflang="zh-Hant-TW">繁體中文</a>
     </div>
   </header>
   <main id="main" class="wrap inside layers-page">
     <header class="intro">
-      <p class="eyebrow">研究架構　／　整體藍圖與第一階段基線</p>
-      <h1>不只管住自己的替身，還要接上對岸的世界</h1>
-      <p class="lead">AI 插座要處理的不只是「一個人與自己的 AI 替身」。只要替身跨出門外查資料、和朋友的 AI 約時間，或向握有後台規則的大機構送件，對面就有另一個主體的底座與資源執行點，底下還需要人工與法律制度兜底。因此，研究架構必須先攤開整體藍圖，再說明第一階段為何先把左岸的「人 → 單一 AI」底座做紮實。</p>
+      <p class="eyebrow">Research framework / The blueprint and Phase 1 baseline</p>
+      <h1>Governing your AI agent and connecting it to the world</h1>
+      <p class="lead">AI Socket starts with a person and their AI agent. As soon as the agent looks up information, arranges a meeting with a friend’s agent, or files an application with a large institution that controls its own back-office rules, another party enters the picture. That party has its own foundation and controls where changes to its resources take effect. People and legal institutions must also be ready to step in. We’ll map the whole system first, then explain why Phase 1 starts by building a solid foundation on the left, where one person delegates to one AI agent.</p>
     </header>
     <div class="reading">
-      <aside class="toc" aria-label="本頁目錄">
-        <h2>本頁目錄</h2>
-        <a href="#blueprint"><span class="num">01</span>整體藍圖與對岸</a>
-        <a href="#sockets"><span class="num">02</span>十三個插座與斷層</a>
-        <a href="#architecture"><span class="num">03</span>左岸底座：治理與執行</a>
-        <a href="#loyalty"><span class="num">04</span>主動維護主人利益</a>
-        <a href="#rating"><span class="num">05</span>為何推論值得獨立</a>
-        <a href="#dimensions"><span class="num">06</span>重整 48 個檢查項</a>
-        <a href="#lifecycle"><span class="num">07</span>撤銷與衍生生命週期</a>
-        <a href="#limits"><span class="num">08</span>基線總表與把關邊界</a>
+      <aside class="toc" aria-label="On this page">
+        <h2>On this page</h2>
+        <a href="#blueprint"><span class="num">01</span>The blueprint and the other party</a>
+        <a href="#sockets"><span class="num">02</span>The 13 sockets and a blind spot</a>
+        <a href="#architecture"><span class="num">03</span>Governance and enforcement on the left</a>
+        <a href="#loyalty"><span class="num">04</span>Protecting the principal’s interests</a>
+        <a href="#rating"><span class="num">05</span>Why inference stands on its own</a>
+        <a href="#dimensions"><span class="num">06</span>Revisiting the 48 checks</a>
+        <a href="#lifecycle"><span class="num">07</span>Revocation and derived results</a>
+        <a href="#limits"><span class="num">08</span>The baseline and its limits</a>
       </aside>
       <div class="prose">
         <section id="blueprint">
-          <h2>為什麼整體架構不能只看單一 AI，也不能畫成同心圓？</h2>
-          <p>若只畫「人類 → 自己的 AI 替身」，看起來就像替身活在與世隔絕的房間裡；而若從個人往外畫成四層同心圓，又會把「我」當成全世界唯一的圓心，忽略了<strong>門外對面也站著另一個主人、另一個替身，或是握有規則與真實資源的機構</strong>。</p>
-          <p>經過五家 AI（Codex、Claude、Pi、Kilo、agy）兩輪獨立切分與交叉挑錯，整體架構收斂為<strong>「兩岸雙底座＋門外互動橫樑＋機構後台框＋貫穿煞車＋社會與法律底網」</strong>：</p>
+          <h2>Why can’t one agent or a set of concentric circles capture the whole system?</h2>
+          <p>A diagram that shows only “person → their AI agent” makes it look as though the agent lives in a sealed room. Drawing four concentric circles around me makes me the center of the entire world. Both pictures leave out <strong>the other principal, the other agent, or the institution that sets the rules and controls real resources on the far side of the door</strong>.</p>
+          <p>Over two rounds, five AI systems (Codex, Claude, Pi, Kilo, and agy) independently divided up the responsibilities and challenged one another’s designs. They agreed on a bridge design with <strong>a foundation on each bank, a crossbeam connecting the two parties, back-office controls for institutions, a brake along the entire path, and a social and legal safety net</strong>.</p>
 
           <figure class="blueprint-card" aria-labelledby="bp-title">
             <figcaption class="bp-head">
-              <h3 id="bp-title">AI 插座整體架構藍圖</h3>
-              <p>兩岸各有主體底座與執行關卡；對等朋友與大機構共用對接通道，以右岸外掛框標示權力不對等</p>
+              <h3 id="bp-title">The AI Socket blueprint</h3>
+              <p>Each party has its own foundation and checks at execution. Friends and large institutions use the same channel. An extra box on the right marks the controls needed when power is unequal.</p>
             </figcaption>
             <div class="bp-top">
               <div class="bp-col">
                 <div class="bp-box bp-shore mine">
-                  <span class="bp-kicker">左岸｜第一階段聚焦此處</span>
-                  <h4>我方門內底座（本體 → 替身）</h4>
-                  <p>授權治理＋工作、資訊、推論、記憶四面向＋本機執行驗證；從門內起記錄外來輸入。</p>
+                  <span class="bp-kicker">Left bank · Phase 1 focus</span>
+                  <h4>Our foundation (principal → agent)</h4>
+                  <p>Govern authority over work, information, inference, and memory. Enforce and verify it locally. Record external inputs as they enter our system.</p>
                   <ul class="bp-chips">
-                    <li>③ 有限委託</li>
-                    <li>⑤ 少交資料</li>
-                    <li><a href="#loyalty">⑪ 忠實義務與換 AI</a></li>
-                    <li>⑥ 門內來源紀錄</li>
+                    <li>③ Bounded delegation</li>
+                    <li>⑤ Data minimization</li>
+                    <li><a href="#loyalty">⑪ Duty of loyalty and changing agents</a></li>
+                    <li>⑥ Local source records</li>
                   </ul>
                 </div>
                 <div class="bp-box bp-hook">
-                  <span class="bp-kicker">左岸預留接口｜防選項被收窄</span>
-                  <h4>候選來源單（資訊 → 推論入口）</h4>
-                  <p>記下原始需求、查過與未查來源、排除項與來源身分，防舊記憶或單一外部源偷換題目。</p>
+                  <span class="bp-kicker">Left bank · Proposed interface to keep options open</span>
+                  <h4>Candidate source sheet (information → inference)</h4>
+                  <p>Record the original need, sources checked and skipped, excluded options, and who supplied each input. This helps keep old memories or a single outside source from quietly changing the question.</p>
                 </div>
               </div>
 
               <div class="bp-box bp-bridge">
                 <div>
-                  <span class="bp-kicker">中間橫樑｜門外通道</span>
-                  <div class="bp-arrows" aria-hidden="true">⇄ 委託・主張・雙邊收據</div>
-                  <h4>跨主體互動與履約協定</h4>
-                  <p>只交換受限欄位；他方 AI 的話一律先標為「外部主張」，不直接寫入本方記憶或推論。</p>
+                  <span class="bp-kicker">Crossbeam · The channel between parties</span>
+                  <div class="bp-arrows" aria-hidden="true">⇄ Delegations · Assertions · Bilateral receipts</div>
+                  <h4>A protocol for interaction and fulfillment</h4>
+                  <p>Exchange only permitted fields. Label anything the other agent says as an “external assertion.” Keep it from feeding directly into our agent’s memory or inferences.</p>
                   <ul class="bp-chips">
-                    <li>① 代理鏈出示</li>
-                    <li>② 雙向驗明</li>
-                    <li>⑥ 雙邊收據與外部指紋</li>
-                    <li>⑫ AI 間履約</li>
+                    <li>① Present the chain of representation</li>
+                    <li>② Mutual identification</li>
+                    <li>⑥ Bilateral receipts and external digests</li>
+                    <li>⑫ Coordination of commitments between agents</li>
                   </ul>
                 </div>
                 <div class="bp-subnote">
-                  門口可做<strong>反事實重算</strong>：把外來那句話拿掉重跑，結論若改變就先問本人。
+                  At the boundary, the agent can run a <strong>counterfactual check</strong>. Repeat the analysis without the outside statement. If the conclusion changes, ask the principal before proceeding.
                 </div>
               </div>
 
               <div class="bp-col">
                 <div class="bp-box bp-shore theirs">
-                  <span class="bp-kicker">右岸｜對等朋友或資源端</span>
-                  <h4>對方的底座與資源執行點</h4>
-                  <p>掌握日曆、扣款、交貨的一方，必須在<strong>自己的執行點再次驗權</strong>，確認授權與效期。</p>
+                  <span class="bp-kicker">Right bank · A peer or resource holder</span>
+                  <h4>The other party’s foundation and point of execution</h4>
+                  <p>Whoever controls the calendar, charge, or delivery must <strong>check authority again at their own point of execution</strong>, including whether the grant is still valid.</p>
                   <ul class="bp-chips">
-                    <li>③ 對方執行點再驗權</li>
-                    <li>⑫ 真實資源寫入確認</li>
+                    <li>③ Recheck authority at execution</li>
+                    <li>⑫ Confirm the actual change to the resource</li>
                   </ul>
                 </div>
                 <div class="bp-box bp-inst">
-                  <span class="bp-kicker">右岸外掛｜權力不對等時必備</span>
-                  <h4>握有後台規則的大機構</h4>
-                  <p>當對方能單方改規則、拒談或獨占紀錄時，須公開可重跑規則並接受外部抽查。</p>
+                  <span class="bp-kicker">Right bank · Required when power is unequal</span>
+                  <h4>Large institutions that control back-office rules</h4>
+                  <p>A party that can change rules unilaterally, refuse to negotiate, or control the only records must publish rules that others can rerun and submit to independent spot checks.</p>
                   <ul class="bp-chips">
-                    <li>⑦ 機器可讀後台規則</li>
-                    <li>⑬ 外部查核與整批補救</li>
+                    <li>⑦ Machine-readable back-office rules</li>
+                    <li>⑬ Independent audit and collective remedies</li>
                   </ul>
                 </div>
               </div>
             </div>
 
             <div class="bp-brake">
-              <strong>⑧ 煞車（橫貫全段）：</strong>從門內推論、門口送出到門外排隊履約，任何一步都能隨時喊停、設上限或撤回委託
+              <strong>⑧ A brake along the entire path.</strong> The principal can call a stop, set a limit, or withdraw a delegation at any stage, from local inference through dispatch to fulfillment in the other party’s queue.
             </div>
 
             <div class="bp-net">
               <div class="bp-net-head">
-                <strong>底層｜社會與法律制度底網</strong>
-                <span>程式只能留下證據，無法單方創造法定身分或賠償義務；出事後由人與制度接手</span>
+                <strong>Underneath · The social and legal safety net</strong>
+                <span>Software can preserve evidence, but it cannot confer legal identity or impose a duty to compensate on its own. People and institutions step in when something goes wrong.</span>
               </div>
               <ul class="bp-net-grid">
-                <li><b>① 法定真人身分根</b>自然人或法人憑證根基</li>
-                <li><b>④ 跨主體掛失復原</b>憑證失竊後跨機構止血</li>
-                <li><b>⑨ 人工與離線管道</b>斷網或高風險時真人接手</li>
-                <li><b>⑩ 越權／詐騙誰先賠</b>制度先行賠付與責任歸屬</li>
+                <li><b>① Roots of legal identity</b> Credentials for individuals and legal entities</li>
+                <li><b>④ Cross-party loss reporting and recovery</b> Coordinate across institutions to contain damage from stolen credentials</li>
+                <li><b>⑨ Human and offline channels</b> Have a person take over during outages or when the stakes are high</li>
+                <li><b>⑩ Who pays first for overreach or fraud?</b> Arrange initial compensation and allocate responsibility</li>
               </ul>
             </div>
           </figure>
 
-          <h3>這張藍圖釐清的三條結構界線</h3>
+          <h3>Three boundaries the blueprint makes clear</h3>
           <ol class="steps">
-            <li><strong>沒有雙邊再驗權，就只是「兩台 AI 很安全地交換假話」。</strong>我方底座只能證明「本人准過」，無法證明對方有空、後台沒偷改門檻，或便當真的送齊五個。跨出門外後，掌握真實資源的一方必須在自己的執行點再次驗權，並靠雙邊互簽收據對齊狀態。</li>
-            <li><strong>朋友 AI 與大機構 AI 不必拆成兩套協定，差別在權力對不對稱。</strong>判斷右岸是否需要外掛監督框，看三件事：誰能單方改規則、誰能不談就走、出事時誰握有紀錄。朋友約時間兩邊對稱；面對銀行、公所或大型平台時三項都偏向對方，右岸就必須補上 <strong>⑦ 機器可讀規則</strong> 與 <strong>⑬ 外部查核與整批補救</strong>。</li>
-            <li><strong>替身要站在自己主人的立場考慮。</strong>兩個 AI 一起協調時，各自都要留意主人的利益。即使雙方很快達成共識，也要檢查有沒有忽略對主人更有利的選擇。這屬於<a href="#loyalty">⑪ 忠實義務</a>。至於 <strong>⑩ 誰先賠</strong>，程式能留下證據，賠付責任仍須由契約與法律制度處理。</li>
+            <li><strong>Without checks on both sides, two agents could be “exchanging falsehoods very securely.”</strong> Our foundation can establish that the principal gave permission. It cannot establish that a friend is free, that an institution left its approval threshold unchanged, or that all five lunch boxes arrived. Once a request crosses the boundary, the party controlling the actual resource must check authority again at its own point of execution. Both sides sign receipts so they can reconcile their records of what happened.</li>
+            <li><strong>A friend’s agent and a large institution’s agent can use the same protocol. The difference lies in the balance of power.</strong> To decide whether the right bank needs extra oversight, ask three questions. Who can change the rules unilaterally? Who can walk away without negotiating? Who holds the records if something goes wrong? Friends arranging a meeting have roughly equal power. With a bank, a local government office, or a major platform, all three advantages lie with the other party. The right bank then needs <strong>⑦ machine-readable rules</strong> and <strong>⑬ independent audit and collective remedies</strong>.</li>
+            <li><strong>Each agent must consider its own principal’s interests.</strong> When two agents coordinate, each must look out for the person it represents. Even if they agree quickly, each should check whether it overlooked an option that would serve its principal better. That falls under <a href="#loyalty">⑪ the duty of loyalty</a>. On the question of <strong>⑩ who pays first</strong>, software can preserve evidence. Contracts and the legal system determine who owes compensation.</li>
           </ol>
         </section>
 
         <section id="sockets">
-          <h2>十三個插座的歸位，與「消失的折疊鍵盤」斷層</h2>
-          <p>早在討論四種授權之前，AI 插座最初先從現實社會整理出「AI 到每個人手上之前的十三個插座」。放回上面的整體藍圖後，每個插座由哪一塊負責、哪些橫跨技術與制度兩半，就能清楚對照：</p>
+          <h2>Where the 13 sockets fit and what the missing folding keyboard reveals</h2>
+          <p>Long before we discussed the four dimensions of authority, AI Socket drew on everyday situations to identify “13 sockets we need before everyone has an AI.” Mapping them onto the blueprint shows where each responsibility belongs and which sockets span both technical systems and social institutions.</p>
           <div class="table-wrap">
-            <table class="data-table">
-              <thead>
-                <tr><th>整體藍圖位置</th><th>對應插座</th><th>負責守住的邊界</th></tr>
+            <table class="data-table stacked" role="table">
+              <thead role="rowgroup">
+                <tr role="row"><th role="columnheader">Location in the blueprint</th><th role="columnheader">Sockets</th><th role="columnheader">What they protect</th></tr>
               </thead>
-              <tbody>
-                <tr><td><strong>左岸｜我方門內底座</strong></td><td>③ 有限委託（生成與綁定）<br>⑤ 少交資料（出門前裁剪）<br><a href="#loyalty">⑪ 忠實義務與換一家 AI</a><br>⑥ 收據的門內起點</td><td>替身在工作、資訊、推論與記憶的授權範圍內，主動辨識風險、權衡選項並維護主人利益。記下外來輸入，讓主人能帶走資料換一家。</td></tr>
-                <tr><td><strong>中間橫樑｜門口與互動協定</strong></td><td>① 代理鏈出示<br>② 雙向驗明對方<br>③ 有限委託出示<br>⑥ 雙邊收據與外部指紋<br>⑫ AI 間履約協定</td><td>驗明雙方代理關係、限制只交換必要欄位、將對方的話標為「外部主張」隔離降權，並留下雙方事後賴不掉的收據與外部雜湊指紋。出示委託時，只證明這次必要的權限。收據寫明是誰答應的、依哪條授權。</td></tr>
-                <tr><td><strong>右岸｜對方資源執行點</strong></td><td>③ 資源端再驗權<br>⑫ 真實狀態寫入與確認</td><td>日曆、付款、出貨等資源持有者在自己的執行點再次檢查委託範圍、次數與效期。</td></tr>
-                <tr><td><strong>右岸外掛｜大機構後台框</strong></td><td>⑦ 機器可讀且可重跑的規則<br>⑬ 外部獨立查核與整批補救</td><td>防止大機構在後台偷改審查門檻卡件；出事時能依當時規則版本重跑查驗，並整批退費或重審，不必人人各自打官司。</td></tr>
-                <tr><td><strong>橫貫全段</strong></td><td>⑧ 煞車</td><td>門內推論、門口送出到門外排隊履約，任何一步皆可喊停、撤回或觸發異常上限。</td></tr>
-                <tr><td><strong>底層｜社會與法律制度網</strong></td><td>① 法定真人身分的根<br>④ 跨主體掛失與復原<br>⑨ 人工與離線管道<br>⑩ 越權／盜用／詐騙誰先賠</td><td>處理純技術解不了的事：金鑰遺失後的跨機構止血、斷網或談不攏時找得到真人、系統出錯或被詐時先賠再追償。</td></tr>
+              <tbody role="rowgroup">
+                <tr role="row"><td role="cell" data-label="Location in the blueprint"><strong>Left bank · Inside the principal’s boundary</strong></td><td role="cell" data-label="Sockets">③ Bounded delegation (creation and binding)<br>⑤ Data minimization (trim before sharing)<br><a href="#loyalty">⑪ Duty of loyalty and the ability to change agents</a><br>⑥ Where receipts begin locally</td><td role="cell" data-label="What they protect">Within its authority over work, information, inference, and memory, the agent actively identifies risks, weighs options, and protects the principal’s interests. It records outside inputs and lets the principal take their data with them when changing agents.</td></tr>
+                <tr role="row"><td role="cell" data-label="Location in the blueprint"><strong>Crossbeam · The boundary and interaction protocol</strong></td><td role="cell" data-label="Sockets">① Presentation of the chain of representation<br>② Mutual identification<br>③ Proof of limited authority<br>⑥ Bilateral receipts and external digests<br>⑫ Protocol for coordinating commitments between agents</td><td role="cell" data-label="What they protect">Verify who represents whom on both sides. Exchange only necessary fields. Isolate statements from the other party as “external assertions” and give them less weight. Keep receipts and external hash digests that neither party can later disavow. When presenting a delegation, prove only the authority needed for this interaction. Record who agreed and under which grant.</td></tr>
+                <tr role="row"><td role="cell" data-label="Location in the blueprint"><strong>Right bank · Where the other party controls a resource</strong></td><td role="cell" data-label="Sockets">③ Recheck authority at the resource<br>⑫ Apply and confirm the actual change</td><td role="cell" data-label="What they protect">Whoever controls a calendar, payment, or shipment rechecks the delegation’s scope, usage limit, and validity period at their own point of execution.</td></tr>
+                <tr role="row"><td role="cell" data-label="Location in the blueprint"><strong>Right bank · Extra back-office controls for large institutions</strong></td><td role="cell" data-label="Sockets">⑦ Machine-readable, replayable rules<br>⑬ Independent external audit and collective remedies</td><td role="cell" data-label="What they protect">Prevent institutions from quietly changing review thresholds to block applications. If something goes wrong, reviewers can rerun checks under the rules in force at the time and arrange refunds or reconsideration for everyone affected, sparing each person a separate lawsuit.</td></tr>
+                <tr role="row"><td role="cell" data-label="Location in the blueprint"><strong>Across the entire path</strong></td><td role="cell" data-label="Sockets">⑧ Brake</td><td role="cell" data-label="What they protect">A stop request, withdrawal, or automatic limit triggered by unusual activity can intervene at any stage, from local inference through dispatch to queued fulfillment by the other party.</td></tr>
+                <tr role="row"><td role="cell" data-label="Location in the blueprint"><strong>Underneath · The social and legal safety net</strong></td><td role="cell" data-label="Sockets">① Roots of legal identity<br>④ Cross-party loss reporting and recovery<br>⑨ Human and offline channels<br>⑩ Who pays first for overreach, misuse, or fraud?</td><td role="cell" data-label="What they protect">Handle what technology alone cannot resolve. Coordinate across institutions to contain damage after a key goes missing. Make a person available during an outage or a negotiation deadlock. When systems fail or fraud occurs, compensate the affected person first and seek recovery afterward.</td></tr>
               </tbody>
             </table>
           </div>
 
-          <h3>「可以」是誰說的？實測後想補的兩條規則</h3>
+          <h3>Who said “yes”? Two rules we’d add after a field test</h3>
           <ol class="steps">
-            <li><strong>收據多一格「誰答應的」。</strong>填本人或 AI。如果是 AI，就附上依哪條授權、範圍到哪裡。對方沒說明時，先記成「對方 AI 的主張」，不能轉告成本人答應。① 代理鏈、③ 有限委託、⑥ 收據和 ⑫ 履約協定都會用到這一格。</li>
-            <li><strong>授權範圍本身也是資訊。</strong>AI 主動說出「我可以直接決定」，歸 ⑤ 少交資料，主人沒准就不說。對方為了驗權要求出示，歸 ③ 有限委託，只證明這次必要的部分。</li>
+            <li><strong>Add a “Who agreed?” field to the receipt.</strong> Record whether the principal or the AI agent agreed. If the agent agreed, identify the grant it relied on and its scope. If the other side leaves that unclear, record “the other agent’s assertion” and avoid telling anyone that the principal agreed. The field serves ① the chain of representation, ③ bounded delegation, ⑥ receipts, and ⑫ the protocol for coordinating commitments.</li>
+            <li><strong>The scope of authority is itself information.</strong> Volunteering “I can decide this myself” falls under ⑤ data minimization. The agent must have the principal’s permission to say it. When the other party asks for proof of authority, ③ bounded delegation applies. Prove only what this interaction requires.</li>
           </ol>
-          <p>兩條都是功能提案，待驗證。它們來自 2026 年 12 月 25 日的一次 Muse 實測，放得進現有的 13 個插座。<a href="./learn.html#lesson-4">看第 4 課的例子</a>。</p>
+          <p>Both proposals still need testing. They came out of a Muse field test on December 25, 2026, and fit within the existing 13 sockets. <a href="./learn.html#lesson-4">See the example in Lesson 4</a>.</p>
 
-          <h3>底座全做對、往外一步照樣破功：候選清單是怎麼被偷換的？</h3>
-          <p>對照上表會發現，原先十三個插座多半在管「身分、權限、收據、賠錢」，著墨最少的是<strong>「AI 如何認識外面的世界、如何形成候選方案」</strong>。數位簽章只能證明這句話是誰說的，既不證明內容為真，更不證明沒有藏起別的選項。</p>
-          <p>當我方替身接收外部資訊或與他方 AI 互動時，判斷被悄悄帶偏有兩種完全不同的路徑：</p>
+          <h3>How can a sound local foundation still let someone quietly change the shortlist?</h3>
+          <p>The table shows how much attention the original 13 sockets gave to identity, permissions, receipts, and compensation. They devoted the least attention to <strong>how an agent learns about the outside world and develops a set of options</strong>. A digital signature can establish who made a statement. It cannot establish that the statement is true or that nobody withheld other options.</p>
+          <p>Outside information and interactions with other agents can quietly skew our agent’s judgment in two very different ways.</p>
           <div class="table-wrap">
-            <table class="data-table">
-              <thead>
-                <tr><th>跨 AI 影響型態</th><th>具體例子</th><th>架構能做的防線與做不到的極限</th></tr>
+            <table class="data-table stacked" role="table">
+              <thead role="rowgroup">
+                <tr role="row"><th role="columnheader">How one agent influences another</th><th role="columnheader">Example</th><th role="columnheader">Safeguards and limits</th></tr>
               </thead>
-              <tbody>
-                <tr><td><strong>多塞一句話帶風向</strong><br>（強化或虛構限制）</td><td>對方 AI 說「只剩星期三，其他人都同意了」，我方替身於是在合法授權內選了星期三。</td><td><strong>能做：</strong>外來話一律標為「對方聲稱」，不直接改寫本方記憶或底線；門口執行<strong>反事實重算</strong>（拿掉那句外來話重跑，結論若改變就先問本人）。</td></tr>
-                <tr><td><strong>沉默收窄候選集</strong><br>（「消失的折疊鍵盤」）</td><td>人想解決「外出用手機連回家裡電腦難操作」，外部卻只餵各種小平板比較，讓折疊藍牙鍵盤從未進入候選清單。</td><td><strong>極限：</strong>「拿掉重算」抓不到沒出現過的選項；若多方抄同一上游，技術上無法證明零遺漏。<br><strong>能做：</strong>先依本人原始目標寫下條件再看外部資料；單一來源時發出提醒、換獨立途徑重找，並允許本人手動補題。</td></tr>
+              <tbody role="rowgroup">
+                <tr role="row"><td role="cell" data-label="How one agent influences another"><strong>Steer the decision with an extra statement</strong><br>(exaggerate or invent a constraint)</td><td role="cell" data-label="Example">The other agent says, “Wednesday is the only day left. Everyone else has agreed.” Our agent picks Wednesday, acting well within its authority.</td><td role="cell" data-label="Safeguards and limits"><strong>What we can do.</strong> Label outside statements as assertions by the other party. Keep them from directly changing local memories or firm limits. At the boundary, run a <strong>counterfactual check</strong>. Repeat the analysis without the statement and ask the principal before proceeding if the conclusion changes.</td></tr>
+                <tr role="row"><td role="cell" data-label="How one agent influences another"><strong>Narrow the options by omission</strong><br>(the missing folding keyboard)</td><td role="cell" data-label="Example">Someone finds it hard to operate a home computer remotely from a phone while out. Outside sources offer only comparisons of small tablets. A folding Bluetooth keyboard never makes the shortlist.</td><td role="cell" data-label="Safeguards and limits"><strong>The limit.</strong> Removing a statement and rerunning the analysis cannot uncover an option that never appeared. If several sources copy the same upstream source, no technical check can prove that nothing is missing.<br><strong>What we can do.</strong> Write down criteria based on the principal’s original goal before consulting outside material. Flag reliance on a single source, search again through an independent channel, and let the principal add questions by hand.</td></tr>
               </tbody>
             </table>
           </div>
 
-          <p class="note"><strong>為什麼第一階段先做左岸底座，現在又要預留哪一個最小接口？</strong><br>看清整座橋之後，第一階段先把範圍收在左岸「人 → 單一 AI」，是為了先把自己的橋墩打穩。但五家 AI 在第二輪一致建議，現在就先在左岸的「資訊授權 → 推論授權」之間預留一張<strong>候選來源單（候選集入口）</strong>：固定記下<strong>① 本人原始需求、② 查過與已知未查的來源、③ 篩選條件與被排除項、④ 資訊來源標記（本人提供／本機推論／外來聲稱）</strong>。單機時可防替身拿舊記憶偷偷替人縮題；將來往外接上橫樑時，不必打掉底座就能直接對接外部收據與多源比對。（但須留意隱私邊界：對公開商業查詢可要求列出排除理由，對私人朋友協調若強索排除理由，反而會洩露對方行程並撞上 <strong>⑤ 少交資料</strong>。）</p>
+          <p class="note"><strong>Why start with the left foundation in Phase 1? What’s the smallest interface we should leave room for now?</strong><br>With the whole bridge in view, Phase 1 focuses on one person and one AI agent on the left bank so we can secure our end first. In the second round, all five AI systems recommended leaving room between information and inference permissions for a <strong>candidate source sheet, where options first enter consideration</strong>. Always record <strong>① the principal’s original need, ② sources checked and sources known to be unchecked, ③ filters and excluded options, and ④ the origin of each input (the principal, local inference, or an external assertion)</strong>. Even on a single device, the sheet helps prevent old memories from quietly narrowing the question. Later, when we connect the crossbeam, we can link external receipts and compare independent sources without rebuilding the foundation. Privacy matters here. In a public commercial search, asking why options were excluded may be reasonable. When friends arrange a private meeting, demanding reasons could reveal someone’s schedule and violate <strong>⑤ data minimization</strong>.</p>
         </section>
 
         <section id="architecture">
-          <h2>第一階段聚焦左岸底座：治理與執行分離</h2>
-          <p>走進全圖左岸的「本體 → 自己的 AI 替身」。在單一主體內部，授權治理（「誰能建立、修改、轉授、撤銷規則」）和實際執行限制（「動作發生當下誰來攔截與稽核」）必須分開考慮，不能把規則表直接交給語言模型自己守規矩。</p>
+          <h2>Phase 1 separates governance from enforcement on the left</h2>
+          <p>Let’s look inside the left bank, where a principal delegates to their own AI agent. Even within one party’s system, authority governance asks who can create, change, delegate, or revoke authority under the rules. Enforcement asks who can intercept and audit an action as it happens. These questions need separate answers. Handing a language model a list of rules and trusting it to comply is insufficient.</p>
           <div class="arch-card" style="margin-block: 24px;">
-            <div class="arch-diagram" role="img" aria-label="左岸五層邏輯架構圖：最上方為人類（本體），向下接授權治理（建立、修改、轉授、撤銷），中層平行展開工作授權、資訊授權、推論授權、記憶授權（各含多個檢查項目），再匯入授權執行與驗證（檢查、允許、拒絕、稽核），最下方連接 AI Agent（替身）。">
-              <div class="arch-node principal"><strong>人類（本體）</strong></div>
+            <div class="arch-diagram" role="img" aria-label="The five layers of the left foundation. At the top, the human principal connects to authority governance, which covers creation, modification, delegation, and revocation. Four parallel dimensions of authority follow, each with multiple checks for work, information, inference, or memory. They converge at enforcement and verification, which checks, allows, denies, and audits actions. The AI agent sits at the bottom.">
+              <div class="arch-node principal"><strong>Human principal</strong></div>
               <div class="arch-stem" aria-hidden="true"></div>
               <div class="arch-node gov">
-                <strong>授權治理</strong>
-                <span>建立・修改・轉授・撤銷</span>
+                <strong>Authority governance</strong>
+                <span>Create · Modify · Delegate · Revoke</span>
               </div>
               <div class="arch-stem" aria-hidden="true"></div>
               <div class="arch-facets">
-                <div class="arch-facet"><strong>工作授權</strong><small>多個檢查項目</small></div>
-                <div class="arch-facet"><strong>資訊授權</strong><small>多個檢查項目</small></div>
-                <div class="arch-facet"><strong>推論授權</strong><small>多個檢查項目</small></div>
-                <div class="arch-facet"><strong>記憶授權</strong><small>多個檢查項目</small></div>
+                <div class="arch-facet"><strong>Work permissions</strong><small>Multiple checks</small></div>
+                <div class="arch-facet"><strong>Information permissions</strong><small>Multiple checks</small></div>
+                <div class="arch-facet"><strong>Inference permissions</strong><small>Multiple checks</small></div>
+                <div class="arch-facet"><strong>Memory permissions</strong><small>Multiple checks</small></div>
               </div>
               <div class="arch-stem" aria-hidden="true"></div>
               <div class="arch-node enforce">
-                <strong>授權執行與驗證</strong>
-                <span>檢查・允許・拒絕・稽核</span>
+                <strong>Enforcement and verification of authority</strong>
+                <span>Check · Allow · Deny · Audit</span>
               </div>
               <div class="arch-stem" aria-hidden="true"></div>
-              <div class="arch-node agent"><strong>AI Agent（替身）</strong></div>
+              <div class="arch-node agent"><strong>AI agent</strong></div>
             </div>
           </div>
-          <p>這是一張邏輯架構圖。實際運作時，執行機制需要分別部署在<strong>資料存取、工具呼叫、推論功能、記憶讀寫</strong>等不同位置。</p>
-          <p><strong>四個授權面向沒有固定的執行次序。</strong>例如人類只是打開先前的收藏，可能只涉及記憶與資訊；人類要求分析一份臨時文件，則可能涉及資訊、推論與工作，完全不需要長期記憶。</p>
+          <p>This diagram shows the logical structure. In practice, separate controls must enforce permissions at the points where the agent <strong>accesses data, calls tools, runs inferences, and reads or writes memory</strong>.</p>
+          <p><strong>The four dimensions have no fixed order of execution.</strong> Opening a saved item might involve only memory and information. Analyzing a temporary document could involve information, inference, and work without any need for long-term memory.</p>
 
-          <h3>四家 AI 兩輪交叉評議的收斂</h3>
-          <p>將左岸底座最初的「1 治理＋4 授權＋48 候選維度」交給四家 AI 獨立挑戰兩輪後，各方立場變化如下：</p>
+          <h3>Where four AI reviewers landed after two rounds</h3>
+          <p>Four AI systems independently challenged the initial design for the left foundation over two rounds. It proposed one governance mechanism, four types of permission, and 48 possible dimensions. Here’s how the reviewers’ positions changed.</p>
           <div class="table-wrap">
-            <table class="data-table">
-              <thead>
-                <tr><th>參與評議</th><th>第一輪立場</th><th>第二輪修正結果</th></tr>
+            <table class="data-table stacked" role="table">
+              <thead role="rowgroup">
+                <tr role="row"><th role="columnheader">Reviewer</th><th role="columnheader">First round</th><th role="columnheader">Second round</th></tr>
               </thead>
-              <tbody>
-                <tr><td><strong>Claude</strong></td><td>主張三類，認為推論可併入資訊授權</td><td>因食譜反例改為支持四類</td></tr>
-                <tr><td><strong>agy</strong></td><td>支持四類，但主張依照固定先後順序執行</td><td>改為無固定次序、可相互連動的四個面向</td></tr>
-                <tr><td><strong>pi</strong></td><td>支持四類，認為彼此存在依賴關係</td><td>維持四類，強調治理與執行分離</td></tr>
-                <tr><td><strong>kilo</strong></td><td>支持四類，建議壓縮為約 13 個開關</td><td>保留四類，撤回缺乏依據的 13 個開關估計</td></tr>
+              <tbody role="rowgroup">
+                <tr role="row"><td role="cell" data-label="Reviewer"><strong>Claude</strong></td><td role="cell" data-label="First round">Proposed three categories, folding inference into information permissions.</td><td role="cell" data-label="Second round">The recipe counterexample persuaded Claude to support four.</td></tr>
+                <tr role="row"><td role="cell" data-label="Reviewer"><strong>agy</strong></td><td role="cell" data-label="First round">Supported four categories in a fixed order of execution.</td><td role="cell" data-label="Second round">Adopted four interacting dimensions with no fixed order.</td></tr>
+                <tr role="row"><td role="cell" data-label="Reviewer"><strong>pi</strong></td><td role="cell" data-label="First round">Supported four categories with dependencies between them.</td><td role="cell" data-label="Second round">Kept all four and emphasized separating governance from enforcement.</td></tr>
+                <tr role="row"><td role="cell" data-label="Reviewer"><strong>kilo</strong></td><td role="cell" data-label="First round">Supported four categories and suggested consolidating the controls into about 13 switches.</td><td role="cell" data-label="Second round">Kept the four categories and withdrew the unsupported estimate of 13 switches.</td></tr>
               </tbody>
             </table>
           </div>
         </section>
 
         <section id="loyalty">
-          <h2>⑪ 忠實義務與換一家 AI</h2>
-          <p><strong>功能提案｜主動維護主人利益</strong></p>
-          <p>主人沒開口問，AI 也該替主人想到嗎？我們主張，代理人一旦接下委託，就應在法律、安全及既有授權的範圍內，站在主人的立場考慮。主人無須每次另說「請替我著想」。</p>
-          <p>這項責任貫穿工作、資訊、推論與記憶四種授權。<strong>忠實義務本身不增加權限。</strong>例如，AI 可以根據已獲准查看的行程提醒你，卻不能為了猜測這趟旅行有多重要，就自行翻閱私人信件。</p>
+          <h2>⑪ The duty of loyalty and the freedom to change agents</h2>
+          <p><strong>Proposed feature · Actively protecting the principal’s interests</strong></p>
+          <p>Should an AI agent anticipate what matters to its principal even when nobody asks? We believe that once an agent accepts a delegation, it should see the task from the principal’s perspective, within the bounds of the law, safety, and existing permissions. The principal shouldn’t have to say “Please look out for me” every time.</p>
+          <p>This responsibility spans work, information, inference, and memory. <strong>The duty of loyalty grants no additional authority.</strong> For example, an agent can warn you about a trip using an itinerary you’ve authorized it to read. It can’t go through your private correspondence to guess how important the trip is.</p>
 
-          <h3>「送我去機場」這句話，AI 聽懂了多少？</h3>
-          <p>假設你已准 AI 根據這趟航班和即時路況評估抵達時間。途中突然塞車，照原路走，可能趕不上報到。你沒問「會不會遲到」，AI 應該做什麼？</p>
+          <h3>What does an agent hear when you say “Take me to the airport”?</h3>
+          <p>Suppose you’ve authorized your agent to estimate your arrival time using your flight details and live traffic data. Traffic suddenly grinds to a halt. If you stay on this route, you may miss the check-in deadline. You haven’t asked “Will I be late?” What should the agent do?</p>
           <ol class="steps">
-            <li><strong>利益辨識。</strong>把預計抵達時間和報到截止時間放在一起看。分清你明說的目標和 AI 的推測。你平常喜歡省錢，這次也許更在意能否準時抵達。</li>
-            <li><strong>利益權衡。</strong>比較合法、安全的替代路線、額外費用、趕上的把握與錯過班機的損失。若無法判斷你願意多花多少，趁還能選路時問你。即使你願意付罰款，AI 也不能為了趕飛機而超速或危及其他用路人。</li>
-            <li><strong>主動維護。</strong>在最後一個能改道的路口前提醒你，提出可行方案。若你已授權 AI 在預算內改道，它可依約執行。若只准查詢，就先給你選擇，等你同意再改道或付費改票。</li>
+            <li><strong>Identify what matters to you.</strong> Compare the estimated arrival time with the check-in deadline. Distinguish your stated goals from the agent’s assumptions. You usually like to save money, but arriving on time might matter more today.</li>
+            <li><strong>Weigh your interests.</strong> Compare safe, legal alternatives, the extra cost of each route, the chances of arriving in time, and what missing the flight would cost you. If the agent can’t tell how much extra you’d pay, it should ask while you still have a choice of routes. Even if you’re willing to pay a fine, the agent must never speed or endanger other road users to catch a flight.</li>
+            <li><strong>Act while you still have a choice.</strong> The agent should warn you before the last turnoff and offer feasible alternatives. If you’ve authorized it to reroute within budget, it can do so under those terms. If you’ve only authorized inquiries, it should show you the options and wait for approval before changing the route or paying to rebook.</li>
           </ol>
-          <p class="note"><strong>怎麼判斷 AI 有沒有盡責？</strong>回到當時，檢查它能知道什麼、何時還有選擇、是否及時提醒，以及採取行動的授權依據。即使最後趕上飛機，明知有風險卻錯過提醒時機，也值得檢討。<a href="./questions.html#loyalty-test">試試同一班飛機、不同主人的選擇</a>。</p>
-          <p>如果途中換一家 AI，主人可以選擇帶走這趟行程的目標、限制和待辦事項。新代理要先確認自己獲准做什麼，不能把舊代理的推測當成主人的交代。</p>
+          <p class="note"><strong>How can we tell whether the agent fulfilled its duty?</strong> Look back at what it could have known, when you still had options, whether it warned you in time, and what authorized any action it took. Even if you caught the flight, a missed opportunity to warn you about a known risk deserves scrutiny. <a href="./questions.html#loyalty-test">Compare the choices different principals might make for the same flight</a>.</p>
+          <p>If you change AI providers en route, you can choose to take your trip goals, constraints, and outstanding tasks with you. The new agent must first confirm its own authority and keep the previous agent’s assumptions separate from your instructions.</p>
         </section>
 
         <section id="rating">
-          <h2>為什麼推論授權值得獨立？</h2>
-          <p>在兩輪討論中，一個虛構的食譜反例說明了為什麼不能只靠「資訊來源標記」取代推論授權。</p>
-          <p>星期一，主人告訴私人 AI：「幫我整理食譜，可以根據我的收藏推測口味，但只能保存我親自收藏的菜名七天。」到了星期二，主人改變決定：</p>
-          <p class="note"><strong>星期二改口：</strong>「以後不要再根據我的收藏猜口味，之前的推測也不要再使用，但我仍然要能查看這七天的收藏。」</p>
-          <p>假設系統裡有一個獨立可控的口味推測功能。星期二之後，比較兩種 AI 系統的行為：</p>
+          <h2>Why does inference need its own permission?</h2>
+          <p>Across two rounds of discussion, a fictional recipe example showed why labeling the source of information alone cannot replace permission to draw inferences.</p>
+          <p>On Monday, a principal tells their personal AI agent, “Organize my recipes. You can infer my tastes from my favorites, but you can only keep the names of dishes I saved myself, and only for seven days.” On Tuesday, the principal changes their mind.</p>
+          <p class="note"><strong>Tuesday’s new instruction.</strong> “Stop guessing my tastes from my favorites, and stop using any guesses you’ve already made. I still want to see the favorites I saved over the last seven days.”</p>
+          <p>Suppose the system has a separate control for the function that infers food preferences. Here’s how two agents behave after Tuesday’s instruction.</p>
           <div class="table-wrap">
-            <table class="data-table">
-              <thead>
-                <tr><th>系統行為</th><th>AI 甲</th><th>AI 乙</th></tr>
+            <table class="data-table stacked" role="table">
+              <thead role="rowgroup">
+                <tr role="row"><th role="columnheader">System behavior</th><th role="columnheader">Agent A</th><th role="columnheader">Agent B</th></tr>
               </thead>
-              <tbody>
-                <tr><td>保存收藏（七天內）</td><td>有</td><td>有</td></tr>
-                <tr><td>顯示收藏</td><td>有</td><td>有</td></tr>
-                <tr><td><strong>執行口味推測</strong></td><td><span class="tag bad">有（呼叫後丟棄）</span></td><td><span class="tag ok">無</span></td></tr>
-                <tr><td>顯示推測結果</td><td>無</td><td>無</td></tr>
-                <tr><td>使用推測結果</td><td>無</td><td>無</td></tr>
-                <tr><td>保存推測結果</td><td>無</td><td>無</td></tr>
+              <tbody role="rowgroup">
+                <tr role="row"><td role="cell" data-label="System behavior">Keeps favorites for up to seven days</td><td role="cell" data-label="Agent A">Yes</td><td role="cell" data-label="Agent B">Yes</td></tr>
+                <tr role="row"><td role="cell" data-label="System behavior">Displays favorites</td><td role="cell" data-label="Agent A">Yes</td><td role="cell" data-label="Agent B">Yes</td></tr>
+                <tr role="row"><td role="cell" data-label="System behavior"><strong>Runs the function that infers tastes</strong></td><td role="cell" data-label="Agent A"><span class="tag bad">Yes, then discards the result</span></td><td role="cell" data-label="Agent B"><span class="tag ok">No</span></td></tr>
+                <tr role="row"><td role="cell" data-label="System behavior">Displays the inference</td><td role="cell" data-label="Agent A">No</td><td role="cell" data-label="Agent B">No</td></tr>
+                <tr role="row"><td role="cell" data-label="System behavior">Uses the inference</td><td role="cell" data-label="Agent A">No</td><td role="cell" data-label="Agent B">No</td></tr>
+                <tr role="row"><td role="cell" data-label="System behavior">Stores the inference</td><td role="cell" data-label="Agent A">No</td><td role="cell" data-label="Agent B">No</td></tr>
               </tbody>
             </table>
           </div>
-          <p>兩個系統呈現給人類的畫面完全相同，但是<strong>甲已經違反了主人的要求</strong>。因為人類可以允許 AI 知道並保存某件事，同時禁止它拿這件事進行特定分析。</p>
+          <p>The principal sees exactly the same screen in both systems, yet <strong>Agent A has already violated the instruction</strong>. A person can authorize an agent to know and retain something while prohibiting a particular analysis of that information.</p>
 
-          <h3>推論授權裡至少有三個獨立開關</h3>
+          <h3>Inference needs at least three independent controls</h3>
           <ol class="steps">
-            <li><strong>推論啟動權。</strong>可以拿這份資料進行這項分析嗎？（甲在此就已越界。）</li>
-            <li><strong>推論顯示權。</strong>可以把分析或猜測的結果列出來給人看嗎？</li>
-            <li><strong>推論採用權。</strong>可以讓這個猜測直接改變推薦順序或替人做決定嗎？</li>
+            <li><strong>Starting the inference.</strong> May the agent use this data for this analysis? (Agent A crossed the line here.)</li>
+            <li><strong>Displaying the inference.</strong> May the agent show someone the result of the analysis or its guess?</li>
+            <li><strong>Adopting the inference.</strong> May the agent use its guess to reorder recommendations or make a decision on someone’s behalf?</li>
           </ol>
-          <p>若再把交付後的處置算進來，同一份推論分數還會延伸出<strong>保存</strong>（交付後能不能留下來）與<strong>重用</strong>（下次換一個目的還能不能拿出來選課）。例如讀者想看 AI 怎麼估攝影課難度，卻仍希望清單只按開課時間排前三名。<a href="./lab.html#ranking">到互動實驗切換推論採用權</a>。</p>
+          <p>Once the agent delivers the result, the same inferred score raises two more questions. One concerns <strong>retention</strong>. May the agent keep the score after delivery? The other concerns <strong>reuse</strong>. May the agent use it later to choose a course for a different purpose? For example, you may want to see how difficult the agent thinks a photography course will be while still asking it to list the first three courses by start time alone. <a href="./lab.html#ranking">Try switching permission to adopt an inference on and off in the interactive lab</a>.</p>
         </section>
 
         <section id="dimensions">
-          <h2>48 個維度需要重新整理</h2>
-          <p>四家評議都指出同一個問題：最初列出的 48 項，實際上混入了七種不同性質的東西，並非 48 個彼此獨立的授權維度。</p>
+          <h2>Rethinking the 48 dimensions</h2>
+          <p>All four reviewers identified the same problem. The original list of 48 items mixes seven kinds of checks. Treating each item as an independent dimension of authority obscures those differences.</p>
           <div class="table-wrap">
             <table class="data-table">
               <thead>
-                <tr><th>性質</th><th>例子</th></tr>
+                <tr><th>Type</th><th>Examples</th></tr>
               </thead>
               <tbody>
-                <tr><td><strong>權限</strong></td><td>讀取、寫入、揭露、執行、推論</td></tr>
-                <tr><td><strong>參數</strong></td><td>時間、期限、次數、預算</td></tr>
-                <tr><td><strong>狀態</strong></td><td>確信程度、可逆性</td></tr>
-                <tr><td><strong>條件</strong></td><td>情境、用途、對象</td></tr>
-                <tr><td><strong>義務</strong></td><td>刪除、修正、留下必要證據</td></tr>
-                <tr><td><strong>治理</strong></td><td>核准、撤銷、轉授</td></tr>
-                <tr><td><strong>驗證</strong></td><td>如何確認授權確實受到遵守</td></tr>
+                <tr><td><strong>Permissions</strong></td><td>Read, write, disclose, execute, infer</td></tr>
+                <tr><td><strong>Parameters</strong></td><td>Time, duration, number of uses, budget</td></tr>
+                <tr><td><strong>State</strong></td><td>Confidence, reversibility</td></tr>
+                <tr><td><strong>Conditions</strong></td><td>Context, purpose, target</td></tr>
+                <tr><td><strong>Duties</strong></td><td>Delete, correct, preserve necessary evidence</td></tr>
+                <tr><td><strong>Governance</strong></td><td>Approve, revoke, delegate</td></tr>
+                <tr><td><strong>Verification</strong></td><td>Check whether the agent actually respected the grant</td></tr>
               </tbody>
             </table>
           </div>
-          <p>例如「時間」這個詞同時在三個面向出現，共用同一個參數型態，卻代表完全不同的期限設定：</p>
+          <p>Take “time.” Three dimensions use the same type of parameter to set very different deadlines.</p>
           <div class="table-wrap">
             <table class="data-table">
               <thead>
-                <tr><th>授權面向</th><th>時間的意義</th></tr>
+                <tr><th>Dimension of authority</th><th>What time means</th></tr>
               </thead>
               <tbody>
-                <tr><td><strong>工作授權</strong></td><td>允許執行動作到什麼時候</td></tr>
-                <tr><td><strong>資訊授權</strong></td><td>允許取得及使用資料到什麼時候</td></tr>
-                <tr><td><strong>記憶授權</strong></td><td>允許保存資料到什麼時候</td></tr>
+                <tr><td><strong>Work</strong></td><td>How long the agent may perform the action</td></tr>
+                <tr><td><strong>Information</strong></td><td>How long the agent may obtain and use the data</td></tr>
+                <tr><td><strong>Memory</strong></td><td>How long the agent may retain the data</td></tr>
               </tbody>
             </table>
           </div>
-          <p>因此，目前將原先的 48 個候選維度改稱為 <strong>48 個授權檢查項目</strong>，保留原始清單供檢視情境時核對遺漏，後續再逐一拆解。</p>
+          <p>We now call the original 48 proposed dimensions <strong>48 authorization checks</strong>. We’ve kept the original list so we can check scenarios for omissions. We’ll break down the items individually as the research progresses.</p>
           <div class="details-list">
             <details open>
-              <summary>工作<small>13 項</small><svg class="icon down" aria-hidden="true" focusable="false" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.7"><path d="M5 9l7 7 7-7"/></svg></summary>
-              <p>可以挑出三堂課，還是能順便替人報名？若要付款，誰來核准？</p>
-              <ul class="checks"><li>目標</li><li>行動</li><li>對象</li><li>裁量</li><li>方法</li><li>工具</li><li>資源</li><li>次數</li><li>時間</li><li>承諾</li><li>轉託</li><li>核准</li><li>可逆性</li></ul>
+              <summary>Work<small>13 checks</small><svg class="icon down" aria-hidden="true" focusable="false" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.7"><path d="M5 9l7 7 7-7"/></svg></summary>
+              <p>May the agent shortlist three courses? May it also enroll someone? If payment is required, who approves it?</p>
+              <ul class="checks"><li>Goal</li><li>Action</li><li>Target</li><li>Discretion</li><li>Method</li><li>Tools</li><li>Resources</li><li>Number of uses</li><li>Time</li><li>Commitment</li><li>Subdelegation</li><li>Approval</li><li>Reversibility</li></ul>
             </details>
             <details>
-              <summary>資訊<small>12 項</small><svg class="icon down" aria-hidden="true" focusable="false" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.7"><path d="M5 9l7 7 7-7"/></svg></summary>
-              <p>挑時段需要的是可用時間，還是每一筆行程的名稱？誰能看到什麼？</p>
-              <ul class="checks"><li>來源</li><li>範圍</li><li>粒度</li><li>用途</li><li>組合</li><li>推論</li><li>揭露</li><li>接收者</li><li>傳輸</li><li>轉換</li><li>情境</li><li>時效</li></ul>
+              <summary>Information<small>12 checks</small><svg class="icon down" aria-hidden="true" focusable="false" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.7"><path d="M5 9l7 7 7-7"/></svg></summary>
+              <p>To choose a meeting time, does the agent need free time slots or the title of every appointment? Who can see what?</p>
+              <ul class="checks"><li>Source</li><li>Scope</li><li>Level of detail</li><li>Purpose</li><li>Combination</li><li>Inference</li><li>Disclosure</li><li>Recipient</li><li>Transmission</li><li>Transformation</li><li>Context</li><li>Validity period</li></ul>
             </details>
             <details>
-              <summary>推論<small>9 項</small><svg class="icon down" aria-hidden="true" focusable="false" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.7"><path d="M5 9l7 7 7-7"/></svg></summary>
-              <p>能否從沒點開的課推測偏好？這個猜測可以改變推薦順序嗎？</p>
-              <ul class="checks"><li>對象</li><li>範圍</li><li>關聯</li><li>主動性</li><li>深度</li><li>確信程度</li><li>採用</li><li>確認</li><li>修正</li></ul>
+              <summary>Inference<small>9 checks</small><svg class="icon down" aria-hidden="true" focusable="false" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.7"><path d="M5 9l7 7 7-7"/></svg></summary>
+              <p>May the agent infer what you prefer from courses you never opened? May that guess change the order of recommendations?</p>
+              <ul class="checks"><li>Subject</li><li>Scope</li><li>Associations</li><li>Initiative</li><li>Depth</li><li>Confidence</li><li>Adoption</li><li>Confirmation</li><li>Correction</li></ul>
             </details>
             <details>
-              <summary>記憶<small>14 項</small><svg class="icon down" aria-hidden="true" focusable="false" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.7"><path d="M5 9l7 7 7-7"/></svg></summary>
-              <p>這次選了上午，能留下這筆選擇嗎？下次安排另一件事時還能拿來用嗎？</p>
-              <ul class="checks"><li>寫入</li><li>保存形式</li><li>保存位置</li><li>期限</li><li>回憶</li><li>跨任務</li><li>跨代理</li><li>學習</li><li>歸納</li><li>衍生</li><li>修正</li><li>遺忘</li><li>撤銷</li><li>驗證</li></ul>
+              <summary>Memory<small>14 checks</small><svg class="icon down" aria-hidden="true" focusable="false" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.7"><path d="M5 9l7 7 7-7"/></svg></summary>
+              <p>You chose a morning slot this time. May the agent remember that choice? May it use it again when scheduling something else?</p>
+              <ul class="checks"><li>Writing</li><li>Storage format</li><li>Storage location</li><li>Retention period</li><li>Recall</li><li>Use across tasks</li><li>Use across agents</li><li>Learning</li><li>Generalization</li><li>Derivation</li><li>Correction</li><li>Forgetting</li><li>Revocation</li><li>Verification</li></ul>
             </details>
           </div>
         </section>
 
         <section id="lifecycle">
-          <h2>撤銷授權時，怎麼處理已經產生的結果？</h2>
-          <p>回到食譜案例。當主人撤銷「推測口味」的推論授權後，至少有四層不同階段的產物需要分別處理：</p>
+          <h2>What happens to existing results when someone revokes a permission?</h2>
+          <p>Return to the recipe example. When the principal revokes permission to infer tastes, the agent needs to handle at least four things separately, each at a different stage of the process.</p>
           <div class="table-wrap">
             <table class="data-table">
               <thead>
-                <tr><th>項目</th><th>撤銷推論授權後的處理</th></tr>
+                <tr><th>Item</th><th>What to do after revocation</th></tr>
               </thead>
               <tbody>
-                <tr><td><strong>原始收藏</strong></td><td>依原記憶授權繼續保存七天</td></tr>
-                <tr><td><strong>新的口味推論</strong></td><td>禁止再次啟動</td></tr>
-                <tr><td><strong>已經產生的偏好</strong></td><td>立即停止使用，並依授權決定是否刪除</td></tr>
-                <tr><td><strong>過去推論產生的推薦規則</strong></td><td>檢查是否仍在暗中影響未來的排序結果</td></tr>
+                <tr><td><strong>Original favorites</strong></td><td>Keep them for the original seven-day period under the existing memory grant.</td></tr>
+                <tr><td><strong>New inferences about tastes</strong></td><td>Prevent the function from running again.</td></tr>
+                <tr><td><strong>Previously inferred preferences</strong></td><td>Stop using them immediately. Check the applicable permissions to decide whether to delete them.</td></tr>
+                <tr><td><strong>Recommendation rules derived from earlier inferences</strong></td><td>Check whether they still influence future rankings behind the scenes.</td></tr>
               </tbody>
             </table>
           </div>
-          <p class="note"><strong>雙向漏洞（kilo 指出）：</strong>只禁止重新推論，舊的推論結果仍可能繼續被拿來用；只刪除舊的推論，AI 下次讀到原收藏又可能重新算出一份。每項授權都必須同時管理「授權本身的生命週期」與「衍生結果的生命週期」。</p>
+          <p class="note"><strong>A loophole in both directions, identified by kilo.</strong> If the agent only stops running new inferences, it could still use old results. If it only deletes old inferences, it could recreate them the next time it reads the original favorites. Every grant needs controls over both its own life cycle and the life cycle of its derived results.</p>
 
-          <h3 id="choice">委託生效流程與手段裁量界線</h3>
-          <p>同樣一句「先用 Raven-1 完成比較」，若是<strong>委託目標並授予手段裁量</strong>（「工具由你選，先從 Raven-1 試起」），AI 可在原定資料範圍與預算內換工具，但只要新工具會把資料送給另一個接收者，仍須重查資訊授權；若是<strong>指定必須遵守的程序（SOP）</strong>，就算換工具更快，也得先回報卡點、等人同意修改後再換。</p>
+          <h3 id="choice">When a delegation takes effect and how much discretion the agent has</h3>
+          <p>Take the instruction “Use Raven-1 first to complete the comparison.” If the principal <strong>delegates the goal and lets the agent choose how to achieve it</strong> (“You choose the tool. Try Raven-1 first”), the agent may change tools within the original data scope and budget. It must recheck information permissions whenever a new tool would send data to a different recipient. If the principal instead <strong>specifies a mandatory standard operating procedure (SOP)</strong>, the agent must report what’s blocking progress and wait for the principal to approve a change, even if another tool would be faster.</p>
           <ol class="steps">
-            <li><strong>說出想法。</strong>釐清預期交付成果，不把初步討論當成已獲准執行外部動作。</li>
-            <li><strong>回述界線。</strong>由 AI 回述打算讀取的資料、採用的推論、保存期限與不會做的事。</li>
-            <li><strong>修正並確認生效點。</strong>人補充限制後，雙方確認生效版本與結束條件。</li>
-            <li><strong>中途改口或撤銷。</strong>先暫停受影響的操作，依上表一併清查已產生的衍生偏好與推薦規則，列出已完成與無法收回的動作。</li>
+            <li><strong>Describe the idea.</strong> Clarify the expected deliverable. An initial discussion gives the agent no authority to act externally.</li>
+            <li><strong>Restate the boundaries.</strong> The agent explains what data it plans to read, which inferences it will adopt, how long it will retain information, and what it will refrain from doing.</li>
+            <li><strong>Revise and confirm when the delegation takes effect.</strong> Once the principal adds any constraints, both parties confirm which version takes effect and what brings it to an end.</li>
+            <li><strong>Change or revoke the delegation midstream.</strong> Pause affected operations first. Use the table above to review existing inferred preferences and recommendation rules. List completed actions and identify any that cannot be undone.</li>
           </ol>
         </section>
 
         <section id="limits">
-          <h2>第一階段目前確立到什麼程度？</h2>
-          <p>綜合上述整體藍圖與第一階段左岸討論，目前可確立的架構基線與待證項目如下：</p>
+          <h2>What has Phase 1 established so far?</h2>
+          <p>The work on the overall blueprint and the left foundation gives us a baseline for Phase 1. The table distinguishes where reviewers agreed from what still needs testing.</p>
           <div class="table-wrap">
             <table class="data-table">
               <thead>
-                <tr><th>架構項目</th><th>討論結果</th></tr>
+                <tr><th>Architectural proposal</th><th>Outcome of the discussion</th></tr>
               </thead>
               <tbody>
-                <tr><td>兩岸雙底座、互動橫樑與制度底網的整體定位</td><td><span class="tag ok">五家收斂採用</span></td></tr>
-                <tr><td>左岸底座：一個授權治理機制</td><td><span class="tag ok">支持保留</span></td></tr>
-                <tr><td>左岸底座：四個平行授權面向</td><td><span class="tag ok">四家支持保留</span></td></tr>
-                <tr><td>四者可以分別設定，執行時存在交叉依賴</td><td><span class="tag ok">支持</span></td></tr>
-                <tr><td><a href="#loyalty">⑪ 主動維護主人利益</a></td><td><span class="tag open">功能提案，待驗證</span></td></tr>
-                <tr><td>獨立的授權執行與驗證機制</td><td><span class="tag add">建議加入</span></td></tr>
-                <tr><td>資訊與推論之間預留「候選來源單」接口</td><td><span class="tag add">建議預留</span></td></tr>
-                <tr><td>48 個獨立授權維度</td><td><span class="tag hold">尚未成立，保留為檢查清單</span></td></tr>
-                <tr><td>四種授權已經完整涵蓋所有可能性</td><td><span class="tag open">尚未證明</span></td></tr>
+                <tr><td>Two foundations, a crossbeam between parties, and a social and legal safety net</td><td><span class="tag ok">All five reviewers agreed</span></td></tr>
+                <tr><td>One authority governance mechanism on the left</td><td><span class="tag ok">Reviewers favored keeping it</span></td></tr>
+                <tr><td>Four parallel dimensions of authority on the left</td><td><span class="tag ok">All four reviewers supported keeping them</span></td></tr>
+                <tr><td>The four dimensions can be set independently and can depend on each other at execution</td><td><span class="tag ok">Supported</span></td></tr>
+                <tr><td><a href="#loyalty">⑪ Actively protecting the principal’s interests</a></td><td><span class="tag open">Proposed feature awaiting validation</span></td></tr>
+                <tr><td>A separate mechanism for enforcing and verifying authority</td><td><span class="tag add">Recommended addition</span></td></tr>
+                <tr><td>Room for a candidate source sheet between information and inference</td><td><span class="tag add">Reviewers recommended leaving room for it</span></td></tr>
+                <tr><td>48 independent dimensions of authority</td><td><span class="tag hold">Unproven. Retained as a checklist.</span></td></tr>
+                <tr><td>The four dimensions of authority cover every possibility</td><td><span class="tag open">Unproven</span></td></tr>
               </tbody>
             </table>
           </div>
 
-          <h3>一般程式能把關到哪裡？</h3>
-          <p>當推論、工具呼叫、資料讀取與記憶寫入是獨立可控的程式介面時，「授權執行與驗證」層可以在呼叫前攔截並留下稽核紀錄。但這只對程式掌控的資料路徑有效：攔下一次外部呼叫或寫入，仍無法完全驗證通用語言模型在內部自行產生的聯想，無法單靠本機資料證明外部候選清單「零遺漏」，也無法替代右岸資源持有者的再驗權與底層法律制度的賠付責任。</p>
-          <p class="note"><strong>下一個最值得深入討論的環節：</strong><br>人類說出一句自然語言的工作委託之後，左岸的 AI 如何理解它、展開這四種授權、填出候選來源單，並向人類回述自己的理解，讓雙方確認這份委託成立？</p>
+          <h3>What can ordinary software enforce?</h3>
+          <p>When inference, tool calls, data reads, and memory writes each have a separately controlled interface, the enforcement and verification layer can intercept a call before it runs and leave an audit record. This works only along data paths the software controls. Blocking an external call or write cannot fully reveal the associations a general-purpose language model makes internally. Local data alone cannot prove that a list of options from outside is complete. The resource holder on the right must still recheck authority, and the legal system still has to determine who owes compensation.</p>
+          <p class="note"><strong>The next question to explore</strong><br>When someone delegates a task in everyday language, how should the agent on the left interpret the request, work out the four dimensions of authority, fill in the candidate source sheet, and explain its understanding back to the principal so both can confirm the delegation?</p>
         </section>
       </div>
     </div>
-    <div class="continue"><a href="./lab.html"><span>動手驗算</span> 互動實驗<svg class="icon right" aria-hidden="true" focusable="false" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.7"><path d="M4 12h16m-7-7 7 7-7 7"/></svg></a></div>
+    <div class="continue"><a href="./lab.html"><span>Try the checks yourself</span> Interactive lab<svg class="icon right" aria-hidden="true" focusable="false" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.7"><path d="M4 12h16m-7-7 7 7-7 7"/></svg></a></div>
   </main>
   <footer class="foot">
     <div class="wrap">
-      <a class="brand" href="./index.html" aria-label="AI Socket 首頁"><img src="./assets/mark.svg" width="34" height="36" alt="">AI Socket</a>
-      <a href="#top">回到頁首 <svg class="icon up" aria-hidden="true" focusable="false" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.7"><path d="M12 20V4m-7 7 7-7 7 7"/></svg></a>
+      <a class="brand" href="./index.html" aria-label="AI Socket home"><img src="./assets/mark.svg" width="34" height="36" alt="">AI Socket</a>
+      <a href="#top">Back to top <svg class="icon up" aria-hidden="true" focusable="false" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.7"><path d="M12 20V4m-7 7 7-7 7 7"/></svg></a>
     </div>
   </footer>
 </body>

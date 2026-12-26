@@ -1,0 +1,237 @@
+<!doctype html>
+<html lang="zh-Hant-TW">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>隨筆導讀｜AI Socket</title>
+  <meta name="description" content="三輯、22 篇 AI 插座隨筆導讀。從約半小時的問題出發，思考委託、技術、記憶與採用推論的界線。">
+  <link rel="icon" href="../assets/mark.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="../assets/site.css">
+</head>
+<body id="top">
+  <a class="skip" href="#main">跳到主要內容</a>
+  <header class="mast">
+    <div class="wrap bar">
+      <a class="brand" href="./index.html" aria-label="AI Socket 首頁"><img src="../assets/mark.svg" width="34" height="36" alt="">AI Socket</a>
+      <nav aria-label="主選單">
+        <a href="./index.html">首頁</a>
+        <a href="./learn.html">入門課</a>
+        <a href="./essays.html" aria-current="page">隨筆<span>導讀</span></a>
+        <a href="./lab.html"><span>互動</span>實驗</a>
+        <a href="./framework.html">研究架構</a>
+        <a href="./questions.html">未解問題</a>
+        <a href="./spec.html">規格</a>
+      </nav>
+      <a class="lang-switch" href="../essays.html" lang="en" hreflang="en">English</a>
+    </div>
+  </header>
+  <main id="main" class="wrap inside book-page">
+    <header class="intro">
+      <p class="eyebrow">隨筆導讀　／　三輯 22 篇</p>
+      <h1>從約半小時，到替人做決定</h1>
+      <p class="lead">以下是依題目重新撰寫的公開導讀，並非隨筆原文。可以按輯閱讀，或從篇目直接跳到一個問題。每篇的「導讀」編號都連到該篇。</p>
+    </header>
+    <div class="reading" id="contents">
+      <aside class="toc essay-toc" aria-label="隨筆目錄">
+        <h2>依輯找篇目</h2>
+        <details>
+          <summary><span>第一輯<b>起源與技術</b></span><svg class="icon down" aria-hidden="true" focusable="false" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.7"><path d="M5 9l7 7 7-7"/></svg></summary>
+          <a href="#part-1">從輯首開始 <svg class="icon right" aria-hidden="true" focusable="false" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.7"><path d="M4 12h16m-7-7 7 7-7 7"/></svg></a>
+          <a href="#essay-01"><span class="num">01</span>看完了，然後呢？</a>
+          <a href="#essay-02"><span class="num">02</span>約半小時，要交出一整週嗎？</a>
+          <a href="#essay-03"><span class="num">03</span>幾個 AI 怎麼這麼快就有了結論？</a>
+          <a href="#essay-04"><span class="num">04</span>我說「好」，AI 聽成了什麼？</a>
+          <a href="#essay-05"><span class="num">05</span>管家認出了我，為什麼沒叫我的名字？</a>
+          <a href="#essay-06"><span class="num">06</span>昨天的我，能替今天的我作主嗎？</a>
+          <a href="#essay-07"><span class="num">07</span>AI 已經被控制了，插座還能守住什麼？</a>
+          <a href="#essay-08"><span class="num">08</span>訂了五個便當，桌上只有四個</a>
+          <a href="#essay-09"><span class="num">09</span>AI 插座的技術架構，從約半小時談起</a>
+          <a href="#essay-10"><span class="num">10</span>先用 Raven-1，什麼時候值得自架 AgentDoG2？</a>
+          <a href="#essay-11"><span class="num">11</span>不想自己顧機器，AgentDoG2 能用 Serverless GPU 按秒跑嗎？</a>
+        </details>
+        <details>
+          <summary><span>第二輯<b>從委託到記憶</b></span><svg class="icon down" aria-hidden="true" focusable="false" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.7"><path d="M5 9l7 7 7-7"/></svg></summary>
+          <a href="#part-2">從輯首開始 <svg class="icon right" aria-hidden="true" focusable="false" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.7"><path d="M4 12h16m-7-7 7 7-7 7"/></svg></a>
+          <a href="#essay-12"><span class="num">12</span>把專案交給 AI，誰能換掉 Raven-1？</a>
+          <a href="#essay-13"><span class="num">13</span>昨天沒點開，今天就該少給我看嗎？</a>
+          <a href="#essay-14"><span class="num">14</span>四次都約在上午，AI 學到了什麼？</a>
+          <a href="#essay-15"><span class="num">15</span>請你和其他 AI 討論，能帶走多少私話？</a>
+          <a href="#essay-16"><span class="num">16</span>群裡只回一個 B，別人還能知道什麼？</a>
+          <a href="#essay-17"><span class="num">17</span>怎麼知道 AI 真的忘了？</a>
+        </details>
+        <details>
+          <summary><span>第三輯<b>從猜測到決定</b></span><svg class="icon down" aria-hidden="true" focusable="false" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.7"><path d="M5 9l7 7 7-7"/></svg></summary>
+          <a href="#part-3">從輯首開始 <svg class="icon right" aria-hidden="true" focusable="false" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.7"><path d="M4 12h16m-7-7 7 7-7 7"/></svg></a>
+          <a href="#essay-18"><span class="num">18</span>三種授權，可以定下來了嗎？</a>
+          <a href="#essay-19"><span class="num">19</span>能寄出證明的人，能決定由誰寄嗎？</a>
+          <a href="#essay-20"><span class="num">20</span>AI 猜對了，就能替我決定嗎？</a>
+          <a href="#essay-21"><span class="num">21</span>四門課，怎麼會有 64 種答案？</a>
+          <a href="#essay-22"><span class="num">22</span>我准你評難度，沒准你拿來排名</a>
+        </details>
+      </aside>
+      <div class="prose series">
+        <section id="part-1">
+          <p class="eyebrow">第一輯　01–11</p>
+          <h2>起源與技術</h2>
+          <p>從約半小時這件小事，追問 AI 要知道多少、誰來把關，以及工具該怎麼選。</p>
+          <article id="essay-01">
+            <header><a href="#essay-01">導讀 01</a><a href="#contents">回篇目 <svg class="icon up" aria-hidden="true" focusable="false" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.7"><path d="M12 20V4m-7 7 7-7 7 7"/></svg></a></header>
+            <h3>看完了，然後呢？</h3>
+            <p>請 AI 看完一份課表，它回了「看完了」。你等的是三堂推薦，它以為任務只到閱讀。把成果說成「列出三堂課和各自的理由」，雙方才看得見什麼時候算完成。</p>
+            <p>如果接下來還有報名這一步，它該交回清單，還是接著替你送出申請？</p>
+          </article>
+          <article id="essay-02">
+            <header><a href="#essay-02">導讀 02</a><a href="#contents">回篇目 <svg class="icon up" aria-hidden="true" focusable="false" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.7"><path d="M12 20V4m-7 7 7-7 7 7"/></svg></a></header>
+            <h3>約半小時，要交出一整週嗎？</h3>
+            <p>想像兩個私人 AI 替人找共同的半小時。傳整週行程最直覺，卻同時交出了地點和見面對象。換成各自提出幾段可用時間，也許就能完成協調。</p>
+            <p>連續拒絕幾個時段，會不會也透露了作息？這是研究的起點，尚未接通任何日曆。</p>
+          </article>
+          <article id="essay-03">
+            <header><a href="#essay-03">導讀 03</a><a href="#contents">回篇目 <svg class="icon up" aria-hidden="true" focusable="false" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.7"><path d="M12 20V4m-7 7 7-7 7 7"/></svg></a></header>
+            <h3>幾個 AI 怎麼這麼快就有了結論？</h3>
+            <p>如果第一個 AI 說「上午最好」，其餘幾個跟著贊成，三票可能只來自同一個猜測。可以設想先各自寫下判斷和依據，再彼此交換，看看結論是否改變。</p>
+            <p>什麼樣的紀錄能分辨獨立判斷和相互影響？這個多 AI 情境留給後續研究。</p>
+          </article>
+          <article id="essay-04">
+            <header><a href="#essay-04">導讀 04</a><a href="#contents">回篇目 <svg class="icon up" aria-hidden="true" focusable="false" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.7"><path d="M12 20V4m-7 7 7-7 7 7"/></svg></a></header>
+            <h3>我說「好」，AI 聽成了什麼？</h3>
+            <p>「我找到了三個時段，要我挑一個，順便寄出邀請嗎？」一句「好」可能同時答應兩個動作，也可能只表示看到了。把選時段和對外寄送拆開，寄出前再列明時間和收件者，才有機會發現誤會。</p>
+            <p>人能否在行動生效前，用一句話改掉其中一項？</p>
+          </article>
+          <article id="essay-05">
+            <header><a href="#essay-05">導讀 05</a><a href="#contents">回篇目 <svg class="icon up" aria-hidden="true" focusable="false" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.7"><path d="M12 20V4m-7 7 7-7 7 7"/></svg></a></header>
+            <h3>管家認出了我，為什麼沒叫我的名字？</h3>
+            <p>想像管家已經認得來客，卻只在眾人面前說「歡迎」。辨識可以用來找到正確的服務，喊出姓名則多了在場聽眾。換一個場景，同一筆資料的合適用法也會變。</p>
+            <p>當 AI 從私人對話轉到群組，哪些稱呼需要重新確認？</p>
+          </article>
+          <article id="essay-06">
+            <header><a href="#essay-06">導讀 06</a><a href="#contents">回篇目 <svg class="icon up" aria-hidden="true" focusable="false" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.7"><path d="M12 20V4m-7 7 7-7 7 7"/></svg></a></header>
+            <h3>昨天的我，能替今天的我作主嗎？</h3>
+            <p>昨天說「以後都排早上」，今天只說「這次改下午」。若直接覆蓋偏好，下次又可能排錯。把長期規則、單次例外和生效時間分開，就能先問清楚要改多久。</p>
+            <p>工作做到一半才收到新指示，已送出的邀請和還沒寄的草稿該分別怎麼辦？</p>
+          </article>
+          <article id="essay-07">
+            <header><a href="#essay-07">導讀 07</a><a href="#contents">回篇目 <svg class="icon up" aria-hidden="true" focusable="false" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.7"><path d="M12 20V4m-7 7 7-7 7 7"/></svg></a></header>
+            <h3>AI 已經被控制了，插座還能守住什麼？</h3>
+            <p>假設 AI 已不再照原先的約定行事。若它要寄信仍得經過一個只准存草稿的程式，程式就有機會擋下寄送。要判斷這道限制有多大用處，得先畫出所有可能的寄送路徑。</p>
+            <p>若還有一條路徑不受程式管控，就不能從一次成功攔截推論所有出口都安全。</p>
+          </article>
+          <article id="essay-08">
+            <header><a href="#essay-08">導讀 08</a><a href="#contents">回篇目 <svg class="icon up" aria-hidden="true" focusable="false" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.7"><path d="M12 20V4m-7 7 7-7 7 7"/></svg></a></header>
+            <h3>訂了五個便當，桌上只有四個</h3>
+            <p>訂單寫著五份、店家回覆收到、桌上點到四份，三個觀察各自回答不同的問題。回報進度時把「已送單」「已確認」「已點收」分開，人才知道要追問哪一步。</p>
+            <p>少一份時，原來的訂購授權是否也包含再付一次錢補訂？</p>
+          </article>
+          <article id="essay-09">
+            <header><a href="#essay-09">導讀 09</a><a href="#contents">回篇目 <svg class="icon up" aria-hidden="true" focusable="false" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.7"><path d="M12 20V4m-7 7 7-7 7 7"/></svg></a></header>
+            <h3>AI 插座的技術架構，從約半小時談起</h3>
+            <p>把約時間拆成讀取空檔、比較候選、送出邀請。設想每個動作都先交由一般程式核對授權，第一步只回可用時段，最後一步另外確認收件人。這讓人能指認哪個環節接觸了哪些資料。</p>
+            <p>如果只准找時間，流程就應在交出候選時段時停下來。這套安排仍是工作假說。</p>
+            <p><a href="./framework.html#limits">看程式能檢查什麼 <svg class="icon right" aria-hidden="true" focusable="false" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.7"><path d="M4 12h16m-7-7 7 7-7 7"/></svg></a></p>
+          </article>
+          <article id="essay-10">
+            <header><a href="#essay-10">導讀 10</a><a href="#contents">回篇目 <svg class="icon up" aria-hidden="true" focusable="false" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.7"><path d="M12 20V4m-7 7 7-7 7 7"/></svg></a></header>
+            <h3>先用 Raven-1，什麼時候值得自架 AgentDoG2？</h3>
+            <p>先寫下要比較的同一批情境，例如應該放行的操作被擋下，或應該停下的請求通過了。再列出資料會經過哪裡、維護需要多少工夫，才有依據討論是否值得換。</p>
+            <p>這兩個名稱是選型問題裡的候選。缺少同條件的實測，無法斷定哪個更合適。</p>
+          </article>
+          <article id="essay-11">
+            <header><a href="#essay-11">導讀 11</a><a href="#contents">回篇目 <svg class="icon up" aria-hidden="true" focusable="false" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.7"><path d="M12 20V4m-7 7 7-7 7 7"/></svg></a></header>
+            <h3>不想自己顧機器，AgentDoG2 能用 Serverless GPU 按秒跑嗎？</h3>
+            <p>想像一天只用幾次、每次很短。若啟動和載入也佔時間，單看運算秒數就可能估錯成本。要先確認能否部署、從何時計費，以及工作結束後資料留在哪裡。</p>
+            <p>按秒計費是待驗證的條件。這裡沒有部署結果、服務報價或相容性結論。</p>
+          </article>
+        </section>
+        <section id="part-2">
+          <p class="eyebrow">第二輯　12–17</p>
+          <h2>從委託到記憶</h2>
+          <p>一路追蹤一次委託，從誰能換工具，到事情結束後還能留下什麼。</p>
+          <article id="essay-12">
+            <header><a href="#essay-12">導讀 12</a><a href="#contents">回篇目 <svg class="icon up" aria-hidden="true" focusable="false" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.7"><path d="M12 20V4m-7 7 7-7 7 7"/></svg></a></header>
+            <h3>把專案交給 AI，誰能換掉 Raven-1？</h3>
+            <p>「先試 Raven-1，方法由你決定」保留了選擇空間。「照流程用 Raven-1 完成」則把工具列入交付條件。即使成果一模一樣，換工具的決定權也可能在不同人手上。</p>
+            <p>如果當時只說了「先用」，AI 可以先提出替代方案，等人澄清裁量範圍再行動。</p>
+            <p><a href="./framework.html#choice">比較兩種委託 <svg class="icon right" aria-hidden="true" focusable="false" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.7"><path d="M4 12h16m-7-7 7 7-7 7"/></svg></a></p>
+          </article>
+          <article id="essay-13">
+            <header><a href="#essay-13">導讀 13</a><a href="#contents">回篇目 <svg class="icon up" aria-hidden="true" focusable="false" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.7"><path d="M12 20V4m-7 7 7-7 7 7"/></svg></a></header>
+            <h3>昨天沒點開，今天就該少給我看嗎？</h3>
+            <p>沒點開一則推薦，可能是沒興趣、當天太忙，或根本沒看到。若 AI 把這次沉默當成負面評分，今天的清單裡就少了一個讓人推翻猜測的機會。</p>
+            <p>先讓人看到「為什麼這項被排到後面」，能否幫助他修正那個推論？</p>
+          </article>
+          <article id="essay-14">
+            <header><a href="#essay-14">導讀 14</a><a href="#contents">回篇目 <svg class="icon up" aria-hidden="true" focusable="false" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.7"><path d="M12 20V4m-7 7 7-7 7 7"/></svg></a></header>
+            <h3>四次都約在上午，AI 學到了什麼？</h3>
+            <p>四次都選早上，可能只是四次都沒有下午的空檔。只留下最後的選擇，很難分辨偏好和限制。下次不妨把上午和下午一起列出，再問這條規律是否適用。</p>
+            <p>就算確實偏好上午，人也可以只准這次採用，不讓它變成長期記憶。</p>
+          </article>
+          <article id="essay-15">
+            <header><a href="#essay-15">導讀 15</a><a href="#contents">回篇目 <svg class="icon up" aria-hidden="true" focusable="false" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.7"><path d="M12 20V4m-7 7 7-7 7 7"/></svg></a></header>
+            <h3>請你和其他 AI 討論，能帶走多少私話？</h3>
+            <p>請 AI 找另一方討論時程，「週二不行」也許就夠用了。把前面的私人對話一起交出去，會多出對方不需要的原因、對象和細節。先列出允許帶走的欄位，有助於檢查轉述。</p>
+            <p>獲准徵詢意見的一方，還能把草稿或任務再交給第三方嗎？</p>
+          </article>
+          <article id="essay-16">
+            <header><a href="#essay-16">導讀 16</a><a href="#contents">回篇目 <svg class="icon up" aria-hidden="true" focusable="false" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.7"><path d="M12 20V4m-7 7 7-7 7 7"/></svg></a></header>
+            <h3>群裡只回一個 B，別人還能知道什麼？</h3>
+            <p>群組在 A、B 兩個時段表決。看過選項又知道某人習慣的成員，可能從一個 B 猜出他在 A 時段另有安排。文字縮短了，接收者手裡的線索依然存在。</p>
+            <p>同樣一個 B，私訊召集人和公開回在群組，讓多少人有機會做這個推論？</p>
+          </article>
+          <article id="essay-17">
+            <header><a href="#essay-17">導讀 17</a><a href="#contents">回篇目 <svg class="icon up" aria-hidden="true" focusable="false" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.7"><path d="M12 20V4m-7 7 7-7 7 7"/></svg></a></header>
+            <h3>怎麼知道 AI 真的忘了？</h3>
+            <p>刪去原始行程後，摘要可能還寫著「偏好上午」，推薦結果也可能繼續照舊。可以分別檢查原始紀錄、衍生偏好和後續取用紀錄，說清楚哪些地方查得到，哪些地方查不到。</p>
+            <p>某一次沒有提起往事，證明不了它已被刪除，更無法替外部服務的保存狀態作證。</p>
+            <p><a href="./questions.html#derived">追問衍生記憶的去向 <svg class="icon right" aria-hidden="true" focusable="false" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.7"><path d="M4 12h16m-7-7 7 7-7 7"/></svg></a></p>
+          </article>
+        </section>
+        <section id="part-3">
+          <p class="eyebrow">第三輯　18–22</p>
+          <h2>從猜測到決定</h2>
+          <p>從「猜到了」走到「拿來做決定」，把容易混為一談的權限逐一攤開。</p>
+          <article id="essay-18">
+            <header><a href="#essay-18">導讀 18</a><a href="#contents">回篇目 <svg class="icon up" aria-hidden="true" focusable="false" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.7"><path d="M12 20V4m-7 7 7-7 7 7"/></svg></a></header>
+            <h3>三種授權，可以定下來了嗎？</h3>
+            <p>先試著只問工作能做到哪裡、資訊能看多少、記憶能留多久。碰到「可以讀這些選擇，但不要猜我的偏好」時，三個問題都不容易直接表達這條界線。</p>
+            <p>把推論單獨拿出來問，能解釋更多情境嗎？目前的四面向分類還需要更多反例。</p>
+            <p><a href="./framework.html#dimensions">查看四個面向 <svg class="icon right" aria-hidden="true" focusable="false" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.7"><path d="M4 12h16m-7-7 7 7-7 7"/></svg></a></p>
+          </article>
+          <article id="essay-19">
+            <header><a href="#essay-19">導讀 19</a><a href="#contents">回篇目 <svg class="icon up" aria-hidden="true" focusable="false" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.7"><path d="M12 20V4m-7 7 7-7 7 7"/></svg></a></header>
+            <h3>能寄出證明的人，能決定由誰寄嗎？</h3>
+            <p>假設你請 AI 寄出一份證明，收件人也已確認。若它改請另一個帳號代寄，寄件身分變了，還多了一方能看到附件。原本的寄送許可未必涵蓋這兩件事。</p>
+            <p>一份委託怎麼寫，才能同時交代誰可以執行、誰可以指定執行者？</p>
+          </article>
+          <article id="essay-20">
+            <header><a href="#essay-20">導讀 20</a><a href="#contents">回篇目 <svg class="icon up" aria-hidden="true" focusable="false" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.7"><path d="M12 20V4m-7 7 7-7 7 7"/></svg></a></header>
+            <h3>AI 猜對了，就能替我決定嗎？</h3>
+            <p>AI 猜你愛上入門課，這次也確實猜對。但你可能正想挑一堂有挑戰的課。若它直接隱藏進階選項，你甚至無從知道自己少了哪些選擇。</p>
+            <p>推論的可信程度回答「可能猜得多準」。能不能讓猜測改變選項，還得問你這次的目的和授權。</p>
+          </article>
+          <article id="essay-21">
+            <header><a href="#essay-21">導讀 21</a><a href="#contents">回篇目 <svg class="icon up" aria-hidden="true" focusable="false" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.7"><path d="M12 20V4m-7 7 7-7 7 7"/></svg></a></header>
+            <h3>四門課，怎麼會有 64 種答案？</h3>
+            <p>答案可以只列一堂，也可以是兩堂、三堂或四堂。每堂最多出現一次，順序也算差異，就會有 4、12、24、24 種可能。只說「依時間排」時，還沒有規定必須列出幾堂。</p>
+            <p>再加上四堂都要列、同時段按代號排，才會只剩 ABCD。每條限制究竟排除了哪些清單？</p>
+            <p><a href="./lab.html#lists">逐步篩選 64 種清單 <svg class="icon right" aria-hidden="true" focusable="false" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.7"><path d="M4 12h16m-7-7 7 7-7 7"/></svg></a></p>
+          </article>
+          <article id="essay-22">
+            <header><a href="#essay-22">導讀 22</a><a href="#contents">回篇目 <svg class="icon up" aria-hidden="true" focusable="false" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.7"><path d="M12 20V4m-7 7 7-7 7 7"/></svg></a></header>
+            <h3>我准你評難度，沒准你拿來排名</h3>
+            <p>允許評難度的人，也許只是想在原本的時間表旁看見分數。若改用分數取前三名，有一堂可能從清單裡消失。把評分交給顯示介面和交給排序器，是兩次不同的資料使用。</p>
+            <p>就算前三名剛好相同，排序器也可能讀過評分。試著同時看輸出和評分呼叫次數。</p>
+            <p><a href="./lab.html#ranking">試做排序實驗 <svg class="icon right" aria-hidden="true" focusable="false" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.7"><path d="M4 12h16m-7-7 7 7-7 7"/></svg></a></p>
+          </article>
+        </section>
+      </div>
+    </div>
+    <div class="continue"><a href="./lab.html"><span>接著讀</span> 互動實驗<svg class="icon right" aria-hidden="true" focusable="false" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.7"><path d="M4 12h16m-7-7 7 7-7 7"/></svg></a></div>
+  </main>
+  <footer class="foot">
+    <div class="wrap">
+      <a class="brand" href="./index.html" aria-label="AI Socket 首頁"><img src="../assets/mark.svg" width="34" height="36" alt="">AI Socket</a>
+      <a href="#top">回到頁首 <svg class="icon up" aria-hidden="true" focusable="false" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.7"><path d="M12 20V4m-7 7 7-7 7 7"/></svg></a>
+    </div>
+  </footer>
+</body>
+</html>

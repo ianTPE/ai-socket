@@ -1,6 +1,7 @@
 "use strict";
 
 (() => {
+  const zh = document.documentElement.lang === "zh-Hant-TW";
   const courses = [
     { id: "A", time: 540 },
     { id: "B", time: 540 },
@@ -92,7 +93,9 @@
   function showLists(index) {
     buttons.forEach((button, i) => button.setAttribute("aria-pressed", String(i === index)));
     const lists = stages[index];
-    element("list-caption").textContent = `已套用前 ${index + 1} 項條件，共 ${lists.length} 種清單。點選上方各步驟比較。`;
+    element("list-caption").textContent = zh
+      ? `已套用前 ${index + 1} 項條件，共 ${lists.length} 種清單。點選上方各步驟比較。`
+      : `Step ${index + 1} leaves ${lists.length} possible ${lists.length === 1 ? "list" : "lists"}. Choose a step above to compare.`;
     const entries = lists.map(list => {
       const li = document.createElement("li");
       li.textContent = list.map(course => course.id).join("");
@@ -106,7 +109,13 @@
     // 即使介面顯示分數，只有排序器實際索取時才讀取欄位值。
     const result = pickThree(allowed, id => Number(element("score-" + id).value));
     element("top-three").textContent = result.ids;
-    element("reads").textContent = result.reads + " 次";
+    element("reads").textContent = result.reads + (zh ? " 次" : "");
+    if (!zh) {
+      element("reason").textContent = allowed
+        ? "Difficulty comes first, then time and class ID. " + (result.ids === "ABC" ? "The top three happen to be the same." : "The top three changed.")
+        : "Only start times and class IDs count. The tool did not read the scores.";
+      return;
+    }
     element("reason").textContent = allowed
       ? "已採用難度，同分再比時間與代號。" + (result.ids === "ABC" ? "這次的前三名剛好與未授權時相同。" : "前三名已改變。")
       : "未採用難度，僅依時間和代號排序。";
@@ -114,14 +123,15 @@
 
   function renderVerification() {
     const { same, changed, counts, withoutPermission, withPermission } = verifyAll();
-    element("report").textContent =
-      `實算 ${same + changed} 組。改變 ${changed} 組，相同 ${same} 組，共 ${counts.size} 種前三名。未授權共讀取評分 ${withoutPermission} 次，授權後共讀取 ${withPermission} 次。`;
+    element("report").textContent = zh
+      ? `實算 ${same + changed} 組。改變 ${changed} 組，相同 ${same} 組，共 ${counts.size} 種前三名。未授權共讀取評分 ${withoutPermission} 次，授權後共讀取 ${withPermission} 次。`
+      : `Of ${same + changed} sets, ${changed} changed the top three and ${same} kept ABC. There were ${counts.size} distinct orders. The tool read scores ${withoutPermission} times without permission and ${withPermission} times with permission.`;
     const sorted = Array.from(counts).sort((a, b) => b[1] - a[1] || a[0].localeCompare(b[0]));
     element("distribution").replaceChildren(...sorted.map(([ids, count]) => {
       const li = document.createElement("li");
       const name = document.createElement("strong");
       name.textContent = ids;
-      li.append(name, count + " 組");
+      li.append(name, count + (zh ? " 組" : count === 1 ? " set" : " sets"));
       return li;
     }));
   }

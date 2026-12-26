@@ -7,7 +7,8 @@ from urllib.parse import urlsplit
 
 ROOT = Path(__file__).resolve().parents[1]
 PREFIX = "/ai-socket/"
-PAGES = ("index.html", "learn.html", "framework.html", "essays.html", "lab.html", "questions.html")
+SITE_PAGES = ("index.html", "learn.html", "essays.html", "lab.html", "framework.html", "questions.html", "spec.html")
+PAGES = SITE_PAGES + tuple("zh-tw/" + name for name in SITE_PAGES)
 FILES = {
     **{page: "text/html; charset=utf-8" for page in PAGES},
     "assets/mark.svg": "image/svg+xml",
@@ -27,13 +28,15 @@ class Preview(BaseHTTPRequestHandler):
 
     def serve(self, send_body):
         path = urlsplit(self.path).path
-        if path in ("/", PREFIX.rstrip("/")):
+        if path in ("/", PREFIX.rstrip("/"), PREFIX + "zh-tw"):
             self.send_response(302)
-            self.send_header("Location", PREFIX)
+            self.send_header("Location", PREFIX + "zh-tw/" if path == PREFIX + "zh-tw" else PREFIX)
             self.end_headers()
             return
 
         name = path[len(PREFIX):] or "index.html"
+        if name == "zh-tw/":
+            name += "index.html"
         if not path.startswith(PREFIX) or name not in FILES:
             self.send_error(404)
             return

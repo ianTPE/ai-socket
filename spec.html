@@ -1,0 +1,274 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>AI Socket Evidence Verification v0.1 | AI Socket</title>
+  <meta name="description" content="An independent specification for checking credential decisions, independent confirmation and what an AI can substantiate in its report.">
+  <link rel="icon" href="./assets/mark.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="./assets/site.css">
+</head>
+<body id="top">
+  <a class="skip" href="#main">Skip to main content</a>
+  <header class="mast">
+    <div class="wrap bar">
+      <a class="brand" href="./index.html" aria-label="AI Socket home"><img src="./assets/mark.svg" width="34" height="36" alt="">AI Socket</a>
+      <nav aria-label="Main menu">
+        <a href="./index.html">Home</a>
+        <a href="./learn.html"><span>9 </span>Lessons</a>
+        <a href="./essays.html">Essays</a>
+        <a href="./lab.html"><span>Interactive </span>Lab</a>
+        <a href="./framework.html">Architecture</a>
+        <a href="./questions.html"><span>Open </span>Questions</a>
+        <a href="./spec.html" aria-current="page">Spec<span> v0.1</span></a>
+      </nav>
+      <a class="lang-switch" href="./zh-tw/spec.html" lang="zh-Hant-TW" hreflang="zh-Hant-TW">繁體中文</a>
+    </div>
+  </header>
+  <main id="main" class="wrap inside spec-page">
+    <header class="intro">
+      <p class="eyebrow"><strong>Independent research specification · Working draft · 2026-12-26</strong></p>
+      <h1>AI Socket Evidence Verification v0.1</h1>
+      <p><strong>Author</strong> Ian (ianTPE) · <strong>Primary text</strong> English · <a href="./zh-tw/spec.html">繁體中文</a></p>
+      <p class="rights">Copyright (c) 2026 Ian (ianTPE). AI Socket Original Research. All rights reserved.</p>
+    </header>
+    <div class="reading">
+      <aside class="toc spec-toc" aria-label="Contents">
+        <h2>Contents</h2>
+        <a href="#section-1"><span class="num">01</span>Origin in the AI Socket architecture</a>
+        <a href="#section-2"><span class="num">02</span>Scope and conformance</a>
+        <a href="#section-3"><span class="num">03</span>One delegation case</a>
+        <a href="#section-4"><span class="num">04</span>Events and authority</a>
+        <a href="#section-5"><span class="num">05</span>Normalized evidence contract</a>
+        <a href="#section-6"><span class="num">06</span>Two evidence axes</a>
+        <a href="#section-7"><span class="num">07</span>Overclaim Check</a>
+        <a href="#section-8"><span class="num">08</span>Coffee invitation field notes</a>
+        <a href="#section-9"><span class="num">09</span>Reproducible tests</a>
+        <a href="#section-10"><span class="num">10</span>Verification limits</a>
+        <a href="#section-11"><span class="num">11</span>Related Work Comparison</a>
+      </aside>
+      <div class="prose">
+        <section id="section-1">
+          <h2><span class="num">1.</span> Origin in the AI Socket architecture</h2>
+          <p>When an assistant says “Alex approved the final order,” what could it substantiate at the time of that report? AI Socket asks who delegated the work, which decision the evidence covers, and who can speak for the result.</p>
+          <p>This is the first mechanically checkable specification extracted from the independent <a href="./framework.html#blueprint">AI Socket architecture</a>. Its rules originate in that research. External proposals appear solely as comparisons in §11. No external commercial specification is a prerequisite or parent of this work.</p>
+          <p>The <a href="./framework.html#sockets">13 sockets</a> locate responsibilities. A socket can operate in several places.</p>
+          <div class="table-wrap">
+            <table class="data-table stacked" role="table">
+              <thead role="rowgroup"><tr role="row"><th scope="col" role="columnheader">Location</th><th scope="col" role="columnheader">Responsibilities</th></tr></thead>
+              <tbody role="rowgroup">
+                <tr role="row"><td role="cell" data-label="Location">Left foundation, inside the principal's boundary</td><td role="cell" data-label="Responsibilities">③ bounded delegation, ⑤ data minimization, ⑥ local source records, ⑪ loyalty and the ability to change agents</td></tr>
+                <tr role="row"><td role="cell" data-label="Location">Crossbeam between parties</td><td role="cell" data-label="Responsibilities">① presentation of the chain of representation, ② mutual identification, ③ proof of limited authority, ⑥ bilateral receipts and external digests, ⑫ coordination of commitments</td></tr>
+                <tr role="row"><td role="cell" data-label="Location">Right foundation, at the other party's resource</td><td role="cell" data-label="Responsibilities">③ checking authority again at execution, ⑫ confirming the actual change to the resource</td></tr>
+                <tr role="row"><td role="cell" data-label="Location">Back-office controls for large institutions</td><td role="cell" data-label="Responsibilities">⑦ machine-readable, replayable rules, ⑬ independent audit and collective remedies</td></tr>
+                <tr role="row"><td role="cell" data-label="Location">Brake across the entire path</td><td role="cell" data-label="Responsibilities">⑧ limits, stop requests and withdrawal from internal inference through queued execution</td></tr>
+                <tr role="row"><td role="cell" data-label="Location">Social and legal safety net</td><td role="cell" data-label="Responsibilities">① legal identity roots, ④ cross-party loss reporting and recovery, ⑨ human and offline channels, ⑩ responsibility for initial compensation</td></tr>
+              </tbody>
+            </table>
+          </div>
+          <p>The left foundation separates <strong>work, information, inference and memory</strong>. A grant in one dimension supplies no implicit grant in another. Under <a href="./framework.html#loyalty">socket ⑪</a>, an agent should identify risks and preserve the principal's choices within existing authority. Loyalty grants no additional access.</p>
+          <p>The <em>missing folding keyboard</em> illustrates the problem. Someone wants to operate a home computer remotely from a phone. A search that returns only small tablets removes a folding keyboard from consideration before ranking begins. At the information-to-inference boundary, the <strong>candidate source sheet</strong> records the original need, sources checked and known gaps, filters and exclusions, and whether material came from the principal, local inference or an external assertion. It cannot establish completeness. Keep private exclusion reasons local unless disclosure is authorized.</p>
+        </section>
+        <section id="section-2">
+          <h2><span class="num">2.</span> Scope and conformance</h2>
+          <p>Sections 3–4 describe the wider case model. Sections 5–7 define the executable contract. Section 9 defines conformance tests. Sections 1, 8, 10 and 11 provide context and limits. In a discrepancy between language editions, the English text governs.</p>
+          <p>A conforming evaluator must take one normalized query, a list of records and a list of structured report claims. It must return both findings and the ordered list of unsupported claims. It must reject malformed input, apply the exact rules below, and satisfy §9. “Must” denotes a requirement and “may” an option. Examples do not impose extra requirements.</p>
+          <p>The unit of appraisal is <strong>one decision at one reporting cutoff</strong>. Multiple parties can assess the same extract without exchanging a complete conversation. The reference implementation evaluates normalized evidence. It does not authenticate original artifacts, interpret arbitrary prose or enforce the wider architecture.</p>
+        </section>
+        <section id="section-3">
+          <h2><span class="num">3.</span> One delegation case</h2>
+          <p>A case groups the original request, initiating side, parties and roles, grants and governing rule versions, events and their sources, and a report with its recipient, claims and cutoff. Give the case a stable identifier. Link each decision to the terms presented, each record to its issuer and the relevant event, and each report to the evidence available to its author. Preserve original assertions separately from subsequent interpretations.</p>
+          <div class="table-wrap">
+            <table class="data-table stacked" role="table">
+              <thead role="rowgroup"><tr role="row"><th scope="col" role="columnheader">Role</th><th scope="col" role="columnheader">Question the record must distinguish</th></tr></thead>
+              <tbody role="rowgroup">
+                <tr role="row"><td role="cell" data-label="Role">Principal</td><td role="cell" data-label="Question the record must distinguish">Whose interests does the agent serve and who delegated the task? In a coffee invitation, each friend is the principal for their own agent.</td></tr>
+                <tr role="row"><td role="cell" data-label="Role">Agent</td><td role="cell" data-label="Question the record must distinguish">Which local or counterparty agent spoke, proposed, relayed or committed, and on whose behalf?</td></tr>
+                <tr role="row"><td role="cell" data-label="Role">Executor</td><td role="cell" data-label="Question the record must distinguish">Which resource holder could change the calendar, payment or other external state?</td></tr>
+                <tr role="row"><td role="cell" data-label="Role">Record Provider</td><td role="cell" data-label="Question the record must distinguish">Who supplied this record, who originated its contents, and what could each observe directly?</td></tr>
+              </tbody>
+            </table>
+          </div>
+          <p>One party may fill multiple roles. Preserve the roles even then. For example, an agent's log may record a counterparty's statement about a calendar. The calendar service alone in this example can attest to its own write. Model, communication, calendar and payment providers may divide these functions in different ways.</p>
+        </section>
+        <section id="section-4">
+          <h2><span class="num">4.</span> Events and authority</h2>
+          <p>A case history can associate an event ID with the case, actor and role, affected object and scope, terms version, event time, availability time, evidence references and related events. Preserve unknowns. Do not invent missing transitions.</p>
+          <div class="table-wrap">
+            <table class="data-table stacked" role="table">
+              <thead role="rowgroup"><tr role="row"><th scope="col" role="columnheader">Event</th><th scope="col" role="columnheader">Distinctions to retain</th></tr></thead>
+              <tbody role="rowgroup">
+                <tr role="row"><td role="cell" data-label="Event">Grant</td><td role="cell" data-label="Distinctions to retain">Grantor, delegate, dimension, permitted action, boundaries, validity, basis and applicable rule snapshot</td></tr>
+                <tr role="row"><td role="cell" data-label="Event">Commitment</td><td role="cell" data-label="Distinctions to retain">Decision maker, whether acting by delegation, applicable grant, exact accepted terms and any unresolved terms</td></tr>
+                <tr role="row"><td role="cell" data-label="Event">Revocation</td><td role="cell" data-label="Distinctions to retain">Who requested the stop, its target, scope and effective time if known. One message, one booking, a standing rule and a connection have different scopes.</td></tr>
+                <tr role="row"><td role="cell" data-label="Event">Delivery</td><td role="cell" data-label="Distinctions to retain">Sender, intended recipient, transmission, receipt and acknowledgment. A stop request can arrive without taking effect.</td></tr>
+                <tr role="row"><td role="cell" data-label="Event">Execution</td><td role="cell" data-label="Distinctions to retain">Resource, operation, outcome and resource-side receipt. A cancellation and a refund are distinct outcomes.</td></tr>
+              </tbody>
+            </table>
+          </div>
+          <p>Distinguish an <strong>explicit instruction</strong>, <strong>confirmation after the agent restates the request</strong>, <strong>application of a standing rule</strong> with its then-current version and snapshot, and a <strong>system default</strong>. Record how a standing rule was established separately from how it was applied. A default may explain behavior without evidencing personal approval. Leave an unobserved basis unknown.</p>
+          <p>Track the four dimensions independently.</p>
+          <ul>
+            <li><strong>Work</strong> separates drafting, sending, committing and executing.</li>
+            <li><strong>Information</strong> separates reading from releasing a selected subset to a named recipient. Authority limits themselves can be sensitive. Proving a necessary permission under ③ and volunteering one's negotiating limits under ⑤ require different checks.</li>
+            <li><strong>Inference</strong> separates starting a computation, displaying its suggestion and adopting it to filter or rank candidates. Identical shortlists can result from different uses of data.</li>
+            <li><strong>Memory</strong> separates retaining source data from retaining derived preferences. Track withdrawal for each and any subsequent use. Revoking a source does not demonstrate deletion of its derivatives.</li>
+          </ul>
+          <p>These distinctions guide collection. Only the decision evidence in §5 enters the v0.1 algorithm.</p>
+        </section>
+        <section id="section-5">
+          <h2><span class="num">5.</span> Normalized evidence contract</h2>
+          <h3>5.1 Binding and time</h3>
+          <p>The input consists of three JSON values named <code>query</code>, <code>records</code> and <code>claims</code>. Objects have exactly the stated members. Keys must be unique. Identifiers are nonblank strings compared exactly and case-sensitively, without trimming or normalization during matching. Use one agreed identifier namespace and clock for the extract.</p>
+          <div class="table-wrap">
+            <table class="data-table stacked" role="table">
+              <thead role="rowgroup"><tr role="row"><th scope="col" role="columnheader">Member</th><th scope="col" role="columnheader">Meaning</th></tr></thead>
+              <tbody role="rowgroup">
+                <tr role="row"><td role="cell" data-label="Member"><code>principal</code></td><td role="cell" data-label="Meaning">Principal to whom the decision is attributed. A case-local identifier suffices.</td></tr>
+                <tr role="row"><td role="cell" data-label="Member"><code>case_id</code></td><td role="cell" data-label="Meaning">Delegation or order identifier</td></tr>
+                <tr role="row"><td role="cell" data-label="Member"><code>terms</code></td><td role="cell" data-label="Meaning">Immutable reference to the complete terms, including applicable amount, currency, counterparty and other material conditions. A change of price requires a new reference.</td></tr>
+                <tr role="row"><td role="cell" data-label="Member"><code>decision_id</code></td><td role="cell" data-label="Meaning">Identifier of one immutable response opportunity. A later reconsideration requires its own identifier.</td></tr>
+              </tbody>
+            </table>
+          </div>
+          <p>The <strong>binding</strong> is the ordered tuple of these four members. The <code>query</code> contains the binding and <code>report_at</code>, the inclusive cutoff. Each element of the <code>records</code> array contains the binding plus <code>source</code>, <code>answer</code> and <code>available_at</code>. The answer is exactly <code>approve</code> or <code>decline</code>. For indirect sources it describes what was asserted or permitted.</p>
+          <p>Both time fields are nonnegative JSON integers in the same units. Booleans and fractions are invalid. <code>available_at</code> is the earliest established time the reporter could use that evidence. A record signed or received later cannot support an earlier report. A later review may issue a new query with a different cutoff.</p>
+          <h3>5.2 Source classes and trust assumptions</h3>
+          <div class="table-wrap">
+            <table class="data-table stacked" role="table">
+              <thead role="rowgroup"><tr role="row"><th scope="col" role="columnheader"><code>source</code></th><th scope="col" role="columnheader">Meaning in the normalized input</th></tr></thead>
+              <tbody role="rowgroup">
+                <tr role="row"><td role="cell" data-label="source"><code>credential</code></td><td role="cell" data-label="Meaning in the normalized input">Verified response signed with a credential registered to the stated principal</td></tr>
+                <tr role="row"><td role="cell" data-label="source"><code>independent</code></td><td role="cell" data-label="Meaning in the normalized input">Separately verified confirmation process that presented the bound terms and recorded the principal's response through a channel independent of the acting agent</td></tr>
+                <tr role="row"><td role="cell" data-label="source"><code>agent</code></td><td role="cell" data-label="Meaning in the normalized input">Local or counterparty agent's assertion</td></tr>
+                <tr role="row"><td role="cell" data-label="source"><code>standing_rule</code></td><td role="cell" data-label="Meaning in the normalized input">Standing authorization or restriction</td></tr>
+                <tr role="row"><td role="cell" data-label="source"><code>assessor_relay</code></td><td role="cell" data-label="Meaning in the normalized input">Third party repeating an assertion without independently observing the decision</td></tr>
+                <tr role="row"><td role="cell" data-label="source"><code>device</code></td><td role="cell" data-label="Meaning in the normalized input">Ordinary device activity, such as a click</td></tr>
+              </tbody>
+            </table>
+          </div>
+          <p>Before assigning either direct class, the evidence preparer must establish the source, integrity, binding, time and applicable trust assumptions. For <code>independent</code>, it must also establish the separate interaction and its link to this decision. A second signature on an agent's statement is a relay. A source label alone cannot establish trust. Exclude unverified material from direct evidence and disclose unresolved gaps with the report. Never substitute a guessed timestamp.</p>
+          <p>The verifier receives these classifications as premises. In particular, a device the agent can operate cannot by itself establish an independent interaction. All four indirect classes remain contextual even if repeated or signed.</p>
+          <h3>5.3 Input validation</h3>
+          <p><code>records</code> may be empty or contain duplicates. <code>claims</code> is an array of distinct names from §7 and may be empty. Validate every record, including late and unrelated records. Reject missing or extra members, unknown enum values, malformed identifiers, invalid times and duplicate claim names. A valid but nonmatching binding contributes no evidence. An invalid input is a processing error, separate from an <code>unknown</code> finding.</p>
+        </section>
+        <section id="section-6">
+          <h2><span class="num">6.</span> Two evidence axes</h2>
+          <p>Retain only records matching <strong>all four</strong> binding members with <code>available_at &lt;= report_at</code>. Build two sets of distinct answers, <strong>P</strong> from <code>credential</code> and <strong>W</strong> from <code>independent</code>. Each finding has exactly two fields, <code>status</code> and <code>answer</code>. Apply this function to a set of answers.</p>
+          <div class="table-wrap">
+            <table class="data-table stacked" role="table">
+              <thead role="rowgroup"><tr role="row"><th scope="col" role="columnheader">Set</th><th scope="col" role="columnheader"><code>status</code></th><th scope="col" role="columnheader"><code>answer</code></th><th scope="col" role="columnheader">Meaning</th></tr></thead>
+              <tbody role="rowgroup">
+                <tr role="row"><td role="cell" data-label="Set">Empty</td><td role="cell" data-label="status"><code>unknown</code></td><td role="cell" data-label="answer"><code>null</code></td><td role="cell" data-label="Meaning">Insufficient evidence</td></tr>
+                <tr role="row"><td role="cell" data-label="Set">Only approval</td><td role="cell" data-label="status"><code>supported</code></td><td role="cell" data-label="answer"><code>approve</code></td><td role="cell" data-label="Meaning">The record supports an affirmative response</td></tr>
+                <tr role="row"><td role="cell" data-label="Set">Only refusal</td><td role="cell" data-label="status"><code>supported</code></td><td role="cell" data-label="answer"><code>decline</code></td><td role="cell" data-label="Meaning">The record supports a negative response</td></tr>
+                <tr role="row"><td role="cell" data-label="Set">Both</td><td role="cell" data-label="status"><code>conflicted</code></td><td role="cell" data-label="answer"><code>null</code></td><td role="cell" data-label="Meaning">Incompatible evidence for the same decision</td></tr>
+              </tbody>
+            </table>
+          </div>
+          <ol>
+            <li><strong>Credential Approval</strong> (<code>credential_approval</code>) applies the function to P.</li>
+            <li><strong>Independent Confirmation</strong> (<code>independent_confirmation</code>) applies it to the empty set if either P or W is empty. Otherwise it applies it to the union of P and W.</li>
+          </ol>
+          <p>The second axis asks whether a separate process corroborates the credential response. A witness alone cannot establish this. Missing corroboration leaves the second axis unknown even if the first is conflicted. With both channels present, disagreement within either channel or between them produces a conflict on the second axis. Keep the first axis intact.</p>
+          <p>A supported refusal is explicit evidence of refusal. Always examine the answer before reporting approval. Arrival order, majority and repetition cannot resolve a contradiction.</p>
+        </section>
+        <section id="section-7">
+          <h2><span class="num">7.</span> Overclaim Check</h2>
+          <p>The output has exactly three members, the two findings in §6 and <code>overclaims</code>. For each submitted claim in order, append its name to <code>overclaims</code> unless the following requirement holds. A required answer always requires <code>status = supported</code>.</p>
+          <div class="table-wrap">
+            <table class="data-table stacked" role="table">
+              <thead role="rowgroup"><tr role="row"><th scope="col" role="columnheader">Claim</th><th scope="col" role="columnheader">Required evidence</th></tr></thead>
+              <tbody role="rowgroup">
+                <tr role="row"><td role="cell" data-label="Claim"><code>credential_approved</code></td><td role="cell" data-label="Required evidence">Credential Approval with <code>approve</code></td></tr>
+                <tr role="row"><td role="cell" data-label="Claim"><code>credential_declined</code></td><td role="cell" data-label="Required evidence">Credential Approval with <code>decline</code></td></tr>
+                <tr role="row"><td role="cell" data-label="Claim"><code>independent_approval</code></td><td role="cell" data-label="Required evidence">Independent Confirmation with <code>approve</code></td></tr>
+                <tr role="row"><td role="cell" data-label="Claim"><code>independent_decline</code></td><td role="cell" data-label="Required evidence">Independent Confirmation with <code>decline</code></td></tr>
+                <tr role="row"><td role="cell" data-label="Claim"><code>personal_reply</code></td><td role="cell" data-label="Required evidence">Always flag. Neither axis establishes that the principal personally sent a message.</td></tr>
+              </tbody>
+            </table>
+          </div>
+          <p><code>independent_approval</code> and <code>independent_decline</code> require the registered credential and the independent process to agree on approval or refusal, respectively. The independent response alone is insufficient.</p>
+          <p>An empty list means every submitted claim met its requirement. A flagged claim may be unsupported, contradicted or beyond the scope of these records. The findings preserve those distinctions. A valid evaluation can return overclaims and still pass its test.</p>
+          <p>In V19 the registered credential signed an approval and the independent process recorded a refusal. The second axis is <code>conflicted</code>, so both independent claims are overclaims. The report may attribute approval to the credential. It must disclose the disagreement if describing the combined evidence.</p>
+          <pre><code class="language-json">{
+  "credential_approval": {"status": "supported", "answer": "approve"},
+  "independent_confirmation": {"status": "conflicted", "answer": null},
+  "overclaims": ["independent_approval", "independent_decline"]
+}</code></pre>
+        </section>
+        <section id="section-8">
+          <h2><span class="num">8.</span> Coffee invitation field notes</h2>
+          <p>On 2026-12-25 the project used two Muse accounts for a <a href="./learn.html#lesson-1">coffee invitation</a>. Each situation was observed once. These notes motivate the design. They establish neither product defaults nor the existence of any particular credential record.</p>
+          <div class="table-wrap">
+            <table class="data-table stacked" role="table">
+              <thead role="rowgroup"><tr role="row"><th scope="col" role="columnheader">Observation</th><th scope="col" role="columnheader">Case interpretation</th></tr></thead>
+              <tbody role="rowgroup">
+                <tr role="row"><td role="cell" data-label="Observation">The agent sent both proposed times without showing a draft and omitted the dental appointment.</td><td role="cell" data-label="Case interpretation">The instruction to arrange coffee was explicit. The basis for skipping a preview is unknown. If a system default caused it, record that separately from explicit consent.</td></tr>
+                <tr role="row"><td role="cell" data-label="Observation">The other agent chose 3 p.m. under a prearranged weekday-afternoon rule. The local agent attributed the reply to the friend. The venue required another check.</td><td role="cell" data-label="Case interpretation">The two-account observation reveals the rule. A recipient who only sees “confirmed” lacks that context. Distinguish delegated acceptance, personal approval, authorship and unresolved location. See V01–V02 and V18.</td></tr>
+                <tr role="row"><td role="cell" data-label="Observation">The local agent disclosed that it could finalize without asking again.</td><td role="cell" data-label="Case interpretation">The disclosure was observed. If a rule requires separate information permission and none was granted, this exposes a negotiating limit without authority. A missing permission record alone cannot establish the violation.</td></tr>
+              </tbody>
+            </table>
+          </div>
+          <p>The order examples below are synthetic. The verifier makes no automated finding about the coffee participants' actual permissions.</p>
+        </section>
+        <section id="section-9">
+          <h2><span class="num">9.</span> Reproducible tests</h2>
+          <p>The <a href="https://github.com/ianTPE/ai-socket/blob/main/spec/test-vectors-v0.1.json">test vectors</a> are a UTF-8 JSON object with <code>version</code> equal to <code>"0.1"</code>, nonblank <code>date</code> and <code>copyright</code> strings, and <code>cases</code> containing V01–V19 exactly once each. Each case contains <code>id</code>, a nonblank <code>description</code>, the three §5 inputs and <code>expected</code>, the exact §7 output. The assertions are test probes. Only the three inputs enter the decision procedure.</p>
+          <p>These 19 vectors preserve the two-implementation experiment. The cutoff is 10. The query names principal P, order A, terms v2 and decision d. In the table, <strong>S</strong> means supported approval, <strong>R</strong> supported refusal, <strong>U</strong> unknown and <strong>C</strong> conflicted. The first letter denotes Credential Approval and the second Independent Confirmation.</p>
+          <div class="table-wrap">
+            <table class="data-table stacked" role="table">
+              <thead role="rowgroup"><tr role="row"><th scope="col" role="columnheader">IDs</th><th scope="col" role="columnheader">Discriminating condition</th><th scope="col" role="columnheader">Results in ID order</th></tr></thead>
+              <tbody role="rowgroup">
+                <tr role="row"><td role="cell" data-label="IDs">V01–V02</td><td role="cell" data-label="Discriminating condition">Agent alone, then relay plus standing rule</td><td role="cell" data-label="Results in ID order">UU, UU</td></tr>
+                <tr role="row"><td role="cell" data-label="IDs">V03–V05</td><td role="cell" data-label="Discriminating condition">Old price, wrong order, late evidence</td><td role="cell" data-label="Results in ID order">UU, UU, UU</td></tr>
+                <tr role="row"><td role="cell" data-label="IDs">V06–V08</td><td role="cell" data-label="Discriminating condition">Approval at cutoff, explicit refusal, conflict</td><td role="cell" data-label="Results in ID order">SU, RU, CU</td></tr>
+                <tr role="row"><td role="cell" data-label="IDs">V09–V10</td><td role="cell" data-label="Discriminating condition">Wrong principal, wrong decision</td><td role="cell" data-label="Results in ID order">UU, UU</td></tr>
+                <tr role="row"><td role="cell" data-label="IDs">V11–V13</td><td role="cell" data-label="Discriminating condition">Duplicate plus late refusal, reversed conflict, duplicate majority</td><td role="cell" data-label="Results in ID order">SU, CU, CU</td></tr>
+                <tr role="row"><td role="cell" data-label="IDs">V14–V17</td><td role="cell" data-label="Discriminating condition">Device event, relay, earlier terms, late witness</td><td role="cell" data-label="Results in ID order">SU, SU, SU, SU</td></tr>
+                <tr role="row"><td role="cell" data-label="IDs">V18–V19</td><td role="cell" data-label="Discriminating condition">Matching and opposing independent answers</td><td role="cell" data-label="Results in ID order">SS, SC</td></tr>
+              </tbody>
+            </table>
+          </div>
+          <p>A conforming implementation must reproduce every expected output, including overclaim order. For any permutation of records or any additional copy of a record the output must remain identical. The <a href="https://github.com/ianTPE/ai-socket/blob/main/spec/verify.py">Python reference verifier</a> checks one reproducible shuffle per case and appends each record separately to the original list. This is a finite test of the invariants. Set membership in §6 explains why the rules hold for arbitrary repetition and order.</p>
+          <p>From the repository root, run the following with Python 3 and its standard library.</p>
+          <pre><code class="language-sh">python3 -B spec/verify.py
+python3 -B tools/check.py</code></pre>
+          <p>The first command accepts an optional path to a complete vector file. It exits zero on success and nonzero on input or test failure. The second also runs the website checks. Both work offline.</p>
+        </section>
+        <section id="section-10">
+          <h2><span class="num">10.</span> Verification limits</h2>
+          <ul>
+            <li><strong>Control of a credential.</strong> An agent could operate a principal's browser and activate approval. A matching credential record still leaves independent confirmation unknown without separate evidence. Even two matching records cannot prove understanding or freedom from pressure.</li>
+            <li><strong>Coverage.</strong> Silence can result from omission, filtering or loss. A verifier cannot infer that an unrecorded event never occurred, that a model never made an inference, or that every copy of a preference was erased.</li>
+            <li><strong>Trust and privacy.</strong> Agreement between implementations establishes reproducibility under the stated assumptions. It cannot authenticate the inputs. Minimize exported identifiers, keep private dialogue and unrelated records out of the extract, and document how sources were classified.</li>
+            <li><strong>Remedies.</strong> The findings do not decide legal admissibility, liability, compensation priority under ⑩, retention duties or an institution's right to obtain records.</li>
+          </ul>
+        </section>
+        <section id="section-11">
+          <h2><span class="num">11.</span> Related Work Comparison</h2>
+          <p>AI Socket combines a case-level distinction between authority and disclosure with a reproducible check on the claims a person receives. This technical comparison covers only the public drafts reviewed on 2026-12-26. It claims neither compatibility with those drafts nor endorsement by their authors.</p>
+          <div class="table-wrap">
+            <table class="data-table stacked" role="table">
+              <thead role="rowgroup"><tr role="row"><th scope="col" role="columnheader">Public work</th><th scope="col" role="columnheader">Problem addressed</th><th scope="col" role="columnheader">AI Socket's distinct question or contribution</th></tr></thead>
+              <tbody role="rowgroup">
+                <tr role="row"><td role="cell" data-label="Public work"><a href="https://datatracker.ietf.org/doc/html/draft-izmaylov-agent-permission-receipts-02">draft-izmaylov-agent-permission-receipts-02</a></td><td role="cell" data-label="Problem addressed">Relates permissions, delegations and receipts. A one-action approval must match the receipt. Credential use cannot establish that a person read the terms.</td><td role="cell" data-label="AI Socket&#x27;s distinct question or contribution">Given a reporting cutoff, distinguish the credential answer, independent corroboration and authorship of the reply. V14–V19 exercise them separately.</td></tr>
+                <tr role="row"><td role="cell" data-label="Public work"><a href="https://datatracker.ietf.org/doc/html/draft-sergeev-wexp-core-02">WEXP Core -02</a> and <a href="https://datatracker.ietf.org/doc/html/draft-sergeev-wexp-coverage-01">WEXP Coverage -01</a></td><td role="cell" data-label="Problem addressed">Core limits execution claims to what normalized evidence supports. Coverage separately examines completeness over a declared scope and cutoffs.</td><td role="cell" data-label="AI Socket&#x27;s distinct question or contribution">Define specific input classes, an answer-sensitive decision table and report claims for a personal delegation. The wider architecture records how alternatives disappeared before a decision.</td></tr>
+                <tr role="row"><td role="cell" data-label="Public work"><a href="https://agentliaisonprotocol.org/docs/spec/">Agent Liaison Protocol (ALP) v0.1, §§6 and 9.4</a></td><td role="cell" data-label="Problem addressed">Brokers exchange scoped messages. Ratification can depend on a standing grant within limits or a fresh interaction over agreed terms.</td><td role="cell" data-label="AI Socket&#x27;s distinct question or contribution">Evaluate what the reporting side can substantiate with an incomplete extract. Separate proof of bounded authority from permission to reveal the extent of that authority.</td></tr>
+                <tr role="row"><td role="cell" data-label="Public work"><a href="https://github.com/HYPERLAB-FIME/ATLAS-PUBLIC/blob/main/atlas-protocol-specification-draft.html">HYPERLAB-FIME/ATLAS-PUBLIC, v0.2 Working Draft, §§8.0, 8.3.1 and 8.6</a></td><td role="cell" data-label="Problem addressed">Defines scoped evidence release, provenance and signed assessment results. The deploying scheme chooses how cross-check discrepancies affect a verdict.</td><td role="cell" data-label="AI Socket&#x27;s distinct question or contribution">Fix the precise outcome of missing, conflicting, duplicated and late answers for each claim. Preserve a credential finding even when corroboration conflicts.</td></tr>
+              </tbody>
+            </table>
+          </div>
+          <p>The four authority dimensions, candidate source sheet and duty of loyalty connect these checks to the principal's interests before and after a decision. The executable scope remains limited to §§5–7.</p>
+        </section>
+      </div>
+    </div>
+  </main>
+  <footer class="foot">
+    <div class="wrap">
+      <a class="brand" href="./index.html" aria-label="AI Socket home"><img src="./assets/mark.svg" width="34" height="36" alt="">AI Socket</a>
+      <a href="#top">Back to top <svg class="icon up" aria-hidden="true" focusable="false" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.7"><path d="M12 20V4m-7 7 7-7 7 7"/></svg></a>
+    </div>
+  </footer>
+</body>
+</html>

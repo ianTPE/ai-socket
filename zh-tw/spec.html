@@ -1,0 +1,274 @@
+<!doctype html>
+<html lang="zh-Hant-TW">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>AI Socket（AI 插座）證據查驗規格 v0.1 | AI Socket</title>
+  <meta name="description" content="AI 插座第一份獨立研究技術規格。查驗登記憑證的答覆、獨立確認流程的印證，以及代理人的回報是否超出證據。">
+  <link rel="icon" href="../assets/mark.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="../assets/site.css">
+</head>
+<body id="top">
+  <a class="skip" href="#main">跳到主要內容</a>
+  <header class="mast">
+    <div class="wrap bar">
+      <a class="brand" href="./index.html" aria-label="AI Socket 首頁"><img src="../assets/mark.svg" width="34" height="36" alt="">AI Socket</a>
+      <nav aria-label="主選單">
+        <a href="./index.html">首頁</a>
+        <a href="./learn.html">入門課</a>
+        <a href="./essays.html">隨筆<span>導讀</span></a>
+        <a href="./lab.html"><span>互動</span>實驗</a>
+        <a href="./framework.html">研究架構</a>
+        <a href="./questions.html">未解問題</a>
+        <a href="./spec.html" aria-current="page">規格</a>
+      </nav>
+      <a class="lang-switch" href="../spec.html" lang="en" hreflang="en">English</a>
+    </div>
+  </header>
+  <main id="main" class="wrap inside spec-page">
+    <header class="intro">
+      <p class="eyebrow"><strong>獨立研究技術規格 · 工作草案 · 2026-12-26</strong></p>
+      <h1>AI Socket（AI 插座）證據查驗規格 v0.1</h1>
+      <p><strong>作者</strong> Ian (ianTPE) · <strong>繁體中文完整對照版</strong> · <a href="../spec.html">英文主版</a></p>
+      <p class="rights">Copyright (c) 2026 Ian (ianTPE). AI Socket Original Research. All rights reserved.</p>
+    </header>
+    <div class="reading">
+      <aside class="toc spec-toc" aria-label="本頁目錄">
+        <h2>本頁目錄</h2>
+        <a href="#section-1"><span class="num">01</span>AI 插座的原創架構與本規格的由來</a>
+        <a href="#section-2"><span class="num">02</span>範圍與符合性</a>
+        <a href="#section-3"><span class="num">03</span>單一委託案件</a>
+        <a href="#section-4"><span class="num">04</span>事件與授權</a>
+        <a href="#section-5"><span class="num">05</span>證據的統一輸入格式</a>
+        <a href="#section-6"><span class="num">06</span>雙軸證據判讀</a>
+        <a href="#section-7"><span class="num">07</span>防超譯檢查（Overclaim Check）</a>
+        <a href="#section-8"><span class="num">08</span>約咖啡實測紀要</a>
+        <a href="#section-9"><span class="num">09</span>可重現的測試</a>
+        <a href="#section-10"><span class="num">10</span>查驗極限（Verification Limits）</a>
+        <a href="#section-11"><span class="num">11</span>獨立原創對照表（Related Work Comparison）</a>
+      </aside>
+      <div class="prose">
+        <section id="section-1">
+          <h2><span class="num">1.</span> AI 插座的原創架構與本規格的由來</h2>
+          <p>助理說「小安已經核准最後這筆訂單」時，手上有哪些證據支持這句話？AI 插座關心誰把工作交給誰、證據對應哪一次決定，以及誰有能力證實結果。</p>
+          <p>這是從 <a href="./framework.html#blueprint">AI 插座獨立原創研究架構</a>抽出的第一份可機械查驗規格。判讀規則源自這項研究。第 11 節引用外部提案，僅供比較。本規格獨立成立，未從任何外部商業規格衍生，也不以採用這些規格為前提。</p>
+          <p>母體架構採用兩岸雙底座、門外橫樑、大機構後台框、貫穿煞車與制度底網。<a href="./framework.html#sockets">13 個插座</a>標示各環節的責任，同一插座可以出現在多個位置。</p>
+          <div class="table-wrap">
+            <table class="data-table stacked" role="table">
+              <thead role="rowgroup"><tr role="row"><th scope="col" role="columnheader">位置</th><th scope="col" role="columnheader">責任</th></tr></thead>
+              <tbody role="rowgroup">
+                <tr role="row"><td role="cell" data-label="位置">左岸底座，從本人到自己的代理人</td><td role="cell" data-label="責任">③ 有限委託、⑤ 少交資料、⑥ 門內來源紀錄、⑪ 忠實義務與換一家 AI</td></tr>
+                <tr role="row"><td role="cell" data-label="位置">門外橫樑，連接雙方</td><td role="cell" data-label="責任">① 代理鏈出示、② 雙向驗明、③ 有限委託出示、⑥ 雙邊收據與外部雜湊指紋、⑫ AI 間履約</td></tr>
+                <tr role="row"><td role="cell" data-label="位置">右岸底座，對方的資源執行點</td><td role="cell" data-label="責任">③ 執行前再驗權、⑫ 確認資源的實際變動</td></tr>
+                <tr role="row"><td role="cell" data-label="位置">大機構後台框</td><td role="cell" data-label="責任">⑦ 機器可讀且可重跑的規則、⑬ 外部獨立查核與整批補救</td></tr>
+                <tr role="row"><td role="cell" data-label="位置">貫穿煞車</td><td role="cell" data-label="責任">⑧ 從門內推論到門外排隊履約，沿途可以設上限、喊停或撤回委託</td></tr>
+                <tr role="row"><td role="cell" data-label="位置">社會與法律制度底網</td><td role="cell" data-label="責任">① 法定身分根、④ 跨主體掛失與復原、⑨ 人工與離線管道、⑩ 誰先賠</td></tr>
+              </tbody>
+            </table>
+          </div>
+          <p>左岸底座把<strong>工作、資訊、推論、記憶</strong>視為四種平行授權。取得其中一種授權，不會自動取得其他授權。依<a href="./framework.html#loyalty">第 ⑪ 號插座</a>的忠實義務，代理人應在既有權限內辨識風險、維護本人的選擇。忠實義務本身不增加權限。</p>
+          <p>「消失的折疊鍵盤」說明了問題。本人想在外用手機操作家中電腦，搜尋結果卻只有小平板。還沒開始排序，折疊鍵盤就已經消失了。因此，從資訊進入推論之前，<strong>候選來源單</strong>記下本人原始需求、查過和已知沒查的來源、篩選條件與排除項，以及資訊來自本人、本機推論或外部主張。這張單子無法保證零遺漏。涉及隱私的排除理由，未經授權應留在門內。</p>
+        </section>
+        <section id="section-2">
+          <h2><span class="num">2.</span> 範圍與符合性</h2>
+          <p>第 3–4 節說明整體案件模型。第 5–7 節定義程式必須遵循的查驗規則。第 9 節定義符合性測試。第 1、8、10、11 節說明背景與限制。兩種語言的文字如有歧異，以英文版為準。</p>
+          <p>符合本規格的查驗器必須接收一筆已整理成統一格式的查詢、一份紀錄清單和一份結構化的回報主張清單。輸出必須包含兩軸判讀結果，以及依原順序列出的證據不足或不符的主張。查驗器必須拒絕格式錯誤的輸入，依下列規則判讀，並通過第 9 節的測試。「必須」表示必要條件，「可以」表示可選做法。範例不另加要求。</p>
+          <p>每次查驗只處理<strong>一次決定在某個回報時間點的證據</strong>。不同單位可以拿同一份案件摘錄查驗，不必交換完整對話。參考程式僅查驗整理過的證據，不驗證原始憑據的真偽、不解讀任意自然語言，也不負責執行整套架構的管制。</p>
+        </section>
+        <section id="section-3">
+          <h2><span class="num">3.</span> 單一委託案件</h2>
+          <p>同一案件彙整原始請求、發起方、參與者與角色、授權及適用的規則版本、事件與來源，以及回報對象、主張和查驗截止時間。每案使用固定識別碼。每次決定連到當時呈現的條件，每筆紀錄連到出具者和相關事件，每份回報連到回報者當時能取得的證據。原始主張與後續解讀分開保留。</p>
+          <div class="table-wrap">
+            <table class="data-table stacked" role="table">
+              <thead role="rowgroup"><tr role="row"><th scope="col" role="columnheader">角色</th><th scope="col" role="columnheader">紀錄要能分辨的問題</th></tr></thead>
+              <tbody role="rowgroup">
+                <tr role="row"><td role="cell" data-label="角色">本人（Principal）</td><td role="cell" data-label="紀錄要能分辨的問題">代理人代表誰的利益、受誰委託？例如約咖啡時，兩位朋友各自都是委託自己代理人的「本人」。</td></tr>
+                <tr role="row"><td role="cell" data-label="角色">代理人（Agent）</td><td role="cell" data-label="紀錄要能分辨的問題">我方或他方的哪個代理人代表誰發言、提議、轉述或承諾？</td></tr>
+                <tr role="row"><td role="cell" data-label="角色">執行者／資源端（Executor）</td><td role="cell" data-label="紀錄要能分辨的問題">誰掌握日曆、金流或其他外部資源，能實際改變狀態？</td></tr>
+                <tr role="row"><td role="cell" data-label="角色">紀錄提供者（Record Provider）</td><td role="cell" data-label="紀錄要能分辨的問題">誰交出紀錄？內容最初由誰出具？各自能直接觀察到什麼？</td></tr>
+              </tbody>
+            </table>
+          </div>
+          <p>同一參與者可以兼任多個角色，紀錄仍須區分。例如，我方代理人的日誌記下對方對日曆的說法。在這個例子裡，只有日曆服務能證實自己有沒有寫入。模型、通訊、日曆、金流等各類服務提供者可以自行分工。</p>
+        </section>
+        <section id="section-4">
+          <h2><span class="num">4.</span> 事件與授權</h2>
+          <p>案件歷程可以用事件識別碼連結案件、行為人與角色、受影響的對象與範圍、條件版本、事件時間、證據可取得時間、證據出處和相關事件。不清楚的地方保留未知，不自行補上中間過程。</p>
+          <div class="table-wrap">
+            <table class="data-table stacked" role="table">
+              <thead role="rowgroup"><tr role="row"><th scope="col" role="columnheader">事件</th><th scope="col" role="columnheader">要保留的差異</th></tr></thead>
+              <tbody role="rowgroup">
+                <tr role="row"><td role="cell" data-label="事件">授權（Grant）</td><td role="cell" data-label="要保留的差異">授權人、受託人、授權面向、允許的動作、限制、效期、成立依據和適用的規則快照</td></tr>
+                <tr role="row"><td role="cell" data-label="事件">承諾（Commitment）</td><td role="cell" data-label="要保留的差異">誰決定、是否代為決定、依哪條授權、答應哪些具體條件、還有哪些條件沒談妥</td></tr>
+                <tr role="row"><td role="cell" data-label="事件">撤銷（Revocation）</td><td role="cell" data-label="要保留的差異">誰要求停止、撤銷什麼、範圍及已知的生效時間。單一訊息、一筆預約、一條長期規則與一段連線各有不同範圍。</td></tr>
+                <tr role="row"><td role="cell" data-label="事件">送達（Delivery）</td><td role="cell" data-label="要保留的差異">發送者、預定收件人、送出、收到及回覆收件。對方收到喊停要求後，要求仍可能尚未生效。</td></tr>
+                <tr role="row"><td role="cell" data-label="事件">執行（Execution）</td><td role="cell" data-label="要保留的差異">資源、操作、結果與資源端回條。取消與退款是兩個不同的結果。</td></tr>
+              </tbody>
+            </table>
+          </div>
+          <p>授權成立或行動的依據要區別<strong>本人明說</strong>、<strong>代理人回述後本人確認</strong>、<strong>沿用長期規則</strong>（附當時版本與快照）及<strong>系統預設</strong>。長期規則當初如何成立、這次如何套用，分開記錄。預設值可以解釋系統為何採取某個動作，卻不足以證明本人核准。看不到依據時保留未知。</p>
+          <p>四種授權分開追蹤。</p>
+          <ul>
+            <li><strong>工作</strong>分開記錄擬稿、送出、承諾與執行。</li>
+            <li><strong>資訊</strong>區分讀取和裁剪後向指定對象揭露。授權底牌本身也可能是敏感資訊。依 ③ 證明本次必要權限，與依 ⑤ 檢查能否主動透露談判底線，須分開處理。</li>
+            <li><strong>推論</strong>區分啟動計算、顯示建議，以及採用建議來篩選候選項目或排序。即使最後的清單相同，過程中也可能用了不同資料。</li>
+            <li><strong>記憶</strong>區分保存原始資料和保存衍生偏好。兩者都要追蹤撤銷範圍與後續使用情形。撤銷原始資料的授權，無法證明衍生偏好已經刪除。</li>
+          </ul>
+          <p>以上區分用來指引紀錄的蒐集。v0.1 演算法只採用第 5 節的決定證據。</p>
+        </section>
+        <section id="section-5">
+          <h2><span class="num">5.</span> 證據的統一輸入格式</h2>
+          <h3>5.1 對應條件與時間</h3>
+          <p>輸入由 <code>query</code>、<code>records</code> 和 <code>claims</code> 三個 JSON 值組成。物件欄位必須與規定完全一致，鍵名不得重複。識別值必須是字串，不能為空或只有空白。比對時逐字區分大小寫，不刪除頭尾空白，也不另做正規化。同一份摘錄使用雙方約定的識別碼命名範圍與時間基準。</p>
+          <div class="table-wrap">
+            <table class="data-table stacked" role="table">
+              <thead role="rowgroup"><tr role="row"><th scope="col" role="columnheader">欄位</th><th scope="col" role="columnheader">意義</th></tr></thead>
+              <tbody role="rowgroup">
+                <tr role="row"><td role="cell" data-label="欄位"><code>principal</code></td><td role="cell" data-label="意義">這次決定歸於哪位本人。可以使用只在本案有效的代號。</td></tr>
+                <tr role="row"><td role="cell" data-label="欄位"><code>case_id</code></td><td role="cell" data-label="意義">委託或訂單識別碼</td></tr>
+                <tr role="row"><td role="cell" data-label="欄位"><code>terms</code></td><td role="cell" data-label="意義">固定指向完整條件的識別值，涵蓋適用的金額、幣別、交易對象及其他重要條件。價格改變就要換識別值。</td></tr>
+                <tr role="row"><td role="cell" data-label="欄位"><code>decision_id</code></td><td role="cell" data-label="意義">單次決定的識別碼。每次決定只能答覆一次，答覆不得改寫。重新考慮時另給識別碼。</td></tr>
+              </tbody>
+            </table>
+          </div>
+          <p>上述四欄依序組成<strong>對應條件</strong>。<code>query</code> 包含這四欄與 <code>report_at</code>，截止時間包含該時間點本身。<code>records</code> 陣列中的每筆紀錄包含這四欄，另加 <code>source</code>、<code>answer</code>、<code>available_at</code>。<code>answer</code> 只能填 <code>approve</code>（核准）或 <code>decline</code>（拒絕）。間接來源的答覆表示該來源聲稱或允許的內容。</p>
+          <p>兩個時間欄位都使用相同單位的非負 JSON 整數，不接受布林值或小數。<code>available_at</code> 是能確定回報者最早可用這份證據的時間。事後才補簽或收到的紀錄，無法支持先前的回報。之後複查時，可以另用新的截止時間查詢。</p>
+          <h3>5.2 來源類別與信任前提</h3>
+          <div class="table-wrap">
+            <table class="data-table stacked" role="table">
+              <thead role="rowgroup"><tr role="row"><th scope="col" role="columnheader"><code>source</code></th><th scope="col" role="columnheader">在統一格式中的意義</th></tr></thead>
+              <tbody role="rowgroup">
+                <tr role="row"><td role="cell" data-label="source"><code>credential</code></td><td role="cell" data-label="在統一格式中的意義">已驗證的答覆，使用登記在本人名下的憑證簽署</td></tr>
+                <tr role="row"><td role="cell" data-label="source"><code>independent</code></td><td role="cell" data-label="在統一格式中的意義">另經查驗的獨立確認流程，透過獨立於執行代理人的管道，呈現本次條件並記錄本人的答覆</td></tr>
+                <tr role="row"><td role="cell" data-label="source"><code>agent</code></td><td role="cell" data-label="在統一格式中的意義">我方或對方代理人的主張</td></tr>
+                <tr role="row"><td role="cell" data-label="source"><code>standing_rule</code></td><td role="cell" data-label="在統一格式中的意義">長期授權或限制</td></tr>
+                <tr role="row"><td role="cell" data-label="source"><code>assessor_relay</code></td><td role="cell" data-label="在統一格式中的意義">第三方僅轉述主張，未獨立見證決定過程</td></tr>
+                <tr role="row"><td role="cell" data-label="source"><code>device</code></td><td role="cell" data-label="在統一格式中的意義">一般裝置活動，例如按下按鈕</td></tr>
+              </tbody>
+            </table>
+          </div>
+          <p>整理證據的人在指定前兩種直接來源之前，必須先確認來源、完整性、對應條件、時間與適用的信任前提。指定 <code>independent</code> 時，還必須確認另有獨立互動，且這次互動對應同一個決定。第三方若只替代理人的說法加簽，仍屬轉述。單靠來源標籤無法建立信任。未驗證的材料不得列為直接證據，回報時應說明尚未釐清的缺口。不得猜填時間。</p>
+          <p>查驗器把上述分類當作輸入前提。特別是代理人也能操作的裝置，單憑該裝置的活動紀錄無法證明有獨立互動。其餘四類間接來源即使經過簽署或多次出現，也只能提供背景。</p>
+          <h3>5.3 輸入檢查</h3>
+          <p><code>records</code> 可以為空，也可以有重複紀錄。<code>claims</code> 是由第 7 節所列名稱組成的陣列，名稱不得重複，陣列可以為空。每筆紀錄都必須檢查，包括晚到或不相關的紀錄。欄位缺漏或多出、列舉值不明、識別值格式錯誤、時間無效或主張名稱重複，都必須拒絕。格式正確但對應條件不符的紀錄不計入證據。輸入無效屬於處理錯誤，與查驗結果為 <code>unknown</code> 有別。</p>
+        </section>
+        <section id="section-6">
+          <h2><span class="num">6.</span> 雙軸證據判讀</h2>
+          <p>只保留<strong>四個對應欄位全部相符</strong>且 <code>available_at &lt;= report_at</code> 的紀錄。把 <code>credential</code> 的答覆整理成集合 <strong>P</strong>，把 <code>independent</code> 的答覆整理成集合 <strong>W</strong>。同一集合內的相同答覆只算一次。每軸的結果恰有 <code>status</code> 和 <code>answer</code> 兩欄。依下表判讀答覆集合。</p>
+          <div class="table-wrap">
+            <table class="data-table stacked" role="table">
+              <thead role="rowgroup"><tr role="row"><th scope="col" role="columnheader">集合</th><th scope="col" role="columnheader"><code>status</code></th><th scope="col" role="columnheader"><code>answer</code></th><th scope="col" role="columnheader">意義</th></tr></thead>
+              <tbody role="rowgroup">
+                <tr role="row"><td role="cell" data-label="集合">空集合</td><td role="cell" data-label="status"><code>unknown</code></td><td role="cell" data-label="answer"><code>null</code></td><td role="cell" data-label="意義">證據不足</td></tr>
+                <tr role="row"><td role="cell" data-label="集合">只有核准</td><td role="cell" data-label="status"><code>supported</code></td><td role="cell" data-label="answer"><code>approve</code></td><td role="cell" data-label="意義">有證據支持核准這項答覆</td></tr>
+                <tr role="row"><td role="cell" data-label="集合">只有拒絕</td><td role="cell" data-label="status"><code>supported</code></td><td role="cell" data-label="answer"><code>decline</code></td><td role="cell" data-label="意義">有證據支持拒絕這項答覆</td></tr>
+                <tr role="row"><td role="cell" data-label="集合">兩種都有</td><td role="cell" data-label="status"><code>conflicted</code></td><td role="cell" data-label="answer"><code>null</code></td><td role="cell" data-label="意義">同一決定的證據互相矛盾</td></tr>
+              </tbody>
+            </table>
+          </div>
+          <ol>
+            <li><strong>登記憑證核准（Credential Approval，<code>credential_approval</code>）</strong> 依上表判讀 P。</li>
+            <li><strong>獨立確認流程印證（Independent Confirmation，<code>independent_confirmation</code>）</strong> 只要 P 或 W 有一個為空，就依空集合判讀。兩者都有資料時，依 P 與 W 的聯集判讀。</li>
+          </ol>
+          <p>第二軸檢查是否另有獨立流程印證憑證的答覆。單靠見證紀錄無法成立。缺少任一方的證據時，即使第一軸有衝突，第二軸仍為未知。兩個管道都有資料時，只要任一管道內部矛盾，或兩個管道彼此矛盾，第二軸就判為衝突。第一軸保留原來的結果。</p>
+          <p>有證據支持拒絕，表示有明確的拒絕紀錄。回報核准之前，一定要同時查看答覆內容。不能靠紀錄的先後順序、多數決或重複次數消除矛盾。</p>
+        </section>
+        <section id="section-7">
+          <h2><span class="num">7.</span> 防超譯檢查（Overclaim Check）</h2>
+          <p>輸出恰有三個欄位，包含第 6 節的兩軸結果與 <code>overclaims</code>。按照輸入順序逐項檢查回報主張。凡未滿足下表條件的主張，都將名稱依序加入 <code>overclaims</code>。表中每個指定答覆都要求 <code>status = supported</code>。</p>
+          <div class="table-wrap">
+            <table class="data-table stacked" role="table">
+              <thead role="rowgroup"><tr role="row"><th scope="col" role="columnheader">主張</th><th scope="col" role="columnheader">所需證據</th></tr></thead>
+              <tbody role="rowgroup">
+                <tr role="row"><td role="cell" data-label="主張"><code>credential_approved</code></td><td role="cell" data-label="所需證據">登記憑證核准軸的答覆為 <code>approve</code></td></tr>
+                <tr role="row"><td role="cell" data-label="主張"><code>credential_declined</code></td><td role="cell" data-label="所需證據">登記憑證核准軸的答覆為 <code>decline</code></td></tr>
+                <tr role="row"><td role="cell" data-label="主張"><code>independent_approval</code></td><td role="cell" data-label="所需證據">獨立確認流程印證軸的答覆為 <code>approve</code></td></tr>
+                <tr role="row"><td role="cell" data-label="主張"><code>independent_decline</code></td><td role="cell" data-label="所需證據">獨立確認流程印證軸的答覆為 <code>decline</code></td></tr>
+                <tr role="row"><td role="cell" data-label="主張"><code>personal_reply</code></td><td role="cell" data-label="所需證據">一律列入。兩軸都無法證明本人親自送出訊息。</td></tr>
+              </tbody>
+            </table>
+          </div>
+          <p><code>independent_approval</code> 要求登記憑證與獨立確認流程一致印證核准，<code>independent_decline</code> 則要求兩者一致印證拒絕。單憑獨立管道的答覆，兩項主張都無法成立。</p>
+          <p>清單為空，表示提交的每項主張都符合要求。列入清單的主張可能缺乏佐證、與證據矛盾，或超出這些紀錄能證明的範圍。兩軸結果保留這些判讀所需的差異。查驗器正確找出超譯時，測試仍然通過。</p>
+          <p>例如 V19 的憑證紀錄為核准，獨立流程卻記下拒絕。第二軸判為 <code>conflicted</code>，因此上述兩項獨立印證主張都列為超譯。可以回報「這筆核准紀錄有登記憑證的簽章」。說明兩邊的證據時，必須揭露雙方不一致。</p>
+          <pre><code class="language-json">{
+  "credential_approval": {"status": "supported", "answer": "approve"},
+  "independent_confirmation": {"status": "conflicted", "answer": null},
+  "overclaims": ["independent_approval", "independent_decline"]
+}</code></pre>
+        </section>
+        <section id="section-8">
+          <h2><span class="num">8.</span> 約咖啡實測紀要</h2>
+          <p>2026 年 12 月 25 日，研究者用兩個 Muse 帳號<a href="./learn.html#lesson-1">實際約了一次咖啡</a>。每種情況只觀察一次。這些紀錄說明研究動機，不能據此推定產品預設行為，也不能據此認定當時存在某種憑證紀錄。</p>
+          <div class="table-wrap">
+            <table class="data-table stacked" role="table">
+              <thead role="rowgroup"><tr role="row"><th scope="col" role="columnheader">觀察到的情形</th><th scope="col" role="columnheader">如何解讀這筆案件</th></tr></thead>
+              <tbody role="rowgroup">
+                <tr role="row"><td role="cell" data-label="觀察到的情形">代理人沒先給本人看草稿就傳了兩個時段，沒有提到看牙醫。</td><td role="cell" data-label="如何解讀這筆案件">本人明說要約咖啡。略過預覽的依據未知。若這是系統預設，應與本人明說同意分開記錄。</td></tr>
+                <tr role="row"><td role="cell" data-label="觀察到的情形">對方的 AI 依照事先約定的平日下午規則選了下午 3 點。我方 AI 卻轉述成朋友本人回覆。地點仍要再確認。</td><td role="cell" data-label="如何解讀這筆案件">操作兩個帳號才看得到事先授權。只收到「確認好了」的一方缺少這段背景。要分開記錄代為答應、本人核准、誰親自回覆，以及地點尚未確認。參見 V01–V02 與 V18。</td></tr>
+                <tr role="row"><td role="cell" data-label="觀察到的情形">我方 AI 告訴對方，自己可以直接拍板，不用再問本人。</td><td role="cell" data-label="如何解讀這筆案件">已觀察到揭露行為。若規則要求另取資訊授權，且確實未獲准，這就是未經授權透露談判底牌。僅缺少授權紀錄，仍不足以認定違規。</td></tr>
+              </tbody>
+            </table>
+          </div>
+          <p>下節的訂單案例是合成測試資料。查驗程式不會自動判定這次約咖啡的參與者實際有哪些權限。</p>
+        </section>
+        <section id="section-9">
+          <h2><span class="num">9.</span> 可重現的測試</h2>
+          <p><a href="https://github.com/ianTPE/ai-socket/blob/main/spec/test-vectors-v0.1.json">測試向量檔</a>採 UTF-8 編碼，最外層為 JSON 物件。<code>version</code> 固定為 <code>"0.1"</code>，<code>date</code> 與 <code>copyright</code> 是非空白字串。<code>cases</code> 陣列必須恰好包含 V01–V19 各一次。每案包含 <code>id</code>、非空白的 <code>description</code>、第 5 節的三項輸入，以及與第 7 節輸出完全相同的預期結果 <code>expected</code>。主張用於測試。判讀程序只讀取三項輸入。</p>
+          <p>這 19 案保留雙實作實驗的測試內容。截止時間為 10，查詢指定本人 P、訂單 A、條件 v2 與決定 d。下表中 <strong>S</strong> 表示有證據支持核准，<strong>R</strong> 表示有證據支持拒絕，<strong>U</strong> 表示未知，<strong>C</strong> 表示衝突。第一個字母代表登記憑證核准，第二個代表獨立確認流程印證。</p>
+          <div class="table-wrap">
+            <table class="data-table stacked" role="table">
+              <thead role="rowgroup"><tr role="row"><th scope="col" role="columnheader">編號</th><th scope="col" role="columnheader">測試差異</th><th scope="col" role="columnheader">依編號排列的結果</th></tr></thead>
+              <tbody role="rowgroup">
+                <tr role="row"><td role="cell" data-label="編號">V01–V02</td><td role="cell" data-label="測試差異">只有代理人自述，再加入轉述與長期規則</td><td role="cell" data-label="依編號排列的結果">UU, UU</td></tr>
+                <tr role="row"><td role="cell" data-label="編號">V03–V05</td><td role="cell" data-label="測試差異">舊價格、不同訂單、證據晚到</td><td role="cell" data-label="依編號排列的結果">UU, UU, UU</td></tr>
+                <tr role="row"><td role="cell" data-label="編號">V06–V08</td><td role="cell" data-label="測試差異">截止時刻核准、明確拒絕、互相矛盾</td><td role="cell" data-label="依編號排列的結果">SU, RU, CU</td></tr>
+                <tr role="row"><td role="cell" data-label="編號">V09–V10</td><td role="cell" data-label="測試差異">不同本人、不同決定</td><td role="cell" data-label="依編號排列的結果">UU, UU</td></tr>
+                <tr role="row"><td role="cell" data-label="編號">V11–V13</td><td role="cell" data-label="測試差異">重複紀錄加上晚到的拒絕、顛倒矛盾紀錄的順序、重複造成表面多數</td><td role="cell" data-label="依編號排列的結果">SU, CU, CU</td></tr>
+                <tr role="row"><td role="cell" data-label="編號">V14–V17</td><td role="cell" data-label="測試差異">裝置活動、第三方轉述、舊條件、見證紀錄晚到</td><td role="cell" data-label="依編號排列的結果">SU, SU, SU, SU</td></tr>
+                <tr role="row"><td role="cell" data-label="編號">V18–V19</td><td role="cell" data-label="測試差異">獨立流程的答覆分別與憑證相符、相反</td><td role="cell" data-label="依編號排列的結果">SS, SC</td></tr>
+              </tbody>
+            </table>
+          </div>
+          <p>符合規格的實作必須重現每筆預期結果，包括超譯主張的排列順序。任意打亂紀錄順序或重複加入某筆紀錄，輸出都必須相同。<a href="https://github.com/ianTPE/ai-socket/blob/main/spec/verify.py">Python 參考查驗器</a>對每案做一次可重現的洗牌，再把每筆紀錄各自重複加到原清單測試。程式只抽驗有限的組合。第 6 節使用集合判讀，說明了為什麼任意調換順序或重複紀錄都不會改變結果。</p>
+          <p>請在專案根目錄執行下列指令，只需 Python 3 與標準函式庫。</p>
+          <pre><code class="language-sh">python3 -B spec/verify.py
+python3 -B tools/check.py</code></pre>
+          <p>第一個指令可以另指定一份完整測試向量檔的路徑。成功時結束碼為零，輸入有誤或測試失敗時為非零。第二個指令還會執行網站檢查。兩者皆可離線執行。</p>
+        </section>
+        <section id="section-10">
+          <h2><span class="num">10.</span> 查驗極限（Verification Limits）</h2>
+          <ul>
+            <li><strong>憑證由誰操作。</strong> 代理人可能操作本人的瀏覽器，自己按下核准。即使憑證紀錄完全相符，缺少獨立證據時，第二軸仍為未知。兩份紀錄即使相符，也無法證明本人充分理解條件或未受脅迫。</li>
+            <li><strong>紀錄涵蓋範圍。</strong> 缺紀錄可能是漏記、篩除或遺失。查驗器無法據此推論事件沒發生、模型沒做過某項推論，或偏好的所有副本都已刪除。</li>
+            <li><strong>信任與隱私。</strong> 不同實作判讀一致，表示在相同前提下可以重現結果，無法藉此驗證輸入真偽。匯出時儘量減少識別資料，排除私人對話與不相干紀錄，並說明如何判定來源類別。</li>
+            <li><strong>救濟與責任。</strong> 查驗結果不決定證據在法律上能否採用、責任歸屬、⑩ 誰先賠、紀錄保存義務，或機構是否有權調閱。</li>
+          </ul>
+        </section>
+        <section id="section-11">
+          <h2><span class="num">11.</span> 獨立原創對照表（Related Work Comparison）</h2>
+          <p>AI 插座在每個案件裡分開檢查「可以做什麼」和「可以說出什麼」。不同查驗者拿到同一份證據，就能依相同規則判斷 AI 向使用者回報的內容有沒有根據。下表僅就 2026-12-26 查閱之公開草案文本作技術比較，不主張與各該規格相容或獲任何一方背書。</p>
+          <div class="table-wrap">
+            <table class="data-table stacked" role="table">
+              <thead role="rowgroup"><tr role="row"><th scope="col" role="columnheader">公開研究</th><th scope="col" role="columnheader">已處理的問題</th><th scope="col" role="columnheader">AI 插座另行提出的問題或設計</th></tr></thead>
+              <tbody role="rowgroup">
+                <tr role="row"><td role="cell" data-label="公開研究"><a href="https://datatracker.ietf.org/doc/html/draft-izmaylov-agent-permission-receipts-02">draft-izmaylov-agent-permission-receipts-02</a></td><td role="cell" data-label="已處理的問題">串連授權、轉委託與收據。單次核准必須與收據相符。使用憑證無法證明本人讀過條件。</td><td role="cell" data-label="AI 插座另行提出的問題或設計">固定回報截止時間，分開查驗登記憑證的答覆、獨立流程的印證，以及回覆是否由本人發出。V14–V19 分別測試這些差異。</td></tr>
+                <tr role="row"><td role="cell" data-label="公開研究"><a href="https://datatracker.ietf.org/doc/html/draft-sergeev-wexp-core-02">WEXP Core -02</a> 與 <a href="https://datatracker.ietf.org/doc/html/draft-sergeev-wexp-coverage-01">WEXP Coverage -01</a></td><td role="cell" data-label="已處理的問題">Core 依統一格式的證據限制對執行結果能提出的主張。Coverage 另行檢查指定範圍與截止時間內的完整性。</td><td role="cell" data-label="AI 插座另行提出的問題或設計">針對個人委託定義具體來源、區分核准和拒絕的判讀表，以及對人回報的主張。母體架構還追蹤有哪些選項在決定前就消失了。</td></tr>
+                <tr role="row"><td role="cell" data-label="公開研究"><a href="https://agentliaisonprotocol.org/docs/spec/">Agent Liaison Protocol（ALP）v0.1，第 6 與 9.4 節</a></td><td role="cell" data-label="已處理的問題">由雙方的代理閘道交換限定範圍的訊息。可在長期規則的限制內追認，也可以由本人就議定條件另行確認。</td><td role="cell" data-label="AI 插座另行提出的問題或設計">回報的一方只有部分案件摘錄時，判讀現有證據可支持哪些說法。另將證明本次有限權限與能否透露授權底牌分開處理。</td></tr>
+                <tr role="row"><td role="cell" data-label="公開研究"><a href="https://github.com/HYPERLAB-FIME/ATLAS-PUBLIC/blob/main/atlas-protocol-specification-draft.html">HYPERLAB-FIME/ATLAS-PUBLIC，v0.2 Working Draft，第 8.0、8.3.1、8.6 節</a></td><td role="cell" data-label="已處理的問題">定義按範圍交付證據、標示來源及簽署評估結果的方式。由採用方案決定交叉比對不一致時如何影響判讀。</td><td role="cell" data-label="AI 插座另行提出的問題或設計">明定答覆缺漏、衝突、重複或晚到時，各項主張如何判讀。即使第二軸有衝突，仍保留第一軸的憑證結果。</td></tr>
+              </tbody>
+            </table>
+          </div>
+          <p>四種授權、候選來源單與忠實義務把這些查驗連回本人在決定前後的利益。本版程式可執行的範圍仍限於第 5–7 節。</p>
+        </section>
+      </div>
+    </div>
+  </main>
+  <footer class="foot">
+    <div class="wrap">
+      <a class="brand" href="./index.html" aria-label="AI Socket 首頁"><img src="../assets/mark.svg" width="34" height="36" alt="">AI Socket</a>
+      <a href="#top">回到頁首 <svg class="icon up" aria-hidden="true" focusable="false" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.7"><path d="M12 20V4m-7 7 7-7 7 7"/></svg></a>
+    </div>
+  </footer>
+</body>
+</html>

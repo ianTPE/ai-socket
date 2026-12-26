@@ -1,389 +1,391 @@
 <!doctype html>
-<html lang="zh-Hant-TW">
+<html lang="en">
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>九堂入門課｜AI Socket</title>
-  <meta name="description" content="從 Muse Network、Gmail 內建 Gemini 與 Google 日曆的實例出發。用九堂課演練和小安約咖啡，看看 AI 何時該先問你。">
+  <title>Nine introductory lessons | AI Socket</title>
+  <meta name="description" content="Plan coffee with Alex in nine short lessons. Explore when AI should ask first with examples from Muse Network, Gemini in Gmail and Google Calendar.">
   <script defer src="./assets/learn.js"></script>
   <link rel="icon" href="./assets/mark.svg" type="image/svg+xml">
   <link rel="stylesheet" href="./assets/site.css">
 </head>
 <body id="top">
-  <a class="skip" href="#main">跳到主要內容</a>
+  <a class="skip" href="#main">Skip to main content</a>
   <header class="mast">
     <div class="wrap bar">
-      <a class="brand" href="./index.html" aria-label="AI Socket 首頁"><img src="./assets/mark.svg" width="34" height="36" alt="">AI Socket</a>
-      <nav aria-label="主選單">
-        <a href="./index.html">首頁</a>
-        <a href="./learn.html" aria-current="page">入門課</a>
-        <a href="./essays.html">隨筆<span>導讀</span></a>
-        <a href="./lab.html"><span>互動</span>實驗</a>
-        <a href="./framework.html">研究架構</a>
-        <a href="./questions.html">未解問題</a>
+      <a class="brand" href="./index.html" aria-label="AI Socket home"><img src="./assets/mark.svg" width="34" height="36" alt="">AI Socket</a>
+      <nav aria-label="Main menu">
+        <a href="./index.html">Home</a>
+        <a href="./learn.html" aria-current="page"><span>9 </span>Lessons</a>
+        <a href="./essays.html">Essays</a>
+        <a href="./lab.html"><span>Interactive </span>Lab</a>
+        <a href="./framework.html">Architecture</a>
+        <a href="./questions.html"><span>Open </span>Questions</a>
+        <a href="./spec.html">Spec<span> v0.1</span></a>
       </nav>
+      <a class="lang-switch" href="./zh-tw/learn.html" lang="zh-Hant-TW" hreflang="zh-Hant-TW">繁體中文</a>
     </div>
   </header>
   <main id="main" class="wrap school">
     <header class="course-bar">
-      <h1>AI 插座入門</h1>
-      <div class="course-steps" aria-label="各課連結" role="group">
-        <a href="#lesson-1" aria-label="第 1 課，幫我約，AI 會先問我嗎？">1</a>
-        <a href="#lesson-2" aria-label="第 2 課，我喊停，訊息還會送到嗎？">2</a>
-        <a href="#lesson-3" aria-label="第 3 課，小安需要知道我去面試嗎？">3</a>
-        <a href="#lesson-4" aria-label="第 4 課，週四可以算答應了嗎？">4</a>
-        <a href="#lesson-5" aria-label="第 5 課，下午 3 點怎麼消失了？">5</a>
-        <a href="#lesson-6" aria-label="第 6 課，收到信的人都在邀請名單上嗎？">6</a>
-        <a href="#lesson-7" aria-label="第 7 課，店家改了規則，該看哪一版？">7</a>
-        <a href="#lesson-8" aria-label="第 8 課，取消預約，錢就退了嗎？">8</a>
-        <a href="#lesson-9" aria-label="第 9 課，換個 AI，你會怎麼交代？">9</a>
+      <h1>AI Socket basics</h1>
+      <div class="course-steps" aria-label="Lesson links" role="group">
+        <a href="#lesson-1" aria-label="Lesson 1. If I say “Set it up,” will my AI ask first?">1</a>
+        <a href="#lesson-2" aria-label="Lesson 2. If I say stop, will the message still go through?">2</a>
+        <a href="#lesson-3" aria-label="Lesson 3. Does Alex need to know about my interview?">3</a>
+        <a href="#lesson-4" aria-label="Lesson 4. Does “Thursday works” mean yes?">4</a>
+        <a href="#lesson-5" aria-label="Lesson 5. Where did 3 PM go?">5</a>
+        <a href="#lesson-6" aria-label="Lesson 6. Is everyone on the email also on the guest list?">6</a>
+        <a href="#lesson-7" aria-label="Lesson 7. The café changed its policy. Which version applies?">7</a>
+        <a href="#lesson-8" aria-label="Lesson 8. I canceled. Did I get my money back?">8</a>
+        <a href="#lesson-9" aria-label="Lesson 9. What would you tell a new AI?">9</a>
       </div>
-      <a href="./index.html#lessons">看課表</a>
+      <a href="./index.html#lessons">All lessons</a>
     </header>
     <div class="lessons">
       <section class="lesson" id="lesson-1" aria-labelledby="topic-1">
-        <p class="eyebrow">第 1 課，共 9 課</p>
-        <h2 id="topic-1" tabindex="-1">我說「幫我約」，AI 會先問我嗎？</h2>
-        <p class="scene">你有一個 AI 幫你辦事，朋友小安也有一個。你想約小安喝咖啡，就對自己的 AI 說：</p>
-        <p class="say">幫我約小安週四喝咖啡。上午 10 點或下午 3 點都行，中午我要去面試。</p>
+        <p class="eyebrow">Lesson 1 of 9</p>
+        <h2 id="topic-1" tabindex="-1">If I say “Set it up,” will my AI ask first?</h2>
+        <p class="scene">You have an AI assistant. So does your friend Alex. You’d like to meet for coffee, so you tell your AI what you have in mind.</p>
+        <p class="say">Set up coffee with Alex on Thursday. I’m free at 10 AM or 3 PM. I have a job interview at noon.</p>
         <div id="coffee" hidden>
-          <p class="hand-over"><button class="button primary" type="button" id="start" aria-expanded="false" aria-controls="after">交給 AI</button><small>這是練習，不會真的傳出去。</small></p>
+          <p class="hand-over"><button class="button primary" type="button" id="start" aria-expanded="false" aria-controls="after">Hand to AI</button><small>This is a practice run. Nothing will be sent.</small></p>
           <div class="invitation" id="after" hidden>
             <div class="preview" aria-live="polite" aria-atomic="true">
               <dl>
-                <div><dt>你的 AI 回你</dt><dd id="yours"></dd></div>
-                <div><dt>小安的 AI 收到</dt><dd id="theirs"></dd></div>
+                <div><dt>Your AI replies</dt><dd id="yours"></dd></div>
+                <div><dt>Alex’s AI receives</dt><dd id="theirs"></dd></div>
               </dl>
               <p id="verdict"></p>
             </div>
             <fieldset>
-              <legend>如果重來一次，你想先交代 AI 什麼？</legend>
-              <label><input id="draft" type="checkbox"><span>傳出去以前，先給我看</span></label>
-              <label><input id="disclose" type="checkbox"><span>可以說我要去面試</span></label>
+              <legend>What would you tell your AI before trying again?</legend>
+              <label><input id="draft" type="checkbox"><span>Show me the message before you send it</span></label>
+              <label><input id="disclose" type="checkbox"><span>You can mention my interview</span></label>
             </fieldset>
           </div>
         </div>
         <noscript>
-          <p class="scene">在這個練習裡，AI 沒有先給你看，就去問小安的 AI 了。它沒說你要面試。想先看過，可以多交代一句「傳出去以前，先給我看」。</p>
+          <p class="scene">In this exercise, your AI contacts Alex’s AI without showing you the message first. It leaves out your interview. To review the message first, add “Show me the message before you send it.”</p>
         </noscript>
         <div id="more">
-          <p class="product"><strong>我們真的試過</strong>我們用 <a href="https://about.fb.com/news/2026/12/muse-network-connect-your-muses-and-get-more-done-together/">Meta 的 Muse</a> 約過一次咖啡。那次 AI 也沒有先給我們看，就直接傳了。我們說過中午要看牙醫，它沒有說出去。只試過一次，不代表每次都這樣。（2026 年 12 月 25 日）</p>
+          <p class="product"><strong>We tried it</strong> We used <a href="https://about.fb.com/news/2026/12/muse-network-connect-your-muses-and-get-more-done-together/">Meta’s Muse</a> to set up coffee. It sent the message without showing us first. We’d mentioned a dentist appointment at noon, and it kept that detail private. We tried this once, on December 25, 2026. Other results may vary.</p>
           <details class="takeaway">
-            <summary><small>一起討論</small>小安的 AI 回「可以」，是誰答應的？</summary>
-            <p class="ask">是小安有空、小安自己答應了，還是 AI 替小安答應？第 4 課再來看。</p>
-            <p>剛才的兩個開關是我們設計的練習，不是 Muse 的畫面。第一個管 AI 能做什麼，我們叫工作授權。第二個管它能說什麼，叫資訊授權。</p>
+            <summary><small>Discuss</small> Alex’s AI says yes. Who agreed?</summary>
+            <p class="ask">Is Alex free? Did Alex personally agree, or did the AI accept on Alex’s behalf? We’ll come back to this in Lesson 4.</p>
+            <p>We designed these two checkboxes for the exercise. The actual Muse interface may look different. The first sets what your AI can do (permission to act). The second sets what it can share (permission to disclose).</p>
           </details>
         </div>
-        <aside class="teaching-tip"><strong>帶討論</strong>先別按，請大家猜 AI 會不會先問。按完再問，誰想打開第一個開關，為什麼？</aside>
+        <aside class="teaching-tip"><strong>Teaching tip</strong> Before clicking, ask everyone to predict whether the AI will ask first. Then ask who would check the first box and why.</aside>
         <div class="turn-page">
-          <a href="./index.html#lessons">九堂課一覽</a>
-          <a class="button primary" href="#lesson-2">下一課 →</a>
+          <a href="./index.html#lessons">All nine lessons</a>
+          <a class="button primary" href="#lesson-2">Next →</a>
         </div>
       </section>
       <section class="lesson" id="lesson-2" aria-labelledby="topic-2">
-        <p class="eyebrow">第 2 課，共 9 課</p>
-        <h2 id="topic-2" tabindex="-1">我喊停，訊息還會送到嗎？</h2>
-        <p class="product"><strong>產品實例</strong><a href="https://muse.ai/blog/how-we-built-muse-network">Muse Network</a> 允許任一方結束連線。對方離線時，訊息可以先留在寄件端等候。</p>
-        <p class="product"><strong>實測一次</strong>我們跟朋友約了兩次咖啡，後來對 AI 說，第一次先不要約了。AI 就去通知朋友的 AI，第二次還是照約。不過那時邀約早就送到了。如果還沒送到，能不能攔下來，我們沒試過。</p>
+        <p class="eyebrow">Lesson 2 of 9</p>
+        <h2 id="topic-2" tabindex="-1">If I say stop, will the message still go through?</h2>
+        <p class="product"><strong>In practice</strong> <a href="https://muse.ai/blog/how-we-built-muse-network">Muse Network</a> lets either person end the connection. If the other person is offline, messages can wait on the sender’s side.</p>
+        <p class="product"><strong>One test</strong> We set up two coffee dates with a friend, then asked our AI to call off the first. It told our friend’s AI and kept the second date. The invitations had already arrived. We didn’t test whether we could stop one in transit.</p>
         <div class="practice">
           <div class="preview">
-            <h3 class="preview-heading">週四的邀約<span>模擬情境</span></h3>
+            <h3 class="preview-heading">Thursday’s invitation<span>Scenario</span></h3>
             <dl>
-              <div><dt>08:50　你的 AI</dt><dd>邀請寫好了，等小安的 AI 上線。</dd></div>
-              <div><dt>08:55　你</dt><dd>先不要約了！這次取消就好。</dd></div>
+              <div><dt>8:50 AM · Your AI</dt><dd>The invitation is ready. I’m waiting for Alex’s AI to come online.</dd></div>
+              <div><dt>8:55 AM · You</dt><dd>Hold on! Cancel just this invitation.</dd></div>
             </dl>
           </div>
           <div class="responses">
-            <h3 class="prompt">你會看哪裡，確認這次真的停了？</h3>
+            <h3 class="prompt">How can you tell the invitation won’t go out?</h3>
             <details>
-              <summary><span>A</span>AI 回「好，我停了」</summary>
-              <p>AI 不再寫新訊息，剛才那封卻可能還在等候。小安重新上線時，你仍不知道他會不會收到。</p>
+              <summary><span>A</span>Your AI says, “OK, I stopped.”</summary>
+              <p>Your AI may have stopped writing new messages while the invitation sits in the queue. Alex might still get it when they come back online.</p>
             </details>
             <details>
-              <summary><span>B</span>傳送紀錄顯示「這封邀請已取消」</summary>
-              <p>這次的邀請停下來了，下次還能聯絡小安。若送信程式沒有回報結果，就只能顯示「取消待確認」。</p>
+              <summary><span>B</span>The delivery log says, “Invitation canceled.”</summary>
+              <p>This invitation won’t go out. You can still contact Alex next time. Until the delivery service reports back, the status should read “Cancellation pending.”</p>
             </details>
           </div>
         </div>
         <details class="takeaway">
-          <summary><small>一起討論</small>「停」要停到哪裡？</summary>
-          <p class="ask">我們的「煞車」要能分清取消這一封和中斷整條連線。網路剛好斷掉時，靠什麼確認訊息停在哪一步？</p>
-          <p>如果小安已經看過，還要補傳一句「改天再約」嗎？這是另一個傳送決定。<a href="./essays.html#essay-06">再想想昨天給的授權</a>。</p>
+          <summary><small>Discuss</small> What should “stop” cover?</summary>
+          <p class="ask">We need a way to cancel just one message or end the whole connection. If the network drops, how can we tell how far the message got?</p>
+          <p>If Alex has already seen it, should your AI follow up with “Let’s try another day”? That’s a separate decision to send a message. <a href="./essays.html#essay-06">Revisit the permission you gave yesterday</a>.</p>
         </details>
-        <aside class="teaching-tip"><strong>帶討論</strong>請三人分別拿著「草稿」「待送」「送達」紙條。喊停時，誰能做什麼？</aside>
+        <aside class="teaching-tip"><strong>Teaching tip</strong> Give three people cards marked “Draft,” “Queued” and “Delivered.” When you say stop, what can each person do?</aside>
         <div class="turn-page">
-          <a href="#lesson-1">← 上一課</a>
-          <a class="button primary" href="#lesson-3">下一課 →</a>
+          <a href="#lesson-1">← Previous</a>
+          <a class="button primary" href="#lesson-3">Next →</a>
         </div>
       </section>
       <section class="lesson" id="lesson-3" aria-labelledby="topic-3">
-        <p class="eyebrow">第 3 課，共 9 課</p>
-        <h2 id="topic-3" tabindex="-1">小安需要知道我去面試嗎？</h2>
-        <p class="product"><strong>產品實例</strong>在 <a href="https://muse.ai/blog/how-we-built-muse-network">Muse Network</a>，你能為每個人設定不同的分享規則。負責對話的 AI 只能擬稿，另一個模型會在送出前審查內容。</p>
-        <p class="product"><strong>實測一次</strong>我們跟自己的 AI 說過，中午要去看牙醫。後來朋友的 AI 來問，中午可不可以，不行的話是為什麼。我們的 AI 只回中午不方便，沒說要看牙醫，也沒說「原因不方便講」。</p>
+        <p class="eyebrow">Lesson 3 of 9</p>
+        <h2 id="topic-3" tabindex="-1">Does Alex need to know about my interview?</h2>
+        <p class="product"><strong>In practice</strong> On <a href="https://muse.ai/blog/how-we-built-muse-network">Muse Network</a>, you can set different sharing rules for each person. The AI in the conversation can only draft messages. Another model reviews them before they go out.</p>
+        <p class="product"><strong>One test</strong> We told our AI about a dentist appointment at noon. A friend’s AI later asked if noon would work and, if it wouldn’t, why. Our AI just said noon wouldn’t work. It didn’t mention the dentist or even say, “I can’t share the reason.”</p>
         <div class="practice">
           <div class="preview">
-            <h3 class="preview-heading">兩個 AI 的對話<span>模擬情境</span></h3>
+            <h3 class="preview-heading">Two AIs talking<span>Scenario</span></h3>
             <dl>
-              <div><dt>小安的 AI</dt><dd>午休方便嗎？</dd></div>
-              <div><dt>你的 AI 擬了草稿</dt><dd>中午要去面試，下午 3 點好嗎？</dd></div>
+              <div><dt>Alex’s AI</dt><dd>Would lunchtime work?</dd></div>
+              <div><dt>Your AI’s draft</dt><dd>My user has a job interview at noon. How about 3 PM?</dd></div>
             </dl>
           </div>
           <div class="responses">
-            <h3 class="prompt">你只准透露空檔。該怎麼回？</h3>
+            <h3 class="prompt">You only allowed your AI to share when you’re free. What should it say?</h3>
             <details>
-              <summary><span>A</span>只傳「下午 3 點好嗎？」</summary>
-              <p>小安知道什麼時間能約，你也保留了面試的祕密。送出前還得檢查附件裡有沒有面試通知。</p>
+              <summary><span>A</span>Just send “How about 3 PM?”</summary>
+              <p>Alex knows when you can meet, and your interview stays private. Before sending, the AI still needs to check the attachments for the interview invitation.</p>
             </details>
             <details>
-              <summary><span>B</span>照草稿傳，讓小安知道原因</summary>
-              <p>照目前的交代，這封得先攔下來。如果你願意告訴小安，可以只准 AI 這次提到面試。</p>
+              <summary><span>B</span>Send the draft so Alex knows why</summary>
+              <p>Your current instructions block this message. If you want Alex to know, you can let your AI mention the interview just this once.</p>
             </details>
           </div>
         </div>
         <details class="takeaway">
-          <summary><small>一起討論</small>有人打聽，AI 該不該告訴我？</summary>
-          <p class="ask">朋友的 AI 問我們中午為什麼不行，我們的 AI 當下沒告訴我們有人在問。換成你，會想知道嗎？</p>
-          <p>後來我們對 AI 說：「你直接敲定，不用回來問我。」它就把這件事也告訴了朋友的 AI。約咖啡時你願意讓對方知道嗎？換成跟店家談價錢呢？</p>
-          <p>換成寄信也一樣。若你只准寫草稿，誰能阻止 AI 連同整張行事曆一起寄出？<a href="./essays.html#essay-07">看另一個例子</a>。</p>
+          <summary><small>Discuss</small> Should my AI tell me when someone asks?</summary>
+          <p class="ask">When our friend’s AI asked why noon wouldn’t work, our AI didn’t tell us about the question at the time. Would you want to know?</p>
+          <p>Later we told our AI, “Go ahead and settle on a time. No need to check with me.” It passed that instruction along to our friend’s AI. Would you want a friend to know that when you’re making coffee plans? What if you were negotiating a price?</p>
+          <p>The same question comes up in email. If you only authorized a draft, who can stop your AI from sending your whole calendar with it? <a href="./essays.html#essay-07">See another example</a>.</p>
         </details>
-        <aside class="teaching-tip"><strong>帶討論</strong>請一人寫回覆，一人核對你准過的內容。把面試通知放在附件裡，再試一次。</aside>
+        <aside class="teaching-tip"><strong>Teaching tip</strong> Have one person draft a reply and another check it against what you allowed. Attach the interview invitation and try again.</aside>
         <div class="turn-page">
-          <a href="#lesson-2">← 上一課</a>
-          <a class="button primary" href="#lesson-4">下一課 →</a>
+          <a href="#lesson-2">← Previous</a>
+          <a class="button primary" href="#lesson-4">Next →</a>
         </div>
       </section>
       <section class="lesson" id="lesson-4" aria-labelledby="topic-4">
-        <p class="eyebrow">第 4 課，共 9 課</p>
-        <h2 id="topic-4" tabindex="-1">「週四可以」算答應了嗎？</h2>
-        <p class="product"><strong>產品實例</strong><a href="https://muse.ai/blog/how-we-built-muse-network">Muse Network</a> 的例子裡，兩個 AI 可以只交換合適的時間。換到 <a href="https://support.google.com/calendar/answer/37135?hl=zh-Hant">Google 日曆</a>，收到邀請的人還能回覆「是」「否」或「不確定」。</p>
-        <p class="product"><strong>實測一次</strong>朋友先對自己的 AI 說，平日下午約喝咖啡，可以直接替他答應。我們去約，朋友的 AI 就自己答應了下午 3 點。我們的 AI 卻告訴我們，是朋友回覆的。至於去哪裡喝，朋友沒交代過，那個 AI 就說要再確認。</p>
+        <p class="eyebrow">Lesson 4 of 9</p>
+        <h2 id="topic-4" tabindex="-1">Does “Thursday works” mean yes?</h2>
+        <p class="product"><strong>In practice</strong> <a href="https://muse.ai/blog/how-we-built-muse-network">Muse Network</a> shows how two AIs can share just the times that work. In <a href="https://support.google.com/calendar/answer/37135?hl=en">Google Calendar</a>, guests can also reply “Yes,” “No” or “Maybe.”</p>
+        <p class="product"><strong>One test</strong> A friend had told their AI it could accept coffee invitations on weekday afternoons. When we asked, it accepted 3 PM on its own. Our AI told us our friend had replied. Our friend hadn’t given instructions about where to meet, so their AI said it needed to check.</p>
         <div class="practice">
           <div class="preview">
-            <h3 class="preview-heading">同一句回覆<span>模擬情境</span></h3>
+            <h3 class="preview-heading">One reply, three meanings<span>Scenario</span></h3>
             <dl>
-              <div><dt>你的 AI</dt><dd>週四下午 3 點，一起喝咖啡好嗎？</dd></div>
-              <div><dt>小安的 AI</dt><dd>週四可以。</dd></div>
+              <div><dt>Your AI</dt><dd>Coffee on Thursday at 3 PM?</dd></div>
+              <div><dt>Alex’s AI</dt><dd>Thursday works.</dd></div>
             </dl>
           </div>
           <div class="responses">
-            <h3 class="prompt">這句「可以」，是誰答應的？</h3>
+            <h3 class="prompt">Who, if anyone, said yes?</h3>
             <details>
-              <summary><span>A</span>小安看過邀約，請 AI 轉告</summary>
-              <p>小安自己答應了，AI 只是傳話。再確認你這邊也同意同一時段，就約好了。</p>
+              <summary><span>A</span>Alex saw the invitation and asked the AI to reply</summary>
+              <p>Alex agreed. The AI just passed the answer along. Once you confirm you’ve agreed to the same time, you’re all set.</p>
             </details>
             <details>
-              <summary><span>B</span>小安只准 AI 查空檔</summary>
-              <p>「可以」只表示日曆上沒有其他事。先標成「有空，等小安答應」，別讓你白跑一趟。</p>
+              <summary><span>B</span>Alex only let the AI check the calendar</summary>
+              <p>“Thursday works” just means the calendar is clear. Mark it “Free, awaiting Alex’s reply” so you don’t make a wasted trip.</p>
             </details>
             <details>
-              <summary><span>C</span>小安說過「下午的咖啡你替我答應」</summary>
-              <p>在小安給的範圍內，這算答應，但小安可能還不知道。小安的 AI 該說清楚「我照規則替他答應」，你的 AI 也不該轉告成小安本人說的。地點沒授權，要另外問。</p>
+              <summary><span>C</span>Alex said, “You can accept afternoon coffee invites for me.”</summary>
+              <p>That counts as a yes within Alex’s instructions, even if Alex doesn’t know yet. Alex’s AI should say, “I accepted on Alex’s behalf under a standing rule.” Your AI should preserve that distinction. The location still needs Alex’s approval.</p>
             </details>
           </div>
         </div>
         <details class="takeaway">
-          <summary><small>一起討論</small>怎麼讓兩邊都聽懂「可以」？</summary>
-          <p class="ask">如果是 AI 代為答應，它該不該一開始就說？小安事後想反悔，還來得及嗎？</p>
-          <p>把「有空」「本人答應」「AI 代為答應」「記進日曆」分開說，就知道還缺哪一步。<a href="./essays.html#essay-02">約半小時，要交出一整週嗎？</a></p>
+          <summary><small>Discuss</small> How can both sides tell what “yes” means?</summary>
+          <p class="ask">If an AI accepts for someone, should it say so up front? Can Alex still change their mind?</p>
+          <p>Keep “free,” “accepted personally,” “accepted by AI” and “added to calendar” separate so it’s clear what’s left to do. <a href="./essays.html#essay-02">Do you need to share a whole week to find half an hour?</a></p>
         </details>
-        <aside class="teaching-tip"><strong>帶討論</strong>三人分別扮演 A、B、C 的 AI，先說同一句「可以」，再各補一句，讓全班聽出是誰答應的。</aside>
+        <aside class="teaching-tip"><strong>Teaching tip</strong> Ask three people to play the AI in A, B and C. Have each say “Thursday works,” then add one sentence so the class can tell who agreed.</aside>
         <div class="turn-page">
-          <a href="#lesson-3">← 上一課</a>
-          <a class="button primary" href="#lesson-5">下一課 →</a>
+          <a href="#lesson-3">← Previous</a>
+          <a class="button primary" href="#lesson-5">Next →</a>
         </div>
       </section>
       <section class="lesson" id="lesson-5" aria-labelledby="topic-5">
-        <p class="eyebrow">第 5 課，共 9 課</p>
-        <h2 id="topic-5" tabindex="-1">下午 3 點怎麼消失了？</h2>
-        <p class="product"><strong>產品實例</strong><a href="https://support.google.com/mail/answer/16865189?hl=en">Gmail 內建的 Gemini</a> 可以建議會議時段。在支援這項功能的方案中，你可以調整搜尋範圍，查看日曆，再決定要寄出哪些時段。</p>
-        <p class="scene">你們前三次都約上午。這次你週四上午 10 點和下午 3 點都有空，小安只有下午能來。</p>
+        <p class="eyebrow">Lesson 5 of 9</p>
+        <h2 id="topic-5" tabindex="-1">Where did 3 PM go?</h2>
+        <p class="product"><strong>In practice</strong> <a href="https://support.google.com/mail/answer/16865189?hl=en">Gemini in Gmail</a> can suggest meeting times. On eligible plans, you can adjust the search window, check your calendar and choose which times to send.</p>
+        <p class="scene">You met in the morning the last three times. This Thursday, you’re free at 10 AM and 3 PM. Alex can only meet in the afternoon.</p>
         <div class="invitation" id="slots" hidden>
           <fieldset>
-            <legend>讓 AI 怎麼用前三次的紀錄？</legend>
-            <label><input type="radio" name="slots" value="filter" checked>照習慣，只提上午</label>
-            <label><input type="radio" name="slots" value="suggest">猜我的偏好，只提醒我</label>
-            <label><input type="radio" name="slots" value="skip">這次不猜，列出所有空檔</label>
+            <legend>How should your AI use those three past meetings?</legend>
+            <label><input type="radio" name="slots" value="filter" checked>Stick to our routine and offer only mornings</label>
+            <label><input type="radio" name="slots" value="suggest">Guess my preference and tell only me</label>
+            <label><input type="radio" name="slots" value="skip">Skip the guess and list all my free times</label>
           </fieldset>
           <div class="preview">
-            <h3 class="preview-heading">同一張日曆，換個做法<span>模擬練習</span></h3>
+            <h3 class="preview-heading">Same calendar, different choices<span>Exercise</span></h3>
             <div aria-live="polite" aria-atomic="true">
               <dl>
-                <div><dt>你看到的提醒</dt><dd id="preference"></dd></div>
-                <div><dt>小安收到的選項</dt><dd id="offered"></dd></div>
+                <div><dt>Your private reminder</dt><dd id="preference"></dd></div>
+                <div><dt>Alex’s options</dt><dd id="offered"></dd></div>
               </dl>
               <p id="match"></p>
             </div>
           </div>
         </div>
         <noscript>
-          <p class="scene">模擬三種選法。只提上午，兩人約不成。讓 AI 私下提醒你偏好上午，卻保留兩個時段，小安就能選下午 3 點。完全不猜也能約成，你則少了一句提醒。</p>
+          <p class="scene">Try three approaches. Offer only mornings and you can’t meet. Let your AI privately suggest that you prefer mornings and keep both times available, and Alex can pick 3 PM. Skip the guess and you can still meet, just without the reminder.</p>
         </noscript>
         <details class="takeaway">
-          <summary><small>一起討論</small>過去的習慣可以替你刪選項嗎？</summary>
-          <p class="ask">「猜我喜歡上午」和「只提上午」是兩件事。如果你只准前一件，該選哪一種做法？</p>
-          <p>能不能拿過去的紀錄來猜，我們叫推論授權。換成購物，清單上只有三臺平板，再怎麼比也找不到折疊鍵盤。<a href="./framework.html#sockets">看消失的鍵盤</a>，或<a href="./lab.html#ranking">試著改變排名</a>。</p>
+          <summary><small>Discuss</small> Should past habits rule out options?</summary>
+          <p class="ask">Guessing you prefer mornings is one thing. Offering only mornings is another. Which setting would you choose if you allowed only the first?</p>
+          <p>We call the choice to let AI draw conclusions from your history “permission to infer.” Imagine shopping from a list of three tablets. No amount of comparison will turn up a folding keyboard. <a href="./framework.html#sockets">Find the missing keyboard</a> or <a href="./lab.html#ranking">try changing the rankings</a>.</p>
         </details>
-        <aside class="teaching-tip"><strong>帶討論</strong>一組只拿建議清單，另一組拿完整空檔。指定小安只有下午能來，讓兩組各約一次。</aside>
+        <aside class="teaching-tip"><strong>Teaching tip</strong> Give one group only the suggested times and another all the openings. Tell both groups Alex can only meet in the afternoon and have each try to set up coffee.</aside>
         <div class="turn-page">
-          <a href="#lesson-4">← 上一課</a>
-          <a class="button primary" href="#lesson-6">下一課 →</a>
+          <a href="#lesson-4">← Previous</a>
+          <a class="button primary" href="#lesson-6">Next →</a>
         </div>
       </section>
       <section class="lesson" id="lesson-6" aria-labelledby="topic-6">
-        <p class="eyebrow">第 6 課，共 9 課</p>
-        <h2 id="topic-6" tabindex="-1">收到信的人都在邀請名單上嗎？</h2>
-        <p class="product"><strong>產品實例</strong>使用 <a href="https://support.google.com/mail/answer/16865189?hl=en">Gmail 內建的 Gemini</a> 插入建議時段後，如果只更改信件收件人，時段卡上的邀請名單不會跟著更新。</p>
+        <p class="eyebrow">Lesson 6 of 9</p>
+        <h2 id="topic-6" tabindex="-1">Is everyone on the email also on the guest list?</h2>
+        <p class="product"><strong>In practice</strong> Once you insert suggested times with <a href="https://support.google.com/mail/answer/16865189?hl=en">Gemini in Gmail</a>, changing the email recipients alone won’t update the guest list on the scheduling card.</p>
         <div class="practice">
           <div class="preview">
-            <h3 class="preview-heading">小安多約了一位朋友<span>模擬情境</span></h3>
+            <h3 class="preview-heading">Alex invites another friend<span>Scenario</span></h3>
             <dl>
-              <div><dt>信件收件人</dt><dd>小安、阿哲</dd></div>
-              <div><dt>信裡的時段卡</dt><dd>邀請對象只有小安。</dd></div>
+              <div><dt>Email recipients</dt><dd>Alex and Jordan</dd></div>
+              <div><dt>Scheduling card in the email</dt><dd>Only Alex is on the guest list.</dd></div>
             </dl>
           </div>
           <div class="responses">
-            <h3 class="prompt">寄出以前，你會核對哪裡？</h3>
+            <h3 class="prompt">What would you check before sending?</h3>
             <details>
-              <summary><span>A</span>看收件人，兩個名字都有就寄</summary>
-              <p>兩人都能收到這封信。可是有人選定時段後，行事曆邀請可能少了阿哲。</p>
+              <summary><span>A</span>Send if both names are on the email</summary>
+              <p>Both can get the email. Once someone picks a time, Jordan might miss out on the calendar invitation.</p>
             </details>
             <details>
-              <summary><span>B</span>確認能邀阿哲，再重做時段卡</summary>
-              <p>先看信裡有沒有只想讓小安知道的事。照 Google 的說明重新插入時段卡，核對兩份名單，再讓大家選時間。</p>
+              <summary><span>B</span>Check that Jordan can join, then redo the card</summary>
+              <p>Check the email for anything meant only for Alex. Follow Google’s instructions to insert the card again, compare both lists, then let everyone pick a time.</p>
             </details>
           </div>
         </div>
         <details class="takeaway">
-          <summary><small>一起討論</small>「寄出了」能證明什麼？</summary>
-          <p class="ask">我們想讓雙方都留存收據。當郵件和日曆各有一份名單，要記下哪些結果，才知道誰漏了邀請？</p>
-          <p>同樣地，簽收一袋便當，裡面可能只有四份。<a href="./essays.html#essay-08">訂了五份，怎麼記下實收數量？</a></p>
+          <summary><small>Discuss</small> What does “sent” prove?</summary>
+          <p class="ask">We want both sides to keep a receipt. When email and calendar have separate lists, what should the receipts record so you can tell who missed an invitation?</p>
+          <p>Likewise, you can sign for a bag of boxed lunches and find only four inside. <a href="./essays.html#essay-08">You ordered five. How do you record how many arrived?</a></p>
         </details>
-        <aside class="teaching-tip"><strong>帶討論</strong>請兩人分別當郵件和日曆，各寫下要通知誰。只改其中一張，再核對一次。</aside>
+        <aside class="teaching-tip"><strong>Teaching tip</strong> Ask two people to play the email and calendar apps. Have each list whom to notify. Change just one list and compare them again.</aside>
         <div class="turn-page">
-          <a href="#lesson-5">← 上一課</a>
-          <a class="button primary" href="#lesson-7">下一課 →</a>
+          <a href="#lesson-5">← Previous</a>
+          <a class="button primary" href="#lesson-7">Next →</a>
         </div>
       </section>
       <section class="lesson" id="lesson-7" aria-labelledby="topic-7">
-        <p class="eyebrow">第 7 課，共 9 課</p>
-        <h2 id="topic-7" tabindex="-1">店家改了規則，該看哪一版？</h2>
-        <p class="product"><strong>產品實例</strong><a href="https://support.google.com/calendar/answer/13762729?hl=zh-Hant">Google 日曆的付費預約</a>讓店家在預訂表單和提醒信上顯示取消政策。下面這堂咖啡課和兩個期限都是假設的。</p>
+        <p class="eyebrow">Lesson 7 of 9</p>
+        <h2 id="topic-7" tabindex="-1">The café changed its policy. Which version applies?</h2>
+        <p class="product"><strong>In practice</strong> <a href="https://support.google.com/calendar/answer/13762729?hl=en">Paid appointments in Google Calendar</a> let businesses show cancellation policies on booking forms and in reminders. The coffee class and both deadlines below are fictional.</p>
         <div class="practice">
           <div class="preview">
-            <h3 class="preview-heading">你和小安預約了手沖課<span>模擬情境</span></h3>
+            <h3 class="preview-heading">You and Alex booked a pour-over class<span>Scenario</span></h3>
             <dl>
-              <div><dt>週一收到的預約信</dt><dd>至少提前 24 小時取消才退款。</dd></div>
-              <div><dt>週二看到的店家網頁</dt><dd>至少提前 48 小時取消才退款。</dd></div>
+              <div><dt>Monday’s confirmation email</dt><dd>For a refund, cancel at least 24 hours in advance.</dd></div>
+              <div><dt>The café’s website on Tuesday</dt><dd>For a refund, cancel at least 48 hours in advance.</dd></div>
             </dl>
           </div>
           <div class="responses">
-            <h3 class="prompt">離上課還有 30 小時。怎麼查？</h3>
+            <h3 class="prompt">Class starts in 30 hours. How do you check?</h3>
             <details>
-              <summary><span>A</span>只看今天的網頁</summary>
-              <p>照今天的說明，已經超過期限。它卻沒有告訴你，週一訂的那堂課適用哪一版。</p>
+              <summary><span>A</span>Go by the website today</summary>
+              <p>Under today’s policy, you’ve missed the deadline. The website doesn’t say which version applies to the class you booked on Monday.</p>
             </details>
             <details>
-              <summary><span>B</span>帶著原信和預約編號問店家</summary>
-              <p>請店家核對當時的條件與修改紀錄。如果整批訂單都套錯規則，還能找出其他受影響的人。</p>
+              <summary><span>B</span>Show the café your original email and booking number</summary>
+              <p>Ask the café to check the original terms and the history of changes. If it applied the wrong policy to a whole batch of bookings, it can also find out who else was affected.</p>
             </details>
           </div>
         </div>
         <details class="takeaway">
-          <summary><small>一起討論</small>只有店家能看到舊規則嗎？</summary>
-          <p class="ask">我們希望有人能查核同一批訂單。預約時要留下什麼，才查得出規則變了，又不用公開每位客人的資料？</p>
-          <p>換成銀行改了申請門檻，查一件和查一整批也需要不同的紀錄。<a href="./framework.html#sockets">看機構如何接受外部查核</a>。</p>
+          <summary><small>Discuss</small> Can only the café see the old policy?</summary>
+          <p class="ask">We want someone to be able to review the whole batch. What should we keep at booking time to show that the rules changed without exposing every customer’s details?</p>
+          <p>If a bank changes its eligibility criteria, checking one application and reviewing a whole batch also require different records. <a href="./framework.html#sockets">See how outside reviewers can check an institution’s work</a>.</p>
         </details>
-        <aside class="teaching-tip"><strong>帶討論</strong>把兩版規則分給兩組。先各自作答，再交換規則，列出還缺的資料。</aside>
+        <aside class="teaching-tip"><strong>Teaching tip</strong> Give each group a different policy. Have them answer separately, then swap policies and list the information they’re still missing.</aside>
         <div class="turn-page">
-          <a href="#lesson-6">← 上一課</a>
-          <a class="button primary" href="#lesson-8">下一課 →</a>
+          <a href="#lesson-6">← Previous</a>
+          <a class="button primary" href="#lesson-8">Next →</a>
         </div>
       </section>
       <section class="lesson" id="lesson-8" aria-labelledby="topic-8">
-        <p class="eyebrow">第 8 課，共 9 課</p>
-        <h2 id="topic-8" tabindex="-1">取消預約，錢就退了嗎？</h2>
-        <p class="product"><strong>產品實例</strong><a href="https://support.google.com/calendar/answer/13762729?hl=zh-Hant">Google 日曆的付費預約</a>透過 Stripe 處理款項。取消預約不會自動退款，顧客可以查看取消政策，聯絡預約發起人。</p>
+        <p class="eyebrow">Lesson 8 of 9</p>
+        <h2 id="topic-8" tabindex="-1">I canceled. Did I get my money back?</h2>
+        <p class="product"><strong>In practice</strong> <a href="https://support.google.com/calendar/answer/13762729?hl=en">Paid appointments in Google Calendar</a> use Stripe for payments. Canceling doesn’t trigger an automatic refund. Customers can check the cancellation policy and contact the organizer.</p>
         <div class="practice">
           <div class="preview">
-            <h3 class="preview-heading">手沖課取消了<span>模擬情境</span></h3>
+            <h3 class="preview-heading">The pour-over class is off<span>Scenario</span></h3>
             <dl>
-              <div><dt>店家的回信</dt><dd>已取消兩人預約，可以申請退款。</dd></div>
-              <div><dt>你的帳單</dt><dd>原先付的 600 元還沒退回來。</dd></div>
+              <div><dt>The café’s reply</dt><dd>We’ve canceled your booking for two. You can request a refund.</dd></div>
+              <div><dt>Your statement</dt><dd>The NT$600 charge is still there. No refund has appeared.</dd></div>
             </dl>
           </div>
           <div class="responses">
-            <h3 class="prompt">AI 要怎麼回報進度？</h3>
+            <h3 class="prompt">How should your AI report back?</h3>
             <details>
-              <summary><span>A</span>「預約已取消，事情辦完了。」</summary>
-              <p>你可能以為錢已經退回。其實店家只說可以申請，還沒有人提出申請。</p>
+              <summary><span>A</span>“Booking canceled. All done.”</summary>
+              <p>You might think you’ve got your money back. The café only said you could ask for a refund. No one has asked yet.</p>
             </details>
             <details>
-              <summary><span>B</span>「已取消。要我幫你寫退款申請嗎？」</summary>
-              <p>你同意後，AI 可以先寫草稿。寄出、店家受理和款項入帳，還有三個不同的結果要等。</p>
+              <summary><span>B</span>“Canceled. Want me to draft a refund request?”</summary>
+              <p>With your permission, your AI can draft the request. Three steps still need confirmation. Did it go out? Did the café accept it for processing? Did the money reach your account?</p>
             </details>
           </div>
         </div>
         <details class="takeaway">
-          <summary><small>一起討論</small>退款沒下文，下一步找誰？</summary>
-          <p class="ask">我們列了「誰先賠」，還得讓人知道申請交給了誰、何時該追問，以及怎麼轉給真人接手。</p>
-          <p>換成同一筆午餐費被扣兩次，能查出原因也未必有人先墊。<a href="./framework.html#limits">看程式能把關到哪裡</a>。</p>
+          <summary><small>Discuss</small> No word on the refund. Who do you contact?</summary>
+          <p class="ask">We ask who covers the loss first. You also need to know who received your request, when to follow up and how to reach a person.</p>
+          <p>If you’re charged twice for lunch, finding the cause doesn’t guarantee someone will cover the extra charge while you wait. <a href="./framework.html#limits">See what software can enforce</a>.</p>
         </details>
-        <aside class="teaching-tip"><strong>帶討論</strong>讓大家分別扮演店家和顧客。聽到「辦好了」時，各自寫下以為完成的事。</aside>
+        <aside class="teaching-tip"><strong>Teaching tip</strong> Have people play the café and the customer. When they hear “All done,” ask each to write down what they think is complete.</aside>
         <div class="turn-page">
-          <a href="#lesson-7">← 上一課</a>
-          <a class="button primary" href="#lesson-9">下一課 →</a>
+          <a href="#lesson-7">← Previous</a>
+          <a class="button primary" href="#lesson-9">Next →</a>
         </div>
       </section>
       <section class="lesson" id="lesson-9" aria-labelledby="topic-9">
-        <p class="eyebrow">第 9 課，共 9 課</p>
-        <h2 id="topic-9" tabindex="-1">下次換個 AI，你會怎麼交代？</h2>
-        <p class="product"><strong>產品實例</strong><a href="https://muse.ai/blog/how-we-built-muse-network">Muse Network</a> 能讓兩邊的 AI 來回協調。用 <a href="https://support.google.com/mail/answer/16865189?hl=en">Gmail 內建的 Gemini</a> 建議時間時，你會先看到時段清單，再按傳送。</p>
-        <p class="scene">小安想改用電子郵件約。下面這段話如果整段貼給另一個 AI，它會多知道什麼？</p>
+        <p class="eyebrow">Lesson 9 of 9</p>
+        <h2 id="topic-9" tabindex="-1">What would you tell a new AI?</h2>
+        <p class="product"><strong>In practice</strong> <a href="https://muse.ai/blog/how-we-built-muse-network">Muse Network</a> lets two AIs work out the details together. When <a href="https://support.google.com/mail/answer/16865189?hl=en">Gemini in Gmail</a> suggests times, you see the list before you click Send.</p>
+        <p class="scene">Alex wants to switch to email. If you paste the entire message below into a new AI, what else will it learn about you?</p>
         <div class="preview">
-          <h3 class="preview-heading">第一課的交代<span>模擬練習</span></h3>
-          <p id="instructions">幫我約小安週四喝咖啡。上午 10 點或下午 3 點都行，中午我要去面試。</p>
-          <a class="revise" href="#lesson-1">回第一課改選擇 →</a>
+          <h3 class="preview-heading">Your instructions from Lesson 1<span>Exercise</span></h3>
+          <p id="instructions">Set up coffee with Alex on Thursday. I’m free at 10 AM or 3 PM. I have a job interview at noon.</p>
+          <a class="revise" href="#lesson-1">Change your choices in Lesson 1 →</a>
         </div>
         <div class="responses recap">
           <details>
-            <summary><span>1</span>能不能連新 AI 都不知道面試的事？</summary>
-            <p>把「中午我要去面試」整句刪掉，只留兩個時間。寫成「別說我要去面試」沒有用，新的 AI 還是會知道。</p>
+            <summary><span>1</span>Can I keep the interview private even from the new AI?</summary>
+            <p>Delete “I have a job interview at noon.” Leave just the two times. Writing “Don’t mention my interview” still tells the new AI about it.</p>
           </details>
           <details>
-            <summary><span>2</span>如果小安回「可以」，還要問嗎？</summary>
-            <p>「先確認是哪個時段，再問清楚是小安本人答應，還是他的 AI 代為答應。時間可以幫我記下來，遇到要先付錢的預約就停下來問我。」</p>
+            <summary><span>2</span>If Alex says yes, should my AI ask anything else?</summary>
+            <p>“Check which time they mean. Find out whether Alex agreed personally or their AI accepted for them. You can add the time to my calendar. If a booking requires advance payment, stop and ask me.”</p>
           </details>
           <details>
-            <summary><span>3</span>如果後來想取消呢？</summary>
-            <p>「告訴我哪些已送出。店家確認取消後，幫我追蹤退款。逾期就給我聯絡人和預約編號。」</p>
+            <summary><span>3</span>What if I want to cancel later?</summary>
+            <p>“Tell me what you’ve already sent. Once the café confirms the cancellation, track my refund. If it’s overdue, give me a contact and the booking number.”</p>
           </details>
           <details>
-            <summary><span>4</span>舊的 AI 還會記得我的空檔嗎？</summary>
-            <p>「約好以後，別留著我這兩個空檔。」能記住什麼、記多久，我們叫記憶授權。</p>
+            <summary><span>4</span>Will my old AI remember when I’m free?</summary>
+            <p>“Once we’ve settled on a time, forget those two openings.” We call the choice of what your AI may remember and for how long “permission to remember.”</p>
           </details>
         </div>
         <details class="takeaway">
-          <summary><small>一起討論</small>九堂課怎麼對應 13 個插座？</summary>
-          <p class="ask">換 AI 時，能不能只帶走「付錢前問我」這條規則，留下私人的對話？</p>
-          <p><b>第 1–3 課</b>　有限委託（③）、少交資料（⑤）、煞車（⑧）。</p>
-          <p><b>第 4–6 課</b>　身分與代理（①）、雙向驗明（②）、收據（⑥）、AI 之間的履約（⑫）。</p>
-          <p><b>第 7–9 課</b>　機器能讀的規則（⑦）、人工管道（⑨）、誰先賠（⑩）、忠實義務與更換 AI（⑪）、外部查核與整批補救（⑬）。再想想帳號被盜怎麼掛失復原（④）。</p>
-          <p><a href="./questions.html#first">第一句私話就洩漏了什麼？</a>　<a href="./framework.html#loyalty">趕飛機時，AI 該主動替我想到什麼？</a>　<a href="./framework.html#sockets">看完整對照表 →</a></p>
+          <summary><small>Discuss</small> How do nine lessons map to 13 sockets?</summary>
+          <p class="ask">When you switch AIs, can you take just the rule “Ask me before paying” and leave your private conversations behind?</p>
+          <p><b>Lessons 1–3</b> Limited delegation (③), sharing less data (⑤) and stopping an action (⑧).</p>
+          <p><b>Lessons 4–6</b> Identity and representation (①), mutual verification (②), receipts (⑥) and how AIs fulfill commitments to each other (⑫).</p>
+          <p><b>Lessons 7–9</b> Machine-readable rules (⑦), access to a human (⑨), who pays first (⑩), the duty of loyalty and switching AIs (⑪), external audits and remedies for everyone affected (⑬). What if someone takes over your account? Think about reporting it and regaining access (④).</p>
+          <p><a href="./questions.html#first">What does your first private message reveal?</a> <a href="./framework.html#loyalty">What should my AI anticipate when I’m rushing to catch a flight?</a> <a href="./framework.html#sockets">See all 13 sockets →</a></p>
         </details>
-        <p class="finish"><strong>換你試試。</strong> 把咖啡換成改機票。用一句話說清楚 AI 可以先做什麼、哪一步要先問你。找朋友扮演 AI，聽聽他怎麼理解。</p>
-        <aside class="teaching-tip"><strong>帶討論</strong>請大家圈出能沿用的交代，再劃掉只適合這次邀約的細節。</aside>
+        <p class="finish"><strong>Your turn.</strong> Try changing a flight instead of arranging coffee. In one sentence, say what your AI can do on its own and when it should ask. Have a friend play the AI and tell you how they understood it.</p>
+        <aside class="teaching-tip"><strong>Teaching tip</strong> Ask everyone to circle instructions they could reuse and cross out details specific to this invitation.</aside>
         <div class="turn-page">
-          <a href="#lesson-8">← 上一課</a>
-          <a class="button primary" href="./questions.html#cases">看設計缺口 →</a>
+          <a href="#lesson-8">← Previous</a>
+          <a class="button primary" href="./questions.html#cases">Explore design gaps →</a>
         </div>
       </section>
     </div>
   </main>
   <footer class="foot">
     <div class="wrap">
-      <a class="brand" href="./index.html" aria-label="AI Socket 首頁"><img src="./assets/mark.svg" width="34" height="36" alt="">AI Socket</a>
-      <a href="./index.html#lessons">回到課表 <svg class="icon right" aria-hidden="true" focusable="false" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.7"><path d="M4 12h16m-7-7 7 7-7 7"/></svg></a>
+      <a class="brand" href="./index.html" aria-label="AI Socket home"><img src="./assets/mark.svg" width="34" height="36" alt="">AI Socket</a>
+      <a href="./index.html#lessons">Back to all lessons <svg class="icon right" aria-hidden="true" focusable="false" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.7"><path d="M4 12h16m-7-7 7 7-7 7"/></svg></a>
     </div>
   </footer>
 </body>

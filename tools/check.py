@@ -5,10 +5,16 @@ from html.parser import HTMLParser
 from http.client import HTTPResponse
 from io import BytesIO
 from itertools import permutations, product
+import re
 from runpy import run_path
 from urllib.parse import urljoin, urlsplit
 from xml.etree import ElementTree
-from preview import FILES, PAGES, PREFIX, ROOT, Preview
+from preview import FILES, PAGES, PREFIX, ROOT, SITE_PAGES, Preview
+
+
+LANGUAGES = {"": "en", "zh-tw/": "zh-Hant-TW"}
+PRODUCT_SOURCES = {"about.fb.com", "muse.ai", "support.google.com"}
+SPEC_SOURCES = {"datatracker.ietf.org", "agentliaisonprotocol.org", "github.com"}
 
 
 class Request:
@@ -53,31 +59,54 @@ class Page(HTMLParser):
         self.tags = []
         self.stack = []
         self.groups = []
+        self.nav = []
+        self.current = []
+        self.switches = []
+        self.sections = []
+        self.lang = None
+        self.spec_text = []
         self.path = path
         self.feed(get(path).read().decode())
         self.close()
         assert not self.stack, (path, self.stack)
-        assert self.tags.count("h1") == 1
+        for tag in ("html", "head", "title", "body", "main", "nav", "h1"):
+            assert self.tags.count(tag) == 1, (path, tag)
         assert set(self.labels) <= self.ids, (path, self.labels)
 
+    def handle_data(self, data):
+        if "section" in self.stack and self.path.endswith("/spec.html"):
+            self.spec_text.append(data)
+
     def handle_starttag(self, tag, attrs):
+        assert len(attrs) == len(dict(attrs)), (self.path, tag, attrs)
         attrs = dict(attrs)
         self.tags.append(tag)
+        if tag == "html":
+            self.lang = attrs["lang"]
         if tag not in ("img", "meta", "link", "input", "br", "hr"):
             self.stack.append(tag)
         if "id" in attrs:
             assert attrs["id"] not in self.ids, (self.path, attrs["id"])
             self.ids.add(attrs["id"])
-        for attr in ("aria-labelledby", "for", "aria-controls"):
+        for attr in ("aria-labelledby", "aria-describedby", "for", "aria-controls"):
             self.labels.extend(attrs.get(attr, "").split())
+        if tag == "section" and "id" in attrs:
+            self.sections.append(attrs["id"])
         if tag == "section" and attrs.get("class") == "lesson":
             self.lesson = attrs["id"]
+        if tag == "a" and "nav" in self.stack:
+            self.nav.append(attrs["href"])
+            if attrs.get("aria-current") == "page":
+                self.current.append(attrs["href"])
+        if tag == "a" and "lang-switch" in attrs.get("class", "").split():
+            self.switches.append((attrs["href"], attrs["lang"], attrs["hreflang"]))
         if tag == "input":
             self.inputs[attrs.get("id") or attrs.get("value")] = attrs["type"]
         if tag == "a" and attrs["href"].startswith("https://"):
             # 外部資料只作為讀者可點選的來源。所有載入的資產仍須在站內。
             url = urlsplit(attrs["href"])
-            assert url.netloc in {"about.fb.com", "muse.ai", "support.google.com"} and url.path, url
+            allowed = SPEC_SOURCES if self.path.endswith("/spec.html") else PRODUCT_SOURCES
+            assert url.netloc in allowed and url.path, url
             self.sources.append(attrs["href"])
             if self.lesson:
                 self.examples.add(self.lesson)
@@ -93,18 +122,23 @@ class Page(HTMLParser):
             self.groups[-1] += 1
 
     def handle_endtag(self, tag):
-        assert self.stack.pop() == tag, (self.path, tag, self.stack)
+        assert self.stack and self.stack[-1] == tag, (self.path, tag, self.stack)
+        self.stack.pop()
         if tag == "section":
             self.lesson = None
 
 
 def check_site():
     assert (ROOT / ".nojekyll").is_file()
+    assert len(PAGES) == len(set(PAGES)) == 14
     for path in ("/", PREFIX.rstrip("/")):
         assert get(path, 302).getheader("Location") == PREFIX
-    for path in ("/lab.html", PREFIX + "missing.html", PREFIX + "../index.html"):
+    assert get(PREFIX + "zh-tw", 302).getheader("Location") == PREFIX + "zh-tw/"
+    for path in ("/lab.html", PREFIX + "missing.html", PREFIX + "../index.html",
+                 PREFIX + "zh-tw/../index.html", PREFIX + "zh-tw/assets/site.css"):
         get(path, 404)
-    assert get(PREFIX).read() == get(PREFIX + "index.html").read()
+    for folder in LANGUAGES:
+        assert get(PREFIX + folder).read() == get(PREFIX + folder + "index.html").read()
     for name, kind in FILES.items():
         response = get(PREFIX + name)
         assert response.getheader("Content-Type") == kind
@@ -121,6 +155,8 @@ def check_site():
             dest = urlsplit(urljoin(page.path, url))
             assert not dest.scheme and not dest.netloc, url
             assert dest.path.startswith(PREFIX), dest.path
+            if dest.path in pages and page.lang != pages[dest.path].lang:
+                assert dest.path.rsplit("/", 1)[1] == page.path.rsplit("/", 1)[1], (page.path, url)
             assert get(dest.path).read(), url
             referenced.add(dest.path)
             if dest.fragment:
@@ -128,7 +164,24 @@ def check_site():
                 anchors += 1
             links += 1
     assert referenced == {PREFIX + name for name in FILES}
-    home, course = pages[PREFIX + "index.html"], pages[PREFIX + "learn.html"]
+    for folder, lang in LANGUAGES.items():
+        localized = {name: pages[PREFIX + folder + name] for name in SITE_PAGES}
+        for name, page in localized.items():
+            other = "" if folder else "zh-tw/"
+            target = ("../" if folder else "./zh-tw/") + name
+            assert page.lang == lang, page.path
+            assert page.switches == [(target, LANGUAGES[other], LANGUAGES[other])], page.path
+            assert page.ids == pages[PREFIX + other + name].ids, name
+            assert page.nav == ["./" + item for item in SITE_PAGES], page.path
+            assert page.current == ["./" + name], page.path
+        check_edition(localized, lang)
+    print(f"{len(pages)} 頁、{links} 處站內連結與資產引用，含 {anchors} 個錨點連結，全部通過。")
+    print(f"{sum(len(page.sources) for page in pages.values())} 處外部引用只檢查網址，不連線。")
+
+
+def check_edition(pages, lang):
+    home, course = pages["index.html"], pages["learn.html"]
+    assert course.sections == [f"lesson-{n}" for n in range(1, 10)]
     for n in range(1, 10):
         assert f"./learn.html#lesson-{n}" in home.links
         assert f"#lesson-{n}" in course.links
@@ -137,15 +190,36 @@ def check_site():
     assert all(course.inputs[key] == "checkbox" for key in ("draft", "disclose"))
     assert all(course.inputs[key] == "radio" for key in ("filter", "suggest", "skip"))
     assert "./questions.html#cases" in home.links and "./questions.html#cases" in course.links
-    print("九堂課都有直達連結與產品來源。第一課兩個選擇、第五課三種選法、第九課回顧皆存在。")
-    essays = pages[PREFIX + "essays.html"]
+    essays = pages["essays.html"]
+    assert essays.sections == ["part-1", "part-2", "part-3"] and "contents" in essays.ids
     assert essays.tags.count("article") == 22
     for n in range(1, 23):
         assert essays.links.count(f"#essay-{n:02}") >= 2, n
-    assert pages[PREFIX + "framework.html"].groups == [13, 12, 9, 14]
-    print(f"{len(pages)} 頁、{links} 處站內連結與資產引用，含 {anchors} 個錨點連結，全部通過。")
-    print(f"{sum(len(page.sources) for page in pages.values())} 處外部引用只檢查網址，不連線。")
-    print("22 篇導讀可定位，四個面向各有 13、12、9、14 項。")
+    assert pages["framework.html"].groups == [13, 12, 9, 14]
+    assert pages["framework.html"].sections == [
+        "blueprint", "sockets", "architecture", "loyalty", "rating", "dimensions", "lifecycle", "limits"]
+    assert pages["questions.html"].sections == [
+        "cases", "first", "derived", "learning", "inference", "others", "loyalty-test"]
+    lab = pages["lab.html"]
+    assert lab.sections == ["lists", "ranking", "verify", "evidence"]
+    assert {"score-A", "score-B", "score-C", "score-D", "permit", "calculate"} <= lab.ids
+    check_spec(pages["spec.html"], lang)
+    print(f"{lang} 通過。7 頁、9 堂課、22 篇導讀、13/12/9/14 項檢查、7 節未解問題、11 節規格。")
+
+
+def check_spec(page, lang):
+    assert page.sections == [f"section-{n}" for n in range(1, 12)]
+    assert all("#" + section in page.links for section in page.sections)
+    assert {urlsplit(url).netloc for url in page.sources} == SPEC_SOURCES
+    # 對照正文的可見文字。只略過 Markdown 格式、表格分隔線與清單編號。
+    suffix = "" if lang == "en" else ".zh-TW"
+    path = ROOT / "spec" / f"ai-socket-evidence-verification-v0.1{suffix}.md"
+    text = path.read_text(encoding="utf-8")
+    text = text[text.index("## 1."):]
+    text = re.sub(r"(?m)^(?:#+ |- |\d+\. |`{3}\w*|\| --- .*?$)", "", text)
+    text = re.sub(r"\[([^\]]+)\]\([^)]+\)", r"\1", text)
+    text = text.replace("**", "").replace("*", "").replace("`", "").replace("|", "")
+    assert "".join(text.split()) == "".join("".join(page.spec_text).split()), page.path
 
 
 def check_math():

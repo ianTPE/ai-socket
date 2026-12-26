@@ -26,56 +26,52 @@
   });
 
   // 同一頁保留每堂課的展開狀態。列印時展開所有情境，結束後復原。
-  let closedAtPrint = [];
+  let closedAtPrint = null;
   window.addEventListener("beforeprint", () => {
-    closedAtPrint = [...course.querySelectorAll("details:not([open])")];
+    // 預覽時可能連續觸發，只記第一次的收合狀態。
+    closedAtPrint ??= [...course.querySelectorAll("details:not([open])")];
     for (const detail of closedAtPrint) detail.open = true;
   });
   window.addEventListener("afterprint", () => {
-    for (const detail of closedAtPrint) detail.open = false;
+    for (const detail of closedAtPrint ?? []) detail.open = false;
+    closedAtPrint = null;
   });
 
   const coffee = byId("coffee");
-  const choices = [...coffee.querySelectorAll("input")];
-  const reveal = byId("reveal");
-  const concepts = byId("concepts");
+  const start = byId("start");
+  const said = document.querySelector(".say").textContent;
 
   function preview() {
-    const send = byId("send").checked;
+    const draft = byId("draft").checked;
     const disclose = byId("disclose").checked;
-    const infer = byId("infer").checked;
-    const when = infer ? "上午 10 點方便嗎？" : "上午 10 點或下午 3 點，哪個時間方便？";
-    byId("audience").textContent = send ? "小安的 AI 會收到" : "草稿，只有你看得到";
-    byId("message").textContent = "週四想約小安喝杯咖啡，半小時就好。" + (disclose ? "我中午要面試。" : "") + when;
-    byId("memory").textContent = byId("remember").checked
-      ? "兩個空檔都會另存七天，方便改約。"
-      : "用完就不另存這兩個空檔。";
+    const message = "「想約小安週四喝咖啡。" + (disclose ? "中午有面試，" : "") + "上午 10 點或下午 3 點，哪個方便？」";
+    byId("yours").textContent = draft ? "我寫好了，要傳嗎？" + message : "好，我去問小安的 AI 了。";
+    byId("theirs").textContent = draft ? "（還沒收到）" : message;
+    byId("verdict").textContent = draft
+      ? "還沒傳出去。你看過、說好，才會傳。" + (disclose ? "草稿裡寫了你要面試。" : "草稿裡沒寫你要面試。")
+      : "AI 沒有先給你看，就傳出去了。" + (disclose ? "小安的 AI 知道你要面試了。" : "它沒說你要面試。");
 
-    // 第九課沿用這一頁的預演，讓讀者看見改用電子郵件時需要重寫的交代。
-    byId("instructions").textContent = [
-      "週四幫我約小安喝咖啡，半小時就好。",
-      send ? "可以直接問小安的 AI。" : "草稿先給我看，等我同意才傳給小安的 AI。",
-      infer ? "照往例只提上午 10 點，" : "上午 10 點、下午 3 點都列出來，",
-      disclose ? "可以提到我中午要面試。" : "別說我去面試。",
-      byId("remember").checked ? "兩個空檔都另存七天，方便改約。" : "用完不另存空檔。"
-    ].join("");
+    // 第九課沿用這一頁的交代，讓讀者看見換一個 AI 時需要重寫哪一句。
+    byId("instructions").textContent = said + (draft ? "傳出去以前，先給我看。" : "") + (disclose ? "可以說我要去面試。" : "");
   }
 
-  function showConcepts(visible) {
-    coffee.classList.toggle("revealed", visible);
-    concepts.hidden = !visible;
-    reveal.setAttribute("aria-expanded", String(visible));
-    reveal.textContent = visible ? "收起並保留選擇" : "再試另外三個選擇";
+  function showResult(visible) {
+    byId("after").hidden = !visible;
+    byId("more").hidden = !visible;
+    start.setAttribute("aria-expanded", String(visible));
+    start.textContent = visible ? "重來一次" : "交給 AI";
+    start.classList.toggle("primary", !visible);
   }
 
-  coffee.addEventListener("change", preview);
-  reveal.addEventListener("click", () => showConcepts(concepts.hidden));
-  byId("reset").addEventListener("click", () => {
-    for (const item of choices) item.checked = false;
-    showConcepts(false);
+  // 先按再看結果。重來時兩個開關一起復原。
+  start.addEventListener("click", () => {
+    const visible = byId("after").hidden;
+    if (!visible) for (const id of ["draft", "disclose"]) byId(id).checked = false;
     preview();
-    choices[0].focus();
+    showResult(visible);
   });
+  coffee.addEventListener("change", preview);
+  showResult(false);
   const slots = byId("slots");
   function compareSlots() {
     const mode = slots.querySelector("input:checked").value;

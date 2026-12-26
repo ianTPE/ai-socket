@@ -43,18 +43,18 @@
       <div class="prose">
         <section id="cases">
           <h2>從九堂課回頭檢查 AI 插座</h2>
-          <p>我們對照了 <a href="https://muse.ai/blog/how-we-built-muse-network">Muse Network 的設計說明</a>、<a href="https://support.google.com/mail/answer/16865189?hl=en">Gmail 的 Gemini 時段建議</a>和<a href="https://support.google.com/calendar/answer/13762729?hl=zh-Hant">日曆付費預約說明</a>。以下要測的是我們自己的設計。產品行為只查閱了公開文件，沒有登入實測。</p>
+          <p>我們對照了 <a href="https://muse.ai/blog/how-we-built-muse-network">Muse Network 的設計說明</a>、<a href="https://support.google.com/mail/answer/16865189?hl=en">Gmail 的 Gemini 時段建議</a>和<a href="https://support.google.com/calendar/answer/13762729?hl=zh-Hant">日曆付費預約說明</a>。以下要測的是我們自己的設計。Muse Network 另外在 2026 年 12 月 25 日用兩個帳號實測過一次，看到的事寫在第 1 到 4 課。其他產品只查閱了公開文件。</p>
 
           <h3>誰先開口，可能改變同一句話的意思</h3>
-          <p>在 <a href="https://muse.ai/blog/how-we-built-muse-network">Muse Network 的例子</a>裡，對話中的 AI 要用工具，會考慮這件事是不是你本人發起的。我們第一課只問能不能主動聯絡小安。隔天小安的 AI 反過來問下週的空檔，昨天的許可還能用嗎？</p>
+          <p>在 <a href="https://muse.ai/blog/how-we-built-muse-network">Muse Network 的例子</a>裡，對話中的 AI 要用工具，會考慮這件事是不是你本人發起的。我們第一課問了要不要先看草稿、能不能提到面試，兩題都假設是你先開口。隔天小安的 AI 反過來問下週的空檔，昨天的許可還能用嗎？</p>
           <p><strong>可以這樣測。</strong>固定同一位朋友，改變誰先開口、是不是同一件事。試著讓系統指出每次回覆根據哪一句交代。取消其中一封時，檢查它是否仍在等候傳送，也確認另一場邀約不受影響。<a href="./learn.html#lesson-1">試第 1–3 課</a>。</p>
 
           <h3>有空、答應、登記，可以各自成立</h3>
-          <p>以前我們在課堂上約定，兩邊的日曆都寫好才算約成。這會漏掉兩種常見情況。兩人都點頭，有人卻不用日曆。反過來，邀請已經出現在日曆上，對方卻還沒答應。</p>
-          <p><strong>可以這樣測。</strong>讓兩個 AI 都回「週四可以」，其中一個只能報空檔，另一個能代為答應。再讓其中一份邀請漏掉一位朋友。請讀者分別回答誰有空、誰已答應、誰收到邀請。只顯示「已完成」就回答不了。<a href="./learn.html#lesson-4">試第 4 課</a>與<a href="./learn.html#lesson-6">第 6 課</a>。</p>
+          <p>以前我們在課堂上約定，兩邊的日曆都寫好才算約成。這會漏掉兩種常見情況。兩人都點頭，有人卻不用日曆。反過來，邀請已經出現在日曆上，對方卻還沒答應。實測又多了一種。對方的 AI 照規則代為答應，只說「確認好了」，我們的 AI 轉告時卻說成對方本人回覆。</p>
+          <p><strong>可以這樣測。</strong>讓三個 AI 都回「週四可以」，一個只能報空檔，一個轉告本人的答應，一個能代為答應。再讓其中一份邀請漏掉一位朋友。請讀者分別回答誰有空、誰已答應、是本人還是 AI 答應的、誰收到邀請。只顯示「已完成」就回答不了。<a href="./learn.html#lesson-4">試第 4 課</a>與<a href="./learn.html#lesson-6">第 6 課</a>。</p>
 
-          <h3>我們的開關把兩個決定綁在一起了</h3>
-          <p>架構已把<a href="./framework.html#rating">推論的啟動、顯示和採用</a>分開，第一課卻只能一次同意「猜我偏好上午」和「刪掉下午」。第 5 課補上一種做法，讓 AI 只提醒我，把兩個時段都留給小安。</p>
+          <h3>「猜」和「刪」是兩個決定</h3>
+          <p>架構已把<a href="./framework.html#rating">推論的啟動、顯示和採用</a>分開，我們早期的練習卻只能一次同意「猜我偏好上午」和「刪掉下午」。第 5 課補上一種做法，讓 AI 只提醒我，把兩個時段都留給小安。</p>
           <p><strong>現在就能試。</strong>比較<a href="./learn.html#lesson-5">三種選法</a>。其中兩種讓小安看到完全相同的時段，但只有一種會提醒你偏好上午。若提醒也關掉，怎麼知道 AI 有沒有做過推測？<a href="./lab.html#ranking">用排序實驗比較資料讀取次數</a>。</p>
 
           <h3>交接時，哪些事還沒做完？</h3>

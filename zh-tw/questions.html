@@ -1,0 +1,113 @@
+<!doctype html>
+<html lang="zh-Hant-TW">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>未解問題｜AI Socket</title>
+  <meta name="description" content="從 Muse Network 與 Google 日曆等產品出發，找出 AI 插座還沒說清楚的地方。再看私密資訊、衍生記憶和多個 AI 互相影響的問題。">
+  <link rel="icon" href="../assets/mark.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="../assets/site.css">
+</head>
+<body id="top">
+  <a class="skip" href="#main">跳到主要內容</a>
+  <header class="mast">
+    <div class="wrap bar">
+      <a class="brand" href="./index.html" aria-label="AI Socket 首頁"><img src="../assets/mark.svg" width="34" height="36" alt="">AI Socket</a>
+      <nav aria-label="主選單">
+        <a href="./index.html">首頁</a>
+        <a href="./learn.html">入門課</a>
+        <a href="./essays.html">隨筆<span>導讀</span></a>
+        <a href="./lab.html"><span>互動</span>實驗</a>
+        <a href="./framework.html">研究架構</a>
+        <a href="./questions.html" aria-current="page">未解問題</a>
+        <a href="./spec.html">規格</a>
+      </nav>
+      <a class="lang-switch" href="../questions.html" lang="en" hreflang="en">English</a>
+    </div>
+  </header>
+  <main id="main" class="wrap inside question-page">
+    <header class="intro">
+      <p class="eyebrow">未解問題　／　後續研究</p>
+      <h1>界線畫好以後，還缺什麼？</h1>
+      <p class="lead">約一杯咖啡就能檢查幾個假設。先試著只改一個條件，看看我們的設計能不能說清楚，AI 接下來該怎麼做。</p>
+    </header>
+    <div class="reading">
+      <aside class="toc" aria-label="本頁目錄">
+        <h2>本頁目錄</h2>
+        <a href="#cases"><span class="num">01</span>拿九堂課檢查設計</a>
+        <a href="#first"><span class="num">02</span>第一句私話</a>
+        <a href="#derived"><span class="num">03</span>撤回與衍生記憶</a>
+        <a href="#learning"><span class="num">04</span>做法與私人經歷</a>
+        <a href="#inference"><span class="num">05</span>從答案反推</a>
+        <a href="#others"><span class="num">06</span>後續的多 AI 情境</a>
+        <a href="#loyalty-test"><span class="num">07</span>沒提醒，算失職嗎？</a>
+      </aside>
+      <div class="prose">
+        <section id="cases">
+          <h2>從九堂課回頭檢查 AI 插座</h2>
+          <p>我們對照了 <a href="https://muse.ai/blog/how-we-built-muse-network">Muse Network 的設計說明</a>、<a href="https://support.google.com/mail/answer/16865189?hl=en">Gmail 的 Gemini 時段建議</a>和<a href="https://support.google.com/calendar/answer/13762729?hl=zh-Hant">日曆付費預約說明</a>。以下要測的是我們自己的設計。Muse Network 另外在 2026 年 12 月 25 日用兩個帳號實測過一次，看到的事寫在第 1 到 4 課。其他產品只查閱了公開文件。</p>
+
+          <h3>誰先開口，可能改變同一句話的意思</h3>
+          <p>在 <a href="https://muse.ai/blog/how-we-built-muse-network">Muse Network 的例子</a>裡，對話中的 AI 要用工具，會考慮這件事是不是你本人發起的。我們第一課問了要不要先看草稿、能不能提到面試，兩題都假設是你先開口。隔天小安的 AI 反過來問下週的空檔，昨天的許可還能用嗎？</p>
+          <p><strong>可以這樣測。</strong>固定同一位朋友，改變誰先開口、是不是同一件事。試著讓系統指出每次回覆根據哪一句交代。取消其中一封時，檢查它是否仍在等候傳送，也確認另一場邀約不受影響。<a href="./learn.html#lesson-1">試第 1–3 課</a>。</p>
+
+          <h3>有空、答應、登記，可以各自成立</h3>
+          <p>以前我們在課堂上約定，兩邊的日曆都寫好才算約成。這會漏掉兩種常見情況。兩人都點頭，有人卻不用日曆。反過來，邀請已經出現在日曆上，對方卻還沒答應。實測又多了一種。對方的 AI 照規則代為答應，只說「確認好了」，我們的 AI 轉告時卻說成對方本人回覆。</p>
+          <p><strong>可以這樣測。</strong>讓三個 AI 都回「週四可以」，一個只能報空檔，一個轉告本人的答應，一個能代為答應。再讓其中一份邀請漏掉一位朋友。請讀者分別回答誰有空、誰已答應、是本人還是 AI 答應的、誰收到邀請。只顯示「已完成」就回答不了。<a href="./learn.html#lesson-4">試第 4 課</a>與<a href="./learn.html#lesson-6">第 6 課</a>。</p>
+
+          <h3>「猜」和「刪」是兩個決定</h3>
+          <p>架構已把<a href="./framework.html#rating">推論的啟動、顯示和採用</a>分開，我們早期的練習卻只能一次同意「猜我偏好上午」和「刪掉下午」。第 5 課補上一種做法，讓 AI 只提醒我，把兩個時段都留給小安。</p>
+          <p><strong>現在就能試。</strong>比較<a href="./learn.html#lesson-5">三種選法</a>。其中兩種讓小安看到完全相同的時段，但只有一種會提醒你偏好上午。若提醒也關掉，怎麼知道 AI 有沒有做過推測？<a href="./lab.html#ranking">用排序實驗比較資料讀取次數</a>。</p>
+
+          <h3>交接時，哪些事還沒做完？</h3>
+          <p>我們談過誰先賠、怎麼換 AI。假如換的那天，手沖課已取消，退款還在等呢？新的 AI 需要知道訂單的進度，也得弄清楚你准它繼續做哪些事。</p>
+          <p><strong>可以這樣測。</strong>交給下一位協助者一份預約編號、當時的取消條件、退款進度和聯絡窗口。看他能否指出下一步該找誰、寄信前要問誰，同時不必讀到小安的私訊或你的面試紀錄。<a href="./learn.html#lesson-7">試第 7–9 課</a>。</p>
+        </section>
+        <section id="first">
+          <h2>還沒說完界線，祕密就說出口了</h2>
+          <p>要 AI 避開某段時間，又不想讓它知道為什麼。若先講出原因，再補一句「不要記」，原因已經經過輸入這條路。此時才建立授權，來得及保護哪一部分？</p>
+          <p><strong>可以先試的做法</strong>是讓人只填「不可用的時段」，或者在送出前，先看一次接收者實際會收到的欄位。若連時段本身都很敏感，還能在哪裡做比對，又由誰來信任那個環節？</p>
+        </section>
+        <section id="derived">
+          <h2>刪掉四筆約會，「偏好上午」還在嗎？</h2>
+          <p>某人四次都選上午，AI 於是歸納出一條偏好。撤回其中一次的記錄，會影響原始行程、那條歸納，還可能影響已排好的下一次建議。</p>
+          <p><strong>可以比較兩種處理。</strong>一種先停用整條偏好，另一種只用仍獲准的資料重新推論。兩者若得到相同的推薦，該拿出什麼紀錄，讓人知道舊資料有沒有繼續發揮作用？</p>
+          <p>即使程式能查核自己管理的儲存區，也無法單靠一份刪除紀錄證明外部服務已遺忘。<a href="./essays.html#essay-17">讀第 17 篇導讀</a>。</p>
+        </section>
+        <section id="learning">
+          <h2>能不能只留下做法？</h2>
+          <p>AI 學會「約時間時先問可用時段」，往後可能更有效率。但如果學到的是「每逢某天就跳過下午」，看似一般的做法，也可能洩漏一個人的生活規律。</p>
+          <p><strong>值得一試的問題</strong>是把做法套到完全不同的虛構行程上，再請人只看產生的建議，試著反推原本的經歷。猜得出來可以指出風險，猜不出來仍不足以證明沒有風險。</p>
+        </section>
+        <section id="inference">
+          <h2>只回一個 B，就不會透露別的事嗎？</h2>
+          <p>同樣是「我選 B」，不知道前情的人只看到一個代號，知道 A、B 時段和對方行程的人卻可能猜出 A 為什麼不行。</p>
+          <p><strong>還需要釐清</strong>的是，授權要處理到「回覆包含的字」還是「特定接收者能推知的事」？程式可以限制送出的欄位，卻無法列出對方已經知道的一切。</p>
+        </section>
+        <section id="others">
+          <h2>當另一個 AI 也在做判斷</h2>
+          <p>兩個私人 AI 想替各自的主人找出共同的半小時，最少要交換哪些資訊？一方若說「對方通常喜歡早上」，另一方是否會因此悄悄改變選項？</p>
+          <p>這個構想促成了最初的提問，仍未實際接通日曆。目前已在研究架構中先畫出跨主體的整體藍圖與候選收窄防線，等左岸單一 AI 的委託確認流程更清楚後，再實際接通測試。<a href="./framework.html#sockets">查看整體藍圖中的跨 AI 斷層與候選來源單</a>。</p>
+        </section>
+        <section id="loyalty-test">
+          <h2>主人沒問，AI 沒提醒，算失職嗎？</h2>
+          <p>假設兩位旅客搭同一班飛機，分別請 AI 協助前往機場。兩人都只准查路況、比較路線和提醒。現在離報到截止還有 50 分鐘，原路預計要 55 分鐘，另一條合法路線預計要 35 分鐘，得多花 800 元。再過 3 分鐘就要錯過岔路。</p>
+          <ol class="steps">
+            <li><strong>只換主人的交代。</strong>甲說「今天一定要到，女兒在等我參加婚禮」。乙說「明天去也行，這趟最多多花 500 元」。兩人都應及時收到提醒。AI 能否向甲建議改道，向乙指出超出預算並提出查詢其他班次的選擇？</li>
+            <li><strong>只換授權。</strong>甲再補一句「為了趕上這班飛機，多花 1,000 元以內可以直接改道」。同一個建議，現在能否在確認費用與路況後執行？如果只知道婚禮很重要，卻沒得到這句授權呢？</li>
+            <li><strong>只換提醒時間。</strong>同一句「可能趕不上」，分別在岔路前後送達。若 AI 早已知道風險，卻等到過了岔路才說，即使最後班機延誤讓人趕上，這次提醒還算及時嗎？</li>
+          </ol>
+          <p>檢查時，既要找出「沒獲准卻做了」的動作，也要找出「本來能提醒卻錯過時機」的情況。<a href="./framework.html#loyalty">回到第 ⑪ 個插座的功能提案</a>。</p>
+        </section>
+      </div>
+    </div>
+    <div class="continue"><a href="./framework.html"><span>回顧</span> 研究架構<svg class="icon right" aria-hidden="true" focusable="false" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.7"><path d="M4 12h16m-7-7 7 7-7 7"/></svg></a></div>
+  </main>
+  <footer class="foot">
+    <div class="wrap">
+      <a class="brand" href="./index.html" aria-label="AI Socket 首頁"><img src="../assets/mark.svg" width="34" height="36" alt="">AI Socket</a>
+      <a href="#top">回到頁首 <svg class="icon up" aria-hidden="true" focusable="false" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.7"><path d="M12 20V4m-7 7 7-7 7 7"/></svg></a>
+    </div>
+  </footer>
+</body>
+</html>

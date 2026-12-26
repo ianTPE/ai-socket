@@ -23,6 +23,10 @@ AI 插座研究人如何把工作交給 AI，在需要自己決定的地方仍�
 
 課程與排序實驗只使用假資料，沒有串接模型、發送訊息或將選擇寫入資料庫。網站使用繁體中文、站內相對路徑和本機資產，無建置步驟、外部套件或追蹤器。關閉 JavaScript 仍可閱讀每一課的案例、導讀與實驗結果。
 
+## AI Socket 證據查驗規格 v0.1
+
+[英文主版](spec/ai-socket-evidence-verification-v0.1.md) 與[完整繁體中文版](spec/ai-socket-evidence-verification-v0.1.zh-TW.md) 分開查驗登記憑證的答覆與獨立確認流程的佐證，並檢查 AI 的回報是否超出證據。執行 `python3 -B spec/verify.py` 即可離線驗算 [19 個測試案例](spec/test-vectors-v0.1.json)、打亂紀錄順序及重複加入紀錄。下方的全站驗證也會執行這套檢查。
+
 ## 本機預覽
 
 可以直接用瀏覽器開啟 `index.html`。若要模擬 GitHub Pages 的專案子路徑，請在專案根目錄執行下列指令。預覽工具只需要 Python 3 標準函式庫。

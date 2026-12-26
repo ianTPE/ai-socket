@@ -5,6 +5,7 @@ from html.parser import HTMLParser
 from http.client import HTTPResponse
 from io import BytesIO
 from itertools import permutations, product
+from runpy import run_path
 from urllib.parse import urljoin, urlsplit
 from xml.etree import ElementTree
 from preview import FILES, PAGES, PREFIX, ROOT, Preview
@@ -169,3 +170,4 @@ def check_math():
 if __name__ == "__main__":
     check_site()
     check_math()
+    run_path(str(ROOT / "spec" / "verify.py"))["verify_suite"]()

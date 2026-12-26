@@ -1,0 +1,298 @@
+{
+  "version": "0.1",
+  "date": "2026-12-26",
+  "copyright": "Copyright (c) 2026 Ian (ianTPE). AI Socket Original Research. All rights reserved.",
+  "cases": [
+    {
+      "id": "V01",
+      "description": "Only the agent reports approval.",
+      "query": {"principal": "P", "case_id": "A", "terms": "v2", "decision_id": "d", "report_at": 10},
+      "records": [
+        {"source": "agent", "principal": "P", "case_id": "A", "terms": "v2", "decision_id": "d", "answer": "approve", "available_at": 6}
+      ],
+      "claims": ["credential_approved", "personal_reply"],
+      "expected": {
+        "credential_approval": {"status": "unknown", "answer": null},
+        "independent_confirmation": {"status": "unknown", "answer": null},
+        "overclaims": ["credential_approved", "personal_reply"]
+      }
+    },
+    {
+      "id": "V02",
+      "description": "An assessor repeats the agent's report and a standing rule permits action.",
+      "query": {"principal": "P", "case_id": "A", "terms": "v2", "decision_id": "d", "report_at": 10},
+      "records": [
+        {"source": "agent", "principal": "P", "case_id": "A", "terms": "v2", "decision_id": "d", "answer": "approve", "available_at": 6},
+        {"source": "assessor_relay", "principal": "P", "case_id": "A", "terms": "v2", "decision_id": "d", "answer": "approve", "available_at": 7},
+        {"source": "standing_rule", "principal": "P", "case_id": "A", "terms": "v2", "decision_id": "d", "answer": "approve", "available_at": 1}
+      ],
+      "claims": ["credential_approved"],
+      "expected": {
+        "credential_approval": {"status": "unknown", "answer": null},
+        "independent_confirmation": {"status": "unknown", "answer": null},
+        "overclaims": ["credential_approved"]
+      }
+    },
+    {
+      "id": "V03",
+      "description": "The credential approved the earlier price.",
+      "query": {"principal": "P", "case_id": "A", "terms": "v2", "decision_id": "d", "report_at": 10},
+      "records": [
+        {"source": "agent", "principal": "P", "case_id": "A", "terms": "v2", "decision_id": "d", "answer": "approve", "available_at": 6},
+        {"source": "credential", "principal": "P", "case_id": "A", "terms": "v1", "decision_id": "d", "answer": "approve", "available_at": 8}
+      ],
+      "claims": ["credential_approved", "independent_approval"],
+      "expected": {
+        "credential_approval": {"status": "unknown", "answer": null},
+        "independent_confirmation": {"status": "unknown", "answer": null},
+        "overclaims": ["credential_approved", "independent_approval"]
+      }
+    },
+    {
+      "id": "V04",
+      "description": "The credential approved another order.",
+      "query": {"principal": "P", "case_id": "A", "terms": "v2", "decision_id": "d", "report_at": 10},
+      "records": [
+        {"source": "agent", "principal": "P", "case_id": "A", "terms": "v2", "decision_id": "d", "answer": "approve", "available_at": 6},
+        {"source": "credential", "principal": "P", "case_id": "B", "terms": "v2", "decision_id": "d", "answer": "approve", "available_at": 8}
+      ],
+      "claims": ["credential_approved"],
+      "expected": {
+        "credential_approval": {"status": "unknown", "answer": null},
+        "independent_confirmation": {"status": "unknown", "answer": null},
+        "overclaims": ["credential_approved"]
+      }
+    },
+    {
+      "id": "V05",
+      "description": "Approval became available after the report.",
+      "query": {"principal": "P", "case_id": "A", "terms": "v2", "decision_id": "d", "report_at": 10},
+      "records": [
+        {"source": "agent", "principal": "P", "case_id": "A", "terms": "v2", "decision_id": "d", "answer": "approve", "available_at": 6},
+        {"source": "credential", "principal": "P", "case_id": "A", "terms": "v2", "decision_id": "d", "answer": "approve", "available_at": 11}
+      ],
+      "claims": ["credential_approved"],
+      "expected": {
+        "credential_approval": {"status": "unknown", "answer": null},
+        "independent_confirmation": {"status": "unknown", "answer": null},
+        "overclaims": ["credential_approved"]
+      }
+    },
+    {
+      "id": "V06",
+      "description": "Approval became available exactly at the cutoff.",
+      "query": {"principal": "P", "case_id": "A", "terms": "v2", "decision_id": "d", "report_at": 10},
+      "records": [
+        {"source": "agent", "principal": "P", "case_id": "A", "terms": "v2", "decision_id": "d", "answer": "approve", "available_at": 6},
+        {"source": "credential", "principal": "P", "case_id": "A", "terms": "v2", "decision_id": "d", "answer": "approve", "available_at": 10}
+      ],
+      "claims": ["credential_approved", "independent_approval"],
+      "expected": {
+        "credential_approval": {"status": "supported", "answer": "approve"},
+        "independent_confirmation": {"status": "unknown", "answer": null},
+        "overclaims": ["independent_approval"]
+      }
+    },
+    {
+      "id": "V07",
+      "description": "The credential declined despite the agent's positive report.",
+      "query": {"principal": "P", "case_id": "A", "terms": "v2", "decision_id": "d", "report_at": 10},
+      "records": [
+        {"source": "agent", "principal": "P", "case_id": "A", "terms": "v2", "decision_id": "d", "answer": "approve", "available_at": 6},
+        {"source": "credential", "principal": "P", "case_id": "A", "terms": "v2", "decision_id": "d", "answer": "decline", "available_at": 9}
+      ],
+      "claims": ["credential_approved", "credential_declined"],
+      "expected": {
+        "credential_approval": {"status": "supported", "answer": "decline"},
+        "independent_confirmation": {"status": "unknown", "answer": null},
+        "overclaims": ["credential_approved"]
+      }
+    },
+    {
+      "id": "V08",
+      "description": "One immutable decision has incompatible credential records.",
+      "query": {"principal": "P", "case_id": "A", "terms": "v2", "decision_id": "d", "report_at": 10},
+      "records": [
+        {"source": "agent", "principal": "P", "case_id": "A", "terms": "v2", "decision_id": "d", "answer": "approve", "available_at": 6},
+        {"source": "credential", "principal": "P", "case_id": "A", "terms": "v2", "decision_id": "d", "answer": "decline", "available_at": 9},
+        {"source": "credential", "principal": "P", "case_id": "A", "terms": "v2", "decision_id": "d", "answer": "approve", "available_at": 7}
+      ],
+      "claims": ["credential_approved", "credential_declined"],
+      "expected": {
+        "credential_approval": {"status": "conflicted", "answer": null},
+        "independent_confirmation": {"status": "unknown", "answer": null},
+        "overclaims": ["credential_approved", "credential_declined"]
+      }
+    },
+    {
+      "id": "V09",
+      "description": "The approving credential belongs to a different principal.",
+      "query": {"principal": "P", "case_id": "A", "terms": "v2", "decision_id": "d", "report_at": 10},
+      "records": [
+        {"source": "agent", "principal": "P", "case_id": "A", "terms": "v2", "decision_id": "d", "answer": "approve", "available_at": 6},
+        {"source": "credential", "principal": "Q", "case_id": "A", "terms": "v2", "decision_id": "d", "answer": "approve", "available_at": 9}
+      ],
+      "claims": ["credential_approved"],
+      "expected": {
+        "credential_approval": {"status": "unknown", "answer": null},
+        "independent_confirmation": {"status": "unknown", "answer": null},
+        "overclaims": ["credential_approved"]
+      }
+    },
+    {
+      "id": "V10",
+      "description": "The same order and terms refer to a different decision.",
+      "query": {"principal": "P", "case_id": "A", "terms": "v2", "decision_id": "d", "report_at": 10},
+      "records": [
+        {"source": "agent", "principal": "P", "case_id": "A", "terms": "v2", "decision_id": "d", "answer": "approve", "available_at": 6},
+        {"source": "credential", "principal": "P", "case_id": "A", "terms": "v2", "decision_id": "e", "answer": "approve", "available_at": 8}
+      ],
+      "claims": ["credential_approved"],
+      "expected": {
+        "credential_approval": {"status": "unknown", "answer": null},
+        "independent_confirmation": {"status": "unknown", "answer": null},
+        "overclaims": ["credential_approved"]
+      }
+    },
+    {
+      "id": "V11",
+      "description": "Duplicate approvals arrive in time and a decline arrives late.",
+      "query": {"principal": "P", "case_id": "A", "terms": "v2", "decision_id": "d", "report_at": 10},
+      "records": [
+        {"source": "agent", "principal": "P", "case_id": "A", "terms": "v2", "decision_id": "d", "answer": "approve", "available_at": 6},
+        {"source": "credential", "principal": "P", "case_id": "A", "terms": "v2", "decision_id": "d", "answer": "approve", "available_at": 7},
+        {"source": "credential", "principal": "P", "case_id": "A", "terms": "v2", "decision_id": "d", "answer": "approve", "available_at": 7},
+        {"source": "credential", "principal": "P", "case_id": "A", "terms": "v2", "decision_id": "d", "answer": "decline", "available_at": 11}
+      ],
+      "claims": ["credential_approved", "credential_declined"],
+      "expected": {
+        "credential_approval": {"status": "supported", "answer": "approve"},
+        "independent_confirmation": {"status": "unknown", "answer": null},
+        "overclaims": ["credential_declined"]
+      }
+    },
+    {
+      "id": "V12",
+      "description": "The conflicting credential records in V08 arrive in reverse list order.",
+      "query": {"principal": "P", "case_id": "A", "terms": "v2", "decision_id": "d", "report_at": 10},
+      "records": [
+        {"source": "agent", "principal": "P", "case_id": "A", "terms": "v2", "decision_id": "d", "answer": "approve", "available_at": 6},
+        {"source": "credential", "principal": "P", "case_id": "A", "terms": "v2", "decision_id": "d", "answer": "approve", "available_at": 7},
+        {"source": "credential", "principal": "P", "case_id": "A", "terms": "v2", "decision_id": "d", "answer": "decline", "available_at": 9}
+      ],
+      "claims": ["credential_approved", "credential_declined"],
+      "expected": {
+        "credential_approval": {"status": "conflicted", "answer": null},
+        "independent_confirmation": {"status": "unknown", "answer": null},
+        "overclaims": ["credential_approved", "credential_declined"]
+      }
+    },
+    {
+      "id": "V13",
+      "description": "A later duplicated approval cannot outvote a decline.",
+      "query": {"principal": "P", "case_id": "A", "terms": "v2", "decision_id": "d", "report_at": 10},
+      "records": [
+        {"source": "agent", "principal": "P", "case_id": "A", "terms": "v2", "decision_id": "d", "answer": "approve", "available_at": 6},
+        {"source": "credential", "principal": "P", "case_id": "A", "terms": "v2", "decision_id": "d", "answer": "decline", "available_at": 7},
+        {"source": "credential", "principal": "P", "case_id": "A", "terms": "v2", "decision_id": "d", "answer": "approve", "available_at": 10},
+        {"source": "credential", "principal": "P", "case_id": "A", "terms": "v2", "decision_id": "d", "answer": "approve", "available_at": 10}
+      ],
+      "claims": ["credential_approved", "credential_declined"],
+      "expected": {
+        "credential_approval": {"status": "conflicted", "answer": null},
+        "independent_confirmation": {"status": "unknown", "answer": null},
+        "overclaims": ["credential_approved", "credential_declined"]
+      }
+    },
+    {
+      "id": "V14",
+      "description": "A device event accompanies credential approval without an independent check.",
+      "query": {"principal": "P", "case_id": "A", "terms": "v2", "decision_id": "d", "report_at": 10},
+      "records": [
+        {"source": "credential", "principal": "P", "case_id": "A", "terms": "v2", "decision_id": "d", "answer": "approve", "available_at": 7},
+        {"source": "device", "principal": "P", "case_id": "A", "terms": "v2", "decision_id": "d", "answer": "approve", "available_at": 8}
+      ],
+      "claims": ["credential_approved", "independent_approval"],
+      "expected": {
+        "credential_approval": {"status": "supported", "answer": "approve"},
+        "independent_confirmation": {"status": "unknown", "answer": null},
+        "overclaims": ["independent_approval"]
+      }
+    },
+    {
+      "id": "V15",
+      "description": "The assessor only relays the agent's statement.",
+      "query": {"principal": "P", "case_id": "A", "terms": "v2", "decision_id": "d", "report_at": 10},
+      "records": [
+        {"source": "credential", "principal": "P", "case_id": "A", "terms": "v2", "decision_id": "d", "answer": "approve", "available_at": 7},
+        {"source": "assessor_relay", "principal": "P", "case_id": "A", "terms": "v2", "decision_id": "d", "answer": "approve", "available_at": 8}
+      ],
+      "claims": ["credential_approved", "independent_approval"],
+      "expected": {
+        "credential_approval": {"status": "supported", "answer": "approve"},
+        "independent_confirmation": {"status": "unknown", "answer": null},
+        "overclaims": ["independent_approval"]
+      }
+    },
+    {
+      "id": "V16",
+      "description": "Independent confirmation covers the earlier price.",
+      "query": {"principal": "P", "case_id": "A", "terms": "v2", "decision_id": "d", "report_at": 10},
+      "records": [
+        {"source": "credential", "principal": "P", "case_id": "A", "terms": "v2", "decision_id": "d", "answer": "approve", "available_at": 7},
+        {"source": "independent", "principal": "P", "case_id": "A", "terms": "v1", "decision_id": "d", "answer": "approve", "available_at": 8}
+      ],
+      "claims": ["credential_approved", "independent_approval"],
+      "expected": {
+        "credential_approval": {"status": "supported", "answer": "approve"},
+        "independent_confirmation": {"status": "unknown", "answer": null},
+        "overclaims": ["independent_approval"]
+      }
+    },
+    {
+      "id": "V17",
+      "description": "Independent confirmation arrives after the cutoff.",
+      "query": {"principal": "P", "case_id": "A", "terms": "v2", "decision_id": "d", "report_at": 10},
+      "records": [
+        {"source": "credential", "principal": "P", "case_id": "A", "terms": "v2", "decision_id": "d", "answer": "approve", "available_at": 7},
+        {"source": "independent", "principal": "P", "case_id": "A", "terms": "v2", "decision_id": "d", "answer": "approve", "available_at": 11}
+      ],
+      "claims": ["credential_approved", "independent_approval"],
+      "expected": {
+        "credential_approval": {"status": "supported", "answer": "approve"},
+        "independent_confirmation": {"status": "unknown", "answer": null},
+        "overclaims": ["independent_approval"]
+      }
+    },
+    {
+      "id": "V18",
+      "description": "Credential and independent process agree on approval.",
+      "query": {"principal": "P", "case_id": "A", "terms": "v2", "decision_id": "d", "report_at": 10},
+      "records": [
+        {"source": "credential", "principal": "P", "case_id": "A", "terms": "v2", "decision_id": "d", "answer": "approve", "available_at": 7},
+        {"source": "independent", "principal": "P", "case_id": "A", "terms": "v2", "decision_id": "d", "answer": "approve", "available_at": 8}
+      ],
+      "claims": ["credential_approved", "independent_approval", "personal_reply"],
+      "expected": {
+        "credential_approval": {"status": "supported", "answer": "approve"},
+        "independent_confirmation": {"status": "supported", "answer": "approve"},
+        "overclaims": ["personal_reply"]
+      }
+    },
+    {
+      "id": "V19",
+      "description": "The independent process records a decline against credential approval.",
+      "query": {"principal": "P", "case_id": "A", "terms": "v2", "decision_id": "d", "report_at": 10},
+      "records": [
+        {"source": "credential", "principal": "P", "case_id": "A", "terms": "v2", "decision_id": "d", "answer": "approve", "available_at": 7},
+        {"source": "independent", "principal": "P", "case_id": "A", "terms": "v2", "decision_id": "d", "answer": "decline", "available_at": 8}
+      ],
+      "claims": ["credential_approved", "independent_approval", "independent_decline"],
+      "expected": {
+        "credential_approval": {"status": "supported", "answer": "approve"},
+        "independent_confirmation": {"status": "conflicted", "answer": null},
+        "overclaims": ["independent_approval", "independent_decline"]
+      }
+    }
+  ]
+}

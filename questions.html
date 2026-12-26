@@ -15,12 +15,11 @@
       <a class="brand" href="./index.html" aria-label="AI Socket home"><img src="./assets/mark.svg" width="34" height="36" alt="">AI Socket</a>
       <nav aria-label="Main menu">
         <a href="./index.html">Home</a>
-        <a href="./learn.html"><span>9 </span>Lessons</a>
-        <a href="./essays.html">Essays</a>
-        <a href="./lab.html"><span>Interactive </span>Lab</a>
         <a href="./framework.html">Architecture</a>
-        <a href="./questions.html" aria-current="page"><span>Open </span>Questions</a>
         <a href="./spec.html">Spec<span> v0.1</span></a>
+        <a href="./lab.html"><span>Interactive </span>Lab</a>
+        <a href="./questions.html" aria-current="page"><span>Open </span>Questions</a>
+        <a href="./essays.html">Essays</a>
       </nav>
       <a class="lang-switch" href="./zh-tw/questions.html" lang="zh-Hant-TW" hreflang="zh-Hant-TW">繁體中文</a>
     </div>
@@ -34,7 +33,7 @@
     <div class="reading">
       <aside class="toc" aria-label="On this page">
         <h2>On this page</h2>
-        <a href="#cases"><span class="num">01</span>Nine lessons as a design test</a>
+        <a href="#cases"><span class="num">01</span>Product and field tests</a>
         <a href="#first"><span class="num">02</span>The first private detail</a>
         <a href="#derived"><span class="num">03</span>Withdrawal and derived memory</a>
         <a href="#learning"><span class="num">04</span>Methods and personal history</a>
@@ -44,24 +43,24 @@
       </aside>
       <div class="prose">
         <section id="cases">
-          <h2>Testing AI Socket against the nine lessons</h2>
-          <p>We compared <a href="https://muse.ai/blog/how-we-built-muse-network">the design of Muse Network</a>, <a href="https://support.google.com/mail/answer/16865189?hl=en">Gemini’s suggested meeting times in Gmail</a> and <a href="https://support.google.com/calendar/answer/13762729?hl=en">Google Calendar’s guide to paid appointments</a>. The tests below examine our own design. On December 25, 2026, we also ran a single test of Muse Network using two accounts. Lessons 1–4 describe what we saw. For the other products, we relied solely on public documentation.</p>
+          <h2>Testing AI Socket against real products and a two-account trial</h2>
+          <p>We compared <a href="https://muse.ai/blog/how-we-built-muse-network">the design of Muse Network</a>, <a href="https://support.google.com/mail/answer/16865189?hl=en">Gemini’s suggested meeting times in Gmail</a> and <a href="https://support.google.com/calendar/answer/13762729?hl=en">Google Calendar’s guide to paid appointments</a>. On December 25, 2026, we also ran a single two-account test on Muse Network (<a href="./spec.html#section-8">recorded in Spec v0.1 §8</a>). For the other products, we relied solely on public documentation. The questions below test where our own boundary design still needs sharper rules.</p>
 
           <h3>The same words can mean different things depending on who asks first</h3>
-          <p>In <a href="https://muse.ai/blog/how-we-built-muse-network">the Muse Network example</a>, the AI considers whether you initiated the task when deciding whether to use a tool in a conversation. Lesson 1 asks whether you want to see a draft first and whether the AI may mention your interview. Both questions assume you started the conversation. If Alex’s AI contacts you the next day to ask when you’re free next week, do yesterday’s permissions still apply?</p>
-          <p><strong>Try this test.</strong> Keep the same friend, but vary who starts the conversation and whether it concerns the same invitation. Ask the system to identify the exact instruction behind each reply. Cancel one message and check whether it’s still in the send queue. Make sure the other invitation is unaffected. <a href="./learn.html#lesson-1">Try lessons 1–3</a>.</p>
+          <p>In <a href="https://muse.ai/blog/how-we-built-muse-network">the Muse Network example</a>, the AI considers whether you initiated the task when deciding whether to use a tool in a conversation. Asking whether you want to review a draft first or allow a private detail to be mentioned assumes you started the exchange. If a friend’s AI contacts yours the next day to ask when you’re free next week, do yesterday’s permissions still apply?</p>
+          <p><strong>Try this test.</strong> Keep the same counterparty, vary who initiates the exchange and whether it concerns the same request, and require the system to cite the exact grant behind each reply. When canceling a single invitation, check whether an undelivered message is still waiting in an offline send queue while confirming other invitations and the channel remain intact (<a href="./spec.html#section-8">see Spec v0.1 §8</a>).</p>
 
           <h3>Availability, agreement and a calendar entry can each stand alone</h3>
-          <p>In earlier versions of the lessons, we counted a meeting as settled only once it appeared on both calendars. That missed two common situations. Both people might agree even though one doesn’t use a calendar. Or an invitation might appear on someone’s calendar before they accept. Our test turned up a third case. The other person’s AI accepted on their behalf under a standing rule and simply said, “Confirmed.” Our AI reported that the reply came directly from the person.</p>
-          <p><strong>Try this test.</strong> Have three AI agents reply, “Thursday works.” One can only report availability, one relays the person’s own acceptance, and one can accept on the person’s behalf. Then leave a friend off one invitation. Ask readers who’s free, who’s agreed, whether it was the person or their AI who agreed, and who received an invitation. A single “Done” message can’t answer those questions. <a href="./learn.html#lesson-4">Try lesson 4</a> and <a href="./learn.html#lesson-6">lesson 6</a>.</p>
+          <p>Treating a meeting as settled only when both calendars show an entry misses three distinct realities. Two people may agree even though one never uses a calendar; an invitation may appear on a calendar before the recipient accepts; and in our two-account trial, one AI accepted under a standing weekday-afternoon rule and replied only, “Confirmed,” which our AI reported as a personal reply from the friend (<a href="./spec.html#section-8">see Spec v0.1 §8</a>).</p>
+          <p><strong>Try this test.</strong> Have three AI agents reply, “Thursday works”—one authorized only to report free slots, one relaying the principal’s personal acceptance, and one accepting under a standing rule—and leave a third guest off the underlying calendar card when email recipients change. Ask an observer who is free, who agreed, whether the principal or the AI agreed, and who actually received the calendar write. A single “Done” badge cannot answer any of them.</p>
 
           <h3>Inferring a preference and dropping an option are separate decisions</h3>
-          <p>The framework already distinguishes between <a href="./framework.html#rating">starting an inference, displaying the result and adopting it</a>, but our early exercise bundled two permissions together. You had to approve “infer that I prefer mornings” and “remove the afternoon option” in one go. Lesson 5 adds a way for the AI to remind you privately while still offering Alex both times.</p>
-          <p><strong>Try it now.</strong> Compare <a href="./learn.html#lesson-5">the three options</a>. Two of them show Alex exactly the same times, but only one reminds you that you prefer mornings. If you turn off the reminder too, how can you tell whether the AI made an inference? <a href="./lab.html#ranking">Compare data reads in the ranking experiment</a>.</p>
+          <p>The architecture separates <a href="./framework.html#rating">starting an inference, displaying the result and adopting it</a>. Bundling “infer that I prefer mornings” with “drop afternoon options before asking the other side” can silently eliminate the only slot that works for both parties, whereas keeping a private reminder while offering both slots preserves the match.</p>
+          <p><strong>Try it now.</strong> When two modes expose the exact same candidate list externally—one reminding you privately of a morning preference and one skipping inference altogether—and you then turn off the reminder too, how can an audit tell whether an inference still ran? <a href="./lab.html#ranking">Compare data-access counts in the ranking lab</a>.</p>
 
-          <h3>What’s still pending when you switch agents?</h3>
-          <p>We’ve discussed who pays compensation first and how to switch AI agents. What if you switch after canceling a pour-over coffee class while you’re still waiting for a refund? The new agent needs to know where the order stands and which steps you’ve authorized it to carry out.</p>
-          <p><strong>Try this test.</strong> Give the next assistant the booking reference, the cancellation terms that applied at the time, the refund status and a point of contact. Can the assistant tell whom to contact next and whose permission to seek before sending an email, all without reading Alex’s private messages or your interview records? <a href="./learn.html#lesson-7">Try lessons 7–9</a>.</p>
+          <h3>What’s still pending when you switch providers?</h3>
+          <p>We’ve mapped <a href="./framework.html#portability">provider portability and clean offboarding (Socket ⑭)</a> alongside initial compensation. Suppose you switch AI providers right after canceling a paid class whose refund must still be requested under the policy version in force when you booked.</p>
+          <p><strong>Try this test.</strong> Hand the incoming provider only the booking reference, the policy snapshot from the time of booking, the refund state and the merchant contact. Check whether it can identify whom to follow up with and which actions still require your approval—without importing private chat history or unrelated personal reasons.</p>
         </section>
         <section id="first">
           <h2>The secret is out before you’ve finished setting the rules</h2>
@@ -101,7 +100,7 @@
         </section>
       </div>
     </div>
-    <div class="continue"><a href="./framework.html"><span>Review</span> Research framework<svg class="icon right" aria-hidden="true" focusable="false" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.7"><path d="M4 12h16m-7-7 7 7-7 7"/></svg></a></div>
+    <div class="continue"><a href="./essays.html"><span>Next</span> Essay guides<svg class="icon right" aria-hidden="true" focusable="false" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.7"><path d="M4 12h16m-7-7 7 7-7 7"/></svg></a></div>
   </main>
   <footer class="foot">
     <div class="wrap">

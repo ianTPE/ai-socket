@@ -239,9 +239,15 @@ nav a[aria-current]::after {
 .prose .bp-net-head strong, .bp-net-head strong { color: #ffffff; font-size: .96rem; }
 .bp-net-head span { color: #b9c9e6; font-size: .83rem; }
 .bp-net-grid {
-  display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 8px;
+  display: grid; grid-template-columns: repeat(auto-fit, minmax(180px, 1fr)); gap: 8px;
   list-style: none; padding: 0; margin: 0;
 }
+.bp-gov {
+  margin-top: 10px; padding: 10px 14px; border-radius: 9px;
+  background: var(--pale); border: 1.5px dashed #7f9fe8;
+  font-size: .85rem; color: var(--ink); line-height: 1.58;
+}
+.prose .bp-gov strong, .bp-gov strong { color: var(--blue-dark); }
 .bp-net-grid li {
   background: #1a2b4a; border: 1px solid #304770; border-radius: 7px;
   padding: 7px 9px; font-size: .81rem; line-height: 1.45; color: #e5edfb;

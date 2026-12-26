@@ -12,20 +12,20 @@ When an assistant says “Alex approved the final order,” what could it substa
 
 This is the first mechanically checkable specification extracted from the independent [AI Socket architecture](../framework.html#blueprint). Its rules originate in that research. External proposals appear solely as comparisons in §11. No external commercial specification is a prerequisite or parent of this work.
 
-The [13 sockets](../framework.html#sockets) locate responsibilities. A socket can operate in several places.
+The [16 sockets](../framework.html#sockets) locate protocol interfaces and institutional counterparts across boundaries, under a cross-cutting standard governance frame. A socket can operate in several places.
 
 | Location | Responsibilities |
 | --- | --- |
-| Left foundation, inside the principal's boundary | ③ bounded delegation, ⑤ data minimization, ⑥ local source records, ⑪ loyalty and the ability to change agents |
-| Crossbeam between parties | ① presentation of the chain of representation, ② mutual identification, ③ proof of limited authority, ⑥ bilateral receipts and external digests, ⑫ coordination of commitments |
-| Right foundation, at the other party's resource | ③ checking authority again at execution, ⑫ confirming the actual change to the resource |
-| Back-office controls for large institutions | ⑦ machine-readable, replayable rules, ⑬ independent audit and collective remedies |
+| Left foundation, inside the principal's boundary | ③ bounded delegation, ⑤ data minimization, ⑥ local and human-provider receipts, ⑪ duty of loyalty, ⑭ independent endpoint and receipt vault, ⑮ candidate provenance and exclusion log |
+| Crossbeam between parties | ① presentation of the chain of representation, ② mutual identification, ③ proof of limited authority, ⑥ dual-salted bilateral receipts and selective disclosure, ⑫ symmetric commitments, ⑭ in-flight handoff and offboarding declaration |
+| Right foundation, at the other party's resource | ③ checking authority again at execution, ⑫ confirming resource changes under symmetric deadlines |
+| Back-office controls for large institutions | ⑤ signed extra-data purpose locks, ⑦ machine-readable, replayable review and ranking rules, ⑬ independent audit and collective remedies |
 | Brake across the entire path | ⑧ limits, stop requests and withdrawal from internal inference through queued execution |
-| Social and legal safety net | ① legal identity roots, ④ cross-party loss reporting and recovery, ⑨ human and offline channels, ⑩ responsibility for initial compensation |
+| Social and legal safety net | ① legal identity roots and warrant tiers, ④ loss containment and time-bounded seal, ⑨ human/offline fallback and universal access, ⑩ initial compensation and third-party redress, ⑯ public-law and executive-order version check (plus the cross-cutting standard governance frame) |
 
 The left foundation separates **work, information, inference and memory**. A grant in one dimension supplies no implicit grant in another. Under [socket ⑪](../framework.html#loyalty), an agent should identify risks and preserve the principal's choices within existing authority. Loyalty grants no additional access.
 
-The *missing folding keyboard* illustrates the problem. Someone wants to operate a home computer remotely from a phone. A search that returns only small tablets removes a folding keyboard from consideration before ranking begins. At the information-to-inference boundary, the **candidate source sheet** records the original need, sources checked and known gaps, filters and exclusions, and whether material came from the principal, local inference or an external assertion. It cannot establish completeness. Keep private exclusion reasons local unless disclosure is authorized.
+The *missing folding keyboard* illustrates the problem. Someone wants to operate a home computer remotely from a phone. A search that returns only small tablets removes a folding keyboard from consideration before ranking begins. At the information-to-inference boundary, **socket ⑮ (the candidate provenance and exclusion log)** records the original need, sources checked and known gaps, filters and exclusions, and whether material came from the principal, local inference or an external assertion. It cannot establish completeness. Keep private exclusion reasons local unless disclosure is authorized.
 
 ## 2. Scope and conformance
 

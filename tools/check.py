@@ -197,7 +197,7 @@ def check_edition(pages, lang):
         assert essays.links.count(f"#essay-{n:02}") >= 2, n
     assert pages["framework.html"].groups == [13, 12, 9, 14]
     assert pages["framework.html"].sections == [
-        "blueprint", "sockets", "architecture", "loyalty", "rating", "dimensions", "lifecycle", "limits"]
+        "blueprint", "sockets", "adoption", "architecture", "loyalty", "portability", "rating", "dimensions", "lifecycle", "limits"]
     assert pages["questions.html"].sections == [
         "cases", "first", "derived", "learning", "inference", "others", "loyalty-test"]
     lab = pages["lab.html"]

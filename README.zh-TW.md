@@ -16,7 +16,7 @@
 
 ## 從哪裡開始閱讀
 
-- **看十六顆插座與兩半分工**　打開[研究架構](zh-tw/framework.html#blueprint)，看兩岸雙底座、[16 個邊界插座與跨層標準治理外框](zh-tw/framework.html#sockets)，以及[五家 AI 兩輪交叉討論後的六項明確取捨](zh-tw/framework.html#adoption)。
+- **看十六顆插座與兩半分工**　打開[研究架構](zh-tw/framework.html#blueprint)，看兩岸雙底座、[16 個邊界插座與跨層標準治理外框](zh-tw/framework.html#sockets)，以及[多家 AI 兩輪交叉挑錯後的六項明確取捨](zh-tw/framework.html#adoption)。
 - **查驗可執行的證據規格**　閱讀 [AI Socket 證據查驗規格 v0.1](zh-tw/spec.html)，看程式如何分開判讀登記憑證答覆、獨立確認流程與代理人的超譯回報。
 - **用最小情境親手測試失靈點**　不用登入任何商業產品，用[九堂入門課](zh-tw/learn.html)、[22 篇隨筆導讀](zh-tw/essays.html)與[攝影課排序實驗](zh-tw/lab.html#ranking)當顯微鏡，觀察委託越權、規則改版、退款斷鏈、推論偷改排序與更換服務商時，究竟哪個環節缺了證據或邊界；再到[未解問題](zh-tw/questions.html#cases)核對後續研究缺口。
 
@@ -48,7 +48,7 @@ python3 tools/preview.py
 | 檔案 | 用途 |
 | --- | --- |
 | `index.html` | 爭端情境開場、三條路線、九堂最小實驗課表與十六插座架構筆記 |
-| `framework.html` | 整體架構藍圖（16 個邊界插座＋跨層標準治理外框）、五家 AI 兩輪挑錯與六項明確取捨、四種授權與 48 個檢查項 |
+| `framework.html` | 整體架構藍圖（16 個邊界插座＋跨層標準治理外框）、多家 AI 兩輪挑錯與六項明確取捨、四種授權與 48 個檢查項 |
 | `spec.html` | v0.1 證據查驗規格全文（共 11 節，雙軸判讀與防超譯檢查） |
 | `learn.html`、`assets/learn.js` | 九堂最小實驗課、訊息與時段預演、換商交接回顧與列印 |
 | `essays.html` | 分輯目錄與 22 篇導讀，可用 `#essay-01` 到 `#essay-22` 定位 |

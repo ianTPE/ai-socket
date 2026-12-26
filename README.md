@@ -16,7 +16,7 @@ Electricity reached every household and small workshop not through power plants 
 
 ## Where to start
 
-- **Map the 16 sockets and two-half split.** Open the [Architecture](framework.html#blueprint) to see the two-bank bridge, [all 16 boundary sockets plus the cross-cutting governance frame](framework.html#sockets), and the [six explicit tradeoffs from our two-round five-AI debate](framework.html#adoption).
+- **Map the 16 sockets and two-half split.** Open the [Architecture](framework.html#blueprint) to see the two-bank bridge, [all 16 boundary sockets plus the cross-cutting governance frame](framework.html#sockets), and the [six explicit tradeoffs from two rounds of AI critique](framework.html#adoption).
 - **Check the executable evidence rules.** Read [Evidence Verification v0.1](spec.html) to see how software separates credential approvals, independent confirmations, and agent overclaims.
 - **Test failure modes in minimal scenarios.** Without signing into any commercial product, use the [nine minimal lessons](learn.html), [22 essay guides](essays.html#contents), and the [ranking lab](lab.html#ranking) as a microscope to watch where delegation boundaries, policy changes, refunds, hidden ranking inferences, and provider handoffs break down—then review remaining gaps in [Open Questions](questions.html#cases).
 
@@ -65,7 +65,7 @@ Visit [English](http://127.0.0.1:8000/ai-socket/) or [繁體中文](http://127.0
 | Path | Contents |
 | --- | --- |
 | `index.html` | Dispute-scene opening, three routes, nine-lesson microscope index, and 16-socket blueprint notes |
-| `framework.html` | Full two-bank blueprint (16 boundary sockets + cross-cutting governance frame), two-round five-AI debate and six explicit tradeoffs, four dimensions of authority, and 48 checks |
+| `framework.html` | Full two-bank blueprint (16 boundary sockets + cross-cutting governance frame), two rounds of AI critique and six explicit tradeoffs, four dimensions of authority, and 48 checks |
 | `spec.html` | All 11 sections of Evidence Verification v0.1 |
 | `learn.html`, `assets/learn.js` | Nine minimal interactive scenarios, previews, provider-switch recap, and print view |
 | `essays.html` | Three parts and 22 essay guides (`#essay-01` through `#essay-22`) |

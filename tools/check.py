@@ -53,8 +53,6 @@ class Page(HTMLParser):
         self.links = []
         self.sources = []
         self.inputs = {}
-        self.examples = set()
-        self.lesson = None
         self.labels = []
         self.tags = []
         self.stack = []
@@ -92,8 +90,6 @@ class Page(HTMLParser):
             self.labels.extend(attrs.get(attr, "").split())
         if tag == "section" and "id" in attrs:
             self.sections.append(attrs["id"])
-        if tag == "section" and attrs.get("class") == "lesson":
-            self.lesson = attrs["id"]
         if tag == "a" and "nav" in self.stack:
             self.nav.append(attrs["href"])
             if attrs.get("aria-current") == "page":
@@ -108,8 +104,6 @@ class Page(HTMLParser):
             allowed = SPEC_SOURCES if self.path.endswith("/spec.html") else PRODUCT_SOURCES
             assert url.netloc in allowed and url.path, url
             self.sources.append(attrs["href"])
-            if self.lesson:
-                self.examples.add(self.lesson)
         elif tag in ("a", "link"):
             self.links.append(attrs["href"])
         if tag in ("img", "script"):
@@ -124,13 +118,11 @@ class Page(HTMLParser):
     def handle_endtag(self, tag):
         assert self.stack and self.stack[-1] == tag, (self.path, tag, self.stack)
         self.stack.pop()
-        if tag == "section":
-            self.lesson = None
 
 
 def check_site():
     assert (ROOT / ".nojekyll").is_file()
-    assert len(PAGES) == len(set(PAGES)) == 14
+    assert len(PAGES) == len(set(PAGES)) == 12
     for path in ("/", PREFIX.rstrip("/")):
         assert get(path, 302).getheader("Location") == PREFIX
     assert get(PREFIX + "zh-tw", 302).getheader("Location") == PREFIX + "zh-tw/"
@@ -180,16 +172,8 @@ def check_site():
 
 
 def check_edition(pages, lang):
-    home, course = pages["index.html"], pages["learn.html"]
-    assert course.sections == [f"lesson-{n}" for n in range(1, 10)]
-    for n in range(1, 10):
-        assert f"./learn.html#lesson-{n}" in home.links
-        assert f"#lesson-{n}" in course.links
-    assert course.examples == {f"lesson-{n}" for n in range(1, 10)}
-    assert {"start", "after", "more", "yours", "theirs", "verdict", "preference", "offered", "match", "instructions"} <= course.ids
-    assert all(course.inputs[key] == "checkbox" for key in ("draft", "disclose"))
-    assert all(course.inputs[key] == "radio" for key in ("filter", "suggest", "skip"))
-    assert "./questions.html#cases" in home.links and "./questions.html#cases" in course.links
+    home = pages["index.html"]
+    assert {"./framework.html#blueprint", "./spec.html", "./lab.html"} <= set(home.links)
     essays = pages["essays.html"]
     assert essays.sections == ["part-1", "part-2", "part-3"] and "contents" in essays.ids
     assert essays.tags.count("article") == 22
@@ -204,7 +188,7 @@ def check_edition(pages, lang):
     assert lab.sections == ["lists", "ranking", "verify", "evidence"]
     assert {"score-A", "score-B", "score-C", "score-D", "permit", "calculate"} <= lab.ids
     check_spec(pages["spec.html"], lang)
-    print(f"{lang} 通過。7 頁、9 堂課、22 篇導讀、13/12/9/14 項檢查、7 節未解問題、11 節規格。")
+    print(f"{lang} 通過。6 頁、22 篇導讀、13/12/9/14 項檢查、7 節未解問題、11 節規格。")
 
 
 def check_spec(page, lang):

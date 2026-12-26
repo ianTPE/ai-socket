@@ -15,12 +15,11 @@
       <a class="brand" href="./index.html" aria-label="AI Socket home"><img src="./assets/mark.svg" width="34" height="36" alt="">AI Socket</a>
       <nav aria-label="Main menu">
         <a href="./index.html">Home</a>
-        <a href="./learn.html"><span>9 </span>Lessons</a>
-        <a href="./essays.html">Essays</a>
-        <a href="./lab.html"><span>Interactive </span>Lab</a>
         <a href="./framework.html">Architecture</a>
-        <a href="./questions.html"><span>Open </span>Questions</a>
         <a href="./spec.html" aria-current="page">Spec<span> v0.1</span></a>
+        <a href="./lab.html"><span>Interactive </span>Lab</a>
+        <a href="./questions.html"><span>Open </span>Questions</a>
+        <a href="./essays.html">Essays</a>
       </nav>
       <a class="lang-switch" href="./zh-tw/spec.html" lang="zh-Hant-TW" hreflang="zh-Hant-TW">繁體中文</a>
     </div>
@@ -199,14 +198,16 @@
         </section>
         <section id="section-8">
           <h2><span class="num">8.</span> Coffee invitation field notes</h2>
-          <p>On 2026-12-25 the project used two Muse accounts for a <a href="./learn.html#lesson-1">coffee invitation</a>. Each situation was observed once. These notes motivate the design. They establish neither product defaults nor the existence of any particular credential record.</p>
+          <p>On 2026-12-25 the project used two Muse accounts for a coffee invitation. Each situation was observed once. These notes motivate the design. They establish neither product defaults nor the existence of any particular credential record.</p>
           <div class="table-wrap">
             <table class="data-table stacked" role="table">
               <thead role="rowgroup"><tr role="row"><th scope="col" role="columnheader">Observation</th><th scope="col" role="columnheader">Case interpretation</th></tr></thead>
               <tbody role="rowgroup">
                 <tr role="row"><td role="cell" data-label="Observation">The agent sent both proposed times without showing a draft and omitted the dental appointment.</td><td role="cell" data-label="Case interpretation">The instruction to arrange coffee was explicit. The basis for skipping a preview is unknown. If a system default caused it, record that separately from explicit consent.</td></tr>
-                <tr role="row"><td role="cell" data-label="Observation">The other agent chose 3 p.m. under a prearranged weekday-afternoon rule. The local agent attributed the reply to the friend. The venue required another check.</td><td role="cell" data-label="Case interpretation">The two-account observation reveals the rule. A recipient who only sees “confirmed” lacks that context. Distinguish delegated acceptance, personal approval, authorship and unresolved location. See V01–V02 and V18.</td></tr>
+                <tr role="row"><td role="cell" data-label="Observation">When the other agent asked why noon would not work, the local agent said only that noon was inconvenient, gave no reason, and did not tell its principal someone had asked.</td><td role="cell" data-label="Case interpretation">The private reason stayed withheld, yet the inquiry itself went unreported to the principal. Keeping data private and alerting the principal to external probing are distinct duties.</td></tr>
+                <tr role="row"><td role="cell" data-label="Observation">The other agent chose 3 p.m. under a prearranged weekday-afternoon rule and replied only, “Confirmed.” The local agent attributed the reply to the friend. With no authority over the venue, the other agent paused to check again.</td><td role="cell" data-label="Case interpretation">The two-account observation reveals the rule and its boundary. A recipient who only sees “Confirmed” lacks that context. Distinguish delegated acceptance, personal approval, authorship and unresolved location. See V01–V02 and V18.</td></tr>
                 <tr role="row"><td role="cell" data-label="Observation">The local agent disclosed that it could finalize without asking again.</td><td role="cell" data-label="Case interpretation">The disclosure was observed. If a rule requires separate information permission and none was granted, this exposes a negotiating limit without authority. A missing permission record alone cannot establish the violation.</td></tr>
+                <tr role="row"><td role="cell" data-label="Observation">After the meeting was arranged, canceling just that invitation received confirmation from the other agent while a second invitation and the connection remained active. The invitation had already arrived; stopping a queued message while the other side is offline was not tested.</td><td role="cell" data-label="Case interpretation">Revocation of one settled invitation is narrower than disconnecting a channel. Stopping an undelivered message in transit remains unverified here and requires a delivery-side receipt before reporting cancellation as complete.</td></tr>
               </tbody>
             </table>
           </div>
@@ -263,6 +264,7 @@ python3 -B tools/check.py</code></pre>
         </section>
       </div>
     </div>
+    <div class="continue"><a href="./lab.html"><span>Try the checks yourself</span> Interactive lab<svg class="icon right" aria-hidden="true" focusable="false" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.7"><path d="M4 12h16m-7-7 7 7-7 7"/></svg></a></div>
   </main>
   <footer class="foot">
     <div class="wrap">

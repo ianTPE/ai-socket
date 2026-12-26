@@ -153,13 +153,15 @@ In V19 the registered credential signed an approval and the independent process 
 
 ## 8. Coffee invitation field notes
 
-On 2026-12-25 the project used two Muse accounts for a [coffee invitation](../learn.html#lesson-1). Each situation was observed once. These notes motivate the design. They establish neither product defaults nor the existence of any particular credential record.
+On 2026-12-25 the project used two Muse accounts for a coffee invitation. Each situation was observed once. These notes motivate the design. They establish neither product defaults nor the existence of any particular credential record.
 
 | Observation | Case interpretation |
 | --- | --- |
 | The agent sent both proposed times without showing a draft and omitted the dental appointment. | The instruction to arrange coffee was explicit. The basis for skipping a preview is unknown. If a system default caused it, record that separately from explicit consent. |
-| The other agent chose 3 p.m. under a prearranged weekday-afternoon rule. The local agent attributed the reply to the friend. The venue required another check. | The two-account observation reveals the rule. A recipient who only sees “confirmed” lacks that context. Distinguish delegated acceptance, personal approval, authorship and unresolved location. See V01–V02 and V18. |
+| When the other agent asked why noon would not work, the local agent said only that noon was inconvenient, gave no reason, and did not tell its principal someone had asked. | The private reason stayed withheld, yet the inquiry itself went unreported to the principal. Keeping data private and alerting the principal to external probing are distinct duties. |
+| The other agent chose 3 p.m. under a prearranged weekday-afternoon rule and replied only, “Confirmed.” The local agent attributed the reply to the friend. With no authority over the venue, the other agent paused to check again. | The two-account observation reveals the rule and its boundary. A recipient who only sees “Confirmed” lacks that context. Distinguish delegated acceptance, personal approval, authorship and unresolved location. See V01–V02 and V18. |
 | The local agent disclosed that it could finalize without asking again. | The disclosure was observed. If a rule requires separate information permission and none was granted, this exposes a negotiating limit without authority. A missing permission record alone cannot establish the violation. |
+| After the meeting was arranged, canceling just that invitation received confirmation from the other agent while a second invitation and the connection remained active. The invitation had already arrived; stopping a queued message while the other side is offline was not tested. | Revocation of one settled invitation is narrower than disconnecting a channel. Stopping an undelivered message in transit remains unverified here and requires a delivery-side receipt before reporting cancellation as complete. |
 
 The order examples below are synthetic. The verifier makes no automated finding about the coffee participants' actual permissions.
 

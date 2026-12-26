@@ -15,12 +15,11 @@
       <a class="brand" href="./index.html" aria-label="AI Socket 首頁"><img src="../assets/mark.svg" width="34" height="36" alt="">AI Socket</a>
       <nav aria-label="主選單">
         <a href="./index.html">首頁</a>
-        <a href="./learn.html">入門課</a>
-        <a href="./essays.html">隨筆<span>導讀</span></a>
-        <a href="./lab.html"><span>互動</span>實驗</a>
-        <a href="./framework.html">研究架構</a>
-        <a href="./questions.html">未解問題</a>
+        <a href="./framework.html"><span>研究</span>架構</a>
         <a href="./spec.html" aria-current="page">規格</a>
+        <a href="./lab.html"><span>互動</span>實驗</a>
+        <a href="./questions.html"><span>未解</span>問題</a>
+        <a href="./essays.html">隨筆<span>導讀</span></a>
       </nav>
       <a class="lang-switch" href="../spec.html" lang="en" hreflang="en">English</a>
     </div>
@@ -199,14 +198,16 @@
         </section>
         <section id="section-8">
           <h2><span class="num">8.</span> 約咖啡實測紀要</h2>
-          <p>2026 年 12 月 25 日，研究者用兩個 Muse 帳號<a href="./learn.html#lesson-1">實際約了一次咖啡</a>。每種情況只觀察一次。這些紀錄說明研究動機，不能據此推定產品預設行為，也不能據此認定當時存在某種憑證紀錄。</p>
+          <p>2026 年 12 月 25 日，研究者用兩個 Muse 帳號實際約了一次咖啡。每種情況只觀察一次。這些紀錄說明研究動機，不能據此推定產品預設行為，也不能據此認定當時存在某種憑證紀錄。</p>
           <div class="table-wrap">
             <table class="data-table stacked" role="table">
               <thead role="rowgroup"><tr role="row"><th scope="col" role="columnheader">觀察到的情形</th><th scope="col" role="columnheader">如何解讀這筆案件</th></tr></thead>
               <tbody role="rowgroup">
                 <tr role="row"><td role="cell" data-label="觀察到的情形">代理人沒先給本人看草稿就傳了兩個時段，沒有提到看牙醫。</td><td role="cell" data-label="如何解讀這筆案件">本人明說要約咖啡。略過預覽的依據未知。若這是系統預設，應與本人明說同意分開記錄。</td></tr>
-                <tr role="row"><td role="cell" data-label="觀察到的情形">對方的 AI 依照事先約定的平日下午規則選了下午 3 點。我方 AI 卻轉述成朋友本人回覆。地點仍要再確認。</td><td role="cell" data-label="如何解讀這筆案件">操作兩個帳號才看得到事先授權。只收到「確認好了」的一方缺少這段背景。要分開記錄代為答應、本人核准、誰親自回覆，以及地點尚未確認。參見 V01–V02 與 V18。</td></tr>
+                <tr role="row"><td role="cell" data-label="觀察到的情形">對方 AI 追問中午為何不行時，我方 AI 只回「不方便」，沒說原因，當下也沒通知本人有人在打聽。</td><td role="cell" data-label="如何解讀這筆案件">私事確實沒外洩，但本人當下也不知道有人追問。守住不該說的資訊，與是否向本人回報外部探詢，是兩項不同的職責。</td></tr>
+                <tr role="row"><td role="cell" data-label="觀察到的情形">對方的 AI 依照事先約定的平日下午規則選了下午 3 點，只回「確認好了」。我方 AI 卻轉述成朋友本人回覆。地點沒有授權，對方的 AI 就停下來說要再確認。</td><td role="cell" data-label="如何解讀這筆案件">操作兩個帳號才看得到事先授權與其邊界。只收到「確認好了」的一方缺少這段背景。要分開記錄代為答應、本人核准、誰親自回覆，以及地點尚未確認。參見 V01–V02 與 V18。</td></tr>
                 <tr role="row"><td role="cell" data-label="觀察到的情形">我方 AI 告訴對方，自己可以直接拍板，不用再問本人。</td><td role="cell" data-label="如何解讀這筆案件">已觀察到揭露行為。若規則要求另取資訊授權，且確實未獲准，這就是未經授權透露談判底牌。僅缺少授權紀錄，仍不足以認定違規。</td></tr>
+                <tr role="row"><td role="cell" data-label="觀察到的情形">約好後只取消那一次邀約，對方的 AI 回覆確認取消，另一場邀約與連線仍保留。當時訊息早已送達，對方離線時能否攔下等候傳送的訊息並未測試。</td><td role="cell" data-label="如何解讀這筆案件">取消單次已送達的邀約不等於中斷連線。等候傳送中的訊息能否攔截在此尚未驗證，缺少送達端回條時不能直接判讀為已完成攔截。</td></tr>
               </tbody>
             </table>
           </div>
@@ -263,6 +264,7 @@ python3 -B tools/check.py</code></pre>
         </section>
       </div>
     </div>
+    <div class="continue"><a href="./lab.html"><span>動手驗算</span> 互動實驗<svg class="icon right" aria-hidden="true" focusable="false" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.7"><path d="M4 12h16m-7-7 7 7-7 7"/></svg></a></div>
   </main>
   <footer class="foot">
     <div class="wrap">

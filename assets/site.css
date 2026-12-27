@@ -88,10 +88,14 @@ nav a[aria-current]::after {
 }
 .hero em { color: var(--blue); font-style: normal; }
 .lead { font-size: 1.125rem; line-height: 1.9; }
-.hero .lead { max-width: 29em; }
-.hero-points { margin: 14px 0; padding-left: 1.3em; color: var(--ink); font-size: 1.125rem; font-weight: 600; line-height: 1.75; }
+.hero .lead, .hero-points { max-width: 30em; }
+.hero h1 + .lead, .home h2 { text-wrap: balance; }
+.hero-points { margin: 16px 0; padding-left: 1.2em; color: var(--body); font-size: 1.08rem; line-height: 1.65; }
+.hero-points li + li { margin-top: 8px; }
 .hero-points li::marker { color: var(--blue); }
-.hero strong { color: var(--ink); }
+.hero-points a { font-weight: 650; }
+.hero-points a, .agent-name { white-space: nowrap; }
+.home :is(.lead, .project) strong { color: var(--ink); }
 .lead + .lead { margin-top: .85em; }
 .hero-art { min-width: 0; width: 100%; height: auto; display: block; mix-blend-mode: multiply; }
 .actions { display: flex; flex-wrap: wrap; gap: 16px; margin-top: 32px; }
@@ -106,9 +110,14 @@ nav a[aria-current]::after {
 .button.primary:hover { background: var(--blue-dark); }
 .explore { background: var(--tint); border-block: 1px solid var(--line); padding-block: 40px 56px; }
 .project { background: var(--paper); border-top: 1px solid var(--line); padding-block: clamp(32px, 5vw, 56px); }
-.project p { margin-top: 12px; font-size: 1.08rem; }
+.project + .project { background: var(--page); }
+.project .wrap { display: grid; grid-template-columns: 1fr 2.2fr; gap: 16px 5%; }
+.project p, .project blockquote { font-size: 1.08rem; }
+.project p + p { margin-top: 12px; }
+.project blockquote { margin: 16px 0 0; padding-left: 16px; border-left: 3px solid var(--blue); font-weight: 600; }
 .project .also { margin-top: 18px; font-weight: 600; }
-.project p { max-width: 46em; }
+.project .also a, .card-links a { display: inline-block; }
+.explore .lead { max-width: 48em; margin-top: 12px; }
 .explore .note { margin-top: 26px; background: var(--paper); }
 
 /* Architecture page: five-layer logical architecture diagram */
@@ -274,11 +283,6 @@ nav a[aria-current]::after {
 .card h3 { font-size: 1.34rem; margin-block: 21px 8px; }
 .card p { font-size: .97rem; color: var(--muted); }
 .card .card-links { margin-top: auto; padding-top: 14px; font-weight: 600; }
-.start { display: grid; grid-template-columns: 1fr 2.4fr; gap: 28px 40px; padding-block: 52px 68px; }
-.start dl div { display: grid; grid-template-columns: 11.5em minmax(0, 1fr); gap: 4px 24px; }
-.start dl div + div { border-top: 1px solid var(--line); margin-top: 16px; padding-top: 16px; }
-.start dt { color: var(--ink); font-weight: 650; }
-.start ul { margin-block: 4px; padding-left: 1.2em; }
 
 /* Shared inner pages and long-form text */
 .inside { padding-block: 60px 78px; }
@@ -495,11 +499,12 @@ select { width: 100%; margin-top: 5px; padding: 5px 10px; min-height: 44px; font
   .case-links { grid-template-columns: repeat(2, minmax(0, 1fr)); }
   .hero .eyebrow { font-size: .79rem; letter-spacing: .015em; gap: 8px; }
   .eyebrow::before { width: 22px; }
-  .hero .lead { font-size: 1rem; }
+  .hero .lead, .hero-points { font-size: 1rem; }
   .actions { gap: 10px; }
   .actions .button { font-size: .96rem; gap: 7px; padding: 10px 14px; }
   .paths { gap: 12px; }
-  .start { grid-template-columns: minmax(0, 1fr); gap: 22px; padding-block: 44px; }
+  .project .wrap { grid-template-columns: minmax(0, 1fr); }
+  .project h2 br { display: none; }
   .reading, .book-page .reading { grid-template-columns: minmax(0, 1fr); gap: 32px; }
   .inside { max-width: 740px; }
   .toc { position: static; max-height: none; overflow: visible; }
@@ -522,10 +527,10 @@ select { width: 100%; margin-top: 5px; padding: 5px 10px; min-height: 44px; font
   .bp-top { grid-template-columns: minmax(0, 1fr); }
   .bp-net-grid li { flex-basis: calc(50% - 4px); }
   .hero-copy { max-width: 480px; margin-inline: auto; }
-  .hero h1 { font-size: clamp(2rem, 10.2vw, 3.54rem); margin-block: 16px; }
+  .hero h1 { font-size: clamp(1.85rem, 9.6vw, 3.4rem); margin-block: 16px; }
   .hero .eyebrow { font-size: clamp(.73rem, 3.24vw, .9rem); }
   .hero-art { display: none; }
-  .exchange, .project p, .hero-points { font-size: 1rem; }
+  .exchange, .project p, .project blockquote, .explore .lead { font-size: 1rem; }
   .socket-index div { grid-template-columns: minmax(0, 1fr); }
   .actions { gap: 12px; margin-top: 22px; }
   .actions .button { font-size: clamp(.875rem, 3.9vw, 1rem); padding: 10px min(3.4vw, 20px); min-height: 46px; }
@@ -533,7 +538,6 @@ select { width: 100%; margin-top: 5px; padding: 5px 10px; min-height: 44px; font
   .paths { grid-template-columns: 1fr; margin-top: 20px; }
   .card h3 { font-size: 1.24rem; }
   .card p { font-size: .97rem; }
-  .start dl div { grid-template-columns: minmax(0, 1fr); }
   .inside { padding-block: 36px 50px; }
   .intro { margin-bottom: 30px; }
   .intro .lead { font-size: 1rem; }
@@ -594,6 +598,9 @@ select { width: 100%; margin-top: 5px; padding: 5px 10px; min-height: 44px; font
   .totals dd, .result strong { font-size: 1.52rem; }
   #distribution { grid-template-columns: 1fr 1fr; }
 }
+@media screen and (max-width: 400px) {
+  .project h2 br { display: inline; }
+}
 @media (max-width: 350px) {
   .actions { gap: 8px; }
   .actions .button { padding-inline: 8px; }
@@ -613,10 +620,21 @@ select { width: 100%; margin-top: 5px; padding: 5px 10px; min-height: 44px; font
   :root { --page: #fff; --paper: #fff; }
   .mast, .toc, .toc:not(.essay-toc), .foot, .continue, .actions, .case-groups, .spec-switch, .case-checks summary .icon, .hero-art, .series header a:last-child, #rank-panel, #verify-panel, #list-panel { display: none; }
   .hero { display: block; padding-block: 0 18px; }
-  .hero-copy, .hero .lead { max-width: none; }
+  .home :is(.lead, .hero-points, .project p, blockquote) { font-size: 11pt; line-height: 1.5; }
+  .hero-copy, .hero .lead, .hero-points { max-width: none; }
   .hero h1 { font-size: 24pt; }
+  .hero h1 br, .project h2 br { display: none; }
+  .project, .explore { padding-block: 12px; background: white; }
+  .project .wrap { display: block; }
+  .project h2 { margin-bottom: 10px; }
+  .project .exchange { break-inside: avoid; }
+  .explore { break-before: page; }
+  .paths { grid-template-columns: 1fr; gap: 10px; }
+  .card { padding: 12px 18px; }
+  .card > .icon:first-child { display: none; }
+  .card h3 { margin-block: 0 4px; }
+  .card .card-links { padding-top: 6px; }
   .socket-index div { break-inside: avoid; }
-  .project { padding-block: 18px; }
   .reading, .book-page .reading { display: block; }
   .table-wrap { overflow: visible; }
   tr, pre { break-inside: avoid; }

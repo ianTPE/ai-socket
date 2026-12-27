@@ -15,10 +15,10 @@
       <a class="brand" href="./index.html" aria-label="AI Socket home"><img src="./assets/mark.svg" width="34" height="36" alt="">AI Socket</a>
       <nav aria-label="Main menu">
         <a href="./index.html">Home</a>
+        <a href="./questions.html">Cases<span> &amp; questions</span></a>
         <a href="./framework.html" aria-current="page">Architecture</a>
-        <a href="./spec.html">Spec<span> v0.1</span></a>
         <a href="./lab.html"><span>Interactive </span>Lab</a>
-        <a href="./questions.html"><span>Open </span>Questions</a>
+        <a href="./spec.html">Spec<span> v0.1</span></a>
         <a href="./essays.html">Essays</a>
       </nav>
       <a class="lang-switch" href="./zh-tw/framework.html" lang="zh-Hant-TW" hreflang="zh-Hant-TW">繁體中文</a>
@@ -26,16 +26,16 @@
   </header>
   <main id="main" class="wrap inside layers-page">
     <header class="intro">
-      <p class="eyebrow">Research framework / Working back from 30-year adoption</p>
-      <h1>When AI is already smart enough, what foundations make it safe to plug in?</h1>
-      <p class="lead">Thirty years from now, will every household and small business be able to use AI as confidently as plugging into the wall? Smarter models alone will not get us there. Before anything goes wrong, can you set limits, stop the agent at any time, and notice when options have quietly disappeared? When something does go wrong, who contains the loss, and who can produce evidence? When you want to leave, can you switch AI providers without a large platform standing in your way?</p>
-      <p class="lead">This page maps the whole bridge and separates what a protocol can check from what law and institutions must handle. It then explains why Phase 1 starts on the bank you share with your own AI.</p>
+      <p class="eyebrow">Architecture / 16 + 1</p>
+      <h1>Who handles each step of a booking?</h1>
+      <p class="lead">What you authorized, what the two AIs agreed to and what the hotel entered may take three different records to establish. <a href="./questions.html#hotel">Follow the hotel case</a> or <a href="#sockets">find a socket by question</a>.</p>
+      <p class="lead">Imagine everyone relying on AI thirty years from now. Working back from that future, we identify 16 safeguards for delegated tasks. A shared <a href="#governance">governance framework (+1)</a> covers who sets the standards, who can change them and who pays.</p>
     </header>
     <div class="reading">
       <aside class="toc" aria-label="On this page">
         <h2>On this page</h2>
         <a href="#blueprint"><span class="num">01</span>The blueprint and the other party</a>
-        <a href="#sockets"><span class="num">02</span>The 16 sockets and two-half split</a>
+        <a href="#sockets"><span class="num">02</span>16 + 1 by question</a>
         <a href="#adoption"><span class="num">03</span>30-year stress test and tradeoffs</a>
         <a href="#architecture"><span class="num">04</span>Governance and enforcement on the left</a>
         <a href="#loyalty"><span class="num">05</span>⑪ Duty of loyalty</a>
@@ -49,7 +49,7 @@
         <section id="blueprint">
           <h2>Why can’t one agent or a set of concentric circles capture the whole system?</h2>
           <p>A diagram that shows only “person → their AI agent” makes it look as though the agent lives in a sealed room. Drawing four concentric circles around me makes me the center of the entire world. Both pictures leave out <strong>the other principal, the other agent, or the institution that sets the rules and controls real resources on the far side of the door</strong>.</p>
-          <p>Over two rounds, five AI systems (Codex, Claude, Pi, Kilo, and agy) independently divided up the responsibilities and challenged one another’s designs. They agreed on a bridge design with <strong>a foundation on each bank, a crossbeam connecting the two parties, back-office controls for institutions, a brake along the entire path, and a social and legal safety net</strong>.</p>
+          <p>Over two rounds, five AI systems (Codex, Claude, Pi, Kilo, and agy) independently divided up the responsibilities and challenged one another’s designs. They agreed on a bridge design with <strong>a foundation on each bank, a crossbeam connecting the two parties, back-office controls for institutions, a brake along the entire path, and a social and legal safety net</strong>. A shared governance framework spans the entire design.</p>
 
           <figure class="blueprint-card" aria-labelledby="bp-title">
             <figcaption class="bp-head">
@@ -144,14 +144,35 @@
 
           <h3>Three boundaries the blueprint makes clear</h3>
           <ol class="steps">
-            <li><strong>Without checks on both sides, two agents could be “exchanging falsehoods very securely.”</strong> Our foundation can establish that the principal gave permission. It cannot establish that a friend is free, that an institution left its approval threshold unchanged, or that all five lunch boxes arrived. Once a request crosses the boundary, the party controlling the actual resource must check authority again at its own point of execution. Both sides sign receipts so they can reconcile their records of what happened.</li>
+            <li><strong>Without checks on both sides, two agents could be “exchanging falsehoods very securely.”</strong> Our side can produce the authorization records it kept. A credential response alone <a href="./spec.html#section-10">cannot identify the operator</a>. Our records alone cannot establish that a friend is free, that an institution left its approval threshold unchanged, or that all five lunch boxes arrived. Once a request crosses the boundary, the party controlling the actual resource must check authority again at its own point of execution. Both sides sign receipts so they can reconcile their records of what happened.</li>
             <li><strong>A friend’s agent and a large institution’s agent can use the same protocol. The difference lies in the balance of power.</strong> To decide whether the right bank needs extra oversight, ask three questions. Who can change the rules unilaterally? Who can walk away without negotiating? Who holds the records if something goes wrong? Friends arranging a meeting have roughly equal power. With a bank, a local government office, or a major platform, all three advantages lie with the other party. The right bank then needs <strong>⑦ machine-readable rules</strong> and <strong>⑬ independent audit and collective remedies</strong>.</li>
             <li><strong>Each agent must consider its own principal’s interests.</strong> When two agents coordinate, each must look out for the person it represents. Even if they agree quickly, each should check whether it overlooked an option that would serve its principal better. That falls under <a href="#loyalty">⑪ the duty of loyalty</a>. On the question of <strong>⑩ who pays first</strong>, software can preserve evidence. Contracts and the legal system determine who owes compensation.</li>
           </ol>
         </section>
 
         <section id="sockets">
-          <h2>From 13 to 16 boundary sockets: Separating the protocol half from the institutional half</h2>
+          <h2>16 + 1 in everyday questions</h2>
+          <p>Select a question for a case or more detail. The <a href="#responsibilities">responsibility table</a> separates software checks from institutional duties.</p>
+          <dl class="socket-index">
+            <div id="socket-01"><dt>① Chain of representation</dt><dd><a href="./questions.html#hotel">Does this AI represent the hotel, its parent company or a booking agent?</a></dd></div>
+            <div id="socket-02"><dt>② Mutual identification</dt><dd><a href="./questions.html#hotel">How can each side check that a message came from the other side’s AI?</a></dd></div>
+            <div id="socket-03"><dt>③ Bounded delegation</dt><dd><a href="./questions.html#hotel">You asked for a quote. May your AI book a nonrefundable room?</a></dd></div>
+            <div id="socket-04"><dt>④ Containment and preservation</dt><dd><a href="#adoption">If someone takes over your account, who can alert the hotel and bank to pause and preserve relevant records for a limited time?</a></dd></div>
+            <div id="socket-05"><dt>⑤ Data minimization</dt><dd><a href="./essays.html#essay-02">Does finding half an hour for coffee require sharing your whole calendar?</a></dd></div>
+            <div id="socket-06"><dt>⑥ Bilateral receipts</dt><dd><a href="./index.html#records">Who offered a full refund, which terms did the other side confirm and what did each side keep?</a></dd></div>
+            <div id="socket-07"><dt>⑦ Review and ranking rules</dt><dd><a href="./questions.html#hotel">Which rule version did the hotel use to deny a refund? Can a reviewer rerun it with the original inputs?</a></dd></div>
+            <div id="socket-08"><dt>⑧ Stopping an action</dt><dd><a href="#role-08">When you say “Wait,” can you still stop a booking request in the queue?</a></dd></div>
+            <div id="socket-09"><dt>⑨ Human and offline access</dt><dd><a href="#adoption">If your phone breaks, can a clerk still find your reservation and check you in?</a></dd></div>
+            <div id="socket-10"><dt>⑩ Initial compensation and redress</dt><dd><a href="#adoption">If a dispute leaves a traveler without money for another room, who advances the cost? Where can affected bystanders seek help?</a></dd></div>
+            <div id="socket-11"><dt>⑪ Duty of loyalty</dt><dd><a href="./questions.html#loyalty-test">The last turn for a faster route to the airport is three minutes away. Should your AI speak up?</a></dd></div>
+            <div id="socket-12"><dt>⑫ Execution and confirmation</dt><dd><a href="./questions.html#handoff">Which plan did the hotel record? Did cancellation take effect? Has the money arrived? Who can confirm each step?</a></dd></div>
+            <div id="socket-13"><dt>⑬ Independent audit and collective redress</dt><dd><a href="#role-13">If a faulty rule affects a thousand refunds, who can find the other bookings and secure a review?</a></dd></div>
+            <div id="socket-14"><dt>⑭ Independent address and receipt vault</dt><dd><a href="./questions.html#custody">If your AI provider closes, can you take your receipts to a new provider and continue a pending refund request?</a></dd></div>
+            <div id="socket-15"><dt>⑮ Candidate sources and exclusions</dt><dd><a href="#keyboard">You asked for a way to type on your phone. At what step did folding keyboards disappear?</a></dd></div>
+            <div id="socket-16"><dt>⑯ Public-law and order versions</dt><dd><a href="#adoption">If a hotel cites a government closure order, can you find the official version in force that day? The hotel’s own policies fall under ⑦.</a></dd></div>
+            <div id="governance"><dt>+1 Governance across all sockets</dt><dd><a href="./questions.html#custody">Who can change the receipt format? Can a small provider afford verification? These decisions apply to all 16 sockets.</a></dd></div>
+          </dl>
+          <h3 id="responsibilities">How the protocol and institutions share responsibility</h3>
           <p>AI Socket originally drew 13 sockets from everyday situations. After our 30-year adoption stress test and two further rounds of cross-examination by several AI systems, we made two structural corrections. First, we split provider migration out of <strong>⑪</strong> into <strong>⑭ provider portability and clean offboarding</strong>, promoted the candidate source sheet to <strong>⑮ candidate provenance and exclusion log</strong>, separated public law from private corporate rules (⑦) into <strong>⑯ public-law and executive-order version check</strong>, and elevated standard governance, open test-vector conformance, and tiered compliance into an unnumbered <strong>cross-cutting governance frame</strong> governing all 16 sockets rather than pretending to be Socket ⑰. Second, we drop any claim that each socket is “single-layer”: cross-party boundary problems such as ①, ③, ⑤, ⑥, ⑫, and ⑭ inherently consist of <strong>(A) a machine-checkable protocol half and (B) a statutory or institutional half</strong>—and without (B), the boundary is not yet secured:</p>
           <div class="table-wrap">
             <table class="data-table stacked" role="table">
@@ -162,8 +183,8 @@
                 <tr role="row"><td role="cell" data-label="Location in the blueprint"><strong>Left bank · Inside the principal’s boundary</strong></td><td role="cell" data-label="Sockets">③ Bounded delegation (creation and binding)<br>⑤ Data minimization (trim before sharing)<br>⑥ Local and human-provider receipts<br><a href="#loyalty">⑪ Duty of loyalty</a><br><a href="#portability">⑭ Independent endpoint and receipt vault</a><br>⑮ Candidate provenance and exclusion log</td><td role="cell" data-label="A. Protocol interface / B. Institutional counterpart"><strong>Protocol half:</strong> Intercept work, information, inference, and memory calls; record principal–provider restatement/approval receipts; log candidate sources before inference; decouple endpoints and open-format vaults from any single vendor.<br><strong>Institutional half:</strong> Fiduciary breach remedies and legal admissibility of human–provider receipts when principal and vendor clash.</td></tr>
                 <tr role="row"><td role="cell" data-label="Location in the blueprint"><strong>Crossbeam · The boundary and interaction protocol</strong></td><td role="cell" data-label="Sockets">① Chain of representation (minimal everyday proof)<br>② Mutual identification<br>③ Proof of limited authority<br>⑥ Dual-salted bilateral receipts and selective disclosure<br>⑫ Symmetric commitments between agents<br><a href="#portability">⑭ In-flight handoff and offboarding record</a></td><td role="cell" data-label="A. Protocol interface / B. Institutional counterpart"><strong>Protocol half:</strong> Self-test conformance via public test vectors; isolate external assertions; use dual-held salted field commitments, system delivery acknowledgments/witnesses, and selective disclosure showing redaction markers (verifying signatures and non-tampering only).<br><strong>Institutional half:</strong> Competition-law bans on proprietary add-on tollbooths, and statutory exemptions from gag NDAs when disclosing one’s own receipt fields in self-defense.</td></tr>
                 <tr role="row"><td role="cell" data-label="Location in the blueprint"><strong>Right bank · Where the other party controls a resource</strong></td><td role="cell" data-label="Sockets">③ Recheck authority at the resource<br>⑫ Apply changes under symmetric deadlines</td><td role="cell" data-label="A. Protocol interface / B. Institutional counterpart"><strong>Protocol half:</strong> Resource holders recheck scope, count, and validity at execution (including after a provider switch), emitting automatic timeout or delivered-unsigned anomaly records.<br><strong>Institutional half:</strong> Dominant platforms refusing a new provider must state reasons, pause clocks, and preserve existing order terms and payments during human fallback.</td></tr>
-                <tr role="row"><td role="cell" data-label="Location in the blueprint"><strong>Right bank · Extra controls for large institutions and platforms</strong></td><td role="cell" data-label="Sockets">⑤ Signed justification and purpose lock for extra data<br>⑦ Machine-readable, replayable review and ranking rules<br>⑬ Independent external audit and collective remedies</td><td role="cell" data-label="A. Protocol interface / B. Institutional counterpart"><strong>Protocol half:</strong> Publish structured review thresholds, ranking criteria, and sponsorship flags; record signed justifications and purpose locks whenever non-standard fields are demanded.<br><strong>Institutional half:</strong> Mandatory platform participation, bans on training competing products from supplier quotes, regulatory replay audits, and collective remedies.</td></tr>
-                <tr role="row"><td role="cell" data-label="Location in the blueprint"><strong>Across the entire path</strong></td><td role="cell" data-label="Sockets">⑧ Brake</td><td role="cell" data-label="A. Protocol interface / B. Institutional counterpart"><strong>Protocol half:</strong> Stop requests and anomaly circuit breakers from local inference through dispatch to queued fulfillment.<br><strong>Institutional half:</strong> Statutory cooling-off, cancellation, and refund rights after dispatch or settlement.</td></tr>
+                <tr id="role-13" role="row"><td role="cell" data-label="Location in the blueprint"><strong>Right bank · Extra controls for large institutions and platforms</strong></td><td role="cell" data-label="Sockets">⑤ Signed justification and purpose lock for extra data<br>⑦ Machine-readable, replayable review and ranking rules<br>⑬ Independent external audit and collective remedies</td><td role="cell" data-label="A. Protocol interface / B. Institutional counterpart"><strong>Protocol half:</strong> Publish structured review thresholds, ranking criteria, and sponsorship flags; record signed justifications and purpose locks whenever non-standard fields are demanded.<br><strong>Institutional half:</strong> Mandatory platform participation, bans on training competing products from supplier quotes, regulatory replay audits, and collective remedies.</td></tr>
+                <tr id="role-08" role="row"><td role="cell" data-label="Location in the blueprint"><strong>Across the entire path</strong></td><td role="cell" data-label="Sockets">⑧ Brake</td><td role="cell" data-label="A. Protocol interface / B. Institutional counterpart"><strong>Protocol half:</strong> Stop requests and anomaly circuit breakers from local inference through dispatch to queued fulfillment.<br><strong>Institutional half:</strong> Statutory cooling-off, cancellation, and refund rights after dispatch or settlement.</td></tr>
                 <tr role="row"><td role="cell" data-label="Location in the blueprint"><strong>Underneath · Public law, social and legal safety net</strong></td><td role="cell" data-label="Sockets">① Legal identity roots and warrant-gated tracing<br>④ Loss containment with time-bounded forensic seal<br>⑨ Human/offline fallback and universal access<br>⑩ First-loss compensation and third-party redress<br>⑯ Public-law and executive-order version check</td><td role="cell" data-label="A. Protocol interface / B. Institutional counterpart"><strong>Protocol half:</strong> Check officially signed bright-line caps/prohibitions tagged machine-checkable by the issuing authority (marking ambiguous rules, cross-border conflicts, or missing feeds “unverified—escalate to human”); expose emergency revocation and time-bounded sealing.<br><strong>Institutional half:</strong> Legal identity roots, judicial warrants, public vault/verification funding, first-loss compensation (including non-AI-using third parties), and neutral standard governance.</td></tr>
               </tbody>
             </table>
@@ -171,12 +192,12 @@
 
           <h3>Who said “yes”? Two rules we’d add after a field test</h3>
           <ol class="steps">
-            <li><strong>Add a “Who agreed?” field to the receipt.</strong> Record whether the principal or the AI agent agreed. If the agent agreed, identify the grant it relied on and its scope. If the other side leaves that unclear, record “the other agent’s assertion” and avoid telling anyone that the principal agreed. The field serves ① the chain of representation, ③ bounded delegation, ⑥ receipts, and ⑫ the protocol for coordinating commitments.</li>
+            <li><strong>Add a “Who agreed?” field to the receipt.</strong> Separate the messenger from the decision maker. Record the decision maker as principal, AI agent or unknown. If the agent agreed, identify the grant it relied on and its scope. If the other side leaves that unclear, record “the other agent’s assertion” and avoid telling anyone that the principal agreed. The field serves ① the chain of representation, ③ bounded delegation, ⑥ receipts, and ⑫ the protocol for coordinating commitments.</li>
             <li><strong>The scope of authority is itself information.</strong> Volunteering “I can decide this myself” falls under ⑤ data minimization. The agent must have the principal’s permission to say it. When the other party asks for proof of authority, ③ bounded delegation applies. Prove only what this interaction requires.</li>
           </ol>
           <p>Both proposals still need testing. They came out of a Muse field test on December 25, 2026, and fit cleanly within these socket boundaries. <a href="./spec.html#section-8">See the field notes in Spec v0.1 §8</a>.</p>
 
-          <h3>How can a sound local foundation still let someone quietly change the shortlist? (⑮ Candidate source sheet)</h3>
+          <h3 id="keyboard">How can a sound local foundation still let someone quietly change the shortlist? (⑮ Candidate source sheet)</h3>
           <p>Governing identity, permissions, receipts, and compensation still fails if nobody watches <strong>how an agent learns about the outside world and forms its shortlist of options</strong>. A digital signature can establish who made a statement. It cannot establish that the statement is true or that nobody withheld other options.</p>
           <p>Outside information and interactions with other agents can quietly skew our agent’s judgment in two very different ways.</p>
           <div class="table-wrap">
@@ -448,7 +469,7 @@
         </section>
       </div>
     </div>
-    <div class="continue"><a href="./spec.html"><span>Next</span> Evidence Spec v0.1<svg class="icon right" aria-hidden="true" focusable="false" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.7"><path d="M4 12h16m-7-7 7 7-7 7"/></svg></a></div>
+    <div class="continue"><a href="./lab.html"><span>Next</span> Interactive lab<svg class="icon right" aria-hidden="true" focusable="false" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.7"><path d="M4 12h16m-7-7 7 7-7 7"/></svg></a></div>
   </main>
   <footer class="foot">
     <div class="wrap">

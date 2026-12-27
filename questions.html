@@ -3,8 +3,8 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Open questions | AI Socket</title>
-  <meta name="description" content="What has AI Socket yet to explain? Start with examples from Muse Network and Google Calendar, then explore private information, derived memory and how AI agents influence one another.">
+  <title>Everyday cases and open questions | AI Socket</title>
+  <meta name="description" content="Check the evidence in a hotel refund dispute, a coffee invitation, a provider handoff or an airport detour. Each case links to the relevant AI Socket safeguards.">
   <link rel="icon" href="./assets/mark.svg" type="image/svg+xml">
   <link rel="stylesheet" href="./assets/site.css">
 </head>
@@ -15,10 +15,10 @@
       <a class="brand" href="./index.html" aria-label="AI Socket home"><img src="./assets/mark.svg" width="34" height="36" alt="">AI Socket</a>
       <nav aria-label="Main menu">
         <a href="./index.html">Home</a>
+        <a href="./questions.html" aria-current="page">Cases<span> &amp; questions</span></a>
         <a href="./framework.html">Architecture</a>
-        <a href="./spec.html">Spec<span> v0.1</span></a>
         <a href="./lab.html"><span>Interactive </span>Lab</a>
-        <a href="./questions.html" aria-current="page"><span>Open </span>Questions</a>
+        <a href="./spec.html">Spec<span> v0.1</span></a>
         <a href="./essays.html">Essays</a>
       </nav>
       <a class="lang-switch" href="./zh-tw/questions.html" lang="zh-Hant-TW" hreflang="zh-Hant-TW">繁體中文</a>
@@ -26,14 +26,17 @@
   </header>
   <main id="main" class="wrap inside question-page">
     <header class="intro">
-      <p class="eyebrow">Open questions / Further research</p>
-      <h1>Once we’ve set the boundaries, what’s missing?</h1>
-      <p class="lead">Even making plans for coffee can put several assumptions to the test. Change one condition at a time and see whether our design makes it clear what the AI should do next.</p>
+      <p class="eyebrow">Everyday cases and open questions</p>
+      <h1>What would you check first?</h1>
+      <p class="lead">Pick a situation. Each case links to the safeguards it calls for. We call each of these a “socket.”</p>
+      <div class="case-links">
+        <a href="#hotel">Hotel refund</a><a href="#custody">Keeping a receipt</a><a href="#timestamp">Blockchain timestamps</a><a href="#coffee">Coffee invitation</a><a href="#handoff">Switching providers</a><a href="#loyalty-test">Catching a flight</a>
+      </div>
     </header>
     <div class="reading">
       <aside class="toc" aria-label="On this page">
         <h2>On this page</h2>
-        <a href="#cases"><span class="num">01</span>Product and field tests</a>
+        <a href="#cases"><span class="num">01</span>Bookings and commitments</a>
         <a href="#first"><span class="num">02</span>The first private detail</a>
         <a href="#derived"><span class="num">03</span>Withdrawal and derived memory</a>
         <a href="#learning"><span class="num">04</span>Methods and personal history</a>
@@ -43,50 +46,79 @@
       </aside>
       <div class="prose">
         <section id="cases">
-          <h2>Testing AI Socket against real products and a two-account trial</h2>
+          <h2>Who agreed to what?</h2>
+          <h3 id="hotel">Same nightly rate, same refund terms?</h3>
+          <p>In the <a href="./index.html#records">fictional San Jose booking</a>, your AI said you could get a full refund. The hotel’s AI later said you couldn’t. Suppose you get both records. Start by matching the booking number, dates and rate plan. Two $280 rates can have different terms.</p>
+          <ol class="steps">
+            <li><strong>Read the original replies.</strong> On the <a href="./framework.html#socket-06">bilateral receipt ⑥</a>, who proposed a full refund up to 72 hours before check-in? Did the other side confirm just the price or the refund terms too?</li>
+            <li><strong>Check what the hotel booked.</strong> Compare its <a href="./framework.html#socket-12">reservation record ⑫</a>. If it lists only a rate code, request the terms in force when you booked. If a system denied the refund, check <a href="./framework.html#socket-07">which rule version it applied ⑦</a>.</li>
+            <li><strong>Investigate any discrepancy before assigning blame.</strong> Check <a href="./framework.html#socket-02">who sent the message ②</a>, <a href="./framework.html#socket-01">which hotel they represented ①</a> and <a href="./framework.html#socket-03">what each AI could agree to ③</a>. Mark gaps as unknown.</li>
+          </ol>
+          <p class="note">Suppose someone says, “You personally approved a nonrefundable rate.” <a href="./spec.html#section-5">Spec v0.1</a> checks what the supplied credential responses and independent confirmation records support. It cannot identify who pressed the button or decide whether a refund is due.</p>
+
+          <h3 id="custody">What if your AI provider closes?</h3>
+          <p>Imagine a five-person firm in Hsinchu runs your AI. When you book, you and the hotel each keep a receipt in a common format. Your copy goes into a <a href="./framework.html#socket-14">vault you choose ⑭</a>. Even after the firm closes, you can take your copy and the supporting evidence to a different provider.</p>
+          <p>Try sharing the receipt with a consumer mediator. Can they check the issuer, the original terms and which fields were withheld? Can you <a href="./framework.html#socket-05">limit disclosure ⑤</a> to this booking and keep your other plans and messages private?</p>
+          <p>That is the design goal. Separate organizations can store and verify records. The <a href="./framework.html#governance">governance framework (+1)</a> covers who maintains the common format and who pays for verification across all 16 sockets.</p>
+
+          <h3 id="timestamp">Could the receipt go on a blockchain?</h3>
+          <p>Yes, but publishing your name, hotel and dates would expose your travel plans. One option keeps the receipt in your vault and uses a blockchain to timestamp a digital fingerprint of it. Keep the original and the timestamp proof.</p>
+          <p>A third party can check that the receipt matches the proof and that this version existed before a certain time. If you recorded only what your AI said, that still leaves the hotel’s agreement unproven. A fingerprint cannot recover a lost receipt.</p>
+          <p><a href="https://opentimestamps.org/">OpenTimestamps</a> uses a blockchain. A timestamp authority can also issue proof under <a href="https://www.rfc-editor.org/rfc/rfc3161.html">RFC 3161</a>. AI Socket leaves that choice open. The v0.1 verifier implements neither method.</p>
+
+          <h3 id="field-notes">What did the product trial show?</h3>
           <p>We compared <a href="https://muse.ai/blog/how-we-built-muse-network">the design of Muse Network</a>, <a href="https://support.google.com/mail/answer/16865189?hl=en">Gemini’s suggested meeting times in Gmail</a> and <a href="https://support.google.com/calendar/answer/13762729?hl=en">Google Calendar’s guide to paid appointments</a>. On December 25, 2026, we also ran a single two-account test on Muse Network (<a href="./spec.html#section-8">recorded in Spec v0.1 §8</a>). For the other products, we relied solely on public documentation. The questions below test where our own boundary design still needs sharper rules.</p>
 
-          <h3>The same words can mean different things depending on who asks first</h3>
+          <h3 id="initiation">The same words can mean different things depending on who asks first</h3>
           <p>In <a href="https://muse.ai/blog/how-we-built-muse-network">the Muse Network example</a>, the AI considers whether you initiated the task when deciding whether to use a tool in a conversation. Asking whether you want to review a draft first or allow a private detail to be mentioned assumes you started the exchange. If a friend’s AI contacts yours the next day to ask when you’re free next week, do yesterday’s permissions still apply?</p>
           <p><strong>Try this test.</strong> Keep the same counterparty, vary who initiates the exchange and whether it concerns the same request, and require the system to cite the exact grant behind each reply. When canceling a single invitation, check whether an undelivered message is still waiting in an offline send queue while confirming other invitations and the channel remain intact (<a href="./spec.html#section-8">see Spec v0.1 §8</a>).</p>
+          <p class="related"><a href="./framework.html#socket-03">③ Bounded delegation</a> · <a href="./framework.html#socket-05">⑤ Data minimization</a> · <a href="./framework.html#socket-08">⑧ Stopping an action</a></p>
 
-          <h3>Availability, agreement and a calendar entry can each stand alone</h3>
+          <h3 id="coffee">Your friend’s AI says yes to coffee. Who agreed?</h3>
           <p>Treating a meeting as settled only when both calendars show an entry misses three distinct realities. Two people may agree even though one never uses a calendar; an invitation may appear on a calendar before the recipient accepts; and in our two-account trial, one AI accepted under a standing weekday-afternoon rule and replied only, “Confirmed,” which our AI reported as a personal reply from the friend (<a href="./spec.html#section-8">see Spec v0.1 §8</a>).</p>
           <p><strong>Try this test.</strong> Have three AI agents reply, “Thursday works”—one authorized only to report free slots, one relaying the principal’s personal acceptance, and one accepting under a standing rule—and leave a third guest off the underlying calendar card when email recipients change. Ask an observer who is free, who agreed, whether the principal or the AI agreed, and who actually received the calendar write. A single “Done” badge cannot answer any of them.</p>
+          <p class="related"><a href="./framework.html#socket-03">③ Bounded delegation</a> · <a href="./framework.html#socket-06">⑥ Bilateral receipts</a> · <a href="./framework.html#socket-12">⑫ Execution and confirmation</a></p>
 
-          <h3>Inferring a preference and dropping an option are separate decisions</h3>
+          <h3 id="filtering">Inferring a preference and dropping an option are separate decisions</h3>
           <p>The architecture separates <a href="./framework.html#rating">starting an inference, displaying the result and adopting it</a>. Bundling “infer that I prefer mornings” with “drop afternoon options before asking the other side” can silently eliminate the only slot that works for both parties, whereas keeping a private reminder while offering both slots preserves the match.</p>
-          <p><strong>Try it now.</strong> When two modes expose the exact same candidate list externally—one reminding you privately of a morning preference and one skipping inference altogether—and you then turn off the reminder too, how can an audit tell whether an inference still ran? <a href="./lab.html#ranking">Compare data-access counts in the ranking lab</a>.</p>
+          <p>Two people can see exactly the same list even when only one ranking tool reads a preference score. <a href="./lab.html#ranking">Compare the number of score reads</a>. This experiment measures access by the ranking tool. It cannot tell you whether an AI inferred a preference elsewhere.</p>
+          <p class="related"><a href="./framework.html#socket-03">③ Bounded delegation</a> · <a href="./framework.html#socket-15">⑮ Candidate sources and exclusions</a></p>
 
-          <h3>What’s still pending when you switch providers?</h3>
+          <h3 id="handoff">What’s still pending when you switch providers?</h3>
           <p>We’ve mapped <a href="./framework.html#portability">provider portability and clean offboarding (Socket ⑭)</a> alongside initial compensation. Suppose you switch AI providers right after canceling a paid class whose refund must still be requested under the policy version in force when you booked.</p>
           <p><strong>Try this test.</strong> Hand the incoming provider only the booking reference, the policy snapshot from the time of booking, the refund state and the merchant contact. Check whether it can identify whom to follow up with and which actions still require your approval—without importing private chat history or unrelated personal reasons.</p>
+          <p class="related"><a href="./framework.html#socket-12">⑫ Execution and confirmation</a> · <a href="./framework.html#socket-14">⑭ Independent address and receipt vault</a></p>
         </section>
         <section id="first">
           <h2>The secret is out before you’ve finished setting the rules</h2>
           <p>You want your AI to avoid a certain time slot without learning why. If you explain first and then add “Don’t remember that,” the reason has already entered the system. If you set permissions only then, what can you still protect?</p>
           <p><strong>One approach to try</strong> is to let people enter just the times they’re unavailable. Another is to show them exactly which fields the recipient will see before they send anything. If even the time slot is sensitive, where could the comparison take place, and who would have to trust that step?</p>
+          <p class="related"><a href="./framework.html#socket-05">⑤ Data minimization</a></p>
         </section>
         <section id="derived">
-          <h2>If you delete four appointments, does “prefers mornings” survive?</h2>
+          <h2>You picked mornings four times. What if you withdraw one record?</h2>
           <p>Someone picks a morning slot four times, so the AI infers a preference. Withdrawing permission to use one of those records affects the original calendar entry and the inferred preference. It could also affect a suggestion the AI has already prepared for the next meeting.</p>
           <p><strong>Compare two approaches.</strong> One suspends use of the entire preference. The other infers it again using only data the AI still has permission to use. If both produce the same recommendation, what records would show whether the old data still influenced it?</p>
           <p>A program can inspect the storage it manages. A deletion log alone can’t prove that an external service has forgotten anything. <a href="./essays.html#essay-17">Read guide 17</a>.</p>
+          <p class="related"><a href="./framework.html#socket-03">③ Bounded delegation</a> · <a href="./framework.html#socket-08">⑧ Stopping an action</a></p>
         </section>
         <section id="learning">
           <h2>Can the AI keep just the method?</h2>
           <p>An AI that learns to ask about availability first may schedule meetings more efficiently in the future. But suppose it learns to skip afternoons on a particular day of the week. An apparently general method could give away someone’s routine.</p>
           <p><strong>Here’s a test worth trying.</strong> Apply the method to an entirely different, fictional schedule. Show someone only the resulting suggestions and ask them to reconstruct the original experience. A correct guess can reveal a risk. An incorrect one can’t rule it out.</p>
+          <p class="related"><a href="./framework.html#socket-05">⑤ Data minimization</a></p>
         </section>
         <section id="inference">
           <h2>What else can a single “B” reveal?</h2>
           <p>Without context, all you learn from “I’ll take B” is a letter. Someone who knows which times A and B stand for and what’s on the speaker’s calendar might work out why A won’t work.</p>
           <p><strong>One question remains open.</strong> Should authorization cover the words in the reply or what a particular recipient can infer from them? A program can restrict the fields it sends, but it can’t list everything the recipient already knows.</p>
+          <p class="related"><a href="./framework.html#socket-05">⑤ Data minimization</a></p>
         </section>
         <section id="others">
           <h2>When another AI is making judgments too</h2>
           <p>Two personal AI agents are looking for a half hour when both their principals are free. What’s the least information they need to exchange? If one says, “The other person usually prefers mornings,” might the other quietly change the options it offers?</p>
           <p>This scenario sparked our original question. We haven’t connected to any calendars yet. Our research framework sketches out how the parties interact and how to guard against narrowing the list of candidates too soon. Once we have a clearer picture of how a single agent on the left side of the diagram confirms a delegation, we’ll connect the calendars and test it. <a href="./framework.html#sockets">Explore the gaps between agents and the candidate source sheet in the full diagram</a>.</p>
+          <p class="related"><a href="./framework.html#socket-05">⑤ Data minimization</a> · <a href="./framework.html#socket-15">⑮ Candidate sources and exclusions</a></p>
         </section>
         <section id="loyalty-test">
           <h2>If the principal never asked, did the AI still have a duty to warn?</h2>
@@ -97,10 +129,11 @@
             <li><strong>Change only the timing of the warning.</strong> Deliver the same message, “You might miss your flight,” once before the turnoff and once after it. Suppose the agent knew the risk early on but waited until the traveler had passed the turnoff to speak up. If a flight delay lets the traveler catch the plane anyway, was the warning timely?</li>
           </ol>
           <p>Look for both actions the agent took without permission and opportunities it missed to give a timely warning. <a href="./framework.html#loyalty">Revisit the proposed duty of loyalty under socket ⑪</a>.</p>
+          <p class="related"><a href="./framework.html#socket-03">③ Bounded delegation</a> · <a href="./framework.html#socket-11">⑪ Duty of loyalty</a></p>
         </section>
       </div>
     </div>
-    <div class="continue"><a href="./essays.html"><span>Next</span> Essay guides<svg class="icon right" aria-hidden="true" focusable="false" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.7"><path d="M4 12h16m-7-7 7 7-7 7"/></svg></a></div>
+    <div class="continue"><a href="./framework.html"><span>Next</span> 16 + 1 architecture<svg class="icon right" aria-hidden="true" focusable="false" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.7"><path d="M4 12h16m-7-7 7 7-7 7"/></svg></a></div>
   </main>
   <footer class="foot">
     <div class="wrap">

@@ -3,8 +3,8 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>AI Socket｜AI 插座・當 AI 已經夠聰明，人類社會還缺哪顆插座？</title>
-  <meta name="description" content="從三十年後 AI 如家用電力般普及倒推今天需要的共同底座：事前斷路保護、跨五場域可攜證據、大小企業對等反欺壓、自由選商無痛遷移與先行賠付底網。">
+  <title>AI Socket｜AI 插座・飯店當初答應了什麼？</title>
+  <meta name="description" content="同一筆訂房，兩個 AI 對退款的說法卻不同。從 San Jose 訂房看該向誰取回紀錄、第三方能查證什麼，以及更換 AI 服務商時如何帶走收據。">
   <link rel="icon" href="../assets/mark.svg" type="image/svg+xml">
   <link rel="stylesheet" href="../assets/site.css">
 </head>
@@ -15,10 +15,10 @@
       <a class="brand" href="./index.html" aria-label="AI Socket 首頁"><img src="../assets/mark.svg" width="34" height="36" alt="">AI Socket</a>
       <nav aria-label="主選單">
         <a href="./index.html" aria-current="page">首頁</a>
+        <a href="./questions.html"><span>生活</span>案例</a>
         <a href="./framework.html"><span>研究</span>架構</a>
-        <a href="./spec.html">規格</a>
         <a href="./lab.html"><span>互動</span>實驗</a>
-        <a href="./questions.html"><span>未解</span>問題</a>
+        <a href="./spec.html">規格<span> v0.1</span></a>
         <a href="./essays.html">隨筆<span>導讀</span></a>
       </nav>
       <a class="lang-switch" href="../index.html" lang="en" hreflang="en">English</a>
@@ -27,38 +27,70 @@
   <main id="main" class="home">
     <section class="wrap hero" aria-labelledby="headline">
       <div class="hero-copy">
-        <p class="eyebrow">AI 插座　／　從三十年後的公共基礎設施倒推</p>
-        <h1 id="headline">AI 已經夠聰明時，<br>人類還缺哪顆<em>插座</em>？</h1>
-        <p class="lead">你的 AI 替你下單，錢已經扣了。平台說交易成立，AI 服務商說不關它的事，紀錄和規則全在別人的伺服器裡。你能馬上喊停、拿出證據、先止損，再換一家 AI 嗎？</p>
-        <p class="lead">電力能普及，靠的不只是發電，還有斷路器、電表、標準插座，以及法律規定出事時誰該負責。AI Socket 是一項獨立研究，從三十年後倒推 AI 還缺的這一層。</p>
+        <p class="eyebrow">AI 插座　／　假想案例</p>
+        <h1 id="headline">你的 AI 說能退，<br>飯店的 AI 說<em>不行</em></h1>
+        <p class="lead">下個月要去 San Jose 出差。你請自己的 AI 跟飯店的 AI 訂房。</p>
+        <div class="exchange">
+          <p><strong>你的 AI</strong>「訂好了，每晚 280 美元，房費已預付。最晚在入住前 72 小時取消，可以全額退款。」</p>
+          <p>一週後，行程改了。離入住還有兩週，你請 AI 取消訂房。</p>
+          <p><strong>飯店的 AI</strong>「這筆訂房不能退款。」</p>
+        </div>
+        <p class="lead">你翻出自己的 AI 給的訂房摘要，上面只有日期和房價。<strong>飯店當初答應了什麼？</strong></p>
         <div class="actions">
-          <a class="button primary" href="./framework.html#blueprint">看整體研究架構 <svg class="icon right" aria-hidden="true" focusable="false" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.7"><path d="M4 12h16m-7-7 7 7-7 7"/></svg></a>
-          <a class="button" href="./spec.html">證據查驗規格 v0.1</a>
+          <a class="button primary" href="#records">看看要查哪些紀錄 <svg class="icon" aria-hidden="true" focusable="false" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.7"><path d="M12 4v16m-7-7 7 7 7-7"/></svg></a>
         </div>
       </div>
       <img class="hero-art" src="../assets/hero.webp" width="600" height="520" alt="人站在授權範圍圓環中心手握金色的決定權鑰匙，背後浮現多隻手的藍色 AI 替身幫忙整理卡片、擋掉雜訊，並低頭等待本人點頭確認。">
     </section>
 
+    <section class="case-file" id="records" aria-labelledby="check-title" tabindex="-1">
+      <div class="wrap">
+        <p class="eyebrow">San Jose　／　訂房紀錄</p>
+        <h2 id="check-title">你手上有兩個說法，還缺哪份紀錄？</h2>
+        <div class="record-pair">
+          <div>
+            <h3>你手上有的</h3>
+            <p><strong>訂房當天</strong>　你的 AI 說可以全退。它給你的摘要沒寫退款條件。</p>
+            <p><strong>一週後</strong>　飯店的 AI 說不能退。這是它現在的答覆。</p>
+          </div>
+          <div>
+            <h3>還得向誰要？</h3>
+            <p><strong>向雙方索取</strong>　兩個 AI 當時各自提出、確認了哪些條件？有沒有對應同一筆訂房的<a href="./framework.html#socket-06">雙邊收據 ⑥</a>？</p>
+            <p><strong>向飯店索取</strong>　訂房系統當時實際登記哪個方案？請飯店提供<a href="./framework.html#socket-12">訂單紀錄 ⑫</a>及當時適用的退費條款。</p>
+          </div>
+        </div>
+        <p class="finding">這些紀錄可能從未留下。光憑兩句回覆，還無法判斷飯店當初是否同意全額退款。</p>
+        <p class="case-next"><a href="./questions.html#hotel">如果兩份紀錄對不上，下一步查什麼？</a></p>
+      </div>
+    </section>
+
+    <section class="wrap project" aria-labelledby="why">
+      <h2 id="why">換一家 AI，還能拿這筆紀錄去查嗎？</h2>
+      <p>假設替你服務的是新竹一家五人公司。等你要申訴時，公司已經歇業了。你能把這筆訂房的收據交給另一家業者或消費爭議處理機構核對，同時保留其他對話的隱私嗎？</p>
+      <p><strong>AI Socket 是一項獨立研究。</strong>我們希望不同業者都能讀懂同一份紀錄，讓你自己選擇誰保管、誰查驗。<a href="./questions.html#custody">看收據怎麼帶走，以及區塊鏈能幫上什麼忙</a>。</p>
+    </section>
+
     <section class="explore" aria-labelledby="paths">
       <div class="wrap">
-        <h2 id="paths">從三條路線切入這座基礎設施</h2>
+        <h2 id="paths">從案例走進研究</h2>
         <div class="paths">
+          <a class="card" href="./questions.html#cases">
+            <svg class="icon question" aria-hidden="true" focusable="false" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.7"><path fill="#e3eeff" d="M12 2a9.5 9.5 0 1 1-4 18.1L2.5 22 4 16.6A9.5 9.5 0 0 1 12 2Z"/><path d="M9.4 9a2.6 2.6 0 1 1 4 2.3c-.9.6-1.4 1-1.4 2M12 16.6h.01" stroke-width="1.9"/></svg><svg class="icon diag" aria-hidden="true" focusable="false" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.7"><path d="M5 19 19 5M6 5h13v13"/></svg>
+            <h3>生活案例與未解問題</h3>
+            <p>誰答應了咖啡邀約？一堂課取消了，錢退了嗎？從每個問題找到負責的插座。</p>
+          </a>
           <a class="card" href="./framework.html#blueprint">
             <svg class="icon layers" aria-hidden="true" focusable="false" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.7"><path fill="#dceaff" d="m12 2 10.5 5.5L12 13 1.5 7.5z"/><path d="M1.5 12 12 17.5 22.5 12m-21 4.5L12 22l10.5-5.5"/></svg><svg class="icon diag" aria-hidden="true" focusable="false" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.7"><path d="M5 19 19 5M6 5h13v13"/></svg>
-            <h3>看十六顆插座的整體分工</h3>
-            <p>走進兩岸雙底座、16 個跨層邊界插座與多家 AI 兩輪挑錯的結果：看哪些靠協定查驗、哪些必須由法律與公共制度接手。</p>
+            <h3>16＋1 研究架構</h3>
+            <p>16 個插座各自處理委託中的問題。另有一層共同治理，處理誰訂標準、誰能改、誰負擔查驗費用。</p>
           </a>
           <a class="card" href="./spec.html">
             <svg class="icon book" aria-hidden="true" focusable="false" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.7"><path fill="#e3eeff" d="M12 6Q8.5 3 2 4v15q6.5-1 10 2m0-15q3.5-3 10-2v15q-6.5-1-10 2z"/><path d="M12 6v15M5.5 8.5l3 .6M5.5 12l3 .6m7-3.5 3-.6m-3 4.1 3-.6"/></svg><svg class="icon diag" aria-hidden="true" focusable="false" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.7"><path d="M5 19 19 5M6 5h13v13"/></svg>
             <h3>證據查驗規格 v0.1</h3>
-            <p>第一份可離線執行的查驗草案與 19 組測試向量，分開判讀登記憑證答覆、獨立確認流程與代理人的超譯回報。</p>
-          </a>
-          <a class="card" href="./lab.html">
-            <svg class="icon question" aria-hidden="true" focusable="false" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.7"><path fill="#e3eeff" d="M12 2a9.5 9.5 0 1 1-4 18.1L2.5 22 4 16.6A9.5 9.5 0 0 1 12 2Z"/><path d="M9.4 9a2.6 2.6 0 1 1 4 2.3c-.9.6-1.4 1-1.4 2M12 16.6h.01" stroke-width="1.9"/></svg><svg class="icon diag" aria-hidden="true" focusable="false" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.7"><path d="M5 19 19 5M6 5h13v13"/></svg>
-            <h3>互動實驗與未解問題</h3>
-            <p>親手切換四堂攝影課的推論採用權限並驗算全部 81 組結果，再從 22 篇隨筆導讀與未解問題追查設計邊界。</p>
+            <p>用 19 組測試案例，檢查 AI 說「你核准了」有沒有證據支持。現行程式無法判定退款資格。</p>
           </a>
         </div>
+        <p class="also"><a href="./lab.html">動手做攝影課排序實驗</a> · <a href="./essays.html#contents">閱讀 22 篇隨筆導讀</a></p>
       </div>
     </section>
 
@@ -103,7 +135,7 @@
                 <span class="bp-kicker">中間橫樑｜門外通道</span>
                 <div class="bp-arrows" aria-hidden="true">⇄ 委託・主張・雙邊加鹽收據</div>
                 <h4>跨主體互動與履約協定</h4>
-                <p>通過公開測試基準即互通；外來話標為「外部主張」，收據採加鹽欄位承諾、接收回執見證與選擇性揭露。</p>
+                <p>提案主張公開互通測試，對方的說法要標示來源，雙方可以只出示收據中與爭議有關的欄位。</p>
                 <ul class="bp-chips">
                   <li>① 代理鏈出示</li>
                   <li>② 雙向驗明</li>

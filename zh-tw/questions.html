@@ -3,8 +3,8 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>未解問題｜AI Socket</title>
-  <meta name="description" content="從 Muse Network 與 Google 日曆等產品出發，找出 AI 插座還沒說清楚的地方。再看私密資訊、衍生記憶和多個 AI 互相影響的問題。">
+  <title>生活案例與未解問題｜AI 插座</title>
+  <meta name="description" content="飯店拒絕退款、朋友的 AI 答應邀約、換了 AI 仍有一筆款項沒退。從生活案例看哪些插座能幫忙，還有哪些問題沒解決。">
   <link rel="icon" href="../assets/mark.svg" type="image/svg+xml">
   <link rel="stylesheet" href="../assets/site.css">
 </head>
@@ -15,10 +15,10 @@
       <a class="brand" href="./index.html" aria-label="AI Socket 首頁"><img src="../assets/mark.svg" width="34" height="36" alt="">AI Socket</a>
       <nav aria-label="主選單">
         <a href="./index.html">首頁</a>
+        <a href="./questions.html" aria-current="page"><span>生活</span>案例</a>
         <a href="./framework.html"><span>研究</span>架構</a>
-        <a href="./spec.html">規格</a>
         <a href="./lab.html"><span>互動</span>實驗</a>
-        <a href="./questions.html" aria-current="page"><span>未解</span>問題</a>
+        <a href="./spec.html">規格<span> v0.1</span></a>
         <a href="./essays.html">隨筆<span>導讀</span></a>
       </nav>
       <a class="lang-switch" href="../questions.html" lang="en" hreflang="en">English</a>
@@ -26,14 +26,17 @@
   </header>
   <main id="main" class="wrap inside question-page">
     <header class="intro">
-      <p class="eyebrow">未解問題　／　後續研究</p>
-      <h1>界線畫好以後，還缺什麼？</h1>
-      <p class="lead">約一杯咖啡就能檢查幾個假設。先試著只改一個條件，看看我們的設計能不能說清楚，AI 接下來該怎麼做。</p>
+      <p class="eyebrow">生活案例與未解問題</p>
+      <h1>發生這件事，你會先查什麼？</h1>
+      <p class="lead">挑一個你在意的問題。每個案例都連到相關的設計，每項設計在 AI Socket 裡叫作一個「插座」。</p>
+      <div class="case-links">
+        <a href="#hotel">訂房爭議</a><a href="#custody">帶走收據</a><a href="#timestamp">區塊鏈存證</a><a href="#coffee">咖啡邀約</a><a href="#handoff">換 AI 追退款</a><a href="#loyalty-test">趕飛機</a>
+      </div>
     </header>
     <div class="reading">
       <aside class="toc" aria-label="本頁目錄">
         <h2>本頁目錄</h2>
-        <a href="#cases"><span class="num">01</span>真實產品與實測對照</a>
+        <a href="#cases"><span class="num">01</span>訂房與邀約</a>
         <a href="#first"><span class="num">02</span>第一句私話</a>
         <a href="#derived"><span class="num">03</span>撤回與衍生記憶</a>
         <a href="#learning"><span class="num">04</span>做法與私人經歷</a>
@@ -43,50 +46,79 @@
       </aside>
       <div class="prose">
         <section id="cases">
-          <h2>拿真實產品與雙帳號實測檢查 AI 插座</h2>
+          <h2>當初誰答應了什麼？</h2>
+          <h3 id="hotel">房價一樣，退款條件也一樣嗎？</h3>
+          <p>在<a href="./index.html#records">首頁的 San Jose 訂房假想案例</a>裡，旅客的 AI 說能全退，飯店的 AI 後來說不能。假設你取回雙方的紀錄，先核對訂房編號、日期和房價方案。每晚同樣付 280 美元，條件可能不同。</p>
+          <ol class="steps">
+            <li><strong>先看當初的回覆。</strong>在<a href="./framework.html#socket-06">雙邊收據 ⑥</a>裡，哪一方提出「入住前 72 小時可全退」？另一方確認的是房價，還是連退費條件也確認了？</li>
+            <li><strong>再看飯店實際登記的內容。</strong>比對<a href="./framework.html#socket-12">飯店的訂單紀錄 ⑫</a>。如果只記了方案代號，請飯店提供當時的條款。若飯店自動拒絕退款，還要查它<a href="./framework.html#socket-07">用哪一版規則審核 ⑦</a>。</li>
+            <li><strong>兩份紀錄有出入，先別認定誰錯。</strong>查<a href="./framework.html#socket-02">訊息來自誰 ②</a>、對方<a href="./framework.html#socket-01">代表哪家飯店 ①</a>，以及雙方的 AI <a href="./framework.html#socket-03">各有權答應什麼 ③</a>。缺少的部分就標成未知。</li>
+          </ol>
+          <p class="note">假如有人說「你本人同意了不可退款的方案」，<a href="./spec.html#section-5">規格 v0.1</a>能檢查整理好的憑證答覆和獨立確認紀錄是否支持相關核准主張。程式無法辨認當時是誰按下按鈕，也不能裁決退款。</p>
+
+          <h3 id="custody">替你訂房的公司歇業了，收據還在嗎？</h3>
+          <p>想像新竹一家五人公司替你管理 AI。訂房時，你跟飯店各留一份同樣格式的收據。你的那份存進自己選的<a href="./framework.html#socket-14">收據保險箱 ⑭</a>。公司歇業後，你還能帶著收據和查驗所需的資料找另一家業者。</p>
+          <p>試著把這筆收據交給消費爭議處理機構。對方能查到誰出具紀錄、當時的退款條件和遮蔽了哪些欄位嗎？你能只出示<a href="./framework.html#socket-05">與爭議有關的資料 ⑤</a>，保留其他行程和私訊嗎？</p>
+          <p>這是設計目標。保管和查驗可以交給不同機構。誰維護共同格式、誰負擔查驗費用，屬於<a href="./framework.html#governance">管轄全部插座的治理外框（＋1）</a>。</p>
+
+          <h3 id="timestamp">收據可以存在區塊鏈上嗎？</h3>
+          <p>可以，但公開姓名、飯店和入住日期會暴露行程。我們考慮的一種做法是把收據原文留在保險箱，只用區塊鏈替收據的數位指紋做時間存證。你需要保留原文和存證證明。</p>
+          <p>日後，第三方可以核對這份收據的內容是否與存證相符，並查驗這個版本在某個時間點以前已存在。就算查驗通過，若當初保存的只是你的 AI 的說法，仍無法證明飯店同意過。原文遺失，也無法從指紋還原。</p>
+          <p><a href="https://opentimestamps.org/">OpenTimestamps</a> 使用區塊鏈。也可以由時間戳記機構依 <a href="https://www.rfc-editor.org/rfc/rfc3161.html">RFC 3161</a> 提供存證。AI Socket 不限定做法，v0.1 沒有實作這兩種存證。</p>
+
+          <h3 id="field-notes">從生活假設回到產品實測</h3>
           <p>我們對照了 <a href="https://muse.ai/blog/how-we-built-muse-network">Muse Network 的設計說明</a>、<a href="https://support.google.com/mail/answer/16865189?hl=en">Gmail 的 Gemini 時段建議</a>和<a href="https://support.google.com/calendar/answer/13762729?hl=zh-Hant">日曆付費預約說明</a>。Muse Network 另外在 2026 年 12 月 25 日用兩個帳號實際測過一次（<a href="./spec.html#section-8">完整觀察見規格 v0.1 第 8 節</a>），其他產品僅查閱公開文件。以下四個問題用來檢查我們自己的邊界設計還有哪裡沒說清楚。</p>
 
-          <h3>誰先開口，可能改變同一句話的意思</h3>
+          <h3 id="initiation">誰先開口，可能改變同一句話的意思</h3>
           <p>在 <a href="https://muse.ai/blog/how-we-built-muse-network">Muse Network 的例子</a>裡，對話中的 AI 要用工具，會考慮這件事是不是你本人發起的。詢問送出前要不要先看草稿、能不能提到私人行程，都假設是你先開口。隔天朋友的 AI 反過來問下週的空檔，昨天的許可還能沿用嗎？</p>
           <p><strong>可以這樣測。</strong>固定同一位對象，改變誰先開口、是不是同一件事，要求系統指出每次回覆根據哪一條授權。取消單次邀約時，一併檢查未送達訊息是否仍在離線佇列等候，以及另一場邀約與連線是否照舊（<a href="./spec.html#section-8">見規格 v0.1 第 8 節</a>）。</p>
+          <p class="related"><a href="./framework.html#socket-03">③ 有限委託</a> · <a href="./framework.html#socket-05">⑤ 少交資料</a> · <a href="./framework.html#socket-08">⑧ 煞車</a></p>
 
-          <h3>有空、答應、登記，可以各自成立</h3>
+          <h3 id="coffee">朋友的 AI 說咖啡約好了，是誰答應的？</h3>
           <p>如果規定兩邊日曆都寫好才算約成，會漏掉三種真實情況：兩人都點頭，但有人不用日曆；邀請已出現在日曆上，對方卻還沒答應；實測時對方的 AI 照長期規則代為答應、只回「確認好了」，我們的 AI 轉告時卻說成對方本人回覆（<a href="./spec.html#section-8">見規格 v0.1 第 8 節</a>）。</p>
           <p><strong>可以這樣測。</strong>讓三個 AI 都回「週四可以」，一個只能報空檔，一個轉告本人的答應，一個能依長期規則代為答應；再讓更改信件收件人時漏掉日曆時段卡上的第三位朋友。請觀察者分別回答誰有空、誰已答應、是本人還是 AI 答應的、誰真正收到日曆寫入。只顯示「已完成」就全部回答不了。</p>
+          <p class="related"><a href="./framework.html#socket-03">③ 有限委託</a> · <a href="./framework.html#socket-06">⑥ 雙邊收據</a> · <a href="./framework.html#socket-12">⑫ 履約與狀態確認</a></p>
 
-          <h3>「猜」和「刪」是兩個決定</h3>
+          <h3 id="filtering">「猜」和「刪」是兩個決定</h3>
           <p>架構已把<a href="./framework.html#rating">推論的啟動、顯示和採用</a>分開。若把「猜我偏好上午」跟「對外直接刪掉下午時段」綁成同一個決定，可能靜默刪掉雙方唯一有空的交集；改成只對本人私下提醒偏好、對外仍保留完整時段，結果就完全不同。</p>
-          <p><strong>現在就能試。</strong>當兩種做法對外列出完全相同的時段——一種私下提醒你偏好上午，另一種完全不猜——若連提醒也關掉，稽核時怎麼知道 AI 背後有沒有偷跑過推測？<a href="./lab.html#ranking">用排序實驗比較資料讀取次數</a>。</p>
+          <p>兩張清單完全一樣，排序器讀過的資料也一樣嗎？<a href="./lab.html#ranking">比較排序器讀取評分的次數</a>。實驗只量到這一步，無法判斷 AI 是否曾在別處推測喜好。</p>
+          <p class="related"><a href="./framework.html#socket-03">③ 有限委託</a> · <a href="./framework.html#socket-15">⑮ 候選來源與排除紀錄</a></p>
 
-          <h3>交接時，哪些事還沒做完？</h3>
+          <h3 id="handoff">交接時，哪些事還沒做完？</h3>
           <p>架構已把<a href="./framework.html#portability">自由選商與無痛遷移（第 ⑭ 號插座）</a>獨立出來。假如換服務商的那天，一堂預付費課程剛取消、卻還得依下單當下的退費規則另行申請退款呢？</p>
           <p><strong>可以這樣測。</strong>只交給新服務商預約編號、下單時的取消條款快照、目前退款狀態與聯絡窗口。看它能否指出下一步該找誰、寄信前哪一步要問本人，同時不必匯入過往私訊或無關的私人理由。</p>
+          <p class="related"><a href="./framework.html#socket-12">⑫ 履約與狀態確認</a> · <a href="./framework.html#socket-14">⑭ 獨立門牌與收據保險箱</a></p>
         </section>
         <section id="first">
           <h2>還沒說完界線，祕密就說出口了</h2>
           <p>要 AI 避開某段時間，又不想讓它知道為什麼。若先講出原因，再補一句「不要記」，原因已經經過輸入這條路。此時才建立授權，來得及保護哪一部分？</p>
           <p><strong>可以先試的做法</strong>是讓人只填「不可用的時段」，或者在送出前，先看一次接收者實際會收到的欄位。若連時段本身都很敏感，還能在哪裡做比對，又由誰來信任那個環節？</p>
+          <p class="related"><a href="./framework.html#socket-05">⑤ 少交資料</a></p>
         </section>
         <section id="derived">
-          <h2>刪掉四筆約會，「偏好上午」還在嗎？</h2>
+          <h2>四次都約上午，撤回其中一次，AI 還該認定你偏好上午嗎？</h2>
           <p>某人四次都選上午，AI 於是歸納出一條偏好。撤回其中一次的記錄，會影響原始行程、那條歸納，還可能影響已排好的下一次建議。</p>
           <p><strong>可以比較兩種處理。</strong>一種先停用整條偏好，另一種只用仍獲准的資料重新推論。兩者若得到相同的推薦，該拿出什麼紀錄，讓人知道舊資料有沒有繼續發揮作用？</p>
           <p>即使程式能查核自己管理的儲存區，也無法單靠一份刪除紀錄證明外部服務已遺忘。<a href="./essays.html#essay-17">讀第 17 篇導讀</a>。</p>
+          <p class="related"><a href="./framework.html#socket-03">③ 有限委託</a> · <a href="./framework.html#socket-08">⑧ 煞車</a></p>
         </section>
         <section id="learning">
           <h2>能不能只留下做法？</h2>
           <p>AI 學會「約時間時先問可用時段」，往後可能更有效率。但如果學到的是「每逢某天就跳過下午」，看似一般的做法，也可能洩漏一個人的生活規律。</p>
           <p><strong>值得一試的問題</strong>是把做法套到完全不同的虛構行程上，再請人只看產生的建議，試著反推原本的經歷。猜得出來可以指出風險，猜不出來仍不足以證明沒有風險。</p>
+          <p class="related"><a href="./framework.html#socket-05">⑤ 少交資料</a></p>
         </section>
         <section id="inference">
           <h2>只回一個 B，就不會透露別的事嗎？</h2>
           <p>同樣是「我選 B」，不知道前情的人只看到一個代號，知道 A、B 時段和對方行程的人卻可能猜出 A 為什麼不行。</p>
           <p><strong>還需要釐清</strong>的是，授權要處理到「回覆包含的字」還是「特定接收者能推知的事」？程式可以限制送出的欄位，卻無法列出對方已經知道的一切。</p>
+          <p class="related"><a href="./framework.html#socket-05">⑤ 少交資料</a></p>
         </section>
         <section id="others">
           <h2>當另一個 AI 也在做判斷</h2>
           <p>兩個私人 AI 想替各自的主人找出共同的半小時，最少要交換哪些資訊？一方若說「對方通常喜歡早上」，另一方是否會因此悄悄改變選項？</p>
           <p>這個構想促成了最初的提問，仍未實際接通日曆。目前已在研究架構中先畫出跨主體的整體藍圖與候選收窄防線，等左岸單一 AI 的委託確認流程更清楚後，再實際接通測試。<a href="./framework.html#sockets">查看整體藍圖中的跨 AI 斷層與候選來源單</a>。</p>
+          <p class="related"><a href="./framework.html#socket-05">⑤ 少交資料</a> · <a href="./framework.html#socket-15">⑮ 候選來源與排除紀錄</a></p>
         </section>
         <section id="loyalty-test">
           <h2>主人沒問，AI 沒提醒，算失職嗎？</h2>
@@ -97,10 +129,11 @@
             <li><strong>只換提醒時間。</strong>同一句「可能趕不上」，分別在岔路前後送達。若 AI 早已知道風險，卻等到過了岔路才說，即使最後班機延誤讓人趕上，這次提醒還算及時嗎？</li>
           </ol>
           <p>檢查時，既要找出「沒獲准卻做了」的動作，也要找出「本來能提醒卻錯過時機」的情況。<a href="./framework.html#loyalty">回到第 ⑪ 個插座的功能提案</a>。</p>
+          <p class="related"><a href="./framework.html#socket-03">③ 有限委託</a> · <a href="./framework.html#socket-11">⑪ 忠實義務</a></p>
         </section>
       </div>
     </div>
-    <div class="continue"><a href="./essays.html"><span>接著讀</span> 隨筆導讀<svg class="icon right" aria-hidden="true" focusable="false" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.7"><path d="M4 12h16m-7-7 7 7-7 7"/></svg></a></div>
+    <div class="continue"><a href="./framework.html"><span>接著讀</span> 16＋1 研究架構<svg class="icon right" aria-hidden="true" focusable="false" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.7"><path d="M4 12h16m-7-7 7 7-7 7"/></svg></a></div>
   </main>
   <footer class="foot">
     <div class="wrap">

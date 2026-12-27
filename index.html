@@ -3,10 +3,11 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>AI Socket | What did the hotel agree to?</title>
-  <meta name="description" content="Two AIs give different refund terms for one hotel booking. Explore the records you would need, who could supply them and how to keep them when you switch providers.">
+  <title>AI Socket | Ten everyday cases: Who agreed to what?</title>
+  <meta name="description" content="Explore ten everyday and small-business AI cases—from hotel refunds, coffee invites, and missing folding keyboards to stolen credentials, search drops, broken phones, and cited closure orders—and see which records to check.">
   <link rel="icon" href="./assets/mark.svg" type="image/svg+xml">
   <link rel="stylesheet" href="./assets/site.css">
+  <script defer src="./assets/cases.js"></script>
 </head>
 <body id="top">
   <a class="skip" href="#main">Skip to main content</a>
@@ -26,18 +27,41 @@
   </header>
   <main id="main" class="home">
     <section class="wrap hero" aria-labelledby="headline">
-      <div class="hero-copy">
-        <p class="eyebrow">AI Socket / A fictional case</p>
-        <h1 id="headline">Refundable?<br>Two AIs <em>disagree.</em></h1>
-        <p class="lead">You ask your AI to book a room for a work trip to San Jose next month. It contacts the hotel’s AI.</p>
-        <div class="exchange">
-          <p><strong>Your AI</strong> “Booked at $280 a night, paid in advance. Cancel at least 72 hours before check-in for a full refund.”</p>
-          <p>A week later, plans change. With two weeks to go, you ask your AI to cancel.</p>
-          <p><strong>The hotel’s AI</strong> “This booking is nonrefundable.”</p>
+      <div class="case-picker" id="case-picker" role="group" aria-labelledby="picker-label">
+        <div class="picker-head">
+          <p class="picker-label" id="picker-label">Ten fictional cases</p>
+          <p class="picker-hint">Pick a situation to compare what each side said and which records are missing (spanning all 16 + 1 sockets)</p>
         </div>
-        <p class="lead">The summary your AI gave you lists only the dates and rate. <strong>What did the hotel agree to?</strong></p>
+        <p class="sr-only" id="case-status" role="status" aria-live="polite"></p>
+        <div class="case-pills">
+          <a class="case-pill" href="#case-01" data-tag="Hotel refund"><span class="num">01</span>Hotel refund</a>
+          <a class="case-pill" href="#case-02" data-tag="Coffee invite"><span class="num">02</span>Coffee invite</a>
+          <a class="case-pill" href="#case-03" data-tag="Folding keyboard"><span class="num">03</span>Folding keyboard</a>
+          <a class="case-pill" href="#case-04" data-tag="Lunch order"><span class="num">04</span>Lunch order</a>
+          <a class="case-pill" href="#case-05" data-tag="Airport detour"><span class="num">05</span>Airport detour</a>
+          <a class="case-pill" href="#case-06" data-tag="Provider closes"><span class="num">06</span>Provider closes</a>
+          <a class="case-pill" href="#case-07" data-tag="Stolen AI key"><span class="num">07</span>Stolen AI key</a>
+          <a class="case-pill" href="#case-08" data-tag="Search drop"><span class="num">08</span>Search drop</a>
+          <a class="case-pill" href="#case-09" data-tag="Broken phone"><span class="num">09</span>Broken phone</a>
+          <a class="case-pill" href="#case-10" data-tag="Closure order"><span class="num">10</span>Closure order</a>
+        </div>
+      </div>
+
+      <div class="hero-copy" id="case-01">
+        <p class="eyebrow" id="hero-eyebrow">AI Socket / Case 01 of 10 · Hotel refund</p>
+        <h1 id="headline">Refundable? <br>Two AIs <em>disagree.</em></h1>
+        <div id="hero-story">
+          <p class="lead">You ask your AI to book a room for a work trip to San Jose next month. It contacts the hotel’s AI.</p>
+          <div class="exchange">
+            <p><strong>Your AI</strong> “Booked at $280 a night, paid in advance. Cancel at least 72 hours before check-in for a full refund.”</p>
+            <p>A week later, plans change. With two weeks to go, you ask your AI to cancel.</p>
+            <p><strong>The hotel’s AI</strong> “This booking is nonrefundable.”</p>
+          </div>
+          <p class="lead">The summary your AI gave you lists only the dates and rate. <strong>What did the hotel agree to?</strong></p>
+        </div>
         <div class="actions">
-          <a class="button primary" href="#records">See which records to check <svg class="icon" aria-hidden="true" focusable="false" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.7"><path d="M12 4v16m-7-7 7 7 7-7"/></svg></a>
+          <a class="button primary" href="#records" id="records-btn">See which records to check <svg class="icon" aria-hidden="true" focusable="false" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.7"><path d="M12 4v16m-7-7 7 7 7-7"/></svg></a>
+          <a class="button" href="#case-02" id="next-hero"><span id="next-hero-label">Next case: 02 Coffee invite</span> <svg class="icon right" aria-hidden="true" focusable="false" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.7"><path d="M4 12h16m-7-7 7 7-7 7"/></svg></a>
         </div>
       </div>
       <img class="hero-art" src="./assets/hero.webp" width="600" height="520" alt="A person holds a golden key inside a circle marking the limits of authority. A many-armed blue AI sorts cards, filters out noise and waits for a nod.">
@@ -45,9 +69,9 @@
 
     <section class="case-file" id="records" aria-labelledby="check-title" tabindex="-1">
       <div class="wrap">
-        <p class="eyebrow">San Jose / Booking records</p>
+        <p class="eyebrow" id="records-eyebrow">Case 01 · San Jose / Booking records</p>
         <h2 id="check-title">Two replies. What’s missing?</h2>
-        <div class="record-pair">
+        <div class="record-pair" id="record-pair">
           <div>
             <h3>What you have</h3>
             <p><strong>When you booked</strong> your AI said you could get a full refund. Its summary left out the cancellation terms.</p>
@@ -55,29 +79,315 @@
           </div>
           <div>
             <h3>What to ask for</h3>
-            <p><strong>Ask both sides</strong> for their copies of the <a href="./framework.html#socket-06">receipt ⑥</a>. Which terms did each AI propose or confirm for this booking?</p>
+            <p><strong>Ask both sides</strong> whether the messages actually came from each side’s AI (<a href="./framework.html#socket-02">mutual identification ②</a>) and compare their copies of the <a href="./framework.html#socket-06">receipt ⑥</a>. Which terms did each AI propose or confirm?</p>
             <p><strong>Ask the hotel</strong> for the <a href="./framework.html#socket-12">reservation record ⑫</a>. Which rate plan did it actually book, and which refund terms applied at the time?</p>
           </div>
         </div>
-        <p class="finding">Some records may never have been kept. The two replies alone can’t tell us whether the hotel agreed to a full refund.</p>
-        <p class="case-next"><a href="./questions.html#hotel">What if the records disagree?</a></p>
+        <p class="finding" id="record-finding">Some records may never have been kept. The two replies alone can’t tell us whether the hotel agreed to a full refund.</p>
+        <div class="case-foot">
+          <p class="case-next" id="record-next"><a href="./questions.html#hotel">What if the records disagree?</a></p>
+          <a class="button" href="#case-02" id="next-records"><span id="next-records-label">Next case: 02 Coffee invite</span> <svg class="icon right" aria-hidden="true" focusable="false" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.7"><path d="M4 12h16m-7-7 7 7-7 7"/></svg></a>
+        </div>
+
+        <div class="case-archive" id="case-archive">
+          <h3>Nine more fictional cases (expand to read the exchange and missing records)</h3>
+
+          <details class="case-drawer">
+            <summary><span class="num">02</span><span class="drawer-tag">Coffee invite</span><span class="drawer-headline">Coffee confirmed— <br>yet <em>nobody</em> came.</span><svg class="icon down" aria-hidden="true" focusable="false" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.7"><path d="M5 9l7 7 7-7"/></svg></summary>
+            <div class="drawer-body" id="case-02">
+              <div class="drawer-story">
+                <p class="lead">You ask your AI to find half an hour for coffee with your friend Alex on Thursday without sharing your whole week.</p>
+                <div class="exchange">
+                  <p><strong>Your AI</strong> “All set. Alex agreed to meet at the corner café on Thursday at 3 PM.”</p>
+                  <p>Thursday at 3 PM, you wait twenty minutes at the café and call.</p>
+                  <p><strong>Alex</strong> “I’m in Taichung all day for meetings. I never saw an invitation.”</p>
+                </div>
+                <p class="lead">Your screen just says “Confirmed.” <strong>Did your friend agree, or did an AI answer on a standing rule?</strong></p>
+              </div>
+              <p class="eyebrow drawer-eyebrow">Case 02 · Coffee invitation / Commitment &amp; calendar records</p>
+              <h4 class="drawer-title">A “Confirmed” badge—what’s missing underneath?</h4>
+              <div class="record-pair drawer-pair">
+                <div>
+                  <h5>What you have</h5>
+                  <p><strong>Your AI’s summary</strong> says Alex agreed to Thursday, without showing whether the basis was a credential response, a standing rule, or an agent’s own relay.</p>
+                  <p><strong>Your own calendar card</strong> shows 3 PM Thursday, which says nothing about whether Alex’s calendar was updated.</p>
+                </div>
+                <div>
+                  <h5>What to ask for</h5>
+                  <p><strong>Ask both sides for receipts and sources</strong>: compare <a href="./framework.html#socket-06">bilateral receipts ⑥</a> to see whether the other AI answered under a <a href="./framework.html#socket-03">standing rule ③</a> or only reported free slots (an explicit “Who agreed?” receipt field remains a proposal under review), and whether <a href="./framework.html#socket-05">data stayed minimal ⑤</a>.</p>
+                  <p><strong>Ask the calendar service</strong> under <a href="./framework.html#socket-12">execution confirmation ⑫</a> whether the entry was actually written to Alex’s calendar.</p>
+                </div>
+              </div>
+              <p class="finding drawer-finding">In our two-account trial, one AI accepted under a standing weekday-afternoon rule and replied “Confirmed,” which our AI reported as a personal reply (in Spec v0.1, “personal reply” is always flagged as an overclaim—neither axis can establish it). Without source records, a “Done” badge cannot tell you who agreed.</p>
+              <p class="case-next drawer-next"><a href="./questions.html#coffee">See how to test three AIs that all reply “Thursday works”</a></p>
+            </div>
+          </details>
+
+          <details class="case-drawer">
+            <summary><span class="num">03</span><span class="drawer-tag">Folding keyboard</span><span class="drawer-headline">Asked how to type. <br>Shown only <em>tablets.</em></span><svg class="icon down" aria-hidden="true" focusable="false" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.7"><path d="M5 9l7 7 7-7"/></svg></summary>
+            <div class="drawer-body" id="case-03">
+              <div class="drawer-story">
+                <p class="lead">Remote-controlling your home PC from your phone on trips makes typing painful. You ask your AI for a pocket-sized fix.</p>
+                <div class="exchange">
+                  <p><strong>Your AI</strong> “I compared three 8-inch mini tablets. Model A is the lightest with 10-hour battery life.”</p>
+                  <p>You spend $260 on the tablet and mention it to a coworker the next morning.</p>
+                  <p><strong>A coworker</strong> “If you only needed to type on the road, why didn’t you buy a $25 folding Bluetooth keyboard?”</p>
+                </div>
+                <p class="lead">Every tablet spec was accurate. <strong>At what step did folding keyboards disappear?</strong></p>
+              </div>
+              <p class="eyebrow drawer-eyebrow">Case 03 · The missing folding keyboard / Candidate log</p>
+              <h4 class="drawer-title">An accurate comparison—of a narrowed shortlist. What’s missing?</h4>
+              <div class="record-pair drawer-pair">
+                <div>
+                  <h5>What you have</h5>
+                  <p><strong>A clean three-tablet table</strong> with verified weights, prices, and battery figures.</p>
+                  <p><strong>An invisible gap</strong> because folding keyboards never appeared anywhere in the conversation.</p>
+                </div>
+                <div>
+                  <h5>What to ask for</h5>
+                  <p><strong>Check whether a local candidate log exists</strong> under <a href="./framework.html#socket-15">socket ⑮</a> (interface proposal): did an old memory rewrite your goal into “buy a tablet,” did the agent consult only one feed, or did it drop categories beyond its <a href="./framework.html#socket-03">delegation ③</a>?</p>
+                  <p><strong>Ask external shopping feeds</strong> whether they publish sponsorship and filtering rules (<a href="./framework.html#socket-07">socket ⑦</a>).</p>
+                </div>
+              </div>
+              <p class="finding drawer-finding">Digital signatures prove a quote wasn’t altered, not that other options weren’t left out. If no candidate log was kept, the tablet table alone gives no clue where the question shrank; even with a log, no technical check can prove zero omissions when sites copy one upstream feed.</p>
+              <p class="case-next drawer-next"><a href="./questions.html#folding-keyboard">See how to trace where a shortlist got narrowed</a></p>
+            </div>
+          </details>
+
+          <details class="case-drawer">
+            <summary><span class="num">04</span><span class="drawer-tag">Lunch order</span><span class="drawer-headline">Four boxes arrived. <br>Charged <em>twice.</em></span><svg class="icon down" aria-hidden="true" focusable="false" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.7"><path d="M5 9l7 7 7-7"/></svg></summary>
+            <div class="drawer-body" id="case-04">
+              <div class="drawer-story">
+                <p class="lead">You ask your AI to order five lunch boxes for a noon meeting. One minute later you learn a guest is vegetarian and call a stop to change one box.</p>
+                <div class="exchange">
+                  <p><strong>Your AI</strong> “Updated with the shop—four meat and one veggie, arriving at noon.”</p>
+                  <p>At noon, only four pork-chop boxes arrive on the table, while your phone shows two separate card charges.</p>
+                  <p><strong>Lunch shop</strong> “The first order was already packed. Your AI paid for a second order that’s still in the queue.”</p>
+                </div>
+                <p class="lead">One “Updated” reply blurred three events. <strong>Did your stop catch the first order, and who approved a second charge?</strong></p>
+              </div>
+              <p class="eyebrow drawer-eyebrow">Case 04 · Five lunch boxes / Brake &amp; fulfillment records</p>
+              <h4 class="drawer-title">One box short and charged twice—which records separate the steps?</h4>
+              <div class="record-pair drawer-pair">
+                <div>
+                  <h5>What you have</h5>
+                  <p><strong>One blended status message</strong> saying “Updated with the shop,” without separating dispatch, acceptance, and delivery.</p>
+                  <p><strong>Four boxes and two bank alerts</strong> on your table and phone at noon.</p>
+                </div>
+                <div>
+                  <h5>What to ask for</h5>
+                  <p><strong>Check the brake and grant logs</strong>: see whether the <a href="./framework.html#socket-08">stop request ⑧</a> arrived while the first order was still queued locally or already in the kitchen, and whether <a href="./framework.html#socket-03">bounded delegation ③</a> allowed paying a second time without asking.</p>
+                  <p><strong>Ask the shop to reconcile receipts and delivery</strong> across <a href="./framework.html#socket-06">bilateral receipts ⑥</a> and <a href="./framework.html#socket-12">fulfillment state ⑫</a>: separate “sent,” “confirmed,” and “counted on arrival.”</p>
+                </div>
+              </div>
+              <p class="finding drawer-finding">“Stop request sent” does not mean “cancellation took effect,” and “order confirmed” does not mean “five boxes arrived.” Without timestamps at each stage, you cannot tell where the breakdown happened; refunds after food is cooked depend on store terms and consumer law.</p>
+              <p class="case-next drawer-next"><a href="./questions.html#lunchboxes">See how to separate stopping, charging, and counting delivery</a></p>
+            </div>
+          </details>
+
+          <details class="case-drawer">
+            <summary><span class="num">05</span><span class="drawer-tag">Airport detour</span><span class="drawer-headline">Warned past the exit. <br>Did your AI <em>fail</em>?</span><svg class="icon down" aria-hidden="true" focusable="false" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.7"><path d="M5 9l7 7 7-7"/></svg></summary>
+            <div class="drawer-body" id="case-05">
+              <div class="drawer-story">
+                <p class="lead">Heading to the airport for your daughter’s wedding, you authorize your AI only to monitor traffic, compare routes, and warn you—not to spend extra money on its own.</p>
+                <div class="exchange">
+                  <p><strong>Your instruction</strong> “I have to catch this flight today. Watch the road to the airport.”</p>
+                  <p>A crash blocks the highway ahead. Five minutes after you pass the last interchange for a faster toll route, an alert pops up.</p>
+                  <p><strong>Your AI</strong> “Heavy traffic ahead. Estimated arrival is 5 minutes after check-in closes.”</p>
+                </div>
+                <p class="lead">Before the turnoff, a legal detour costing NT$800 more would have saved 20 minutes. <strong>You didn’t ask again—which records show what the AI knew in time?</strong></p>
+              </div>
+              <p class="eyebrow drawer-eyebrow">Case 05 · Catching a flight / Proposed duty of loyalty &amp; timing</p>
+              <h4 class="drawer-title">No unauthorized charge—yet the last exit is gone. What do you check?</h4>
+              <div class="record-pair drawer-pair">
+                <div>
+                  <h5>What you have</h5>
+                  <p><strong>A late alert</strong> delivered five minutes after the last interchange where you could still change routes.</p>
+                  <p><strong>A read-and-alert grant</strong> that barred the agent from paying extra fares without asking.</p>
+                </div>
+                <div>
+                  <h5>What to ask for</h5>
+                  <p><strong>Ask your provider for the risk timeline</strong> under the <a href="./framework.html#socket-11">duty of loyalty ⑪</a> (proposed feature, awaiting test): when did the system first estimate you would miss check-in, and how many minutes remained before the last exit?</p>
+                  <p><strong>Compare delegation records</strong> under <a href="./framework.html#socket-03">socket ③</a>: lacking permission to spend NT$800 unilaterally, did the agent surface the choice while you could still decide?</p>
+                </div>
+              </div>
+              <p class="finding drawer-finding">A provider may never log internal route estimates. Even if kept, timestamps can only show when the delay became known and how many minutes remained before the turnoff—even if a flight delay later let you board. Whether a missed warning breaches a duty rests on contract and law.</p>
+              <p class="case-next drawer-next"><a href="./questions.html#loyalty-test">Compare how two travelers on the same flight test loyalty</a></p>
+            </div>
+          </details>
+
+          <details class="case-drawer">
+            <summary><span class="num">06</span><span class="drawer-tag">Provider closes</span><span class="drawer-headline">Your AI firm closed. <br>Refund <em>trapped</em>?</span><svg class="icon down" aria-hidden="true" focusable="false" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.7"><path d="M5 9l7 7 7-7"/></svg></summary>
+            <div class="drawer-body" id="case-06">
+              <div class="drawer-story">
+                <p class="lead">A five-person firm in Hsinchu runs your personal AI. Right after you cancel a prepaid workshop within its refund window, the AI firm abruptly closes.</p>
+                <div class="exchange">
+                  <p><strong>Your new AI</strong> “Loaded your cancellation receipt from your vault and requested the pending refund status.”</p>
+                  <p>The old five-person firm’s servers are dark, so no offboarding signature will ever come from it.</p>
+                  <p><strong>Course platform’s AI</strong> “New agent provider rejected. Use the original agent account or enter manual review; claims expire in 14 days.”</p>
+                </div>
+                <p class="lead">You kept your receipt. <strong>With the old firm offline, which records are needed to hand off a pending refund?</strong></p>
+              </div>
+              <p class="eyebrow drawer-eyebrow">Case 06 · Switching providers / Independent vault &amp; handoff</p>
+              <h4 class="drawer-title">When the old vendor vanishes, which records are missing on each side?</h4>
+              <div class="record-pair drawer-pair">
+                <div>
+                  <h5>What you have</h5>
+                  <p><strong>Your vaulted receipt</strong>—if you stored copies in an <a href="./framework.html#socket-14">independent receipt vault ⑭</a>, you still have the booking ID, original policy snapshot, and cancellation receipt.</p>
+                  <p><strong>The platform’s refusal</strong> demanding the dead vendor’s account or imposing a 14-day expiring manual review.</p>
+                </div>
+                <div>
+                  <h5>What to ask for</h5>
+                  <p><strong>Assemble exit and minimal handoff records</strong>: check whether you can pass only the fields needed for this refund (<a href="./framework.html#socket-05">⑤</a>) with a unilateral exit record (<a href="./framework.html#socket-14">⑭</a>), and ask the platform for the <a href="./framework.html#socket-12">refund status record ⑫</a>.</p>
+                  <p><strong>Ask the platform for its rejection and fallback log</strong>: when it rejected the new agent during <a href="./framework.html#socket-03">execution recheck ③</a> and routed you to <a href="./framework.html#socket-09">human review ⑨</a>, did it record the reason and claim timestamp? Common formats fall under <a href="./framework.html#governance">shared governance (+1)</a>.</p>
+                </div>
+              </div>
+              <p class="finding drawer-finding">If receipts lived only on the closed firm’s servers, they may already be gone. Even with a vaulted receipt, records only prove you booked and canceled in time; whether a platform may reject a new agent and run out the clock depends on contract and anti-lock-in rules.</p>
+              <p class="case-next drawer-next"><a href="./questions.html#handoff">See how to test clean provider handoffs and receipt custody</a></p>
+            </div>
+          </details>
+
+          <details class="case-drawer">
+            <summary><span class="num">07</span><span class="drawer-tag">Stolen AI key</span><span class="drawer-headline">Key stolen at 2 AM. <br>Client car <em>canceled.</em></span><svg class="icon down" aria-hidden="true" focusable="false" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.7"><path d="M5 9l7 7 7-7"/></svg></summary>
+            <div class="drawer-body" id="case-07">
+              <div class="drawer-story">
+                <p class="lead">At 2 AM your phone lights up. Malware has stolen your AI delegation key and fired off commands across services; at 02:16 AM you revoke the key.</p>
+                <div class="exchange">
+                  <p><strong>Bank alert</strong> “02:14 AM — Your AI agent approved four overseas hotel and rental-car transactions.”</p>
+                  <p>Another alert arrives for a visiting client who doesn’t use AI at all—and lands at dawn.</p>
+                  <p><strong>Car service</strong> “02:15 AM — Per your AI’s instruction, Ms. Lin’s 7:30 AM airport pickup has been canceled.”</p>
+                </div>
+                <p class="lead">You pressed revoke, yet don’t know which firms stopped in time. <strong>Will logs survive, and where can an affected bystander turn?</strong></p>
+              </div>
+              <p class="eyebrow drawer-eyebrow">Case 07 · Credential theft / Revocation receipts, sealing &amp; redress</p>
+              <h4 class="drawer-title">After you revoke a stolen key, which records are still missing?</h4>
+              <div class="record-pair drawer-pair">
+                <div>
+                  <h5>What you have</h5>
+                  <p><strong>Push alerts from 02:14–02:15 AM</strong> showing four unauthorized charges and the canceled airport car.</p>
+                  <p><strong>Your local 02:16 AM revocation timestamp</strong> (<a href="./framework.html#socket-08">⑧</a>), which does not yet show when each counterparty received it.</p>
+                </div>
+                <div>
+                  <h5>What to ask for</h5>
+                  <p><strong>Ask each firm for delivery and seal receipts</strong>: when did the bank, hotel, and car service receive the <a href="./framework.html#socket-04">containment and time-bounded seal notice ④</a>, which orders were still unsettled at <a href="./framework.html#socket-03">execution recheck ③</a>, and which fields were preserved?</p>
+                  <p><strong>Check tracing and redress requirements</strong>: tracing across root identities requires a warrant (<a href="./framework.html#socket-01">①</a>), while loss caps and help for non-AI bystanders like Ms. Lin depend on whether <a href="./framework.html#socket-10">initial compensation and redress ⑩</a> rules apply.</p>
+                </div>
+              </div>
+              <p class="finding drawer-finding">Sending a revocation notice does not mean every service has stopped, and counterparties may never have implemented forensic sealing. Records can at best align when notices arrived against when charges settled; liability caps, first-loss payouts, and bystander relief depend on financial and public law.</p>
+              <p class="case-next drawer-next"><a href="./questions.html#stolen-key">See how containment records separate from bystander redress</a></p>
+            </div>
+          </details>
+
+          <details class="case-drawer">
+            <summary><span class="num">08</span><span class="drawer-tag">Search drop</span><span class="drawer-headline">Keep supplier costs, <br><em>vanish</em> from search.</span><svg class="icon down" aria-hidden="true" focusable="false" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.7"><path d="M5 9l7 7 7-7"/></svg></summary>
+            <div class="drawer-body" id="case-08">
+              <div class="drawer-story">
+                <p class="lead">You run a five-person bakery that receives corporate tea-time orders through a large platform’s AI. This quarter, a new prompt appears.</p>
+                <div class="exchange">
+                  <p><strong>Platform AI</strong> “Upload your full ingredient supplier price sheets to complete this quarter’s preferred-merchant review.”</p>
+                  <p>You upload food-safety certificates and decline to share wholesale supplier costs. The next day, repeat buyers’ AIs can no longer find your shop.</p>
+                  <p><strong>Platform AI</strong> “Our ranking rules have not changed. Visibility reflects your composite score.”</p>
+                </div>
+                <p class="lead">The platform holds both the rules and the logs. <strong>Was disappearing the next day a coincidence, or tied to withholding your costs?</strong></p>
+              </div>
+              <p class="eyebrow drawer-eyebrow">Case 08 · Five-person bakery / Extra-data requests &amp; ranking versions</p>
+              <h4 class="drawer-title">Visibility dropped overnight—which records are missing?</h4>
+              <div class="record-pair drawer-pair">
+                <div>
+                  <h5>What you have</h5>
+                  <p><strong>The platform’s upload prompt</strong> asking for supplier price sheets, plus your receipt for submitting food-safety certificates.</p>
+                  <p><strong>A before-and-after sequence</strong> where repeat corporate buyers stopped seeing your shop the following day.</p>
+                </div>
+                <div>
+                  <h5>What to ask for</h5>
+                  <p><strong>Ask the platform for data-request and rule records</strong>: did requesting non-standard cost sheets carry a signed reason and purpose lock (<a href="./framework.html#socket-05">⑤</a>), and which <a href="./framework.html#socket-07">review and ranking rule version ⑦</a> applied before and after?</p>
+                  <p><strong>Check for external audit records</strong> under <a href="./framework.html#socket-13">socket ⑬</a>; keeping small-firm record duties light while funding replay checks sits under <a href="./framework.html#governance">shared governance (+1)</a>.</p>
+                </div>
+              </div>
+              <p class="finding drawer-finding">Sequence in time does not by itself prove retaliation. Because the platform controls both the rules and the raw inputs, even a replay check cannot catch omitted or altered inputs on its own; compelling independent audits and barring private-label copycats depend on competition law.</p>
+              <p class="case-next drawer-next"><a href="./questions.html#platform-rules">See what replayable rules can show and where competition law takes over</a></p>
+            </div>
+          </details>
+
+          <details class="case-drawer">
+            <summary><span class="num">09</span><span class="drawer-tag">Broken phone</span><span class="drawer-headline">Dead phone at night. <br>No AI, <em>no room key</em>?</span><svg class="icon down" aria-hidden="true" focusable="false" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.7"><path d="M5 9l7 7 7-7"/></svg></summary>
+            <div class="drawer-body" id="case-09">
+              <div class="drawer-story">
+                <p class="lead">High-speed rail halts in a typhoon. You use your own AI that afternoon to book and prepay a hotel room in Chiayi, then shatter your phone screen right before reaching the lobby.</p>
+                <div class="exchange">
+                  <p><strong>Check-in kiosk</strong> “Open the booking AI agent to complete signature verification before key issuance.”</p>
+                  <p>At the counter you hand over your government photo ID and the physical credit card you paid with, explaining your phone won’t turn on.</p>
+                  <p><strong>Night clerk</strong> “Our screen only shows an agent token, not a guest name. You’ll have to pay full walk-in price tonight to get a key.”</p>
+                </div>
+                <p class="lead">The room is paid for, yet your receipts are trapped on a dead phone. <strong>Which records matter at the counter and afterward?</strong></p>
+              </div>
+              <p class="eyebrow drawer-eyebrow">Case 09 · Typhoon check-in / Reservation fields &amp; offline fallback</p>
+              <h4 class="drawer-title">When your own phone is dark, what’s missing in hand and at the desk?</h4>
+              <div class="record-pair drawer-pair">
+                <div>
+                  <h5>What you have</h5>
+                  <p><strong>Physical photo ID and payment card</strong> in your wallet—any booking code or receipt stored only on your phone is unreachable.</p>
+                  <p><strong>A token-only desk record</strong> showing no guest name and demanding a second walk-in payment.</p>
+                </div>
+                <div>
+                  <h5>What to ask for</h5>
+                  <p><strong>Ask the hotel for the reservation and receipt fields</strong>: why did the <a href="./framework.html#socket-12">reservation record ⑫</a> omit the guest name, and did the <a href="./framework.html#socket-06">bilateral receipt ⑥</a> record a named guest or hotel-side offline check-in field (proposed field, awaiting test)?</p>
+                  <p><strong>Check human fallback and double-charge receipts</strong>: see whether the hotel provides <a href="./framework.html#socket-09">human and offline verification ⑨</a>; if forced to pay again that night, keep the walk-in receipt for reconciliation or any <a href="./framework.html#socket-10">initial compensation ⑩</a> claim.</p>
+                </div>
+              </div>
+              <p class="finding drawer-finding">A backup code stored only on the same phone fails the moment the phone breaks. Afterward, records can clarify whether the booking omitted the guest name and whether you were charged twice; whether essential services must staff a human fallback and advance refunds depends on contract and regulation.</p>
+              <p class="case-next drawer-next"><a href="./questions.html#offline-desk">See how hotel-side guest fields pair with offline human fallback</a></p>
+            </div>
+          </details>
+
+          <details class="case-drawer">
+            <summary><span class="num">10</span><span class="drawer-tag">Closure order</span><span class="drawer-headline">“Closed by order”— <br><em>half</em> deposit kept.</span><svg class="icon down" aria-hidden="true" focusable="false" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.7"><path d="M5 9l7 7 7-7"/></svg></summary>
+            <div class="drawer-body" id="case-10">
+              <div class="drawer-story">
+                <p class="lead">You paid a deposit for a coastal campsite. The day before departure, the campsite’s AI cancels your booking.</p>
+                <div class="exchange">
+                  <p><strong>Campsite’s AI</strong> “Under the county’s mandatory typhoon closure order, 50% of your deposit will be refunded and 50% converted to six-month credit.”</p>
+                  <p>The county notice you found from yesterday closed mountain trails—was a newer order issued today, and does it cover the coast?</p>
+                  <p><strong>Campsite’s AI</strong> “This outcome was determined automatically under current government orders and cannot be changed.”</p>
+                </div>
+                <p class="lead">Blaming “automatic compliance with government orders” blends two things. <strong>Which part is the county’s order, and which part is the shop’s own deduction rule?</strong></p>
+              </div>
+              <p class="eyebrow drawer-eyebrow">Case 10 · Coastal campsite / Public-law versions vs. store rules</p>
+              <h4 class="drawer-title">When an AI cites “government orders,” which two records separate them?</h4>
+              <div class="record-pair drawer-pair">
+                <div>
+                  <h5>What you have</h5>
+                  <p><strong>The campsite AI’s notice</strong> claiming county orders require turning half your deposit into credit, without citing an order number.</p>
+                  <p><strong>Your booking receipt</strong> (<a href="./framework.html#socket-06">⑥</a>) with the coastal location and original refund terms, plus yesterday’s mountain-trail notice.</p>
+                </div>
+                <div>
+                  <h5>What to ask for</h5>
+                  <p><strong>Check officially signed order versions</strong> under <a href="./framework.html#socket-16">socket ⑯</a>: was there a newer county order signed and tagged machine-checkable in force when your booking was canceled?</p>
+                  <p><strong>Ask the campsite for its own policy version</strong> under <a href="./framework.html#socket-07">socket ⑦</a> to see whether the 50% deduction comes from an official rule or the merchant’s own terms.</p>
+                </div>
+              </div>
+              <p class="finding drawer-finding">Socket ⑯ checks only bright-line prohibitions and versions signed as machine-checkable by the issuing authority; if geographic scope requires interpretation or no signed feed exists, it can only report “unverified—escalate to human.” Separating ⑯ from ⑦ clarifies what each rule says, though it cannot stop a merchant from making unsupported claims.</p>
+              <p class="case-next drawer-next"><a href="./questions.html#public-order">See where public-law version checks stop and human review takes over</a></p>
+            </div>
+          </details>
+        </div>
       </div>
     </section>
 
     <section class="wrap project" aria-labelledby="why">
       <h2 id="why">Could you take the receipt to someone else?</h2>
-      <p>Suppose a five-person firm in Hsinchu, Taiwan, runs your AI. By the time you dispute the charge, it has closed. Can you give another provider or a consumer mediator the records for this one booking and keep your other conversations private?</p>
+      <p>Suppose a five-person firm in Hsinchu, Taiwan, runs your AI. By the time you dispute a charge, it has closed. Can you give another provider or a consumer mediator the records for this one dispute and keep your other conversations private?</p>
       <p><strong>AI Socket is an independent research project.</strong> We’re exploring a common format that lets you choose who keeps your records and who checks them. <a href="./questions.html#custody">See how to keep a receipt and where a blockchain might help</a>.</p>
     </section>
 
     <section class="explore" aria-labelledby="paths">
       <div class="wrap">
-        <h2 id="paths">Explore the research</h2>
+        <h2 id="paths">Explore the research through ten cases</h2>
         <div class="paths">
           <a class="card" href="./questions.html#cases">
             <svg class="icon question" aria-hidden="true" focusable="false" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.7"><path fill="#e3eeff" d="M12 2a9.5 9.5 0 1 1-4 18.1L2.5 22 4 16.6A9.5 9.5 0 0 1 12 2Z"/><path d="M9.4 9a2.6 2.6 0 1 1 4 2.3c-.9.6-1.4 1-1.4 2M12 16.6h.01" stroke-width="1.9"/></svg><svg class="icon diag" aria-hidden="true" focusable="false" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.7"><path d="M5 19 19 5M6 5h13v13"/></svg>
-            <h3>Everyday cases</h3>
-            <p>Who accepted a coffee invitation? A class was canceled, but did the refund go through? Follow each question to the relevant sockets.</p>
+            <h3>Ten everyday cases</h3>
+            <p>From hotel refunds, coffee invites, and missing folding keyboards to stolen keys and sudden search drops—follow each case to its sockets.</p>
           </a>
           <a class="card" href="./framework.html#blueprint">
             <svg class="icon layers" aria-hidden="true" focusable="false" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.7"><path fill="#dceaff" d="m12 2 10.5 5.5L12 13 1.5 7.5z"/><path d="M1.5 12 12 17.5 22.5 12m-21 4.5L12 22l10.5-5.5"/></svg><svg class="icon diag" aria-hidden="true" focusable="false" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.7"><path d="M5 19 19 5M6 5h13v13"/></svg>

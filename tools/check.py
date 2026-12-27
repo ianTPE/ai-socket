@@ -173,18 +173,59 @@ def check_site():
     print(f"{sum(len(page.sources) for page in pages.values())} 處外部引用只檢查網址，不連線。")
 
 
+def check_home_cases(folder):
+    path = ROOT / (folder + "index.html")
+    html = path.read_text(encoding="utf-8")
+    required_ids = (
+        "case-picker", "case-status", "case-archive", "hero-eyebrow", "headline",
+        "hero-story", "records-btn", "next-hero", "next-hero-label", "records",
+        "records-eyebrow", "check-title", "record-pair", "record-finding",
+        "record-next", "next-records", "next-records-label",
+    )
+    for item in required_ids:
+        assert f'id="{item}"' in html, (path, item)
+    pills = re.findall(r'<a class="case-pill" href="#(case-\d\d)" data-tag="([^"]+)"', html)
+    assert [cid for cid, _ in pills] == [f"case-{i:02}" for i in range(1, 11)], path
+    drawers = html.split('<details class="case-drawer">')[1:]
+    assert len(drawers) == 9, (path, len(drawers))
+    drawer_classes = (
+        "drawer-tag", "drawer-headline", "drawer-story", "drawer-eyebrow",
+        "drawer-title", "drawer-pair", "drawer-finding", "drawer-next",
+    )
+    for index, drawer in enumerate(drawers, start=2):
+        expected_id = f"case-{index:02}"
+        assert f'<div class="drawer-body" id="{expected_id}">' in drawer, (path, expected_id)
+        num_match = re.search(r'<span class="num">(\d\d)</span>', drawer)
+        tag_match = re.search(r'<span class="drawer-tag">([^<]+)</span>', drawer)
+        assert num_match and num_match.group(1) == f"{index:02}", (path, expected_id)
+        assert tag_match and tag_match.group(1) == pills[index - 1][1], (path, expected_id)
+        for cls in drawer_classes:
+            assert cls in drawer, (path, expected_id, cls)
+
+
 def check_edition(pages, lang):
     home = pages["index.html"]
     cases = pages["questions.html"]
     architecture = pages["framework.html"]
-    assert {"#records", "./questions.html#cases", "./questions.html#hotel", "./questions.html#custody",
-            "./framework.html#socket-06", "./framework.html#socket-12",
+    folder = "" if lang == "en" else "zh-tw/"
+    check_home_cases(folder)
+    home_cases = {f"case-{i:02}" for i in range(1, 11)}
+    case_anchors = {
+        "hotel", "coffee", "folding-keyboard", "lunchboxes", "loyalty-test",
+        "handoff", "stolen-key", "platform-rules", "offline-desk", "public-order",
+    }
+    assert home_cases <= home.ids
+    assert {f"#{item}" for item in home_cases} <= set(home.links)
+    assert {"#records", "./questions.html#cases", "./questions.html#custody",
             "./framework.html#blueprint", "./spec.html", "./lab.html"} <= set(home.links)
-    assert {"hotel", "custody", "timestamp", "coffee", "handoff"} <= cases.ids
+    assert {f"./questions.html#{anchor}" for anchor in case_anchors} <= set(home.links)
+    assert case_anchors | {"airport-detour", "custody", "timestamp"} <= cases.ids
     assert TIMESTAMP_REFERENCES <= set(cases.sources)
     sockets = {f"socket-{i:02}" for i in range(1, 17)}
     assert {x for x in architecture.ids if x.startswith("socket-")} == sockets
-    assert "governance" in architecture.ids and "./framework.html#governance" in cases.links
+    assert {f"./framework.html#{s}" for s in sockets} | {"./framework.html#governance"} <= set(home.links)
+    assert {f"./framework.html#{s}" for s in sockets} | {"./framework.html#governance"} <= set(cases.links)
+    assert "governance" in architecture.ids
     assert "./index.html#records" in cases.links
     essays = pages["essays.html"]
     assert essays.sections == ["part-1", "part-2", "part-3"] and "contents" in essays.ids
@@ -200,7 +241,7 @@ def check_edition(pages, lang):
     assert lab.sections == ["lists", "ranking", "verify", "evidence"]
     assert {"score-A", "score-B", "score-C", "score-D", "permit", "calculate"} <= lab.ids
     check_spec(pages["spec.html"], lang)
-    print(f"{lang} 通過。6 頁、16＋1 索引、22 篇導讀、13/12/9/14 項檢查、7 節案例與問題、11 節規格。")
+    print(f"{lang} 通過。6 頁、10 個案例、16＋1 索引、22 篇導讀、13/12/9/14 項檢查、7 節案例與問題、11 節規格。")
 
 
 def check_spec(page, lang):

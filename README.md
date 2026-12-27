@@ -10,13 +10,13 @@ Imagine asking your AI to contact a hotel’s AI for a work trip to San Jose. Yo
 
 You have two replies and a summary that lists only the dates and price. **Can you take the original records to someone you trust for an independent check?**
 
-[The fictional booking](index.html#records) starts with two records to look for. A bilateral receipt could show which terms each side confirmed. The hotel’s reservation record could show which plan it actually booked. Either record might be missing. The replies alone cannot settle the refund.
+[The fictional booking](index.html#records) starts with two records to look for, and the home page lets you switch across **ten everyday and small-business cases** (hotel refund, coffee invitation, missing folding keyboard, five lunch boxes, airport detour, provider shutdown, stolen AI key, sudden search drop, broken phone at check-in, and cited government closure orders) spanning all 16 + 1 sockets. A bilateral receipt could show which terms each side confirmed. The hotel’s reservation record could show which plan it actually booked. Either record might be missing. The replies alone cannot settle the refund.
 
 AI Socket is Ian’s independent research project. Imagine a five-person firm in Hsinchu, Taiwan, running your personal AI. The goal is for you to choose separate providers for record storage and verification. Even if the original firm closes, you should be able to share just the evidence relevant to this dispute.
 
 ## Where to start
 
-- [Cases and questions](questions.html#cases) explores who accepted a coffee invitation and who can take over a pending refund. Read the [field notes from one two-account Muse trial](spec.html#section-8).
+- [Ten everyday cases and open questions](questions.html#cases) walks through all ten cases step by step—from hotel refunds, coffee invitations, and missing folding keyboards to emergency credential freezes, five-person shop demotions, offline hotel check-in, and public-law version checks—alongside the [field notes from one two-account Muse trial](spec.html#section-8).
 - [16 + 1 by question](framework.html#sockets) connects everyday problems to 16 sockets. Shared governance covers standard versions, open tests and verification costs. The [blueprint](framework.html#blueprint) describes which checks software can perform and which safeguards depend on institutions.
 - [Try the ranking lab](lab.html#ranking) to change what data a tool can use. The [22 essay guides](essays.html#contents) trace the research in three parts.
 - [Receipt custody and timestamps](questions.html#custody) explores keeping the original privately and using a blockchain or a timestamp authority for proof of existence. A fingerprint cannot recover a lost receipt or establish the hotel’s agreement. The v0.1 verifier implements neither timestamping option.
@@ -47,11 +47,11 @@ Visit [English](http://127.0.0.1:8000/ai-socket/) or [繁體中文](http://127.0
 
 | Path | Contents |
 | --- | --- |
-| `index.html` | San Jose booking case, records to request, research links and expandable 16 + 1 blueprint |
+| `index.html`, `assets/cases.js` | Ten switchable fictional cases (defaulting to San Jose booking, with full no-JS static drawers), records to request, research links and expandable 16 + 1 blueprint |
 | `framework.html` | Full two-bank blueprint (16 boundary sockets + cross-cutting governance frame), two rounds of AI critique and six explicit tradeoffs, four dimensions of authority, and 48 checks |
 | `spec.html` | All 11 sections of Evidence Verification v0.1, including the December 25, 2026 Muse field notes (§8) |
 | `lab.html`, `assets/lab.js` | Candidate filtering, inference-adoption toggle, and exhaustive 81-case ranking verification |
-| `questions.html` | Booking terms, receipt custody, timestamping, product comparisons, privacy, derived memory, inference and loyalty tests |
+| `questions.html` | Step-by-step checks for all ten cases, receipt custody, timestamping, product comparisons, privacy, derived memory, inference and loyalty tests |
 | `essays.html` | Three parts and 22 essay guides (`#essay-01` through `#essay-22`) |
 | `zh-tw/` | Complete Traditional Chinese editions of all six HTML pages |
 | `assets/site.css`, `assets/mark.svg`, `assets/hero.webp` | Shared responsive and print styles, mark, and editorial illustration |

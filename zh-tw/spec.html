@@ -52,23 +52,23 @@
           <h2><span class="num">1.</span> AI 插座的原創架構與本規格的由來</h2>
           <p>當 AI 代理人或交易平台宣稱「本人已經核准最後這筆訂單」時，回報當下手上究竟有哪些證據支持這句話？AI 插座關心誰把工作交給誰、證據對應哪一次決定，以及誰有能力證實結果。</p>
           <p>這是從 <a href="./framework.html#blueprint">AI 插座獨立原創研究架構</a>抽出的第一份可機械查驗規格。判讀規則源自這項研究。第 11 節引用外部提案，僅供比較。本規格獨立成立，未從任何外部商業規格衍生，也不以採用這些規格為前提。</p>
-          <p>母體架構採用兩岸雙底座、門外橫樑、大機構後台框、貫穿煞車、制度底網與跨層標準治理外框。<a href="./framework.html#sockets">16 個插座</a>標示各邊界環節的協定介面與制度分工，同一插座可以出現在多個位置。</p>
+          <p>母體架構採用對稱主體模型。每一位本人（Principal），不論是自然人（Natural Person）或法人（Legal Entity），都有自己的內部治理機制與代理人。互動雙方適用同一套結構，不預設固定的角色位置。架構劃分五個治理作用域，另設一層跨層標準治理架構。<a href="./framework.html#sockets">16 個插座</a>標示各責任邊界的協定介面與制度分工，同一插座可以適用於多個作用域。</p>
           <div class="table-wrap">
             <table class="data-table stacked" role="table">
-              <thead role="rowgroup"><tr role="row"><th scope="col" role="columnheader">位置</th><th scope="col" role="columnheader">責任</th></tr></thead>
+              <thead role="rowgroup"><tr role="row"><th scope="col" role="columnheader">治理作用域</th><th scope="col" role="columnheader">責任</th></tr></thead>
               <tbody role="rowgroup">
-                <tr role="row"><td role="cell" data-label="位置">左岸底座，從本人到自己的代理人</td><td role="cell" data-label="責任">③ 有限委託、⑤ 少交資料、⑥ 門內與人機收據、⑪ 忠實義務、⑭ 獨立門牌與收據保險箱、⑮ 候選來源與排除紀錄</td></tr>
-                <tr role="row"><td role="cell" data-label="位置">門外橫樑，連接雙方</td><td role="cell" data-label="責任">① 代理鏈出示、② 雙向驗明、③ 有限委託出示、⑥ 雙邊加鹽收據與選擇性揭露、⑫ AI 間對稱履約、⑭ 未結移交與退場聲明</td></tr>
-                <tr role="row"><td role="cell" data-label="位置">右岸底座，對方的資源執行點</td><td role="cell" data-label="責任">③ 執行前再驗權、⑫ 確認資源的實際變動與對稱時效</td></tr>
-                <tr role="row"><td role="cell" data-label="位置">大機構後台框</td><td role="cell" data-label="責任">⑤ 超額索資簽章與用途鎖定、⑦ 機器可讀且可重跑的審核與排序規則、⑬ 外部獨立查核與整批補救</td></tr>
-                <tr role="row"><td role="cell" data-label="位置">貫穿煞車</td><td role="cell" data-label="責任">⑧ 從門內推論到門外排隊履約，沿途可以設上限、喊停或撤回委託</td></tr>
-                <tr role="row"><td role="cell" data-label="位置">社會與法律制度底網</td><td role="cell" data-label="責任">① 法定身分根與令狀分層、④ 跨主體止血與限時封存、⑨ 人工離線與普遍接入、⑩ 誰先賠與第三人救濟、⑯ 公法與行政命令版本查證</td></tr>
-                <tr role="row"><td role="cell" data-label="位置">跨層標準治理外框（＋1）</td><td role="cell" data-label="責任">涵蓋全部 16 個插座的標準版本公共治理、公開符合性測試與分級合規</td></tr>
+                <tr role="row"><td role="cell" data-label="治理作用域">作用域 1：主體內部治理域，適用於每一位本人</td><td role="cell" data-label="責任">③ 有限委託、⑤ 資料最小化與用途限制、⑥ 內部授權與核准收據、⑪ 忠實義務、⑭ 獨立身分端點與憑證收據保管庫、⑮ 候選來源與排除紀錄</td></tr>
+                <tr role="row"><td role="cell" data-label="治理作用域">作用域 2：跨主體互動協定域，由雙方共用</td><td role="cell" data-label="責任">① 代理權限鏈的出示、② 雙向身分驗證、③ 有限委託的證明、⑥ 雙邊加鹽收據與選擇性揭露、⑫ 代理人間的對稱履約、⑭ 未結事項移交與終止服務聲明</td></tr>
+                <tr role="row"><td role="cell" data-label="治理作用域">作用域 3：資源執行端控管域，適用於控制該項資源的一方</td><td role="cell" data-label="責任">③ 執行前重新驗證授權、⑫ 確認資源狀態的實際變更與對稱時效</td></tr>
+                <tr role="row"><td role="cell" data-label="治理作用域">作用域 4：不對稱優勢方與平台特別義務</td><td role="cell" data-label="責任">⑤ 超出標準欄位之資料要求的理由簽署與用途鎖定、⑦ 機器可讀且可重跑的審核與排序規則、⑬ 獨立查核與整批補救</td></tr>
+                <tr role="row"><td role="cell" data-label="治理作用域">作用域 5：公法管制與法定救濟層</td><td role="cell" data-label="責任">① 法定身分根與令狀分級、④ 跨機構緊急止損與限時鑑識封存、⑨ 人工與離線管道及普遍接入、⑩ 先行賠付與第三人救濟、⑯ 公法與行政命令版本查證</td></tr>
+                <tr role="row"><td role="cell" data-label="治理作用域">貫穿作用域 1 至 3</td><td role="cell" data-label="責任">⑧ 全程撤回與緊急斷路。從內部推論到排隊履約，本人均可設定上限、要求停止或撤回委託</td></tr>
+                <tr role="row"><td role="cell" data-label="治理作用域">跨層標準治理架構（＋1）</td><td role="cell" data-label="責任">適用於全部 16 個插座的標準版本公共治理、公開符合性測試與分級合規</td></tr>
               </tbody>
             </table>
           </div>
-          <p>左岸底座把<strong>工作、資訊、推論、記憶</strong>視為四種平行授權。取得其中一種授權，不會自動取得其他授權。依<a href="./framework.html#loyalty">第 ⑪ 號插座</a>的忠實義務，代理人應在既有權限內辨識風險、維護本人的選擇。忠實義務本身不增加權限。</p>
-          <p>「消失的折疊鍵盤」說明了問題。本人想在外用手機操作家中電腦，搜尋結果卻只有小平板。還沒開始排序，折疊鍵盤就已經消失了。因此，從資訊進入推論之前，<strong>第 ⑮ 號插座（候選來源與排除紀錄）</strong>記下本人原始需求、查過和已知沒查的來源、篩選條件與排除項，以及資訊來自本人、本機推論或外部主張。這張單子無法保證零遺漏。涉及隱私的排除理由，未經授權應留在門內。</p>
+          <p>主體內部治理域把<strong>工作、資訊、推論、記憶</strong>視為四種平行授權。取得其中一種授權，不會自動取得其他授權。依<a href="./framework.html#loyalty">第 ⑪ 號插座</a>的忠實義務，代理人應在既有權限內辨識風險、維護本人的選擇。忠實義務本身不增加權限。</p>
+          <p>「消失的折疊鍵盤」說明了候選範圍的問題。本人想在外出時用手機操作家中電腦，搜尋結果卻只有小平板。折疊鍵盤在排序開始前就已不在候選範圍內。因此，在資訊進入推論之前，<strong>第 ⑮ 號插座（候選來源與排除紀錄）</strong>記錄本人的原始需求、已查與已知未查的來源、篩選條件與排除項目，以及各項資訊來自本人、本機推論或外部主張。此紀錄無法證明候選範圍完整。涉及隱私的排除理由，未經授權不得向外揭露。</p>
         </section>
         <section id="section-2">
           <h2><span class="num">2.</span> 範圍與符合性</h2>
@@ -83,14 +83,15 @@
             <table class="data-table stacked" role="table">
               <thead role="rowgroup"><tr role="row"><th scope="col" role="columnheader">角色</th><th scope="col" role="columnheader">紀錄要能分辨的問題</th></tr></thead>
               <tbody role="rowgroup">
-                <tr role="row"><td role="cell" data-label="角色">本人（Principal）</td><td role="cell" data-label="紀錄要能分辨的問題">代理人代表誰的利益、受誰委託？例如約咖啡時，兩位朋友各自都是委託自己代理人的「本人」。</td></tr>
-                <tr role="row"><td role="cell" data-label="角色">代理人（Agent）</td><td role="cell" data-label="紀錄要能分辨的問題">我方或他方的哪個代理人代表誰發言、提議、轉述或承諾？</td></tr>
-                <tr role="row"><td role="cell" data-label="角色">執行者／資源端（Executor）</td><td role="cell" data-label="紀錄要能分辨的問題">誰掌握日曆、金流或其他外部資源，能實際改變狀態？</td></tr>
-                <tr role="row"><td role="cell" data-label="角色">紀錄提供者（Record Provider）</td><td role="cell" data-label="紀錄要能分辨的問題">誰交出紀錄？內容最初由誰出具？各自能直接觀察到什麼？</td></tr>
+                <tr role="row"><td role="cell" data-label="角色">本人（Principal）</td><td role="cell" data-label="紀錄要能分辨的問題">代理人代表誰的利益、受誰委託？本人是委託事務之權利義務最終歸屬的法律主體，包括自然人與法人。例如約咖啡時，兩位朋友各為自己代理人的本人。</td></tr>
+                <tr role="row"><td role="cell" data-label="角色">代理人（Agent）</td><td role="cell" data-label="紀錄要能分辨的問題">哪一方的代理人代表誰發言、提議、轉述或承諾？此處的代理人是依授權行事的 AI 系統。本用語描述技術角色，不決定其法律地位。</td></tr>
+                <tr role="row"><td role="cell" data-label="角色">相對人（Counterparty / Relying Party）</td><td role="cell" data-label="紀錄要能分辨的問題">誰與發起方往來，或信賴其主張與憑證？相對人也是自己一方的本人。</td></tr>
+                <tr role="row"><td role="cell" data-label="角色">執行者／資源持有者（Executor / Resource Holder）</td><td role="cell" data-label="紀錄要能分辨的問題">誰實際控制行事曆、金流或其他外部資源的寫入權，能改變其狀態？</td></tr>
+                <tr role="row"><td role="cell" data-label="角色">紀錄提供者（Record Provider）</td><td role="cell" data-label="紀錄要能分辨的問題">誰提交紀錄？內容最初由誰出具？各自能直接觀察到什麼？</td></tr>
               </tbody>
             </table>
           </div>
-          <p>同一參與者可以兼任多個角色，紀錄仍須區分。例如，我方代理人的日誌記下對方對日曆的說法。在這個例子裡，只有日曆服務能證實自己有沒有寫入。模型、通訊、日曆、金流等各類服務提供者可以自行分工。</p>
+          <p>角色依個別互動與個別資源認定。互動雙方各為自己一方的本人，也可以同時擔任自己所控制資源的執行者。同一參與者兼任多個角色時，紀錄仍須區分。例如，代理人的日誌可能記下相對人對行事曆的陳述。在這個例子裡，只有行事曆服務能證實自己是否完成寫入。模型、通訊、行事曆與金流等服務提供者可以自行分工。</p>
         </section>
         <section id="section-4">
           <h2><span class="num">4.</span> 事件與授權</h2>
@@ -102,7 +103,7 @@
                 <tr role="row"><td role="cell" data-label="事件">授權（Grant）</td><td role="cell" data-label="要保留的差異">授權人、受託人、授權面向、允許的動作、限制、效期、成立依據和適用的規則快照</td></tr>
                 <tr role="row"><td role="cell" data-label="事件">承諾（Commitment）</td><td role="cell" data-label="要保留的差異">誰決定、是否代為決定、依哪條授權、答應哪些具體條件、還有哪些條件沒談妥</td></tr>
                 <tr role="row"><td role="cell" data-label="事件">撤銷（Revocation）</td><td role="cell" data-label="要保留的差異">誰要求停止、撤銷什麼、範圍及已知的生效時間。單一訊息、一筆預約、一條長期規則與一段連線各有不同範圍。</td></tr>
-                <tr role="row"><td role="cell" data-label="事件">送達（Delivery）</td><td role="cell" data-label="要保留的差異">發送者、預定收件人、送出、收到及回覆收件。對方收到喊停要求後，要求仍可能尚未生效。</td></tr>
+                <tr role="row"><td role="cell" data-label="事件">送達（Delivery）</td><td role="cell" data-label="要保留的差異">發送者、預定收件人、送出、收到及回覆收件。相對人收到停止要求後，要求仍可能尚未生效。</td></tr>
                 <tr role="row"><td role="cell" data-label="事件">執行（Execution）</td><td role="cell" data-label="要保留的差異">資源、操作、結果與資源端回條。取消與退款是兩個不同的結果。</td></tr>
               </tbody>
             </table>
@@ -111,7 +112,7 @@
           <p>四種授權分開追蹤。</p>
           <ul>
             <li><strong>工作</strong>分開記錄擬稿、送出、承諾與執行。</li>
-            <li><strong>資訊</strong>區分讀取和裁剪後向指定對象揭露。授權底牌本身也可能是敏感資訊。依 ③ 證明本次必要權限，與依 ⑤ 檢查能否主動透露談判底線，須分開處理。</li>
+            <li><strong>資訊</strong>區分讀取和裁剪後向指定對象揭露。授權範圍本身也可能是敏感資訊。依 ③ 證明本次必要權限，與依 ⑤ 檢查能否主動揭露授權上限，須分開處理。</li>
             <li><strong>推論</strong>區分啟動計算、顯示建議，以及採用建議來篩選候選項目或排序。即使最後的清單相同，過程中也可能用了不同資料。</li>
             <li><strong>記憶</strong>區分保存原始資料和保存衍生偏好。兩者都要追蹤撤銷範圍與後續使用情形。撤銷原始資料的授權，無法證明衍生偏好已經刪除。</li>
           </ul>
@@ -245,7 +246,7 @@ python3 -B tools/check.py</code></pre>
             <li><strong>憑證由誰操作。</strong> 代理人可能操作本人的瀏覽器，自己按下核准。即使憑證紀錄完全相符，缺少獨立證據時，第二軸仍為未知。兩份紀錄即使相符，也無法證明本人充分理解條件或未受脅迫。</li>
             <li><strong>紀錄涵蓋範圍。</strong> 缺紀錄可能是漏記、篩除或遺失。查驗器無法據此推論事件沒發生、模型沒做過某項推論，或偏好的所有副本都已刪除。</li>
             <li><strong>信任與隱私。</strong> 不同實作判讀一致，表示在相同前提下可以重現結果，無法藉此驗證輸入真偽。匯出時儘量減少識別資料，排除私人對話與不相干紀錄，並說明如何判定來源類別。</li>
-            <li><strong>救濟與責任。</strong> 查驗結果不決定證據在法律上能否採用、責任歸屬、⑩ 誰先賠、紀錄保存義務，或機構是否有權調閱。</li>
+            <li><strong>救濟與責任。</strong> 查驗結果不決定證據在法律上能否採用、責任歸屬、⑩ 先行賠付的順位、紀錄保存義務，或機構是否有權調閱。</li>
           </ul>
         </section>
         <section id="section-11">
@@ -257,12 +258,12 @@ python3 -B tools/check.py</code></pre>
               <tbody role="rowgroup">
                 <tr role="row"><td role="cell" data-label="公開研究"><a href="https://datatracker.ietf.org/doc/html/draft-izmaylov-agent-permission-receipts-02">draft-izmaylov-agent-permission-receipts-02</a></td><td role="cell" data-label="已處理的問題">串連授權、轉委託與收據。單次核准必須與收據相符。使用憑證無法證明本人讀過條件。</td><td role="cell" data-label="AI 插座另行提出的問題或設計">固定回報截止時間，分開查驗登記憑證的答覆、獨立流程的印證，以及回覆是否由本人發出。V14–V19 分別測試這些差異。</td></tr>
                 <tr role="row"><td role="cell" data-label="公開研究"><a href="https://datatracker.ietf.org/doc/html/draft-sergeev-wexp-core-02">WEXP Core -02</a> 與 <a href="https://datatracker.ietf.org/doc/html/draft-sergeev-wexp-coverage-01">WEXP Coverage -01</a></td><td role="cell" data-label="已處理的問題">Core 依統一格式的證據限制對執行結果能提出的主張。Coverage 另行檢查指定範圍與截止時間內的完整性。</td><td role="cell" data-label="AI 插座另行提出的問題或設計">針對個人委託定義具體來源、區分核准和拒絕的判讀表，以及對人回報的主張。母體架構還追蹤有哪些選項在決定前就消失了。</td></tr>
-                <tr role="row"><td role="cell" data-label="公開研究"><a href="https://agentliaisonprotocol.org/docs/spec/">Agent Liaison Protocol（ALP）v0.1，第 6 與 9.4 節</a></td><td role="cell" data-label="已處理的問題">由雙方的代理閘道交換限定範圍的訊息。可在長期規則的限制內追認，也可以由本人就議定條件另行確認。</td><td role="cell" data-label="AI 插座另行提出的問題或設計">回報的一方只有部分案件摘錄時，判讀現有證據可支持哪些說法。另將證明本次有限權限與能否透露授權底牌分開處理。</td></tr>
+                <tr role="row"><td role="cell" data-label="公開研究"><a href="https://agentliaisonprotocol.org/docs/spec/">Agent Liaison Protocol（ALP）v0.1，第 6 與 9.4 節</a></td><td role="cell" data-label="已處理的問題">由雙方的代理閘道交換限定範圍的訊息。可在長期規則的限制內追認，也可以由本人就議定條件另行確認。</td><td role="cell" data-label="AI 插座另行提出的問題或設計">回報的一方只有部分案件摘錄時，判讀現有證據可支持哪些說法。另將證明本次有限權限與能否揭露授權範圍分開處理。</td></tr>
                 <tr role="row"><td role="cell" data-label="公開研究"><a href="https://github.com/HYPERLAB-FIME/ATLAS-PUBLIC/blob/main/atlas-protocol-specification-draft.html">HYPERLAB-FIME/ATLAS-PUBLIC，v0.2 Working Draft，第 8.0、8.3.1、8.6 節</a></td><td role="cell" data-label="已處理的問題">定義按範圍交付證據、標示來源及簽署評估結果的方式。由採用方案決定交叉比對不一致時如何影響判讀。</td><td role="cell" data-label="AI 插座另行提出的問題或設計">明定答覆缺漏、衝突、重複或晚到時，各項主張如何判讀。即使第二軸有衝突，仍保留第一軸的憑證結果。</td></tr>
               </tbody>
             </table>
           </div>
-          <p>四種授權、候選來源單與忠實義務把這些查驗連回本人在決定前後的利益。本版程式可執行的範圍仍限於第 5–7 節。</p>
+          <p>四種授權、候選來源與排除紀錄，以及忠實義務，把這些查驗連回本人在決定前後的利益。本版程式可執行的範圍仍限於第 5–7 節。</p>
         </section>
       </div>
     </div>

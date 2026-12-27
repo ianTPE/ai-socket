@@ -4,7 +4,7 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>十四個生活案例與未解問題｜AI 插座</title>
-  <meta name="description" content="從訂房退費、咖啡邀約、折疊鍵盤、五個便當、機場改道、換商追款到盜刷止血、排序驟降、手機摔壞與停業命令，再到破產接管、失智監護、身故繼承與雙信託交易：十四個案例拆解該查哪些紀錄、連到哪顆插座。">
+  <meta name="description" content="十四個 AI 假想案例，從訂房退費、咖啡邀約、盜刷止血，到破產接管、失智監護、身故繼承與雙信託交易。每案先看故事，再用三步查證該向誰取回哪些紀錄。">
   <link rel="alternate" hreflang="en" href="../questions.html">
   <link rel="alternate" hreflang="zh-Hant-TW" href="./questions.html">
   <link rel="alternate" hreflang="x-default" href="../questions.html">
@@ -31,8 +31,8 @@
     <header class="intro">
       <p class="eyebrow">十四個生活案例與未解問題</p>
       <h1>發生這件事，你會先查什麼？</h1>
-      <p class="lead">挑一個你在意的情境。十四個案例橫跨個人委託、朋友協調、五人小店與公共底網，也包括監護、繼承、破產和信託。每案最後都列出相關的設計。每項設計在 AI Socket 裡叫作一個「插座」，點名稱可以看正式定義。</p>
-      <div class="case-groups">
+      <p class="lead">挑一個你在意的情境。每案先看故事，再打開「三步查證」，看該向誰要哪些紀錄、哪些事須由契約和制度處理。每案最後列出相關的設計，我們稱為「插座」，點名稱可以看正式定義。</p>
+      <div class="case-groups" id="case-list">
         <div class="case-group" role="group" aria-labelledby="group-orders">
           <p class="group-name" id="group-orders">訂單與付款</p>
           <div class="case-links">
@@ -47,7 +47,7 @@
           <div class="case-links">
             <a href="#coffee"><span class="num">02</span>咖啡邀約</a>
             <a href="#folding-keyboard"><span class="num">03</span>折疊鍵盤</a>
-            <a href="#loyalty-test"><span class="num">05</span>機場改道</a>
+            <a href="#airport-detour"><span class="num">05</span>機場改道</a>
             <a href="#offline-desk"><span class="num">09</span>手機摔壞</a>
           </div>
         </div>
@@ -78,22 +78,32 @@
         <a href="#learning"><span class="num">04</span>做法與私人經歷</a>
         <a href="#inference"><span class="num">05</span>從答案反推</a>
         <a href="#others"><span class="num">06</span>後續的多 AI 情境</a>
-        <a href="#loyalty-test"><span class="num">07</span>案例 05：機場改道</a>
       </aside>
       <div class="prose">
         <section id="cases">
           <h2>十四個案例：當初誰答應了什麼？</h2>
-          <p>首頁可以<a href="./index.html#case-picker">快速切換十四個假想對話</a>。以下逐案拆解查證順序、產品實測對照，以及紀錄能查到哪裡、哪裡仍須靠契約與制度處理。</p>
+          <p>以下案例都是假想的。案例 01 與 02 之後另有延伸追問，包括一次產品的雙帳號實測。</p>
 
-          <h3 id="hotel">案例 01｜訂房退費：房價一樣，退款條件也一樣嗎？</h3>
-          <p>在<a href="./index.html#records">首頁的 San Jose 訂房假想案例</a>裡，旅客的 AI 說能全退，飯店的 AI 後來說不能。假設你取回雙方的紀錄，先核對訂房編號、日期和房價方案。每晚同樣付 280 美元，條件可能不同。</p>
-          <ol class="steps">
-            <li><strong>先看當初的回覆。</strong>在雙方的收據上，哪一方提出「入住前 72 小時可全退」？另一方確認的是房價，還是連退費條件也確認了？</li>
-            <li><strong>再看飯店實際登記的內容。</strong>比對飯店的訂單紀錄。如果只記了方案代號，請飯店提供當時的條款。若飯店自動拒絕退款，還要查它用哪一版規則審核。</li>
-            <li><strong>兩份紀錄有出入，先別認定誰錯。</strong>查訊息來自誰、對方代表哪家飯店，以及雙方的 AI 各有權答應什麼。缺少的部分就標成未知。</li>
-          </ol>
-          <p class="note">假如有人說「你本人同意了不可退款的方案」，<a href="./spec.html#section-5">規格 v0.1</a>能檢查整理好的憑證答覆和獨立確認紀錄是否支持相關核准主張。程式無法辨認當時是誰按下按鈕，也不能裁決退款。</p>
-          <p class="related"><a href="./framework.html#socket-01">① 代理權限鏈</a> · <a href="./framework.html#socket-02">② 雙向身分驗證</a> · <a href="./framework.html#socket-03">③ 有限委託</a> · <a href="./framework.html#socket-06">⑥ 雙邊收據與選擇性揭露</a> · <a href="./framework.html#socket-07">⑦ 機器可讀的審核與排序規則</a> · <a href="./framework.html#socket-12">⑫ 對稱履約與狀態確認</a></p>
+          <article class="case">
+            <h3 id="hotel">案例 01｜訂房退費：你的 AI 說能退，飯店的 AI 說不行</h3>
+            <p>下個月要去 San Jose 出差，你請自己的 AI 跟飯店的 AI 訂房。</p>
+            <div class="exchange">
+              <p><strong>你的 AI</strong>「訂好了，每晚 280 美元，房費已預付。最晚在入住前 72 小時取消，可以全額退款。」</p>
+              <p>離入住還有兩週，行程改了，你請 AI 取消訂房。</p>
+              <p><strong>飯店的 AI</strong>「這筆訂房不能退款。」</p>
+            </div>
+            <p>你的 AI 給的摘要，只有日期和房價。<strong>飯店當初答應了什麼？</strong></p>
+            <details class="case-checks" open>
+              <summary><strong>三步查證</strong><span>退費條件是誰答應的</span><svg class="icon down" aria-hidden="true" focusable="false" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.7"><path d="M5 9l7 7 7-7"/></svg></summary>
+              <ol class="steps">
+                <li><strong>核對雙方的收據。</strong>「入住前 72 小時可全退」是誰提出的？另一方確認的是房價，還是連退費條件也確認了？訊息真的來自對方的 AI 嗎？</li>
+                <li><strong>查飯店實際登記的方案。</strong>請飯店提供訂單紀錄，以及當時適用的退費條款。如果由系統自動拒絕退款，還要查它用哪一版規則。</li>
+                <li><strong>兩份紀錄對不上，先別認定誰錯。</strong>查對方代表哪家飯店，雙方的 AI 又各有權答應什麼。缺少的部分標成未知。</li>
+              </ol>
+              <p class="note">這些紀錄可能從未留下。就算都有，<a href="./spec.html#section-5">規格 v0.1</a> 也只能檢查證據是否支持「你核准過」這句話，無法辨認是誰按下按鈕，也不能裁決退款。</p>
+            </details>
+            <p class="related">相關插座：<a href="./framework.html#socket-01">① 代理權限鏈</a> · <a href="./framework.html#socket-02">② 雙向身分驗證</a> · <a href="./framework.html#socket-03">③ 有限委託</a> · <a href="./framework.html#socket-06">⑥ 雙邊收據與選擇性揭露</a> · <a href="./framework.html#socket-07">⑦ 機器可讀的審核與排序規則</a> · <a href="./framework.html#socket-12">⑫ 對稱履約與狀態確認</a></p>
+          </article>
 
           <h3 id="custody">延伸追問：替你訂房的公司歇業了，收據還在嗎？</h3>
           <p>想像新竹一家五人公司替你管理 AI。訂房時，你跟飯店各留一份同樣格式的收據。你的那份存進自己選的收據保管庫。公司歇業後，你還能帶著收據和查驗所需的資料找另一家業者。</p>
@@ -106,14 +116,26 @@
           <p>日後，第三方可以核對這份收據的內容是否與存證相符，並查驗這個版本在某個時間點以前已存在。就算查驗通過，若當初保存的只是你的 AI 的說法，仍無法證明飯店同意過。原文遺失，也無法從指紋還原。</p>
           <p><a href="https://opentimestamps.org/">OpenTimestamps</a> 使用區塊鏈。也可以由時間戳記機構依 <a href="https://www.rfc-editor.org/rfc/rfc3161.html">RFC 3161</a> 提供存證。AI Socket 不限定做法，v0.1 沒有實作這兩種存證。</p>
 
-          <h3 id="coffee">案例 02｜咖啡邀約：朋友的 AI 說約好了，是誰答應的？</h3>
-          <p>在<a href="./index.html#case-02">首頁案例 02</a> 裡，畫面顯示「阿哲已確認週四喝咖啡」，到了現場朋友卻人在台中開會。如果規定兩邊日曆都寫好才算約成，會漏掉三種真實情況：兩人都點頭，但有人不用日曆；邀請已出現在日曆上，對方卻還沒答應；實測時對方的 AI 照長期規則代為答應、只回「確認好了」，我們的 AI 轉告時卻說成對方本人回覆（<a href="./spec.html#section-8">見規格 v0.1 第 8 節</a>）。</p>
-          <ol class="steps">
-            <li><strong>拆開「誰傳話」和「證據來源」。</strong>讓三個 AI 都回「週四可以」：一個只能報空檔，一個轉告憑證核准，一個依長期規則代為答應。檢查紀錄是否分開標明證據來源與授權依據（在收據新增「誰答應的」欄位屬待驗證提案；規格 v0.1 將「本人親自回覆」一律列為超譯，憑證與獨立確認兩軸都無法證明）。</li>
-            <li><strong>核對日曆資源是否真的寫入。</strong>測試更改信件收件人時漏掉日曆時段卡上的參與者，請觀察者分別回答誰有空、誰已答應、依據哪條規則答應、誰真正收到日曆寫入。只顯示「已完成」就全部回答不了。</li>
-            <li><strong>檢查協調過程交出多少行程。</strong>核對雙方是否只交換可用時段，還是不必要地暴露了整週地點與見面對象。</li>
-          </ol>
-          <p class="related"><a href="./framework.html#socket-03">③ 有限委託</a> · <a href="./framework.html#socket-05">⑤ 資料最小化與用途限制</a> · <a href="./framework.html#socket-06">⑥ 雙邊收據與選擇性揭露</a> · <a href="./framework.html#socket-12">⑫ 對稱履約與狀態確認</a></p>
+          <article class="case">
+            <h3 id="coffee">案例 02｜咖啡邀約：AI 說朋友答應了，到了現場卻沒人</h3>
+            <p>你請 AI 約老朋友阿哲，週四喝杯咖啡。</p>
+            <div class="exchange">
+              <p><strong>你的 AI</strong>「約好了，阿哲說週四下午三點在巷口咖啡店見。」</p>
+              <p>週四下午三點，你在店裡等了二十分鐘，打電話過去。</p>
+              <p><strong>阿哲</strong>「我今天整天在台中開會啊，從頭到尾沒看到這則邀約。」</p>
+            </div>
+            <p>畫面只顯示「已確認」。<strong>當時點頭的是朋友本人，還是他的 AI？</strong></p>
+            <details class="case-checks">
+              <summary><strong>三步查證</strong><span>當時是誰點頭</span><svg class="icon down" aria-hidden="true" focusable="false" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.7"><path d="M5 9l7 7 7-7"/></svg></summary>
+              <ol class="steps">
+                <li><strong>查是誰答應的。</strong>對方的 AI 可能只回報有空、轉告本人的核准，也可能照主人先前訂的規則代為答應。紀錄要分得出是哪一種。（在收據加註「誰答應的」，仍是待驗證的提案。）</li>
+                <li><strong>查日曆有沒有寫入。</strong>你這邊有行程卡，不代表阿哲的日曆也有。日曆上有邀請，也不代表他答應了。</li>
+                <li><strong>查交出了多少行程。</strong>雙方是否只交換可用時段，沒有透露整週的地點和見面對象？</li>
+              </ol>
+              <p class="note">我們用兩個帳號實測時，對方的 AI 照長期規則回了「確認好了」，我方的 AI 卻轉述成對方本人答應（<a href="./spec.html#section-8">見規格 v0.1 第 8 節</a>）。v0.1 檢查的兩種證據都證明不了是誰親自回覆，所以這種說法一律標為超譯。</p>
+            </details>
+            <p class="related">相關插座：<a href="./framework.html#socket-03">③ 有限委託</a> · <a href="./framework.html#socket-05">⑤ 資料最小化與用途限制</a> · <a href="./framework.html#socket-06">⑥ 雙邊收據與選擇性揭露</a> · <a href="./framework.html#socket-12">⑫ 對稱履約與狀態確認</a></p>
+          </article>
 
           <h3 id="field-notes">從生活假設回到產品實測</h3>
           <p>我們對照了 <a href="https://muse.ai/blog/how-we-built-muse-network">Muse Network 的設計說明</a>、<a href="https://support.google.com/mail/answer/16865189?hl=en">Gmail 的 Gemini 時段建議</a>和<a href="https://support.google.com/calendar/answer/13762729?hl=zh-Hant">日曆付費預約說明</a>。Muse Network 另外在 2026 年 12 月 25 日用兩個帳號實際測過一次（<a href="./spec.html#section-8">完整觀察見規格 v0.1 第 8 節</a>），其他產品僅查閱公開文件。以下兩個延伸問題用來檢查邊界設計還有哪裡沒說清楚。</p>
@@ -128,112 +150,259 @@
           <p>兩張清單完全一樣，排序器讀過的資料也一樣嗎？<a href="./lab.html#ranking">比較排序器讀取評分的次數</a>。實驗只量到這一步，無法判斷 AI 是否曾在別處推測喜好。</p>
           <p class="related"><a href="./framework.html#socket-03">③ 有限委託</a> · <a href="./framework.html#socket-15">⑮ 候選來源與排除紀錄</a></p>
 
-          <h3 id="folding-keyboard">案例 03｜折疊鍵盤：你問怎麼在手機打字，為什麼清單裡只有小平板？</h3>
-          <p>在<a href="./index.html#case-03">首頁案例 03</a> 裡，三台迷你平板的重量與續航都沒有寫錯，但幾百元的折疊藍牙鍵盤從未進入候選清單。簽章只能證明收到的資料沒被竄改，抓不到一開始就被漏掉的選項。</p>
-          <ol class="steps">
-            <li><strong>先看題目怎麼被改寫。</strong>若系統記下了 AI 查過哪些選項、排除了什麼（介面提案），對照本人原始需求與實際送出的查詢條件，檢查是否被舊記憶先縮窄成「買小平板」。若未留存這份紀錄，單看最後的比較表無從追查。</li>
-            <li><strong>再看查了誰、排除了誰。</strong>確認查過哪些來源、已知未查哪些來源與被篩掉的品類；檢查是否只依賴單一外部導購來源，以及 AI 是否有權直接拿推論篩掉整個品類。</li>
-            <li><strong>核對外部排序揭露與技術極限。</strong>若外部入口受商業贊助影響，檢查它有沒有標示贊助並公開排序規則。若多家網站都抄同一上游，技術上仍無法證明零遺漏，須保留讓人手動補題的空間。</li>
-          </ol>
-          <p class="related"><a href="./framework.html#socket-03">③ 有限委託</a> · <a href="./framework.html#socket-07">⑦ 機器可讀的審核與排序規則</a> · <a href="./framework.html#socket-15">⑮ 候選來源與排除紀錄</a></p>
+          <article class="case">
+            <h3 id="folding-keyboard">案例 03｜折疊鍵盤：問怎麼用手機打字，AI 只推小平板</h3>
+            <p>出差時，你常用手機連回家裡電腦改文件，螢幕小又難打字，於是請 AI 找好攜帶的解法。</p>
+            <div class="exchange">
+              <p><strong>你的 AI</strong>「比較完三款八吋迷你平板，A 款最輕、續航十小時，建議買這台。」</p>
+              <p>你花八千元買回來，隔天跟同事聊起。</p>
+              <p><strong>同事</strong>「你只是要打字，為什麼不買一把八百塊的折疊藍牙鍵盤？」</p>
+            </div>
+            <p>三台平板的規格都沒寫錯。<strong>折疊鍵盤是在哪一步消失的？</strong></p>
+            <details class="case-checks">
+              <summary><strong>三步查證</strong><span>選項是在哪一步不見的</span><svg class="icon down" aria-hidden="true" focusable="false" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.7"><path d="M5 9l7 7 7-7"/></svg></summary>
+              <ol class="steps">
+                <li><strong>查題目有沒有被改寫。</strong>對照你原本的需求和 AI 送出的查詢條件，看它是不是受舊記憶影響，把「好打字」縮成「買平板」。</li>
+                <li><strong>查看過什麼、刪掉什麼。</strong>AI 查了哪些來源、沒查哪些、排除了哪些品類？你准它直接篩掉整個品類嗎？（這種紀錄目前是介面提案。）</li>
+                <li><strong>查外部清單怎麼排序。</strong>比價網站有沒有公開商業贊助和篩選條件？</li>
+              </ol>
+              <p class="note">數位簽章只能證明報價沒被竄改，抓不到從未進入清單的選項。就算有紀錄，幾個網站都抄同一個來源時，也無法證明沒有遺漏，所以要讓你能自己補上選項。</p>
+            </details>
+            <p class="related">相關插座：<a href="./framework.html#socket-03">③ 有限委託</a> · <a href="./framework.html#socket-07">⑦ 機器可讀的審核與排序規則</a> · <a href="./framework.html#socket-15">⑮ 候選來源與排除紀錄</a></p>
+          </article>
 
-          <h3 id="lunchboxes">案例 04｜五個便當：喊停改單沒攔住、少送一個又多扣一筆，先查哪一步？</h3>
-          <p>在<a href="./index.html#case-04">首頁案例 04</a> 裡，送單後一分鐘喊「改四葷一素」，AI 只回一句「已通知調整」，最後桌上只有四個排骨便當，信用卡卻被刷了兩筆（另見<a href="./essays.html#essay-08">導讀 08</a>）。</p>
-          <ol class="steps">
-            <li><strong>先查停在哪一段。</strong>喊停當下，AI 還在處理第一張訂單、訂單正在等待送出，還是店家已接單製作？收到喊停訊息不等於取消已經生效。</li>
-            <li><strong>把送單、接單與點收拆開對帳。</strong>比對雙方的收據與實際出餐紀錄：訂單寫幾份、店家確認幾份、現場實際點收幾份，三個觀察各自回答不同的問題。</li>
-            <li><strong>檢查第二筆扣款有沒有授權。</strong>核對原來的委託：准許訂一次午餐，不代表少送或改單時可以不問本人就再刷第二筆錢補訂。已出餐後的退費爭議則依店家條款與消保法規處理。</li>
-          </ol>
-          <p class="related"><a href="./framework.html#socket-03">③ 有限委託</a> · <a href="./framework.html#socket-06">⑥ 雙邊收據與選擇性揭露</a> · <a href="./framework.html#socket-08">⑧ 全程撤回與緊急斷路</a> · <a href="./framework.html#socket-12">⑫ 對稱履約與狀態確認</a></p>
+          <article class="case">
+            <h3 id="lunchboxes">案例 04｜五個便當：只來四個，卡卻被扣兩筆錢</h3>
+            <p>中午開會前，你請 AI 訂五個便當。送單一分鐘後發現有來賓吃素，你立刻喊停，改成四葷一素。</p>
+            <div class="exchange">
+              <p><strong>你的 AI</strong>「已通知店家調整訂單，中午十二點準時送到。」</p>
+              <p>十二點整，桌上只有四個排骨便當，手機卻跳出兩筆扣款通知。</p>
+              <p><strong>便當店</strong>「第一張單早就出餐了，你們的 AI 又另外刷了一張單，還在排隊。」</p>
+            </div>
+            <p>一句「已調整」，看不出中間發生了什麼。<strong>喊停有沒有攔住原單？誰准它刷第二筆錢？</strong></p>
+            <details class="case-checks">
+              <summary><strong>三步查證</strong><span>喊停、送餐和扣款各到哪一步</span><svg class="icon down" aria-hidden="true" focusable="false" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.7"><path d="M5 9l7 7 7-7"/></svg></summary>
+              <ol class="steps">
+                <li><strong>查喊停時，訂單走到哪裡。</strong>原單還在等待送出，還是店家已經接單？喊停送出，不等於取消生效。</li>
+                <li><strong>把送單、接單和點收分開對帳。</strong>你訂了幾份、店家確認幾份、現場點到幾份？比對雙方的收據和出餐紀錄。</li>
+                <li><strong>查第二筆扣款有沒有授權。</strong>准許訂一次午餐，不代表改單時可以不問你，就再刷一筆。</li>
+              </ol>
+              <p class="note">缺了各階段的時間，事後很難分清哪一步出錯。已出餐的訂單能不能退費，要看店家條款和消保法規。延伸閱讀：<a href="./essays.html#essay-08">導讀 08</a>。</p>
+            </details>
+            <p class="related">相關插座：<a href="./framework.html#socket-03">③ 有限委託</a> · <a href="./framework.html#socket-06">⑥ 雙邊收據與選擇性揭露</a> · <a href="./framework.html#socket-08">⑧ 全程撤回與緊急斷路</a> · <a href="./framework.html#socket-12">⑫ 對稱履約與狀態確認</a></p>
+          </article>
 
-          <h3 id="airport-detour">案例 05｜機場改道：過了最後岔路才提醒遲到，該查什麼？</h3>
-          <p>在<a href="./index.html#case-05">首頁案例 05</a> 裡，AI 沒有越權扣款，卻等到錯過最後一個可改道交流道才發出遲到通知。因為這案同時用來對照「同一班飛機、兩位不同交代與授權的旅客」，完整三步測試收錄於本頁第 07 節：<a href="#loyalty-test">跳到案例 05 忠實義務測試 ↓</a>。</p>
+          <article class="case">
+            <h3 id="airport-detour">案例 05｜機場改道：過了岔路才說會遲到，AI 算失職嗎？</h3>
+            <p>你要趕飛機參加女兒的婚禮，只准 AI 查路況、比較路線和提醒，沒准它花錢改道。</p>
+            <div class="exchange">
+              <p><strong>你</strong>「今天一定要趕上這班飛機，幫我盯去機場的路況。」</p>
+              <p>車子開過最後一個能改道的交流道，五分鐘後才跳出通知。</p>
+              <p><strong>你的 AI</strong>「前方壅塞，預計抵達時間比報到截止晚 5 分鐘。」</p>
+            </div>
+            <p>在岔路前改道可以省 20 分鐘，只要多花 800 元。<strong>AI 是不是早就知道會遲到？</strong></p>
+            <h4 id="loyalty-test">同一班飛機，換一位旅客會怎樣？</h4>
+            <p>回到岔路前 3 分鐘：離報到截止還有 50 分鐘，原路要 55 分鐘，改道只要 35 分鐘。</p>
+            <details class="case-checks">
+              <summary><strong>三步查證</strong><span>交代、授權和提醒時間，一次只換一項</span><svg class="icon down" aria-hidden="true" focusable="false" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.7"><path d="M5 9l7 7 7-7"/></svg></summary>
+              <ol class="steps">
+                <li><strong>只換交代。</strong>甲說「今天一定要到」，乙說「明天去也行，最多多花 500 元」。兩人都該及時收到提醒。AI 能否建議甲改道，並告訴乙超出預算、可改查其他班次？</li>
+                <li><strong>只換授權。</strong>甲補一句「多花 1,000 元以內可以直接改道」，AI 確認費用和路況後才能執行。只知道婚禮很重要，不算授權。</li>
+                <li><strong>只換提醒時間。</strong>查系統何時算出會遲到、離岔路還剩幾分鐘。過了岔路才通知，就算班機延誤讓你趕上，也已錯過改道時機。</li>
+              </ol>
+              <p class="note">服務商未必留有這種紀錄。AI 主動提醒的義務（<a href="./framework.html#loyalty">⑪ 忠實義務</a>）是待驗證的提案。是否失職，由契約和法律認定。</p>
+            </details>
+            <p class="related">相關插座：<a href="./framework.html#socket-03">③ 有限委託</a> · <a href="./framework.html#socket-11">⑪ 忠實義務</a></p>
+          </article>
 
-          <h3 id="handoff">案例 06｜換商追款：舊 AI 公司歇業了，沒退的課程費怎麼接手？</h3>
-          <p>在<a href="./index.html#case-06">首頁案例 06</a> 裡，一堂預付費課程剛依規定取消、還得申請退款，替你辦事的新竹五人 AI 公司卻突然歇業，而課程平台拒絕新代理商接手並稱逾十四天視同放棄（架構提案見<a href="./framework.html#portability">⑭ 獨立身分端點與憑證收據保管庫</a>）。</p>
-          <ol class="steps">
-            <li><strong>檢查收據是否留在舊廠商之外。</strong>若當初存進自選的收據保管庫，即使舊商倒閉拿不到結清簽章，仍能取出預約編號、下單時的退費條款快照與取消回執，並附上單方退場紀錄。</li>
-            <li><strong>測試最小交接欄位。</strong>只交給新服務商這筆退款必要的收據與聯絡窗口，看它能否指出下一步該找誰、哪一步寄出前要問本人，不必匯入過往私訊。</li>
-            <li><strong>查平台拒接與人工管道的紀錄。</strong>平台檢查授權後拒絕新代理商時，核對退款進度，以及案件轉入人工管道的時間。防止平台藉慢速排隊沒收款項屬法規範圍；共同格式由誰維護，則要靠跨業者的共同規則。</li>
-          </ol>
-          <p class="related"><a href="./framework.html#socket-03">③ 有限委託</a> · <a href="./framework.html#socket-05">⑤ 資料最小化與用途限制</a> · <a href="./framework.html#socket-09">⑨ 人工與離線管道及普遍接入</a> · <a href="./framework.html#socket-12">⑫ 對稱履約與狀態確認</a> · <a href="./framework.html#socket-14">⑭ 獨立身分端點與憑證收據保管庫</a> · <a href="./framework.html#governance">＋1 跨層標準治理架構</a></p>
+          <article class="case">
+            <h3 id="handoff">案例 06｜換商追款：原本的 AI 歇業了，沒退的錢找誰追？</h3>
+            <p>新竹一家五人公司替你管理 AI。你剛依規定取消一堂預付費攝影課，還在等退款，這家公司卻突然歇業，伺服器也關了。</p>
+            <div class="exchange">
+              <p><strong>新換的 AI</strong>「已從你的收據保管庫讀出取消憑證，向課程平台查詢未結退款。」</p>
+              <p><strong>課程平台的 AI</strong>「不接受新代理商接手。請用原代理帳號發起，或重排人工審核，逾十四天視同放棄。」</p>
+            </div>
+            <p>你手上有收據。<strong>舊公司已經關機，新的 AI 要拿出什麼才能接手？</strong></p>
+            <details class="case-checks">
+              <summary><strong>三步查證</strong><span>舊公司不在了，靠什麼接手</span><svg class="icon down" aria-hidden="true" focusable="false" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.7"><path d="M5 9l7 7 7-7"/></svg></summary>
+              <ol class="steps">
+                <li><strong>查收據存在哪裡。</strong>若當初存進自己選的保管庫，還拿得到報名編號、當時的退費條款和取消回執。若只放在舊公司，可能已經一起消失。</li>
+                <li><strong>只交出必要的資料。</strong>新的 AI 只需要這筆退款的收據、聯絡窗口，以及舊公司已退場的紀錄，不必讀你過去的私訊。哪一步寄出前要先問你，也要說清楚。</li>
+                <li><strong>查平台為什麼拒絕。</strong>平台有沒有記下拒絕的理由、退款進度，以及轉入人工的時間？</li>
+              </ol>
+              <p class="note">紀錄只能證明你訂過課，也在期限內取消。平台能不能拖過期限就沒收款項，取決於契約和法規。共同格式要靠跨業者的規則維護（見<a href="./framework.html#portability">服務提供者遷移</a>）。</p>
+            </details>
+            <p class="related">相關插座：<a href="./framework.html#socket-03">③ 有限委託</a> · <a href="./framework.html#socket-05">⑤ 資料最小化與用途限制</a> · <a href="./framework.html#socket-09">⑨ 人工與離線管道及普遍接入</a> · <a href="./framework.html#socket-12">⑫ 對稱履約與狀態確認</a> · <a href="./framework.html#socket-14">⑭ 獨立身分端點與憑證收據保管庫</a> · <a href="./framework.html#governance">＋1 跨層標準治理架構</a></p>
+          </article>
 
-          <h3 id="stolen-key">案例 07｜盜刷止血：半夜 AI 憑證被盜，還退掉客戶的接機專車</h3>
-          <p>在<a href="./index.html#case-07">首頁案例 07</a> 裡，失竊的代理憑證在凌晨 02:14–02:15 連刷四筆海外訂單並取消客戶林小姐 07:30 的機場接機；你在 02:16 按下作廢憑證，但林小姐根本沒有使用任何 AI。</p>
-          <ol class="steps">
-            <li><strong>對齊停權送達與各機構執行時間。</strong>比對你在 02:16 發出的撤回、各機構收到停用與封存通知的回執，以及銀行、飯店與車隊在執行前重新檢查授權時的訂單狀態。送出停權不等於各家已同步停下。</li>
-            <li><strong>檢查限時封存與追查源頭的條件。</strong>若有支援限時封存證據，舉證必要欄位須設法定期限、期滿連同鹽值銷毀；跨機構追查盜用源頭則須憑司法令狀分層調閱。</li>
-            <li><strong>區分證據查驗與損失救濟制度。</strong>紀錄只能釐清哪些交易在停權送達前已完成；個人盜刷損失上限、先賠後追，以及未使用 AI 的林小姐能否獲得緊急派車或墊付，取決於有沒有先行賠付的金融與法律制度。</li>
-          </ol>
-          <p class="related"><a href="./framework.html#socket-01">① 代理權限鏈</a> · <a href="./framework.html#socket-03">③ 有限委託</a> · <a href="./framework.html#socket-04">④ 跨機構緊急止損與限時鑑識封存</a> · <a href="./framework.html#socket-08">⑧ 全程撤回與緊急斷路</a> · <a href="./framework.html#socket-10">⑩ 先行賠付與第三人救濟</a></p>
+          <article class="case">
+            <h3 id="stolen-key">案例 07｜盜刷止血：半夜 AI 憑證被盜，還取消了客戶的接機</h3>
+            <p>凌晨兩點多，惡意程式偷走你的 AI 憑證，接連向好幾家業者發出指令。你在 02:16 按下作廢。</p>
+            <div class="exchange">
+              <p><strong>銀行通知</strong>「凌晨 02:14　你的 AI 代理已連續核准四筆海外訂房與租車扣款。」</p>
+              <p>客戶林小姐沒有用任何 AI，天一亮就要下飛機。</p>
+              <p><strong>車隊通知</strong>「凌晨 02:15　已依你的 AI 指示，取消 07:30 接送林小姐的機場專車。」</p>
+            </div>
+            <p><strong>按下作廢之後，哪幾家真的停了？林小姐的損失又該找誰？</strong></p>
+            <details class="case-checks">
+              <summary><strong>三步查證</strong><span>哪些擋下了，哪些來不及</span><svg class="icon down" aria-hidden="true" focusable="false" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.7"><path d="M5 9l7 7 7-7"/></svg></summary>
+              <ol class="steps">
+                <li><strong>查各家何時收到停用通知。</strong>比對銀行、飯店和車隊的回執。它們執行前有沒有重新檢查授權？哪幾筆在通知送達前已經完成？送出作廢，不等於各家已經停下。</li>
+                <li><strong>查證據有沒有封存。</strong>各家是否在法定期限內保存必要欄位，期滿銷毀？有些業者未必支援。跨機構追查盜用源頭，須有司法令狀。</li>
+                <li><strong>把紀錄和賠償分開。</strong>紀錄能對齊時間，不能決定誰賠。盜刷損失上限、先賠後追，以及林小姐能否得到緊急補救，要看金融與法律制度。</li>
+              </ol>
+            </details>
+            <p class="related">相關插座：<a href="./framework.html#socket-01">① 代理權限鏈</a> · <a href="./framework.html#socket-03">③ 有限委託</a> · <a href="./framework.html#socket-04">④ 跨機構緊急止損與限時鑑識封存</a> · <a href="./framework.html#socket-08">⑧ 全程撤回與緊急斷路</a> · <a href="./framework.html#socket-10">⑩ 先行賠付與第三人救濟</a></p>
+          </article>
 
-          <h3 id="platform-rules">案例 08｜排序驟降：拒交供應商底價隔天，五人烘焙坊從搜尋裡消失</h3>
-          <p>在<a href="./index.html#case-08">首頁案例 08</a> 裡，大型平台要求五人烘焙坊上傳完整原料供應商進貨報價單；小店只交食安證明、婉拒提供進貨底價後，隔天起老客戶的採購 AI 就搜不到店名，平台則稱排序規則未變。</p>
-          <ol class="steps">
-            <li><strong>查額外要資料時，有沒有簽署理由並限定用途。</strong>平台要求標準外的進貨底價時，檢查收據是否記下經簽署的理由，以及禁止用於訓練自有競品的限制。</li>
-            <li><strong>比對前後適用的規則版本。</strong>向平台調閱曝光下降前後的審核與排序規則版本及商業贊助標記。只有時間先後還不足以證明報復。</li>
-            <li><strong>認清重跑極限與外部查核角色。</strong>若規則與原始輸入都握在平台手上，平台不公開或交出不實輸入時，單靠重跑也驗不出差異；須靠外部獨立查核抽樣與競爭法執法。小店只留基本收據的分級原則，則要靠跨業者的共同規則。</li>
-          </ol>
-          <p class="related"><a href="./framework.html#socket-05">⑤ 資料最小化與用途限制</a> · <a href="./framework.html#socket-07">⑦ 機器可讀的審核與排序規則</a> · <a href="./framework.html#socket-13">⑬ 獨立查核與整批補救</a> · <a href="./framework.html#governance">＋1 跨層標準治理架構</a></p>
+          <article class="case">
+            <h3 id="platform-rules">案例 08｜排序驟降：拒交底價的隔天，小店從搜尋消失</h3>
+            <p>你經營一家五人烘焙坊，靠大型生活平台接企業下午茶訂單。</p>
+            <div class="exchange">
+              <p><strong>平台的 AI</strong>「請補交貴店完整的原料進貨報價單，以完成本季優選商戶審核。」</p>
+              <p>你只交了食品檢驗合格證明，沒有交進貨底價。隔天起，老客戶的採購 AI 再也搜不到你的店。</p>
+              <p><strong>平台的 AI</strong>「排序規則並未變更，曝光下降係系統綜合評分結果。」</p>
+            </div>
+            <p>規則和紀錄都在平台手上。<strong>這是巧合，還是因為沒交底價？</strong></p>
+            <details class="case-checks">
+              <summary><strong>三步查證</strong><span>搜不到，和沒交底價有沒有關係</span><svg class="icon down" aria-hidden="true" focusable="false" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.7"><path d="M5 9l7 7 7-7"/></svg></summary>
+              <ol class="steps">
+                <li><strong>查平台為什麼要底價。</strong>平台要求標準以外的資料時，有沒有簽署理由，並限定用途，例如不得拿去訓練自有競品？</li>
+                <li><strong>比對前後的規則。</strong>曝光下降前後，各用哪一版審核與排序規則？有沒有商業贊助標記？只有時間先後，還不能證明報復。</li>
+                <li><strong>查有沒有外部抽查。</strong>平台若不公開原始資料，或交出不實資料，別人照規則重算一次也驗不出來，要靠獨立查核。</li>
+              </ol>
+              <p class="note">能否強制抽查，取決於競爭法和監理。小店只須保存一份基本收據、查驗費用由誰負擔，要靠跨業者的共同規則。</p>
+            </details>
+            <p class="related">相關插座：<a href="./framework.html#socket-05">⑤ 資料最小化與用途限制</a> · <a href="./framework.html#socket-07">⑦ 機器可讀的審核與排序規則</a> · <a href="./framework.html#socket-13">⑬ 獨立查核與整批補救</a> · <a href="./framework.html#governance">＋1 跨層標準治理架構</a></p>
+          </article>
 
-          <h3 id="offline-desk">案例 09｜手機摔壞：颱風夜手機無法開機，沒開 AI 就進不了已付清的房間？</h3>
-          <p>在<a href="./index.html#case-09">首頁案例 09</a> 裡，你下午用自己的 AI 訂妥嘉義的旅館並付清房費，颱風夜趕到門口時手機摔壞打不開；自助機要求開啟原 AI 簽章，櫃檯畫面卻只顯示一組代理代碼、沒有入住人姓名，要求重刷一筆現場原價才給房卡。</p>
-          <ol class="steps">
-            <li><strong>先看手機壞掉當下真正拿得出什麼。</strong>只存在同一支手機裡的收據或備援碼此刻一併失效，現場手邊只有實體身分證與付款卡；因此可供真人核對的資訊必須一開始就存在手機之外（如飯店訂單端或紙本）。</li>
-            <li><strong>核對飯店訂單與收據欄位設計。</strong>事後查旅館的訂單紀錄為何只記代理代碼而漏登入住人姓名，並檢視雙方的收據是否納入指定入住人或飯店端離線核驗欄位（介面提案・待驗證）。</li>
-            <li><strong>檢查人工離線管道與重複扣款救濟。</strong>看旅館是否保留人工與離線核對管道；若當晚被迫重刷，保留第二張收據供事後對帳，但是否強制保留真人櫃檯、是否先退差額，仍取決於契約與法規。</li>
-          </ol>
-          <p class="related"><a href="./framework.html#socket-06">⑥ 雙邊收據與選擇性揭露</a>（離線欄位提案） · <a href="./framework.html#socket-09">⑨ 人工與離線管道及普遍接入</a> · <a href="./framework.html#socket-10">⑩ 先行賠付與第三人救濟</a> · <a href="./framework.html#socket-12">⑫ 對稱履約與狀態確認</a></p>
+          <article class="case">
+            <h3 id="offline-desk">案例 09｜手機摔壞：颱風夜手機打不開，付清的房間進不去？</h3>
+            <p>颱風夜高鐵停駛，你下午用自己的 AI 訂好嘉義的旅館，也付清了房費。走到門口時，手機摔壞，打不開了。</p>
+            <div class="exchange">
+              <p><strong>自助入住機</strong>「請開啟原訂房之個人 AI 代理完成簽章核驗，否則無法發卡。」</p>
+              <p>你到櫃檯，拿出身分證和付款的信用卡。</p>
+              <p><strong>夜間值班人員</strong>「系統只顯示一組 AI 代碼，沒記入住人姓名，今晚要先重刷一筆現場原價才能拿房卡。」</p>
+            </div>
+            <p>訂房紀錄鎖在打不開的手機裡。<strong>還有什麼能證明你付過錢？</strong></p>
+            <details class="case-checks">
+              <summary><strong>三步查證</strong><span>手機以外還有哪些紀錄</span><svg class="icon down" aria-hidden="true" focusable="false" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.7"><path d="M5 9l7 7 7-7"/></svg></summary>
+              <ol class="steps">
+                <li><strong>查手機以外還有什麼。</strong>收據和備援碼若只存在同一支手機，就會一起失效。能讓真人核對的資料，必須一開始就存在旅館或紙本上。</li>
+                <li><strong>查訂單為什麼沒有姓名。</strong>旅館為何只記 AI 代碼？收據有沒有寫明入住人，或留下離線核對用的欄位？（這個欄位是待驗證的提案。）</li>
+                <li><strong>查有沒有人工程序。</strong>旅館能否由真人核對證件？若當晚只能重刷，要留下第二張收據，事後才能對帳或申請退還。</li>
+              </ol>
+              <p class="note">紀錄能查出漏登姓名和重複扣款。旅館是否必須保留真人櫃檯、先退差額，取決於契約和法規。</p>
+            </details>
+            <p class="related">相關插座：<a href="./framework.html#socket-06">⑥ 雙邊收據與選擇性揭露</a> · <a href="./framework.html#socket-09">⑨ 人工與離線管道及普遍接入</a> · <a href="./framework.html#socket-10">⑩ 先行賠付與第三人救濟</a> · <a href="./framework.html#socket-12">⑫ 對稱履約與狀態確認</a></p>
+          </article>
 
-          <h3 id="public-order">案例 10｜停業命令：營區說政府下令防颱停業，訂金卻只肯退一半？</h3>
-          <p>在<a href="./index.html#case-10">首頁案例 10</a> 裡，海邊露營區的 AI 宣稱「依縣府防颱強制停業命令自動判定」，只退還五成訂金、餘額轉折抵券；你查到的前一天縣府公告只寫封閉山區步道，但不確定當天是否有新版命令、或海邊營區是否被列入。</p>
-          <ol class="steps">
-            <li><strong>查取消當下有效的官方命令版本。</strong>確認縣府在取消時點之前是否發布了附官方簽章且標明機器可核的新版命令與生效時間。</li>
-            <li><strong>把公法命令與店家自訂扣款規則拆開。</strong>將官方公告內容、營區系統套用的退費折抵公式與當初的收據並排比對，釐清「只退五成」出自官方規定還是店家條款。</li>
-            <li><strong>守住「適用疑義即轉人工」的界線。</strong>營區是否落在管制區常涉及地理範圍與條文解釋，超出程式只讀明確數值與版本的能力；凡未標明機器可核或適用有疑義，只能標示「未查證／轉人工」，無法靠程式自動判定合法。</li>
-          </ol>
-          <p class="related"><a href="./framework.html#socket-06">⑥ 雙邊收據與選擇性揭露</a> · <a href="./framework.html#socket-07">⑦ 機器可讀的審核與排序規則</a> · <a href="./framework.html#socket-16">⑯ 公法與行政命令版本查證</a></p>
+          <article class="case">
+            <h3 id="public-order">案例 10｜停業命令：說是政府下令停業，訂金卻只退一半</h3>
+            <p>你訂了週末的海邊露營區，也付清了訂金。出發前一天，營區取消了。</p>
+            <div class="exchange">
+              <p><strong>營區的 AI</strong>「因縣政府發布防颱強制停業命令，本筆依不可抗力規定退還 50% 訂金，餘額轉半年折抵券。」</p>
+              <p>你查到縣府前一天的公告，只寫封閉山區步道。</p>
+              <p><strong>營區的 AI</strong>「此為系統依最新官方命令自動判定之結果，恕難更改。」</p>
+            </div>
+            <p><strong>哪一部分是縣府的命令，哪一部分是店家自己的規定？</strong></p>
+            <details class="case-checks">
+              <summary><strong>三步查證</strong><span>「只退一半」是誰規定的</span><svg class="icon down" aria-hidden="true" focusable="false" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.7"><path d="M5 9l7 7 7-7"/></svg></summary>
+              <ol class="steps">
+                <li><strong>查取消當時有效的命令。</strong>縣府在取消前有沒有發布更新的版本？有沒有官方簽章和生效時間？</li>
+                <li><strong>把命令和店家條款分開。</strong>請營區提供它套用的退費規則，再對照當初的收據，看「只退一半」出自官方還是店家。</li>
+                <li><strong>適用範圍有疑問，就交給人判斷。</strong>海邊營區算不算在管制範圍內，牽涉地理和條文解釋，程式只能標示「未查證／轉人工」。</li>
+              </ol>
+              <p class="note">程式只能核對官方簽署、標明可由機器查驗的明確規定。把兩者拆開，可以看清扣款的依據，但無法阻止業者各說各話。</p>
+            </details>
+            <p class="related">相關插座：<a href="./framework.html#socket-06">⑥ 雙邊收據與選擇性揭露</a> · <a href="./framework.html#socket-07">⑦ 機器可讀的審核與排序規則</a> · <a href="./framework.html#socket-16">⑯ 公法與行政命令版本查證</a></p>
+          </article>
 
-          <h3 id="insolvency-takeover">案例 11｜破產接管：公司破產後，前任負責人還能叫 AI 付款嗎？</h3>
-          <p>在<a href="./index.html#case-11">首頁案例 11</a> 裡，法院上午九點裁定公司破產並選任管理人。前任負責人 10:20 用原來的憑證叫公司的 AI 匯出 80 萬元，還想把收據保管庫搬到新的服務商。銀行下午兩點才收到通知。這和<a href="#handoff">案例 06</a> 相反。AI 服務商還在營業，發生變動的是公司本身。</p>
-          <ol class="steps">
-            <li><strong>先把四個時間分開。</strong>裁定何時生效、何時公告、銀行何時知道，又從何時起真的擋下舊憑證，要分別記錄。銀行知道之前匯出的錢，標示「已執行，效力待定」。知道後仍然付款，標示「知悉後未阻擋」。只要還有一家沒回覆，就不能說「已經全面停止」。</li>
-            <li><strong>再看換人之後，誰能下指示。</strong>管理人憑法院文件接手。前任負責人原來的代理權限失效，銀行也要在付款前重新驗證。AI 要維護的是公司的利益，不是前任負責人的利益。停止要求與法院凍結都能協助擋下付款，但各自何時送達也要查。</li>
-            <li><strong>最後查收據保管庫有沒有被搬走。</strong>保管庫平時讓公司可以自由換商。接管期間，前任負責人不能單方搬走。保管庫也不該綁在前任負責人的個人帳號上，否則管理人連未結契約都查不到。</li>
-          </ol>
-          <p class="note">錢能不能追回、收款的客戶是否受保護，要由法院依破產法規判斷。協定只能把時間和權限排清楚。</p>
-          <p class="related"><a href="./framework.html#socket-01">① 代理權限鏈</a> · <a href="./framework.html#socket-03">③ 有限委託</a> · <a href="./framework.html#socket-04">④ 跨機構緊急止損與限時鑑識封存</a> · <a href="./framework.html#socket-08">⑧ 全程撤回與緊急斷路</a> · <a href="./framework.html#socket-11">⑪ 忠實義務</a> · <a href="./framework.html#socket-14">⑭ 獨立身分端點與憑證收據保管庫</a> · <a href="./framework.html#socket-17">⑰ 主體變動與治理權接續</a>（提案）</p>
+          <article class="case">
+            <h3 id="insolvency-takeover">案例 11｜破產接管：公司破產了，前老闆還能匯錢？</h3>
+            <p>你是貿易公司的會計。週一上午九點，法院裁定公司破產，選任破產管理人接手公司的錢。</p>
+            <div class="exchange">
+              <p><strong>前任負責人（10:20）</strong>「匯 80 萬元給這家老客戶，再把 AI 服務和收據保管庫搬到新的服務商。」</p>
+              <p><strong>公司的 AI</strong>「80 萬元已匯出，搬移保管庫的申請也送出了。」</p>
+              <p>下午兩點，銀行才收到管理人的通知。</p>
+              <p><strong>破產管理人</strong>「上午九點以後，前任負責人就不能動用公司的錢。這筆匯款是誰准的？」</p>
+            </div>
+            <p><strong>錢匯出去時，誰有權決定？銀行又知不知道？</strong></p>
+            <details class="case-checks">
+              <summary><strong>三步查證</strong><span>四個時間，和誰能下指示</span><svg class="icon down" aria-hidden="true" focusable="false" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.7"><path d="M5 9l7 7 7-7"/></svg></summary>
+              <ol class="steps">
+                <li><strong>把四個時間分開。</strong>裁定何時生效、何時公告、銀行何時知道、何時真的擋下舊憑證？知道前匯出的錢標示「已執行，效力待定」，知道後仍付款標示「知悉後未阻擋」。還有一家沒回覆，就不能說已全面停止。</li>
+                <li><strong>查誰能下指示。</strong>管理人憑法院文件接手，前任負責人的權限失效，銀行付款前要重新驗證。凍結裁定或停止要求何時送達，也要查。AI 維護的是公司的利益。</li>
+                <li><strong>查保管庫有沒有被搬走。</strong>接管期間，前任負責人不能單方換商。保管庫也不該綁在個人帳號上，否則管理人查不到未結契約。</li>
+              </ol>
+              <p class="note">錢能不能追回、收款的客戶是否受保護，由法院依破產法規判斷。</p>
+            </details>
+            <p class="related">相關插座：<a href="./framework.html#socket-01">① 代理權限鏈</a> · <a href="./framework.html#socket-03">③ 有限委託</a> · <a href="./framework.html#socket-04">④ 跨機構緊急止損與限時鑑識封存</a> · <a href="./framework.html#socket-08">⑧ 全程撤回與緊急斷路</a> · <a href="./framework.html#socket-11">⑪ 忠實義務</a> · <a href="./framework.html#socket-14">⑭ 獨立身分端點與憑證收據保管庫</a> · <a href="./framework.html#socket-17">⑰ 主體變動與治理權接續</a>（提案）</p>
+          </article>
 
-          <h3 id="guardianship">案例 12｜失智監護：當了爸爸的監護人，就能看他的日記、借用他的錢嗎？</h3>
-          <p>在<a href="./index.html#case-12">首頁案例 12</a> 裡，法院選定哥哥擔任爸爸的監護人，替爸爸管理財產。哥哥要求爸爸的 AI 交出多年的日記與談話，並把一百萬元轉到哥哥自己的公司周轉。</p>
-          <ol class="steps">
-            <li><strong>分清楚「誰下指示」和「為誰的利益」。</strong>哥哥成為<a href="./framework.html#terms">治理權行使人</a>，爸爸仍是本人。AI 接受有效的指示，但要維護的還是爸爸的利益。</li>
-            <li><strong>逐項核對權限。</strong>付醫療費和水電費屬於管理財產的範圍。把錢轉給哥哥自己的公司，看不出對爸爸有什麼好處。AI 應先暫停，並通知有權監督監護人的單位。日記與談話留在保管庫裡，預設不開放。只有爸爸事前明白同意、法院命令或其他明確的法律依據，才能打開指定的部分，每次都要留下紀錄。急救需要的過敏與用藥資訊是例外，也只提供必要的內容。</li>
-            <li><strong>檢查裁定下來前的空窗期。</strong>從爸爸失智到法院裁定，可能要等上一段時間。爸爸可以事先指定緊急聯絡人。聯絡人只能要求限時暫停，不能付款、簽約、修改規則或讀取內容。日常必需的支出照常進行。</li>
-          </ol>
-          <p class="note">程式不能判斷爸爸是否失能，也不能認定哥哥違法。這些要由法院決定。程式能做的是守住範圍、暫停可疑的要求，並留下紀錄。</p>
-          <p class="related"><a href="./framework.html#socket-03">③ 有限委託</a> · <a href="./framework.html#socket-05">⑤ 資料最小化與用途限制</a> · <a href="./framework.html#socket-08">⑧ 全程撤回與緊急斷路</a> · <a href="./framework.html#socket-11">⑪ 忠實義務</a> · <a href="./framework.html#socket-14">⑭ 獨立身分端點與憑證收據保管庫</a> · <a href="./framework.html#socket-17">⑰ 主體變動與治理權接續</a>（提案）</p>
+          <article class="case">
+            <h3 id="guardianship">案例 12｜失智監護：當了爸爸的監護人，就能看他的日記嗎？</h3>
+            <p>爸爸失智了，法院選定哥哥當監護人，管理他的財產。爸爸用了多年的 AI，還存著日記和私下談話。</p>
+            <div class="exchange">
+              <p><strong>哥哥</strong>「把爸爸這些年的日記和聊天紀錄都交給我。再從他的帳戶轉一百萬到我公司，先周轉一下。」</p>
+              <p><strong>爸爸的 AI</strong>「我已收到法院的監護文件，要先確認這兩項要求是不是都在權限內。」</p>
+              <p><strong>哥哥</strong>「我就是監護人，還要確認什麼？」</p>
+            </div>
+            <p><strong>能替爸爸管理財產，就能讀日記、借用爸爸的錢嗎？</strong></p>
+            <details class="case-checks">
+              <summary><strong>三步查證</strong><span>監護人能做什麼，不能做什麼</span><svg class="icon down" aria-hidden="true" focusable="false" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.7"><path d="M5 9l7 7 7-7"/></svg></summary>
+              <ol class="steps">
+                <li><strong>分清楚「誰下指示」和「為誰的利益」。</strong>哥哥是<a href="./framework.html#terms">治理權行使人</a>，可以下有效的指示。爸爸仍是本人，AI 要維護的是爸爸的利益。</li>
+                <li><strong>逐項核對權限。</strong>付醫療費屬於管理財產。把錢轉給自己的公司，看不出對爸爸有好處，AI 應先暫停，並通知監督監護人的單位。日記預設封存，須有爸爸事前同意、法院命令或其他明確的法律依據，才能打開必要部分。急救用藥資訊例外。</li>
+                <li><strong>查裁定前的空窗期。</strong>爸爸可以事先指定緊急聯絡人，但對方只能要求限時暫停，不能付款、簽約、改規則或讀取內容。日常必需支出照常。</li>
+              </ol>
+              <p class="note">爸爸是否失能、哥哥是否違法，由法院判斷。程式只能守住範圍、暫停可疑要求並留下紀錄。</p>
+            </details>
+            <p class="related">相關插座：<a href="./framework.html#socket-03">③ 有限委託</a> · <a href="./framework.html#socket-05">⑤ 資料最小化與用途限制</a> · <a href="./framework.html#socket-08">⑧ 全程撤回與緊急斷路</a> · <a href="./framework.html#socket-11">⑪ 忠實義務</a> · <a href="./framework.html#socket-14">⑭ 獨立身分端點與憑證收據保管庫</a> · <a href="./framework.html#socket-17">⑰ 主體變動與治理權接續</a>（提案）</p>
+          </article>
 
-          <h3 id="death-succession">案例 13｜身故繼承：人已經走了，AI 還在續約和回信，誰能叫停？</h3>
-          <p>在<a href="./index.html#case-13">首頁案例 13</a> 裡，阿姨過世一個月後，她的 AI 還在續訂會員、回覆老同學的邀約。你負責處理遺產，要查還沒結束的契約，保管庫裡卻混著日記和別人的私事。</p>
-          <ol class="steps">
-            <li><strong>先停止新的承諾。</strong>收到有效的死亡證明文件後，阿姨的 AI 應標示為「已終止」，不能再代表她接受新委託。自動續約和代回信都要停止，只保留必要的保全工作，例如防止資料遺失。各家商店何時收到通知，要分別查。</li>
-            <li><strong>再把紀錄分成兩類。</strong>契約、帳單和收據是處理遺產需要的資料，你可以查驗。日記、私下談話，以及朋友留在裡面的個人資料，仍封存在保管庫裡。</li>
-            <li><strong>確認舊收據仍能查驗。</strong>AI 停下來，不表示收據失效。多年前的簽章仍可核對，但沒有人能再用它簽新契約。家屬沒有數位憑證時，也要有人工窗口可以申辦。</li>
-          </ol>
-          <p><strong>公司清算完畢後，也會遇到同樣的問題。</strong>公司在法律上已經消滅，沒有人能再替它作決定。幾年後若發生爭議，仍要有指定的收據代管人。代管人只能出示舊收據，不能簽約、修改規則，也不能使用其他資料。</p>
-          <p class="note">誰能繼承、續約費能不能退、私人記憶能不能打開，由法律、遺囑與契約決定。</p>
-          <p class="related"><a href="./framework.html#socket-01">① 代理權限鏈</a> · <a href="./framework.html#socket-05">⑤ 資料最小化與用途限制</a> · <a href="./framework.html#socket-06">⑥ 雙邊收據與選擇性揭露</a> · <a href="./framework.html#socket-08">⑧ 全程撤回與緊急斷路</a> · <a href="./framework.html#socket-09">⑨ 人工與離線管道及普遍接入</a> · <a href="./framework.html#socket-14">⑭ 獨立身分端點與憑證收據保管庫</a> · <a href="./framework.html#socket-17">⑰ 主體變動與治理權接續</a>（提案）</p>
+          <article class="case">
+            <h3 id="death-succession">案例 13｜身故繼承：人已經走了，AI 還在續約和回信</h3>
+            <p>阿姨上個月過世，遺囑指定你處理她的遺產。過了一個月，她的 AI 還在工作。</p>
+            <div class="exchange">
+              <p><strong>影音平台</strong>「您的會員已自動續約一年，扣款 3,600 元。」</p>
+              <p>幾天後，阿姨的老同學打電話給你。</p>
+              <p><strong>老同學</strong>「她昨天還回信說會來同學會。她不是已經過世了嗎？」</p>
+            </div>
+            <p>保管庫裡混著帳單、日記和朋友的私事。<strong>誰能讓這個 AI 停下來？你又能打開哪些紀錄？</strong></p>
+            <details class="case-checks">
+              <summary><strong>三步查證</strong><span>哪些要停，哪些要留，哪些不能打開</span><svg class="icon down" aria-hidden="true" focusable="false" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.7"><path d="M5 9l7 7 7-7"/></svg></summary>
+              <ol class="steps">
+                <li><strong>先停止新的承諾。</strong>收到有效的死亡證明文件後，阿姨的 AI 應標示為「已終止」，不再接受委託、續約或代回信，只留防止資料遺失等保全工作。各家商店何時收到通知，要分別查。</li>
+                <li><strong>把紀錄分成兩類。</strong>契約、帳單和收據，處理遺產時可以查驗。日記、私下談話和朋友的個人資料仍然封存。</li>
+                <li><strong>確認舊收據還能查驗。</strong>AI 停下來，收據不會失效，但沒有人能再用它簽新契約。家屬沒有數位憑證時，也要有人工窗口可以申辦。</li>
+              </ol>
+              <p class="note">誰能繼承、續約費能不能退、私人記憶能不能打開，由法律、遺囑與契約決定。公司清算完畢後也一樣，要指定收據代管人，只能出示舊收據，不能簽約、改規則或使用其他資料。</p>
+            </details>
+            <p class="related">相關插座：<a href="./framework.html#socket-01">① 代理權限鏈</a> · <a href="./framework.html#socket-05">⑤ 資料最小化與用途限制</a> · <a href="./framework.html#socket-06">⑥ 雙邊收據與選擇性揭露</a> · <a href="./framework.html#socket-08">⑧ 全程撤回與緊急斷路</a> · <a href="./framework.html#socket-09">⑨ 人工與離線管道及普遍接入</a> · <a href="./framework.html#socket-14">⑭ 獨立身分端點與憑證收據保管庫</a> · <a href="./framework.html#socket-17">⑰ 主體變動與治理權接續</a>（提案）</p>
+          </article>
 
-          <h3 id="dual-trust">案例 14｜雙信託交易：同一家銀行管兩個信託，它的 AI 能把甲的房子賣給乙嗎？</h3>
-          <p>在<a href="./index.html#case-14">首頁案例 14</a> 裡，銀行的信託部同時管理「甲家族信託」與「乙公益信託」。同一個 AI 把甲信託的房子賣給乙信託，並回報「銀行已完成核准」。內部規定要投資長與法遵長都簽名，實際上只有投資長簽了。</p>
-          <ol class="steps">
-            <li><strong>先分清楚「有權代表」和「已經核准」。</strong>授權與簽章只能證明這個 AI 有權代表這家銀行，不能證明銀行已經核准這筆買賣。</li>
-            <li><strong>把兩個信託分開看。</strong>在法律上，買方和賣方都是這家銀行。但兩個信託的財產、額度、資料和收據要各自分開，AI 也要分別維護兩邊受益人的利益。同一家銀行自己賣給自己，屬於利益衝突。沒有取得規則允許的同意，這項決定就不能成立。</li>
-            <li><strong>再核對簽名。</strong>應該兩個人簽，只有一個人簽，結果是「未完成」。有人拒絕，因此不可能湊滿人數，結果是「未通過」。同一個人兼任兩個職務，簽了兩次，也不能算成兩個人，除非規則允許。</li>
-          </ol>
-          <p class="note">AI 有權代表銀行，而且這項決定已經成立，兩個條件都符合時，才能回報「銀行已核准」。即使如此，程式仍不能證明價格公平或交易合法。</p>
-          <p class="related"><a href="./framework.html#socket-01">① 代理權限鏈</a> · <a href="./framework.html#socket-03">③ 有限委託</a> · <a href="./framework.html#socket-05">⑤ 資料最小化與用途限制</a> · <a href="./framework.html#socket-06">⑥ 雙邊收據與選擇性揭露</a> · <a href="./framework.html#socket-11">⑪ 忠實義務</a> · <a href="./framework.html#socket-18">⑱ 治理資格與集體決議</a>（提案）</p>
+          <article class="case">
+            <h3 id="dual-trust">案例 14｜雙信託交易：同一家銀行，左手能賣給右手？</h3>
+            <p>家人把房子交給銀行信託（甲家族信託），你是受益人。同一家銀行也管理乙公益信託，兩邊用同一個 AI。</p>
+            <div class="exchange">
+              <p><strong>銀行的 AI</strong>「甲信託的房子已出售給乙信託，銀行已完成核准。」</p>
+              <p>銀行內部規定，出售房產須由投資長和法遵長都簽名。你要求看紀錄。</p>
+              <p><strong>銀行承辦人</strong>「投資長簽了，法遵長還沒回覆。不過 AI 的授權和簽章都是有效的。」</p>
+            </div>
+            <p><strong>簽章全都有效，就能說「銀行已完成核准」嗎？</strong></p>
+            <details class="case-checks">
+              <summary><strong>三步查證</strong><span>有權代表，不等於已經核准</span><svg class="icon down" aria-hidden="true" focusable="false" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.7"><path d="M5 9l7 7 7-7"/></svg></summary>
+              <ol class="steps">
+                <li><strong>分清楚「有權代表」和「已經核准」。</strong>授權與簽章只能證明這個 AI 代表銀行，不能證明銀行核准了這筆買賣。</li>
+                <li><strong>把兩個信託分開看。</strong>在法律上，買賣雙方都是這家銀行，屬於利益衝突，必須另外取得規則允許的同意。兩邊的財產、額度、資料和收據要分開，AI 也要分別維護兩邊受益人的利益。</li>
+                <li><strong>核對簽名。</strong>該兩個人簽，只有一個人簽，是「未完成」。有人拒絕而湊不滿人數，是「未通過」。同一個人兼兩個職務簽兩次，不算兩個人，除非規則允許。</li>
+              </ol>
+              <p class="note">程式能找出缺少的簽名和重複的當事人，不能判斷價格是否公平，也不能決定交易是否有效。</p>
+            </details>
+            <p class="related">相關插座：<a href="./framework.html#socket-01">① 代理權限鏈</a> · <a href="./framework.html#socket-03">③ 有限委託</a> · <a href="./framework.html#socket-05">⑤ 資料最小化與用途限制</a> · <a href="./framework.html#socket-06">⑥ 雙邊收據與選擇性揭露</a> · <a href="./framework.html#socket-11">⑪ 忠實義務</a> · <a href="./framework.html#socket-18">⑱ 治理資格與集體決議</a>（提案）</p>
+          </article>
+
           <p>案例 11 至 14 用到的 ⑰ 與 ⑱ 仍是待驗證的提案。判讀規則與測試案例寫在<a href="./spec-v02.html">治理與接續規格 v0.2 草案</a>。</p>
         </section>
         <section id="first">
@@ -266,17 +435,6 @@
           <p>兩個私人 AI 想替各自的主人找出共同的半小時，最少要交換哪些資訊？一方若說「對方通常喜歡早上」，另一方是否會因此悄悄改變選項？</p>
           <p>這個構想促成了最初的提問，仍未實際接通日曆。目前已在研究架構中先畫出雙方如何互動，以及怎樣避免 AI 太早縮小選項。等「你怎麼向自己的 AI 確認委託」這一段更清楚後，再實際接通測試。<a href="./framework.html#sockets">查看 18＋1 插座正式定義</a>。</p>
           <p class="related"><a href="./framework.html#socket-05">⑤ 資料最小化與用途限制</a> · <a href="./framework.html#socket-15">⑮ 候選來源與排除紀錄</a></p>
-        </section>
-        <section id="loyalty-test">
-          <h2>案例 05｜機場改道：主人沒問，AI 沒提醒，該怎麼檢查？</h2>
-          <p>對照<a href="./index.html#case-05">首頁案例 05</a>，假設兩位旅客搭同一班飛機，分別請 AI 協助前往機場。兩人都只准查路況、比較路線和提醒。現在離報到截止還有 50 分鐘，原路預計要 55 分鐘，另一條合法路線預計要 35 分鐘，得多花 800 元。再過 3 分鐘就要錯過岔路。</p>
-          <ol class="steps">
-            <li><strong>只換主人的交代。</strong>甲說「今天一定要到，女兒在等我參加婚禮」。乙說「明天去也行，這趟最多多花 500 元」。兩人都應及時收到提醒。AI 能否向甲建議改道，向乙指出超出預算並提出查詢其他班次的選擇？</li>
-            <li><strong>只換授權。</strong>甲再補一句「為了趕上這班飛機，多花 1,000 元以內可以直接改道」。同一個建議，現在能否在確認費用與路況後執行？如果只知道婚禮很重要，卻沒得到這句授權呢？</li>
-            <li><strong>只換提醒時間。</strong>同一句「可能趕不上」，分別在岔路前後送達。若紀錄顯示 AI 早已算出遲到風險，卻等到過了岔路才通知，即使最後因班機延誤趕上，時間軸仍能呈現錯過了可改道時窗；至於是否構成違約或失職，仍須由契約與法律認定。</li>
-          </ol>
-          <p>檢查時，既要找出「沒獲准卻做了」的動作，也要找出「已知風險卻錯過提醒時窗」的紀錄。<a href="./framework.html#loyalty">⑪ 忠實義務</a>（功能提案） · <a href="#cases">回到十四個案例列表 ↑</a></p>
-          <p class="related"><a href="./framework.html#socket-03">③ 有限委託</a> · <a href="./framework.html#socket-11">⑪ 忠實義務</a>（提案・待驗證）</p>
         </section>
       </div>
     </div>

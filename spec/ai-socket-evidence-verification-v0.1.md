@@ -21,7 +21,8 @@ The [16 sockets](../framework.html#sockets) locate protocol interfaces and insti
 | Right foundation, at the other party's resource | ③ checking authority again at execution, ⑫ confirming resource changes under symmetric deadlines |
 | Back-office controls for large institutions | ⑤ signed extra-data purpose locks, ⑦ machine-readable, replayable review and ranking rules, ⑬ independent audit and collective remedies |
 | Brake across the entire path | ⑧ limits, stop requests and withdrawal from internal inference through queued execution |
-| Social and legal safety net | ① legal identity roots and warrant tiers, ④ loss containment and time-bounded seal, ⑨ human/offline fallback and universal access, ⑩ initial compensation and third-party redress, ⑯ public-law and executive-order version check (plus the cross-cutting standard governance frame) |
+| Social and legal safety net | ① legal identity roots and warrant tiers, ④ loss containment and time-bounded seal, ⑨ human/offline fallback and universal access, ⑩ initial compensation and third-party redress, ⑯ public-law and executive-order version check |
+| Shared governance (+1) | Public maintenance of standard versions, open conformance tests and proportionate requirements across all 16 sockets |
 
 The left foundation separates **work, information, inference and memory**. A grant in one dimension supplies no implicit grant in another. Under [socket ⑪](../framework.html#loyalty), an agent should identify risks and preserve the principal's choices within existing authority. Loyalty grants no additional access.
 

@@ -15,6 +15,7 @@ from preview import FILES, PAGES, PREFIX, ROOT, SITE_PAGES, Preview
 LANGUAGES = {"": "en", "zh-tw/": "zh-Hant-TW"}
 PRODUCT_SOURCES = {"about.fb.com", "muse.ai", "support.google.com"}
 SPEC_SOURCES = {"datatracker.ietf.org", "agentliaisonprotocol.org", "github.com"}
+TIMESTAMP_REFERENCES = {"https://opentimestamps.org/", "https://www.rfc-editor.org/rfc/rfc3161.html"}
 
 
 class Request:
@@ -102,7 +103,8 @@ class Page(HTMLParser):
             # 外部資料只作為讀者可點選的來源。所有載入的資產仍須在站內。
             url = urlsplit(attrs["href"])
             allowed = SPEC_SOURCES if self.path.endswith("/spec.html") else PRODUCT_SOURCES
-            assert url.netloc in allowed and url.path, url
+            timestamp = self.path.endswith("/questions.html") and url.geturl() in TIMESTAMP_REFERENCES
+            assert timestamp or (url.netloc in allowed and url.path), url
             self.sources.append(attrs["href"])
         elif tag in ("a", "link"):
             self.links.append(attrs["href"])
@@ -173,7 +175,17 @@ def check_site():
 
 def check_edition(pages, lang):
     home = pages["index.html"]
-    assert {"./framework.html#blueprint", "./spec.html", "./lab.html"} <= set(home.links)
+    cases = pages["questions.html"]
+    architecture = pages["framework.html"]
+    assert {"#records", "./questions.html#cases", "./questions.html#hotel", "./questions.html#custody",
+            "./framework.html#socket-06", "./framework.html#socket-12",
+            "./framework.html#blueprint", "./spec.html", "./lab.html"} <= set(home.links)
+    assert {"hotel", "custody", "timestamp", "coffee", "handoff"} <= cases.ids
+    assert TIMESTAMP_REFERENCES <= set(cases.sources)
+    sockets = {f"socket-{i:02}" for i in range(1, 17)}
+    assert {x for x in architecture.ids if x.startswith("socket-")} == sockets
+    assert "governance" in architecture.ids and "./framework.html#governance" in cases.links
+    assert "./index.html#records" in cases.links
     essays = pages["essays.html"]
     assert essays.sections == ["part-1", "part-2", "part-3"] and "contents" in essays.ids
     assert essays.tags.count("article") == 22
@@ -188,7 +200,7 @@ def check_edition(pages, lang):
     assert lab.sections == ["lists", "ranking", "verify", "evidence"]
     assert {"score-A", "score-B", "score-C", "score-D", "permit", "calculate"} <= lab.ids
     check_spec(pages["spec.html"], lang)
-    print(f"{lang} 通過。6 頁、22 篇導讀、13/12/9/14 項檢查、7 節未解問題、11 節規格。")
+    print(f"{lang} 通過。6 頁、16＋1 索引、22 篇導讀、13/12/9/14 項檢查、7 節案例與問題、11 節規格。")
 
 
 def check_spec(page, lang):

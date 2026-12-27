@@ -7,7 +7,7 @@ from urllib.parse import urlsplit
 
 ROOT = Path(__file__).resolve().parents[1]
 PREFIX = "/ai-socket/"
-SITE_PAGES = ("index.html", "framework.html", "spec.html", "lab.html", "questions.html", "essays.html")
+SITE_PAGES = ("index.html", "questions.html", "framework.html", "lab.html", "spec.html", "essays.html")
 PAGES = SITE_PAGES + tuple("zh-tw/" + name for name in SITE_PAGES)
 FILES = {
     **{page: "text/html; charset=utf-8" for page in PAGES},

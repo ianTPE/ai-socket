@@ -2,23 +2,24 @@
 
 # AI Socket
 
-[Architecture](https://iantpe.github.io/ai-socket/framework.html) · [Evidence Spec v0.1](https://iantpe.github.io/ai-socket/spec.html) · [Interactive Lab](https://iantpe.github.io/ai-socket/lab.html) · [Open Questions](https://iantpe.github.io/ai-socket/questions.html) · [Essay Guides](https://iantpe.github.io/ai-socket/essays.html)
+[Cases and questions](https://iantpe.github.io/ai-socket/questions.html) · [Architecture](https://iantpe.github.io/ai-socket/framework.html) · [Interactive lab](https://iantpe.github.io/ai-socket/lab.html) · [Evidence Spec v0.1](https://iantpe.github.io/ai-socket/spec.html) · [Essay guides](https://iantpe.github.io/ai-socket/essays.html)
 
-Your AI places an order and the money is already gone. The platform says the deal is binding, your AI vendor says it is not responsible, and every log and rule sits on someone else’s server. Can you stop it at once, prove what happened, contain your loss without a three-year lawsuit, and unplug to switch AI providers?
+## What did the hotel agree to?
 
-Electricity reached every household and small workshop not through power plants alone, but through circuit breakers, meters, vendor-neutral sockets, and legally enforced liability. Commercial markets will keep advancing AI capability on their own; **AI Socket is an independent research project and draft specification (not a live claims-recovery service)** working back from 30-year universal adoption to separate what open protocols can check from what public law must enforce across five missing foundations:
+Imagine asking your AI to contact a hotel’s AI for a work trip to San Jose. Your AI reports a prepaid rate of $280 a night with a full refund if you cancel at least 72 hours before check-in. You ask to cancel with two weeks to spare. The hotel’s AI says the booking is nonrefundable.
 
-- **Circuit breakers and candidate logs**: Bound authority, trim data, stop actions midstream, and log candidate sources against silent filtering.
-- **Cross-venue verifiable receipts**: Share one salted receipt across courts, regulators, police, and redacted public self-defense without mass surveillance.
-- **Fair rules between big and small firms**: Connect via open self-tests, lock review and ranking rule versions, and curb coercive data demands.
-- **Switching AI providers without lock-in**: Keep endpoints and receipt vaults independent so you can exit even if an outgoing vendor fails or turns hostile.
-- **Fast loss containment and public fallbacks**: Interface with credential freezes, first-loss compensation, third-party redress, human help, and neutral governance.
+You have two replies and a summary that lists only the dates and price. **Can you take the original records to someone you trust for an independent check?**
+
+[The fictional booking](index.html#records) starts with two records to look for. A bilateral receipt could show which terms each side confirmed. The hotel’s reservation record could show which plan it actually booked. Either record might be missing. The replies alone cannot settle the refund.
+
+AI Socket is Ian’s independent research project. Imagine a five-person firm in Hsinchu, Taiwan, running your personal AI. The goal is for you to choose separate providers for record storage and verification. Even if the original firm closes, you should be able to share just the evidence relevant to this dispute.
 
 ## Where to start
 
-- **Map the 16 sockets and two-half split.** Open the [Architecture](framework.html#blueprint) to see the two-bank bridge, [all 16 boundary sockets plus the cross-cutting governance frame](framework.html#sockets), and the [six explicit tradeoffs from two rounds of AI critique](framework.html#adoption).
-- **Check the executable evidence rules.** Read [Evidence Verification v0.1](spec.html) to see how software separates credential approvals, independent confirmations, and agent overclaims.
-- **Test inference boundaries and open questions.** Without signing into any commercial product, use the [ranking lab](lab.html#ranking), [22 essay guides](essays.html#contents), and [Open Questions](questions.html#cases) (alongside the December 25, 2026 two-account Muse field notes in [Spec v0.1 §8](spec.html#section-8)) to inspect where delegation boundaries, silent option filtering, policy changes, refunds, and provider handoffs break down.
+- [Cases and questions](questions.html#cases) explores who accepted a coffee invitation and who can take over a pending refund. Read the [field notes from one two-account Muse trial](spec.html#section-8).
+- [16 + 1 by question](framework.html#sockets) connects everyday problems to 16 sockets. Shared governance covers standard versions, open tests and verification costs. The [blueprint](framework.html#blueprint) describes which checks software can perform and which safeguards depend on institutions.
+- [Try the ranking lab](lab.html#ranking) to change what data a tool can use. The [22 essay guides](essays.html#contents) trace the research in three parts.
+- [Receipt custody and timestamps](questions.html#custody) explores keeping the original privately and using a blockchain or a timestamp authority for proof of existence. A fingerprint cannot recover a lost receipt or establish the hotel’s agreement. The v0.1 verifier implements neither timestamping option.
 
 ## Evidence Verification v0.1
 
@@ -46,11 +47,11 @@ Visit [English](http://127.0.0.1:8000/ai-socket/) or [繁體中文](http://127.0
 
 | Path | Contents |
 | --- | --- |
-| `index.html` | Dispute-scene opening, three routes, and expandable 16-socket blueprint notes |
+| `index.html` | San Jose booking case, records to request, research links and expandable 16 + 1 blueprint |
 | `framework.html` | Full two-bank blueprint (16 boundary sockets + cross-cutting governance frame), two rounds of AI critique and six explicit tradeoffs, four dimensions of authority, and 48 checks |
 | `spec.html` | All 11 sections of Evidence Verification v0.1, including the December 25, 2026 Muse field notes (§8) |
 | `lab.html`, `assets/lab.js` | Candidate filtering, inference-adoption toggle, and exhaustive 81-case ranking verification |
-| `questions.html` | Product and field-test comparisons, privacy, derived memory, reverse-inference risks, and loyalty tests |
+| `questions.html` | Booking terms, receipt custody, timestamping, product comparisons, privacy, derived memory, inference and loyalty tests |
 | `essays.html` | Three parts and 22 essay guides (`#essay-01` through `#essay-22`) |
 | `zh-tw/` | Complete Traditional Chinese editions of all six HTML pages |
 | `assets/site.css`, `assets/mark.svg`, `assets/hero.webp` | Shared responsive and print styles, mark, and editorial illustration |
@@ -63,7 +64,7 @@ Both editions share local assets and relative links with no build step, external
 python3 -B tools/check.py
 ```
 
-This offline check exercises the preview server in memory across all 12 pages, verifies bidirectional language switches, links, anchors, assets, and structural counts, compares `spec.html` and `zh-tw/spec.html` against their Markdown sources, enumerates the lab combinations independently, and runs `spec/verify.py`. External links are checked for HTTPS and allowed domains without network requests. Update `SITE_PAGES` or `FILES` in `tools/preview.py` when adding pages or assets.
+This offline check exercises the preview server in memory across all 12 pages, verifies bidirectional language switches, links, anchors, assets, and the 16 + 1 index and structural counts, compares `spec.html` and `zh-tw/spec.html` against their Markdown sources, enumerates the lab combinations independently, and runs `spec/verify.py`. External links are checked for HTTPS and allowed domains without network requests. Update `SITE_PAGES` or `FILES` in `tools/preview.py` when adding pages or assets.
 
 ### Browser checks
 

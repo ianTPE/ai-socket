@@ -15,10 +15,10 @@
       <a class="brand" href="./index.html" aria-label="AI Socket 首頁"><img src="../assets/mark.svg" width="34" height="36" alt="">AI Socket</a>
       <nav aria-label="主選單">
         <a href="./index.html">首頁</a>
+        <a href="./questions.html"><span>生活</span>案例</a>
         <a href="./framework.html" aria-current="page"><span>研究</span>架構</a>
-        <a href="./spec.html">規格</a>
         <a href="./lab.html"><span>互動</span>實驗</a>
-        <a href="./questions.html"><span>未解</span>問題</a>
+        <a href="./spec.html">規格<span> v0.1</span></a>
         <a href="./essays.html">隨筆<span>導讀</span></a>
       </nav>
       <a class="lang-switch" href="../framework.html" lang="en" hreflang="en">English</a>
@@ -26,16 +26,16 @@
   </header>
   <main id="main" class="wrap inside layers-page">
     <header class="intro">
-      <p class="eyebrow">研究架構　／　從三十年後的普及倒推整體藍圖</p>
-      <h1>當 AI 已經夠聰明，人類社會還缺哪幾層底座才敢插上？</h1>
-      <p class="lead">三十年後，每個家庭和小公司用 AI，能不能像把插頭插上牆壁一樣放心？模型再聰明也不夠。出事前，你能不能設下界線、隨時喊停，並看出有沒有選項被悄悄拿掉？出事時，誰先止損，誰拿得出證據？想離開時，能不能換一家 AI，又不被大平台刁難？</p>
-      <p class="lead">這一頁先畫出整座橋，分清哪些事靠協定就能查驗、哪些事必須由法律和制度接手，再說明第一階段為什麼從你和自己的 AI 這一岸做起。</p>
+      <p class="eyebrow">研究架構　／　16＋1</p>
+      <h1>從一筆訂房，看誰負責哪一步</h1>
+      <p class="lead">你准 AI 做什麼、兩個 AI 各自答應什麼、飯店最後登記什麼，可能得查三份不同的紀錄。<a href="./questions.html#hotel">從訂房爭議看起</a>，或直接<a href="#sockets">按生活問題找插座</a>。</p>
+      <p class="lead">AI 插座從三十年後人人都用 AI 的情境倒推。16 個插座分別處理委託中的問題，另外一層<a href="#governance">共同治理（＋1）</a>決定誰能訂標準、怎麼改、誰負擔費用。</p>
     </header>
     <div class="reading">
       <aside class="toc" aria-label="本頁目錄">
         <h2>本頁目錄</h2>
         <a href="#blueprint"><span class="num">01</span>整體藍圖與對岸</a>
-        <a href="#sockets"><span class="num">02</span>十六個插座與兩半分工</a>
+        <a href="#sockets"><span class="num">02</span>16＋1 問題索引</a>
         <a href="#adoption"><span class="num">03</span>三十年普及檢驗與取捨</a>
         <a href="#architecture"><span class="num">04</span>左岸底座：治理與執行</a>
         <a href="#loyalty"><span class="num">05</span>⑪ 忠實義務</a>
@@ -49,7 +49,7 @@
         <section id="blueprint">
           <h2>為什麼整體架構不能只看單一 AI，也不能畫成同心圓？</h2>
           <p>若只畫「人類 → 自己的 AI 替身」，看起來就像替身活在與世隔絕的房間裡；而若從個人往外畫成四層同心圓，又會把「我」當成全世界唯一的圓心，忽略了<strong>門外對面也站著另一個主人、另一個替身，或是握有規則與真實資源的機構</strong>。</p>
-          <p>經過五家 AI（Codex、Claude、Pi、Kilo、agy）兩輪獨立切分與交叉挑錯，整體架構收斂為<strong>「兩岸雙底座＋門外互動橫樑＋機構後台框＋貫穿煞車＋社會與法律底網」</strong>：</p>
+          <p>經過五家 AI（Codex、Claude、Pi、Kilo、agy）兩輪獨立切分與交叉挑錯，整體架構收斂為<strong>「兩岸雙底座＋門外互動橫樑＋機構後台框＋貫穿煞車＋社會與法律底網」</strong>，由跨層標準治理外框涵蓋全體。</p>
 
           <figure class="blueprint-card" aria-labelledby="bp-title">
             <figcaption class="bp-head">
@@ -144,14 +144,35 @@
 
           <h3>這張藍圖釐清的三條結構界線</h3>
           <ol class="steps">
-            <li><strong>沒有雙邊再驗權，就只是「兩台 AI 很安全地交換假話」。</strong>我方底座只能證明「本人准過」，無法證明對方有空、後台沒偷改門檻，或便當真的送齊五個。跨出門外後，掌握真實資源的一方必須在自己的執行點再次驗權，並靠雙邊互簽收據對齊狀態。</li>
+            <li><strong>沒有雙邊再驗權，就只是「兩台 AI 很安全地交換假話」。</strong>我方能出示當時留存的授權紀錄。只有憑證答覆時，<a href="./spec.html#section-10">無法判斷是誰操作</a>，也無法證明對方有空、後台沒偷改門檻，或便當真的送齊五個。跨出門外後，掌握真實資源的一方必須在自己的執行點再次驗權，並靠雙邊互簽收據對齊狀態。</li>
             <li><strong>朋友 AI 與大機構 AI 不必拆成兩套協定，差別在權力對不對稱。</strong>判斷右岸是否需要外掛監督框，看三件事：誰能單方改規則、誰能不談就走、出事時誰握有紀錄。朋友約時間兩邊對稱；面對銀行、公所或大型平台時三項都偏向對方，右岸就必須補上 <strong>⑦ 機器可讀規則</strong> 與 <strong>⑬ 外部查核與整批補救</strong>。</li>
             <li><strong>替身要站在自己主人的立場考慮。</strong>兩個 AI 一起協調時，各自都要留意主人的利益。即使雙方很快達成共識，也要檢查有沒有忽略對主人更有利的選擇。這屬於<a href="#loyalty">⑪ 忠實義務</a>。至於 <strong>⑩ 誰先賠</strong>，程式能留下證據，賠付責任仍須由契約與法律制度處理。</li>
           </ol>
         </section>
 
         <section id="sockets">
-          <h2>從十三個到十六個邊界插座：拆清「協定介面」與「制度接手」兩半</h2>
+          <h2>從生活問題找 16＋1</h2>
+          <p>點選問題看案例或進一步說明。下方的<a href="#responsibilities">分工表</a>列出哪些能由程式檢查、哪些需要制度配合。</p>
+          <dl class="socket-index">
+            <div id="socket-01"><dt>① 代理鏈</dt><dd><a href="./questions.html#hotel">這個 AI 代表飯店、連鎖集團，還是代訂業者？</a></dd></div>
+            <div id="socket-02"><dt>② 雙向驗明身分</dt><dd><a href="./questions.html#hotel">雙方怎麼確認訊息真的來自對方的 AI？</a></dd></div>
+            <div id="socket-03"><dt>③ 有限委託</dt><dd><a href="./questions.html#hotel">你准 AI 詢價，也准它訂不能退款的房間嗎？</a></dd></div>
+            <div id="socket-04"><dt>④ 跨機構止損與封存</dt><dd><a href="#adoption">帳號遭冒用，誰能通知飯店和銀行暫停處理，限時保全相關紀錄？</a></dd></div>
+            <div id="socket-05"><dt>⑤ 少交資料</dt><dd><a href="./essays.html#essay-02">找半小時喝咖啡，要交出整週的行程嗎？</a></dd></div>
+            <div id="socket-06"><dt>⑥ 雙邊收據</dt><dd><a href="./index.html#records">哪一方提出全額退款？對方確認了哪些條件？雙方各自留了什麼？</a></dd></div>
+            <div id="socket-07"><dt>⑦ 審核與排序規則</dt><dd><a href="./questions.html#hotel">飯店自動拒絕退款時，用了哪一版規則？能照當時的資料重跑嗎？</a></dd></div>
+            <div id="socket-08"><dt>⑧ 煞車</dt><dd><a href="#role-08">你說「先別訂」，還在排隊的訂房要求停得下來嗎？</a></dd></div>
+            <div id="socket-09"><dt>⑨ 人工與離線服務</dt><dd><a href="#adoption">手機壞了，旅客能請櫃檯人員查訂房、辦入住嗎？</a></dd></div>
+            <div id="socket-10"><dt>⑩ 先行賠付與第三人救濟</dt><dd><a href="#adoption">若爭議讓旅客一時無錢另找住處，誰先墊付？無辜受影響的人怎麼求助？</a></dd></div>
+            <div id="socket-11"><dt>⑪ 忠實義務</dt><dd><a href="./questions.html#loyalty-test">再過三分鐘就錯過往機場的捷徑，AI 該主動提醒嗎？</a></dd></div>
+            <div id="socket-12"><dt>⑫ 履約與狀態確認</dt><dd><a href="./questions.html#handoff">飯店系統實際登記哪個方案？取消有沒有生效？退款到帳了嗎？每一步要找誰確認？</a></dd></div>
+            <div id="socket-13"><dt>⑬ 獨立查核與整批補救</dt><dd><a href="#role-13">同一條錯誤規則影響上千筆退款，誰能查出受影響的訂單並要求重審？</a></dd></div>
+            <div id="socket-14"><dt>⑭ 獨立門牌與收據保險箱</dt><dd><a href="./questions.html#custody">原來的 AI 公司歇業，誰能讓你帶走收據、接手還沒退的款項？</a></dd></div>
+            <div id="socket-15"><dt>⑮ 候選來源與排除紀錄</dt><dd><a href="#keyboard">你要找能接手機的鍵盤，折疊鍵盤在哪一步消失了？</a></dd></div>
+            <div id="socket-16"><dt>⑯ 公法與行政命令版本查證</dt><dd><a href="#adoption">如果飯店說政府下令停業，能查到當時有效的官方命令嗎？飯店自己的退費條款另查⑦。</a></dd></div>
+            <div id="governance"><dt>＋1 跨層標準治理</dt><dd><a href="./questions.html#custody">誰能修改共同收據格式？小公司負擔得起查驗嗎？這一層管轄全部 16 個插座。</a></dd></div>
+          </dl>
+          <h3 id="responsibilities">協定與制度怎麼分工？</h3>
           <p>AI 插座最初從日常生活整理出十三個插座；經三十年普及壓力測試與後續兩輪多家 AI 交叉挑錯後，架構做出兩項關鍵修正：第一，將原先混在 <strong>⑪</strong> 的換商工程拆為 <strong>⑭ 自由選商與無痛遷移</strong>、將未編號的候選來源單升格為 <strong>⑮ 候選來源與排除紀錄</strong>、將政府法令獨立為 <strong>⑯ 公法與行政命令版本查證</strong>，並把管轄全部插座的「標準公共治理、公開互通合格條件與分級合規」升格為編號外的<strong>跨層治理外框</strong>（不偽裝成第 ⑰ 顆插座）。第二，不再宣稱每顆插座「職責單一」——因為 ①、③、⑤、⑥、⑫、⑭ 等跨主體邊界問題，本質上都同時包含<strong>「A. 協定介面可機器查驗的一半」與「B. 必須靠立法與公共制度接手的另一半」</strong>，缺了制度那一半，絕不能宣稱該邊界已守住：</p>
           <div class="table-wrap">
             <table class="data-table">
@@ -162,8 +183,8 @@
                 <tr><td><strong>左岸｜我方門內底座</strong></td><td>③ 有限委託（生成與綁定）<br>⑤ 少交資料（出門前裁剪）<br>⑥ 門內與人機核准收據<br><a href="#loyalty">⑪ 忠實義務</a><br><a href="#portability">⑭ 獨立門牌與收據保險箱</a><br>⑮ 候選來源與排除紀錄</td><td><strong>協定介面：</strong>攔截工作、資訊、推論、記憶呼叫；留存「本人 ↔ 自家服務商」回述核准收據；進入推論前記錄候選來源單；採開放自託管保險箱格式分離門牌與服務商。<br><strong>制度接手：</strong>忠實義務的違約認定，以及人機核准收據在本人與服務商爭訟時的舉證效力。</td></tr>
                 <tr><td><strong>中間橫樑｜門口與互動協定</strong></td><td>① 代理鏈出示（平時最小揭露）<br>② 雙向驗明對方<br>③ 有限委託出示<br>⑥ 雙邊加鹽收據與選擇性揭露<br>⑫ AI 間對稱履約協定<br><a href="#portability">⑭ 未結任務移交與退場存證</a></td><td><strong>協定介面：</strong>公開測試向量自測互通；外來話標為「外部主張」降權；收據採雙邊各持鹽值的加鹽欄位承諾樹、系統接收回執／時間戳見證與顯示遮蔽範圍的局部揭露（僅驗簽章與未竄改）。<br><strong>制度接手：</strong>禁加私規過路費由競爭法執法；當事人持自身收據局部公開自證時的反 NDA 封口豁免。</td></tr>
                 <tr><td><strong>右岸｜對方資源執行點</strong></td><td>③ 資源端再驗權<br>⑫ 真實狀態寫入與對稱時效確認</td><td><strong>協定介面：</strong>資源持有者在執行點再次檢查委託範圍、次數與效期（含對手換商後再驗權），超時自動簽發遲延或未簽回異常紀錄。<br><strong>制度接手：</strong>強勢方若無正當理由拒絕新服務商代辦，須附理由轉人工且不得取消訂單、加價或沒收已付款。</td></tr>
-                <tr><td><strong>右岸外掛｜大機構與平台後台框</strong></td><td>⑤ 超額索資理由簽章與用途鎖定<br>⑦ 機器可讀且可重跑的審核與排序規則<br>⑬ 外部獨立查核與整批補救</td><td><strong>協定介面：</strong>格式化公開審核門檻、撮合排序與商業贊助標記；要求標準外欄位時將索資理由與用途鎖定寫入收據。<br><strong>制度接手：</strong>強制大平台接入與揭露、禁止拿小廠交易資料訓練競品、監理抽查重跑與整批退費重審。</td></tr>
-                <tr><td><strong>橫貫全段</strong></td><td>⑧ 煞車</td><td><strong>協定介面：</strong>門內推論、門口送出到門外排隊履約皆可喊停或觸發異常斷路。<br><strong>制度接手：</strong>已送出或已扣款後的法定撤回權與解約退費期限。</td></tr>
+                <tr id="role-13"><td><strong>右岸外掛｜大機構與平台後台框</strong></td><td>⑤ 超額索資理由簽章與用途鎖定<br>⑦ 機器可讀且可重跑的審核與排序規則<br>⑬ 外部獨立查核與整批補救</td><td><strong>協定介面：</strong>格式化公開審核門檻、撮合排序與商業贊助標記；要求標準外欄位時將索資理由與用途鎖定寫入收據。<br><strong>制度接手：</strong>強制大平台接入與揭露、禁止拿小廠交易資料訓練競品、監理抽查重跑與整批退費重審。</td></tr>
+                <tr id="role-08"><td><strong>橫貫全段</strong></td><td>⑧ 煞車</td><td><strong>協定介面：</strong>門內推論、門口送出到門外排隊履約皆可喊停或觸發異常斷路。<br><strong>制度接手：</strong>已送出或已扣款後的法定撤回權與解約退費期限。</td></tr>
                 <tr><td><strong>底層｜社會、公法與法律制度網</strong></td><td>① 法定身分根與令狀分層溯源<br>④ 跨主體止血與限時鑑識封存<br>⑨ 人工離線保底與普遍接入<br>⑩ 先行賠付與無辜第三人救濟<br>⑯ 公法與行政命令版本查證</td><td><strong>協定介面：</strong>核對官方發布時標明可機器查驗的明確數值／禁令版本與生效時點（模糊條文、跨法域或查無版本一律標「未查證」轉人工）；提供止血廣播與限時封存接口。<br><strong>制度接手：</strong>法定憑證根、司法令狀解封、公共保險箱託管與查驗經費、先行賠付（含未使用 AI 之第三人）及標準中立公共治理。</td></tr>
               </tbody>
             </table>
@@ -171,12 +192,12 @@
 
           <h3>「可以」是誰說的？實測後想補的兩條規則</h3>
           <ol class="steps">
-            <li><strong>收據多一格「誰答應的」。</strong>填本人或 AI。如果是 AI，就附上依哪條授權、範圍到哪裡。對方沒說明時，先記成「對方 AI 的主張」，不能轉告成本人答應。① 代理鏈、③ 有限委託、⑥ 收據和 ⑫ 履約協定都會用到這一格。</li>
+            <li><strong>收據多一格「誰答應的」。</strong>分開記錄誰傳話、誰決定。決定者可填本人、AI 或未知。如果是 AI，就附上依哪條授權、範圍到哪裡。對方沒說明時，先記成「對方 AI 的主張」，不能轉告成本人答應。① 代理鏈、③ 有限委託、⑥ 收據和 ⑫ 履約協定都會用到這一格。</li>
             <li><strong>授權範圍本身也是資訊。</strong>AI 主動說出「我可以直接決定」，歸 ⑤ 少交資料，主人沒准就不說。對方為了驗權要求出示，歸 ③ 有限委託，只證明這次必要的部分。</li>
           </ol>
           <p>兩條都是功能提案，待驗證。它們來自 2026 年 12 月 25 日的一次 Muse 實測，放得進上述插座分工。<a href="./spec.html#section-8">見規格 v0.1 第 8 節實測紀要</a>。</p>
 
-          <h3>底座全做對、往外一步照樣破功：⑮ 候選來源單能守住哪一半、守不住哪一半？</h3>
+          <h3 id="keyboard">底座全做對、往外一步照樣破功：⑮ 候選來源單能守住哪一半、守不住哪一半？</h3>
           <p>若只管「身分、權限、收據、賠錢」，卻不管<strong>「AI 如何認識外面的世界、如何形成候選方案」</strong>，開放生態仍會在入口被收斂。數位簽章只能證明這句話是誰說的，既不證明內容為真，更不證明沒有藏起別的選項。</p>
           <p>當我方替身接收外部資訊或與他方 AI 互動時，判斷被悄悄帶偏有兩種完全不同的路徑：</p>
           <div class="table-wrap">
@@ -448,7 +469,7 @@
         </section>
       </div>
     </div>
-    <div class="continue"><a href="./spec.html"><span>接著讀</span> 證據查驗規格 v0.1<svg class="icon right" aria-hidden="true" focusable="false" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.7"><path d="M4 12h16m-7-7 7 7-7 7"/></svg></a></div>
+    <div class="continue"><a href="./lab.html"><span>接著讀</span> 互動實驗<svg class="icon right" aria-hidden="true" focusable="false" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.7"><path d="M4 12h16m-7-7 7 7-7 7"/></svg></a></div>
   </main>
   <footer class="foot">
     <div class="wrap">

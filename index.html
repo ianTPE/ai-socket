@@ -3,8 +3,8 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>AI Socket | When AI is smart enough, what makes it safe to plug in?</title>
-  <meta name="description" content="Working back from 30-year universal adoption like household electricity: circuit breakers before harm, portable evidence across five accountability venues, symmetric rules between big and small firms, frictionless provider switching, and first-loss safety nets.">
+  <title>AI Socket | What did the hotel agree to?</title>
+  <meta name="description" content="Two AIs give different refund terms for one hotel booking. Explore the records you would need, who could supply them and how to keep them when you switch providers.">
   <link rel="icon" href="./assets/mark.svg" type="image/svg+xml">
   <link rel="stylesheet" href="./assets/site.css">
 </head>
@@ -15,10 +15,10 @@
       <a class="brand" href="./index.html" aria-label="AI Socket home"><img src="./assets/mark.svg" width="34" height="36" alt="">AI Socket</a>
       <nav aria-label="Main menu">
         <a href="./index.html" aria-current="page">Home</a>
+        <a href="./questions.html">Cases<span> &amp; questions</span></a>
         <a href="./framework.html">Architecture</a>
-        <a href="./spec.html">Spec<span> v0.1</span></a>
         <a href="./lab.html"><span>Interactive </span>Lab</a>
-        <a href="./questions.html"><span>Open </span>Questions</a>
+        <a href="./spec.html">Spec<span> v0.1</span></a>
         <a href="./essays.html">Essays</a>
       </nav>
       <a class="lang-switch" href="./zh-tw/index.html" lang="zh-Hant-TW" hreflang="zh-Hant-TW">繁體中文</a>
@@ -27,38 +27,70 @@
   <main id="main" class="home">
     <section class="wrap hero" aria-labelledby="headline">
       <div class="hero-copy">
-        <p class="eyebrow">AI Socket / Working back from 30 years ahead</p>
-        <h1 id="headline">When AI is smart enough,<br>what makes it safe to <em>plug in</em>?</h1>
-        <p class="lead">Your AI places an order and the money is already gone. The platform says the deal is binding, your AI vendor says it is not responsible, and every log and rule sits on someone else’s server. Can you stop it at once, prove what happened, contain your loss, and switch to another AI provider?</p>
-        <p class="lead">Electricity did not spread through generation alone. It also took circuit breakers, meters, standard sockets, and laws that settle who is liable. AI Socket is independent research that works back from thirty years ahead to map the layer AI still lacks.</p>
+        <p class="eyebrow">AI Socket / A fictional case</p>
+        <h1 id="headline">Refundable?<br>Two AIs <em>disagree.</em></h1>
+        <p class="lead">You ask your AI to book a room for a work trip to San Jose next month. It contacts the hotel’s AI.</p>
+        <div class="exchange">
+          <p><strong>Your AI</strong> “Booked at $280 a night, paid in advance. Cancel at least 72 hours before check-in for a full refund.”</p>
+          <p>A week later, plans change. With two weeks to go, you ask your AI to cancel.</p>
+          <p><strong>The hotel’s AI</strong> “This booking is nonrefundable.”</p>
+        </div>
+        <p class="lead">The summary your AI gave you lists only the dates and rate. <strong>What did the hotel agree to?</strong></p>
         <div class="actions">
-          <a class="button primary" href="./framework.html#blueprint">Explore the architecture <svg class="icon right" aria-hidden="true" focusable="false" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.7"><path d="M4 12h16m-7-7 7 7-7 7"/></svg></a>
-          <a class="button" href="./spec.html">Evidence Spec v0.1</a>
+          <a class="button primary" href="#records">See which records to check <svg class="icon" aria-hidden="true" focusable="false" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.7"><path d="M12 4v16m-7-7 7 7 7-7"/></svg></a>
         </div>
       </div>
       <img class="hero-art" src="./assets/hero.webp" width="600" height="520" alt="A person holds a golden key inside a circle marking the limits of authority. A many-armed blue AI sorts cards, filters out noise and waits for a nod.">
     </section>
 
+    <section class="case-file" id="records" aria-labelledby="check-title" tabindex="-1">
+      <div class="wrap">
+        <p class="eyebrow">San Jose / Booking records</p>
+        <h2 id="check-title">Two replies. What’s missing?</h2>
+        <div class="record-pair">
+          <div>
+            <h3>What you have</h3>
+            <p><strong>When you booked</strong> your AI said you could get a full refund. Its summary left out the cancellation terms.</p>
+            <p><strong>A week later</strong> the hotel’s AI said you couldn’t. That tells you what it said today.</p>
+          </div>
+          <div>
+            <h3>What to ask for</h3>
+            <p><strong>Ask both sides</strong> for their copies of the <a href="./framework.html#socket-06">receipt ⑥</a>. Which terms did each AI propose or confirm for this booking?</p>
+            <p><strong>Ask the hotel</strong> for the <a href="./framework.html#socket-12">reservation record ⑫</a>. Which rate plan did it actually book, and which refund terms applied at the time?</p>
+          </div>
+        </div>
+        <p class="finding">Some records may never have been kept. The two replies alone can’t tell us whether the hotel agreed to a full refund.</p>
+        <p class="case-next"><a href="./questions.html#hotel">What if the records disagree?</a></p>
+      </div>
+    </section>
+
+    <section class="wrap project" aria-labelledby="why">
+      <h2 id="why">Could you take the receipt to someone else?</h2>
+      <p>Suppose a five-person firm in Hsinchu, Taiwan, runs your AI. By the time you dispute the charge, it has closed. Can you give another provider or a consumer mediator the records for this one booking and keep your other conversations private?</p>
+      <p><strong>AI Socket is an independent research project.</strong> We’re exploring a common format that lets you choose who keeps your records and who checks them. <a href="./questions.html#custody">See how to keep a receipt and where a blockchain might help</a>.</p>
+    </section>
+
     <section class="explore" aria-labelledby="paths">
       <div class="wrap">
-        <h2 id="paths">Three routes into the infrastructure</h2>
+        <h2 id="paths">Explore the research</h2>
         <div class="paths">
+          <a class="card" href="./questions.html#cases">
+            <svg class="icon question" aria-hidden="true" focusable="false" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.7"><path fill="#e3eeff" d="M12 2a9.5 9.5 0 1 1-4 18.1L2.5 22 4 16.6A9.5 9.5 0 0 1 12 2Z"/><path d="M9.4 9a2.6 2.6 0 1 1 4 2.3c-.9.6-1.4 1-1.4 2M12 16.6h.01" stroke-width="1.9"/></svg><svg class="icon diag" aria-hidden="true" focusable="false" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.7"><path d="M5 19 19 5M6 5h13v13"/></svg>
+            <h3>Everyday cases</h3>
+            <p>Who accepted a coffee invitation? A class was canceled, but did the refund go through? Follow each question to the relevant sockets.</p>
+          </a>
           <a class="card" href="./framework.html#blueprint">
             <svg class="icon layers" aria-hidden="true" focusable="false" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.7"><path fill="#dceaff" d="m12 2 10.5 5.5L12 13 1.5 7.5z"/><path d="M1.5 12 12 17.5 22.5 12m-21 4.5L12 22l10.5-5.5"/></svg><svg class="icon diag" aria-hidden="true" focusable="false" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.7"><path d="M5 19 19 5M6 5h13v13"/></svg>
-            <h3>Map all 16 boundary sockets</h3>
-            <p>Explore the two-bank bridge, all 16 cross-layer sockets, and the results of two rounds of AI critique: which duties a protocol can check, and which need public law.</p>
+            <h3>16 + 1 architecture</h3>
+            <p>Explore 16 sockets and one shared governance framework. Who sets the standards, who can change them and who pays for checks?</p>
           </a>
           <a class="card" href="./spec.html">
             <svg class="icon book" aria-hidden="true" focusable="false" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.7"><path fill="#e3eeff" d="M12 6Q8.5 3 2 4v15q6.5-1 10 2m0-15q3.5-3 10-2v15q-6.5-1-10 2z"/><path d="M12 6v15M5.5 8.5l3 .6M5.5 12l3 .6m7-3.5 3-.6m-3 4.1 3-.6"/></svg><svg class="icon diag" aria-hidden="true" focusable="false" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.7"><path d="M5 19 19 5M6 5h13v13"/></svg>
-            <h3>Evidence Verification v0.1</h3>
-            <p>Inspect the first offline-executable specification and 19 test vectors separating credential approvals, independent confirmations, and overclaims.</p>
-          </a>
-          <a class="card" href="./lab.html">
-            <svg class="icon question" aria-hidden="true" focusable="false" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.7"><path fill="#e3eeff" d="M12 2a9.5 9.5 0 1 1-4 18.1L2.5 22 4 16.6A9.5 9.5 0 0 1 12 2Z"/><path d="M9.4 9a2.6 2.6 0 1 1 4 2.3c-.9.6-1.4 1-1.4 2M12 16.6h.01" stroke-width="1.9"/></svg><svg class="icon diag" aria-hidden="true" focusable="false" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.7"><path d="M5 19 19 5M6 5h13v13"/></svg>
-            <h3>Interactive lab and open questions</h3>
-            <p>Toggle permission to rank four classes by difficulty across all 81 combinations, then explore 22 essay guides and unresolved design gaps.</p>
+            <h3>Evidence Spec v0.1</h3>
+            <p>Use 19 test cases to check the evidence behind “You approved it.” The verifier cannot decide whether a refund is due.</p>
           </a>
         </div>
+        <p class="also"><a href="./lab.html">Try the ranking lab</a> · <a href="./essays.html#contents">Browse all 22 essay guides</a></p>
       </div>
     </section>
 
@@ -103,7 +135,7 @@
                 <span class="bp-kicker">Crossbeam / Between parties</span>
                 <div class="bp-arrows" aria-hidden="true">⇄ Delegation, claims and salted receipts</div>
                 <h4>How parties interact and keep commitments</h4>
-                <p>Passing open test vectors suffices to connect. Isolate external claims; receipts use dual-held salted commitments, delivery acknowledgments, and selective disclosure.</p>
+                <p>The proposal calls for public interoperability tests. Label external claims by source and let each side disclose only the relevant fields of a receipt.</p>
                 <ul class="bp-chips">
                   <li>① Chain of representation</li>
                   <li>② Mutual identification</li>

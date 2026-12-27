@@ -2,29 +2,30 @@
 
 # AI Socket｜AI 插座
 
-[研究架構](https://iantpe.github.io/ai-socket/zh-tw/framework.html) · [證據查驗規格 v0.1](https://iantpe.github.io/ai-socket/zh-tw/spec.html) · [互動實驗](https://iantpe.github.io/ai-socket/zh-tw/lab.html) · [未解問題](https://iantpe.github.io/ai-socket/zh-tw/questions.html) · [隨筆導讀](https://iantpe.github.io/ai-socket/zh-tw/essays.html)
+[生活案例](https://iantpe.github.io/ai-socket/zh-tw/questions.html) · [研究架構](https://iantpe.github.io/ai-socket/zh-tw/framework.html) · [互動實驗](https://iantpe.github.io/ai-socket/zh-tw/lab.html) · [證據查驗規格 v0.1](https://iantpe.github.io/ai-socket/zh-tw/spec.html) · [隨筆導讀](https://iantpe.github.io/ai-socket/zh-tw/essays.html)
 
-你的 AI 替你下了一筆單，錢已經扣了。平台說交易成立，AI 服務商說不關它的事，紀錄和規則全在別人的伺服器裡。你能馬上喊停、拿出證據、不必打三年官司就先止損，再拔掉插頭換一家 AI 嗎？
+## 飯店當初答應了什麼？
 
-電力能走進每個家庭與小工廠，不只靠發電廠，還靠斷路器、電表與不綁廠商的標準插座——以及背後由法律強制的責任歸屬。AI 的智慧與功能商業市場自己會推進；**AI Socket 是一項獨立研究與規格草案（並非現成代追款服務）**，從三十年後的普及倒推今天還缺的五塊共同底座，並誠實劃開「協定介面能做的事」與「必須靠立法制度接手的事」：
+想像你請自己的 AI 聯絡飯店的 AI，訂一間去 San Jose 出差要住的房間。你的 AI 說每晚 280 美元，房費已預付，最晚在入住前 72 小時取消可以全額退款。離入住還有兩週，你請它取消，飯店的 AI 卻說不能退。
 
-- **事前斷路與候選留痕**：限制授權、少交資料、隨時喊停，並記錄候選來源防選項在入口被靜默過濾。
-- **出事拿得出跨場域證據**：共用一張加鹽雙邊收據，兼顧法院、行政、監理、警方核驗與遮蔽機密後的輿論自清。
-- **大小企業對等合作反欺壓**：公開自測即互通，鎖定審核與排序規則版本，防強索資料與轉人工無限期拖延。
-- **自由選擇服務商無痛遷移**：門牌與收據保險箱獨立於服務商，就算舊廠商倒閉或鬧翻也能單方切換不斷鏈。
-- **即時止損先賠與公共保底**：對接跨機構掛失止血、先行賠付、無辜第三人救濟、真人離線管道與中立標準治理。
+你手上有兩個說法，以及一份只有日期和房價的摘要。**你能取回當時的紀錄，交給自己信任的人查證嗎？**
+
+[這個假想案例](zh-tw/index.html#records)從兩份紀錄開始。雙方的收據可以用來核對各自確認過哪些條件，飯店的訂單則記下系統實際訂了哪種方案。兩者都可能缺漏。只憑 AI 的轉述，無法判斷該不該退款。
+
+AI Socket 是 Ian 的獨立研究。假設替你管理個人 AI 的是新竹一家五人公司，你可以另選機構保管收據，也可以找別人查驗。即使原來的公司歇業，仍希望你能只帶走與這筆爭議有關的資料。這是研究目標。
 
 ## 從哪裡開始閱讀
 
-- **看十六顆插座與兩半分工**　打開[研究架構](zh-tw/framework.html#blueprint)，看兩岸雙底座、[16 個邊界插座與跨層標準治理外框](zh-tw/framework.html#sockets)，以及[多家 AI 兩輪交叉挑錯後的六項明確取捨](zh-tw/framework.html#adoption)。
-- **查驗可執行的證據規格**　閱讀 [AI Socket 證據查驗規格 v0.1](zh-tw/spec.html)，看程式如何分開判讀登記憑證答覆、獨立確認流程與代理人的超譯回報。
-- **用排序實驗與案例檢查邊界**　不用登入任何商業產品，用[攝影課排序實驗](zh-tw/lab.html#ranking)、[22 篇隨筆導讀](zh-tw/essays.html)與[未解問題](zh-tw/questions.html#cases)（搭配 [規格第 8 節](zh-tw/spec.html#section-8) 的 2026-12-25 Muse 雙帳號實測紀要），觀察委託越權、推論偷改排序、規則改版、退款斷鏈與更換服務商時，究竟哪個環節缺了證據或邊界。
+- [生活案例與未解問題](zh-tw/questions.html#cases)討論誰答應了咖啡邀約、誰能接手未完成的退款。另有 [Muse 雙帳號單次實測紀要](zh-tw/spec.html#section-8)。
+- [16＋1 問題索引](zh-tw/framework.html#sockets)從生活問題連到 16 個插座。治理外框涵蓋標準版本、公開測試與查驗成本。[完整藍圖](zh-tw/framework.html#blueprint)說明軟體能檢查什麼，哪些事還需要制度保障。
+- [攝影課排序實驗](zh-tw/lab.html#ranking)讓你親手改變排序器能用的資料。[三輯 22 篇導讀](zh-tw/essays.html#contents)保留問題的研究脈絡。
+- [收據保管與時間存證](zh-tw/questions.html#custody)討論鏈下保管原文、區塊鏈或時間戳記機構提供存證等選項。數位指紋無法還原遺失的收據，存證也無法單獨證明飯店同意過。v0.1 尚未實作這些存證方式。
 
 ## AI Socket 證據查驗規格 v0.1
 
 [繁體中文網頁](zh-tw/spec.html) · [英文網頁](spec.html)
 
-[英文主版](spec/ai-socket-evidence-verification-v0.1.md) 與[完整繁體中文版](spec/ai-socket-evidence-verification-v0.1.zh-TW.md) 是從整體架構抽出的第一份可機械查驗規格，分開查驗登記憑證的答覆與獨立確認流程的佐證，並檢查 AI 的回報是否超出當時可取得的證據。執行 `python3 -B spec/verify.py` 即可離線驗算 [19 個測試案例](spec/test-vectors-v0.1.json)、打亂紀錄順序及重複加入紀錄。下方的全站驗證也會執行這套檢查。
+[英文主版](spec/ai-socket-evidence-verification-v0.1.md) 與[完整繁體中文版](spec/ai-socket-evidence-verification-v0.1.zh-TW.md) 是從整體架構抽出的第一份可機械查驗規格，分開查驗登記憑證的答覆與獨立確認流程的佐證，並檢查 AI 的回報是否超出當時可取得的證據。執行 `python3 -B spec/verify.py` 即可離線驗算 [19 個測試案例](spec/test-vectors-v0.1.json)、打亂紀錄順序及重複加入紀錄。全站驗證也會執行這套檢查。程式以來源已驗證、格式已整理的資料為前提，無法驗證原始簽章，也無法判斷按下核准的是誰。
 
 ## 本機預覽
 
@@ -38,11 +39,11 @@ python3 tools/preview.py
 
 | 檔案 | 用途 |
 | --- | --- |
-| `index.html` | 爭端情境開場、三條路線與十六插座可展開架構筆記 |
+| `index.html` | San Jose 訂房、可取回的紀錄、研究入口與可展開的 16＋1 架構筆記 |
 | `framework.html` | 整體架構藍圖（16 個邊界插座＋跨層標準治理外框）、多家 AI 兩輪挑錯與六項明確取捨、四種授權與 48 個檢查項 |
 | `spec.html` | v0.1 證據查驗規格全文（共 11 節，含雙軸判讀、防超譯檢查與 2026-12-25 Muse 實測紀要） |
 | `lab.html`、`assets/lab.js` | 清單篩選、推論採用權切換與 81 組評分組合的窮舉驗算 |
-| `questions.html` | 真實產品與實測對照、私密資訊、衍生記憶、反推風險與忠實義務測試 |
+| `questions.html` | 訂房、收據保管與存證、產品實測對照、私密資訊、衍生記憶、反推風險與忠實義務測試 |
 | `essays.html` | 分輯目錄與 22 篇導讀，可用 `#essay-01` 到 `#essay-22` 定位 |
 | `zh-tw/` | 上述六個 HTML 頁面的繁體中文版，共用根目錄的 `assets/` |
 | `assets/site.css`、`assets/mark.svg`、`assets/hero.webp` | 全站版面、手機與列印樣式、站台識別與首頁插圖 |
@@ -55,7 +56,7 @@ python3 tools/preview.py
 python3 -B tools/check.py
 ```
 
-這個離線檢查涵蓋中英文共 12 頁與雙向語言切換，也會比對兩種語言的規格網頁與各自的 Markdown 正文，並執行 `spec/verify.py` 的 19 組證據測試向量。程式會在記憶體中向預覽程式送出 HTTP 請求，檢查子路徑、檔案回應、站內連結、錨點、導讀與檢查項數量，並用 Python 獨立枚舉課表和評分。外部資料來源只核對 HTTPS 網址與網域，不連線、不啟動瀏覽器。新增頁面或資產時，請同步更新 `tools/preview.py` 中的 `SITE_PAGES` 或 `FILES`。
+這個離線檢查涵蓋中英文共 12 頁與雙向語言切換，也會比對兩種語言的規格網頁與各自的 Markdown 正文，並執行 `spec/verify.py` 的 19 組證據測試向量。程式會在記憶體中向預覽程式送出 HTTP 請求，檢查子路徑、檔案回應、站內連結、錨點、16＋1 索引、導讀與檢查項數量，並用 Python 獨立枚舉課表和評分。外部資料來源只核對 HTTPS 網址與網域，不連線、不啟動瀏覽器。新增頁面或資產時，請同步更新 `tools/preview.py` 中的 `SITE_PAGES` 或 `FILES`。
 
 ### 操作驗收
 

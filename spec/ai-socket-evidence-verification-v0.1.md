@@ -12,21 +12,21 @@ When an AI agent or a platform claims “the principal approved this final order
 
 This is the first mechanically checkable specification extracted from the independent [AI Socket architecture](../framework.html#blueprint). Its rules originate in that research. External proposals appear solely as comparisons in §11. No external commercial specification is a prerequisite or parent of this work.
 
-The [16 sockets](../framework.html#sockets) locate protocol interfaces and institutional counterparts across boundaries, under a cross-cutting standard governance frame. A socket can operate in several places.
+The architecture uses a symmetric party model. Every principal, whether a natural person or a legal entity, has its own internal governance and its own agent. The same structure applies to both sides of an interaction, and neither side has a fixed position. The model defines five governance domains and a cross-cutting standard governance framework. The [16 sockets](../framework.html#sockets) identify the protocol interface and institutional counterpart at each boundary of responsibility. A socket can apply in several domains.
 
-| Location | Responsibilities |
+| Governance domain | Responsibilities |
 | --- | --- |
-| Left foundation, inside the principal's boundary | ③ bounded delegation, ⑤ data minimization, ⑥ local and human-provider receipts, ⑪ duty of loyalty, ⑭ independent endpoint and receipt vault, ⑮ candidate provenance and exclusion log |
-| Crossbeam between parties | ① presentation of the chain of representation, ② mutual identification, ③ proof of limited authority, ⑥ dual-salted bilateral receipts and selective disclosure, ⑫ symmetric commitments, ⑭ in-flight handoff and offboarding declaration |
-| Right foundation, at the other party's resource | ③ checking authority again at execution, ⑫ confirming resource changes under symmetric deadlines |
-| Back-office controls for large institutions | ⑤ signed extra-data purpose locks, ⑦ machine-readable, replayable review and ranking rules, ⑬ independent audit and collective remedies |
-| Brake across the entire path | ⑧ limits, stop requests and withdrawal from internal inference through queued execution |
-| Social and legal safety net | ① legal identity roots and warrant tiers, ④ loss containment and time-bounded seal, ⑨ human/offline fallback and universal access, ⑩ initial compensation and third-party redress, ⑯ public-law and executive-order version check |
-| Shared governance (+1) | Public maintenance of standard versions, open conformance tests and proportionate requirements across all 16 sockets |
+| Domain 1: Intra-Principal Governance Domain, for every principal | ③ bounded delegation, ⑤ data minimization and purpose limitation, ⑥ internal authorization and approval receipts, ⑪ duty of loyalty, ⑭ independent identifier endpoint and receipt depository, ⑮ candidate provenance and exclusion log |
+| Domain 2: Inter-Party Interaction Protocol, shared by both sides | ① presentation of the chain of representation, ② mutual identification, ③ proof of bounded authority, ⑥ dual-salted bilateral receipts and selective disclosure, ⑫ symmetric commitments between agents, ⑭ handoff of open matters and termination declaration |
+| Domain 3: Execution-Point Resource Controls, for whichever party controls the resource | ③ checking authority again before execution, ⑫ confirming the actual change of resource state under symmetric deadlines |
+| Domain 4: Asymmetric Platform and Gatekeeper Obligations | ⑤ signed justification and purpose lock for data requests beyond the standard fields, ⑦ machine-readable, replayable review and ranking rules, ⑬ independent audit and collective remedies |
+| Domain 5: Statutory and Public-Law Layer | ① legal identity roots and warrant tiers, ④ cross-institutional loss containment and time-bounded forensic preservation, ⑨ human and offline channels and universal access, ⑩ initial compensation and third-party redress, ⑯ public-law and executive-order version check |
+| Across Domains 1 to 3 | ⑧ end-to-end withdrawal and circuit breaker. The principal can set limits, request a stop or withdraw authority from internal inference through queued execution |
+| Cross-Cutting Standard Governance Framework (+1) | Public maintenance of standard versions, open conformance tests and proportionate requirements across all 16 sockets |
 
-The left foundation separates **work, information, inference and memory**. A grant in one dimension supplies no implicit grant in another. Under [socket ⑪](../framework.html#loyalty), an agent should identify risks and preserve the principal's choices within existing authority. Loyalty grants no additional access.
+The intra-principal governance domain separates **work, information, inference and memory**. A grant in one dimension supplies no implicit grant in another. Under [socket ⑪](../framework.html#loyalty), an agent should identify risks and preserve the principal's choices within existing authority. Loyalty grants no additional access.
 
-The *missing folding keyboard* illustrates the problem. Someone wants to operate a home computer remotely from a phone. A search that returns only small tablets removes a folding keyboard from consideration before ranking begins. At the information-to-inference boundary, **socket ⑮ (the candidate provenance and exclusion log)** records the original need, sources checked and known gaps, filters and exclusions, and whether material came from the principal, local inference or an external assertion. It cannot establish completeness. Keep private exclusion reasons local unless disclosure is authorized.
+The *missing folding keyboard* illustrates the problem. A principal wants to operate a home computer remotely from a phone. A search that returns only small tablets removes a folding keyboard from consideration before ranking begins. At the information-to-inference boundary, **socket ⑮ (the candidate provenance and exclusion log)** records the original need, sources checked and known gaps, filters and exclusions, and whether material came from the principal, local inference or an external assertion. It cannot establish completeness. Private reasons for an exclusion must not be disclosed without authorization.
 
 ## 2. Scope and conformance
 
@@ -42,12 +42,13 @@ A case groups the original request, initiating side, parties and roles, grants a
 
 | Role | Question the record must distinguish |
 | --- | --- |
-| Principal | Whose interests does the agent serve and who delegated the task? In a coffee invitation, each friend is the principal for their own agent. |
-| Agent | Which local or counterparty agent spoke, proposed, relayed or committed, and on whose behalf? |
-| Executor | Which resource holder could change the calendar, payment or other external state? |
+| Principal | Whose interests does the agent serve and who delegated the task? A principal is the legal subject, a natural person or legal entity, to whom the rights and obligations of the delegated matter ultimately attach. In a coffee invitation, each friend is the principal for their own agent. |
+| Agent | Which party's agent spoke, proposed, relayed or committed, and on whose behalf? An agent here is an AI system acting under a grant. The term describes a technical role and does not determine legal status. |
+| Counterparty / Relying Party | Who deals with the initiating party or relies on its assertions and credentials? A counterparty is also the principal on its own side. |
+| Executor / Resource Holder | Who actually controls write access to the calendar, payment or other external resource and could change its state? |
 | Record Provider | Who supplied this record, who originated its contents, and what could each observe directly? |
 
-One party may fill multiple roles. Preserve the roles even then. For example, an agent's log may record a counterparty's statement about a calendar. The calendar service alone in this example can attest to its own write. Model, communication, calendar and payment providers may divide these functions in different ways.
+Assign roles for each interaction and each resource. Each side of an interaction is a principal in its own right and may also be the executor for resources it controls. Keep the roles distinct in the record even when one party fills several. For example, an agent's log may record a counterparty's statement about a calendar. The calendar service alone in this example can attest to its own write. Model, communication, calendar and payment providers may divide these functions in different ways.
 
 ## 4. Events and authority
 
@@ -66,7 +67,7 @@ Distinguish an **explicit instruction**, **confirmation after the agent restates
 Track the four dimensions independently.
 
 - **Work** separates drafting, sending, committing and executing.
-- **Information** separates reading from releasing a selected subset to a named recipient. Authority limits themselves can be sensitive. Proving a necessary permission under ③ and volunteering one's negotiating limits under ⑤ require different checks.
+- **Information** separates reading from releasing a selected subset to a named recipient. Authority limits themselves can be sensitive. Proving a necessary permission under ③ and volunteering the limits of one's authority under ⑤ require different checks.
 - **Inference** separates starting a computation, displaying its suggestion and adopting it to filter or rank candidates. Identical shortlists can result from different uses of data.
 - **Memory** separates retaining source data from retaining derived preferences. Track withdrawal for each and any subsequent use. Revoking a source does not demonstrate deletion of its derivatives.
 
@@ -211,4 +212,4 @@ AI Socket combines a case-level distinction between authority and disclosure wit
 | [Agent Liaison Protocol (ALP) v0.1, §§6 and 9.4](https://agentliaisonprotocol.org/docs/spec/) | Brokers exchange scoped messages. Ratification can depend on a standing grant within limits or a fresh interaction over agreed terms. | Evaluate what the reporting side can substantiate with an incomplete extract. Separate proof of bounded authority from permission to reveal the extent of that authority. |
 | [HYPERLAB-FIME/ATLAS-PUBLIC, v0.2 Working Draft, §§8.0, 8.3.1 and 8.6](https://github.com/HYPERLAB-FIME/ATLAS-PUBLIC/blob/main/atlas-protocol-specification-draft.html) | Defines scoped evidence release, provenance and signed assessment results. The deploying scheme chooses how cross-check discrepancies affect a verdict. | Fix the precise outcome of missing, conflicting, duplicated and late answers for each claim. Preserve a credential finding even when corroboration conflicts. |
 
-The four authority dimensions, candidate source sheet and duty of loyalty connect these checks to the principal's interests before and after a decision. The executable scope remains limited to §§5–7.
+The four authority dimensions, the candidate provenance and exclusion log and the duty of loyalty connect these checks to the principal's interests before and after a decision. The executable scope remains limited to §§5–7.

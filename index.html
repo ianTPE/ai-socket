@@ -405,121 +405,121 @@
     </section>
 
     <details class="research-notes">
-      <summary class="wrap">Architecture blueprint and baseline / Expand all 16 sockets and governance frame</summary>
+      <summary class="wrap">Architecture and research baseline / Expand five governance domains and 16 + 1 sockets</summary>
     <section class="baseline-band" aria-labelledby="blueprint-title">
       <div class="wrap">
         <div class="baseline-head">
-          <p class="eyebrow">AI Socket architecture / 16 boundary sockets and cross-cutting governance</p>
-          <h2 id="blueprint-title">Beyond your own agent: separating what protocols verify from what institutions enforce</h2>
-          <p class="lead">Governing your own agent is only half the bridge. Outside your boundary, discovery services can silently omit better options (“the missing folding keyboard”), large platforms can alter back-office thresholds or monopolize logs against small firms, a single vendor can lock in your identity and receipts, and emergency containment, first-loss compensation, and public-law limits require real statutes and institutions. This diagram maps all 16 boundary sockets plus the cross-cutting governance frame after two rounds of critique by several AI systems.</p>
+          <p class="eyebrow">AI Socket architecture / Five governance domains and 16 + 1 sockets</p>
+          <h2 id="blueprint-title">What protocols can verify and what requires law and institutions</h2>
+          <p class="lead">The same structure applies to every principal, whether a natural person or a legal entity. Each governs its own agent and interacts with the counterparty through a shared protocol. The diagram places 16 sockets in five governance domains, with a cross-cutting standard governance framework. Several AI systems challenged this division over two rounds. See the <a href="./framework.html#terms">definitions of parties and roles</a>.</p>
         </div>
 
         <figure class="blueprint-card home-bp" aria-labelledby="home-bp-title">
           <figcaption class="bp-head">
-            <h3 id="home-bp-title">Two foundations, a crossbeam, institutional controls, safety net, and governance frame</h3>
-            <p>Each side has its own foundation and checks at execution. Peers and large platforms share the standard channel, with extra controls on the right when power is unequal. (<a href="./framework.html#sockets">See the 16-socket two-half split</a> · <a href="./framework.html#adoption">Six dispute tradeoffs</a>)</p>
+            <h3 id="home-bp-title">AI Socket governance domains</h3>
+            <p>Domain 1 applies to every principal. Position in the diagram shows function only and assigns no fixed role to either party. (<a href="./framework.html#sockets">Formal definitions of the 16 + 1 sockets</a> · <a href="./framework.html#adoption">Six dispute tradeoffs</a>)</p>
           </figcaption>
           <div class="bp-top">
             <div class="bp-col">
               <div class="bp-box bp-shore mine">
-                <span class="bp-kicker">Left bank / Phase one</span>
-                <h4>Your foundation, from principal to agent</h4>
-                <p>Keep endpoints and the receipt vault separate from any single vendor. Govern work, information, inference, and memory locally, recording human approvals and external inputs.</p>
+                <span class="bp-kicker">Domain 1 · Phase 1 scope</span>
+                <h4>Intra-Principal Governance Domain (principal → agent)</h4>
+                <p>Every principal, whether a natural person or a legal entity, has its own. The identifier endpoint and receipt depository stay independent of any single provider. The domain governs work, information, inference and memory, and records the principal’s approvals and external inputs.</p>
                 <ul class="bp-chips">
                   <li>③ Bounded delegation</li>
-                  <li>⑤ Data minimization</li>
-                  <li>⑥ Local and human-agent receipts</li>
+                  <li>⑤ Data minimization and purpose limitation</li>
+                  <li>⑥ Internal authorization and approval receipts</li>
                   <li><a href="./framework.html#loyalty">⑪ Duty of loyalty</a></li>
-                  <li><a href="./framework.html#portability">⑭ Independent endpoint and vault</a></li>
+                  <li><a href="./framework.html#portability">⑭ Independent identifier endpoint and receipt depository</a></li>
                 </ul>
               </div>
               <div class="bp-box bp-hook">
-                <span class="bp-kicker">Left bank / Guard against silent narrowing</span>
+                <span class="bp-kicker">Domain 1 · Control over the candidate set</span>
                 <h4>⑮ Candidate provenance and exclusion log</h4>
-                <p>Before inference, record the original need, sources checked and known unchecked, filters/exclusions, and input origins so old memories or a single source cannot quietly change the question.</p>
+                <p>Before inference, record the principal’s original need, sources checked and known to be unchecked, filters and exclusions, and the origin of each input. If old memories or a single outside source changed the question, the log helps show why.</p>
               </div>
             </div>
 
             <div class="bp-box bp-bridge">
               <div>
-                <span class="bp-kicker">Crossbeam / Between parties</span>
-                <div class="bp-arrows" aria-hidden="true">⇄ Delegation, claims and salted receipts</div>
-                <h4>How parties interact and keep commitments</h4>
-                <p>The proposal calls for public interoperability tests. Label external claims by source and let each side disclose only the relevant fields of a receipt.</p>
+                <span class="bp-kicker">Domain 2 · Shared by both parties</span>
+                <div class="bp-arrows" aria-hidden="true">⇄ Delegations · Assertions · Salted receipts</div>
+                <h4>Inter-Party Interaction Protocol</h4>
+                <p>Passing the public test vectors is sufficient to interoperate. External statements are labeled as the counterparty’s assertions. Receipts use salted field commitments, delivery acknowledgments or third-party witnesses, and selective disclosure.</p>
                 <ul class="bp-chips">
                   <li>① Chain of representation</li>
                   <li>② Mutual identification</li>
                   <li>⑥ Bilateral receipts and selective disclosure</li>
                   <li>⑫ Symmetric commitments between agents</li>
-                  <li><a href="./framework.html#portability">⑭ Handoff and offboarding declaration</a></li>
+                  <li><a href="./framework.html#portability">⑭ Handoff of open matters and termination declaration</a></li>
                 </ul>
               </div>
               <div class="bp-subnote">
-                At the boundary, try a <strong>counterfactual check</strong>. Rerun the decision without the incoming statement. If the answer changes, ask the principal first.
+                An agent can run a <strong>counterfactual check</strong>. It repeats the analysis without a given external statement. If the conclusion changes, it must ask the principal before proceeding.
               </div>
             </div>
 
             <div class="bp-col">
               <div class="bp-box bp-shore theirs">
-                <span class="bp-kicker">Right bank / Friend or service</span>
-                <h4>The other party’s foundation and resources</h4>
-                <p>Whoever controls the calendar, payment or delivery must <strong>recheck authority at the point of execution</strong>. Even a secure channel can carry false claims.</p>
+                <span class="bp-kicker">Domain 3 · Whichever party controls the resource</span>
+                <h4>Execution-Point Resource Controls</h4>
+                <p>Before changing a calendar, payment, inventory record or other state, the executor must <strong>verify authority again at its own point of execution</strong>, including the scope and validity of the grant.</p>
                 <ul class="bp-chips">
-                  <li>③ Check authority again</li>
-                  <li>⑫ Confirm the resource changed</li>
+                  <li>③ Reverify authority before execution</li>
+                  <li>⑫ Confirm the change of resource state</li>
                 </ul>
               </div>
               <div class="bp-box bp-inst">
-                <span class="bp-kicker">Extra controls / Unequal power</span>
-                <h4>Large institutions and platforms</h4>
-                <p>Publish replayable review and ranking rules, sign justifications and purpose locks for extra data demands, and accept independent audits and symmetric deadlines.</p>
+                <span class="bp-kicker">Domain 4 · Where control is unequal</span>
+                <h4>Asymmetric Platform and Gatekeeper Obligations</h4>
+                <p>The dominant party must publish replayable review and ranking rules. If it requests data beyond the standard fields, it must sign a justification and lock the purpose. It must also accept independent audits and symmetric deadlines.</p>
                 <ul class="bp-chips">
-                  <li>⑤ Signed extra-data purpose locks</li>
-                  <li>⑦ Replayable review and ranking rules</li>
-                  <li>⑬ Independent audits and group remedies</li>
+                  <li>⑤ Signed justification and purpose lock for extra data</li>
+                  <li>⑦ Machine-readable review and ranking rules</li>
+                  <li>⑬ Independent audit and collective remedies</li>
                 </ul>
               </div>
             </div>
           </div>
 
           <div class="bp-brake">
-            <strong>⑧ Brakes at every stage. </strong>Stop, set limits or withdraw authority during local inference, transmission or queued work.
+            <strong>⑧ End-to-end withdrawal and circuit breaker (across Domains 1 to 3).</strong> The principal can set limits, request a stop or withdraw a delegation at any stage, from internal inference through dispatch and transmission to queued performance.
           </div>
 
           <div class="bp-net">
             <div class="bp-net-head">
-              <strong>Public law, social and legal safety net</strong>
-              <span>Protocols provide machine-checkable interfaces and evidence; legal identity, warrant unsealing, mandatory interconnection, compensation, and penalties rest on public law and institutions.</span>
+              <strong>Domain 5 · Statutory and Public-Law Layer</strong>
+              <span>Protocols provide machine-checkable interfaces and evidence. Legal identity, warrant-based unsealing, mandatory interoperability, initial compensation and penalties require legislation and public institutions.</span>
             </div>
             <ul class="bp-net-grid">
-              <li><b>① Legal identity and warrant tiers</b>Credentials for people/firms and lawful tracing</li>
-              <li><b>④ Loss containment and time-bounded seal</b>Stop credential theft and seal evidence</li>
-              <li><b>⑨ Human fallback and universal access</b>Offline help, public vault option, affordability</li>
-              <li><b>⑩ Who pays first and third-party redress</b>Fast compensation and protection for non-users</li>
-              <li><b>⑯ Public-law and order version check</b>Check signed bright-line rules; escalate ambiguity</li>
+              <li><b>① Legal identity and warrant tiers</b> Legal identity roots for natural persons and legal entities, and lawful tracing</li>
+              <li><b>④ Cross-institutional loss containment and time-bounded forensic preservation</b> Suspend misused credentials and preserve evidence for a limited period</li>
+              <li><b>⑨ Human and offline channels and universal access</b> Alternatives during an outage, public custody and affordability</li>
+              <li><b>⑩ Initial compen&shy;sation and third-party redress</b> Compensate first, recover later, and protect third parties outside the transaction</li>
+              <li><b>⑯ Public-law and executive-order version check</b> Check explicit rules signed by the issuing authority and refer the rest to a person</li>
             </ul>
           </div>
 
           <div class="bp-gov">
-            <strong>Cross-cutting governance frame (governs all 16 sockets, not a separate socket):</strong> (1) Open test-vector self-testing for interoperability (no proprietary certification gatekeepers); (2) Neutral public standard governance; (3) Tiered compliance (small firms keep one basic receipt while dominant firms or public verification funds cover replay infrastructure), with competition law barring proprietary add-on tollbooths.
+            <strong>Cross-Cutting Standard Governance Framework (+1, applies to all 16 sockets and is not itself a socket).</strong> (1) Interoperability is established by self-testing against public test vectors, with no proprietary certification gate. (2) A neutral public process maintains the standard and prevents control by a few firms. (3) Compliance is tiered. A small firm need only keep one basic receipt, while the dominant party or public verification funds bear the cost of replay and verification. Competition law governs proprietary add-on charges that restrict interoperability.
           </div>
         </figure>
 
         <div class="phase1-head">
-          <p class="eyebrow">Phase one / One person, one AI</p>
-          <h2 id="baseline-title">Separate who sets the rules from how they are enforced</h2>
-          <p class="lead">With the whole architecture in view, phase one focuses on the left bank. Governance determines who can establish or revoke rules. Enforcement checks actions before they happen and records them for review. Four dimensions of authority connect these layers, with no fixed order.</p>
+          <p class="eyebrow">Phase 1 baseline / Intra-Principal Governance Domain</p>
+          <h2 id="baseline-title">Phase 1: separating authority governance from enforcement</h2>
+          <p class="lead">Phase 1 covers authority between a principal and its agent. Governance determines who can establish or revoke rules. Enforcement checks actions before they occur and keeps an audit record. Four dimensions of authority connect these layers, with no fixed order.</p>
         </div>
 
         <div class="baseline-grid">
           <div class="arch-card" aria-labelledby="diagram-title">
-            <h3 id="diagram-title">Five layers of the left foundation</h3>
-            <p class="arch-sub">The four checks run in any order. Socket ⑮ connects information to inference.</p>
-            <div class="arch-diagram" role="img" aria-label="From top to bottom, a human principal manages grants, changes, delegation and revocation. Four parallel permissions for work, information, inference and memory lead to an independent layer that checks, allows, denies and audits actions before they reach the AI agent.">
-              <div class="arch-node principal"><strong>Human principal</strong></div>
+            <h3 id="diagram-title">Five layers of the intra-principal governance domain</h3>
+            <p class="arch-sub">The four dimensions have no fixed order. Socket ⑮ operates between information and inference.</p>
+            <div class="arch-diagram" role="img" aria-label="From top to bottom, the principal (a natural person or legal entity) manages grants, changes, delegation and revocation. Four parallel permissions for work, information, inference and memory lead to an independent layer that checks, allows, denies and audits actions before they reach the agent (an AI system).">
+              <div class="arch-node principal"><strong>Principal (natural person or legal entity)</strong></div>
               <div class="arch-stem" aria-hidden="true"></div>
               <div class="arch-node gov">
-                <strong>Authorization governance</strong>
+                <strong>Authority governance</strong>
                 <span>Grant · Change · Delegate · Revoke</span>
               </div>
               <div class="arch-stem" aria-hidden="true"></div>
@@ -535,29 +535,29 @@
                 <span>Check · Allow · Deny · Audit</span>
               </div>
               <div class="arch-stem" aria-hidden="true"></div>
-              <div class="arch-node agent"><strong>AI agent</strong></div>
+              <div class="arch-node agent"><strong>Agent (AI system)</strong></div>
             </div>
             <p class="arch-caption">Checks belong at the points where software accesses data, calls tools, makes inferences or reads and writes memory. Opening saved items involves memory and information. Analyzing a temporary file involves information, inference and work without requiring long-term memory.</p>
           </div>
 
           <div class="baseline-card" aria-labelledby="status-title">
-            <h3 id="status-title">How much have we established?</h3>
-            <p class="arch-sub">The architecture sets the direction. The left foundation defines what to test first.</p>
+            <h3 id="status-title">Architecture baseline and open items</h3>
+            <p class="arch-sub">Reviewers used earlier working names. The table uses the formal names.</p>
             <div class="table-wrap">
               <table class="data-table">
                 <thead>
                   <tr><th>Design element</th><th>Review outcome</th></tr>
                 </thead>
                 <tbody>
-                  <tr><td>Two foundations, a crossbeam and a safety net</td><td><span class="tag ok">All five AI reviewers agree</span></td></tr>
-                  <tr><td>One mechanism for managing authority</td><td><span class="tag ok">Keep</span></td></tr>
-                  <tr><td>Four parallel dimensions of authority</td><td><span class="tag ok">Four reviewers agree</span></td></tr>
+                  <tr><td>Division into five governance domains</td><td><span class="tag ok">All five AI reviewers agree</span></td></tr>
+                  <tr><td>Intra-principal domain: one authority governance mechanism</td><td><span class="tag ok">Keep</span></td></tr>
+                  <tr><td>Intra-principal domain: four parallel dimensions of authority</td><td><span class="tag ok">Four reviewers agree</span></td></tr>
                   <tr><td>Configure each separately and check them together</td><td><span class="tag ok">Supported</span></td></tr>
-                  <tr><td><a href="./framework.html#loyalty">⑪ Duty of loyalty (actively protecting the principal’s interests)</a></td><td><span class="tag open">Protocol &amp; duty proposal · awaiting test</span></td></tr>
-                  <tr><td><a href="./framework.html#portability">⑭ Four-part provider portability (with unilateral exit fallback)</a></td><td><span class="tag open">Interface + institutional rule · awaiting test</span></td></tr>
+                  <tr><td><a href="./framework.html#loyalty">⑪ Duty of loyalty (protecting the principal’s interests within existing authority)</a></td><td><span class="tag open">Protocol &amp; duty proposal · awaiting test</span></td></tr>
+                  <tr><td><a href="./framework.html#portability">⑭ Independent identifier endpoint, receipt depository and provider migration (including unilateral termination)</a></td><td><span class="tag open">Interface + institutional rule · awaiting test</span></td></tr>
                   <tr><td>Independent enforcement and verification</td><td><span class="tag add">Recommended addition</span></td></tr>
-                  <tr><td><a href="./framework.html#sockets">⑮ Candidate provenance and exclusion log (candidate source sheet)</a></td><td><span class="tag open">Interface proposal · awaiting test</span></td></tr>
-                  <tr><td><a href="./framework.html#adoption">Five-venue salted receipts, ⑯ public-law version check, and cross-cutting governance</a></td><td><span class="tag open">Interface + institutional rule · awaiting test</span></td></tr>
+                  <tr><td><a href="./framework.html#sockets">⑮ Candidate provenance and exclusion log</a></td><td><span class="tag open">Interface proposal · awaiting test</span></td></tr>
+                  <tr><td><a href="./framework.html#adoption">Salted receipts for five venues, ⑯ public-law version check and the cross-cutting standard governance framework</a></td><td><span class="tag open">Interface + institutional rule · awaiting test</span></td></tr>
                   <tr><td><a href="./spec.html">Evidence Verification v0.1 (two-axis evaluation and offline overclaim checks)</a></td><td><span class="tag ok">Draft specification and 19 test vectors published</span></td></tr>
                   <tr><td>48 independent dimensions of authority</td><td><span class="tag hold">Unproven. Keep as a checklist.</span></td></tr>
                   <tr><td>The four permissions cover every possibility</td><td><span class="tag open">Unproven</span></td></tr>
@@ -565,9 +565,9 @@
               </table>
             </div>
             <div class="next-q">
-              <strong>The next research question</strong>
-              <p>How can an agent turn an everyday request into four sets of permissions, complete ⑮ the candidate source sheet, and confirm its interpretation with the person before connecting across dual-salted receipts?</p>
-              <a href="./framework.html">Explore all 16 sockets, the recipe example and all 48 checks <svg class="icon right" aria-hidden="true" focusable="false" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.7"><path d="M4 12h16m-7-7 7 7-7 7"/></svg></a>
+              <strong>Next research question</strong>
+              <p>When a principal delegates a matter in natural language, how should the agent set out the four permissions, create ⑮ the candidate provenance and exclusion log and confirm its understanding before the parties verify authority and exchange dual-salted receipts?</p>
+              <a href="./framework.html">See the formal definitions of the 16 + 1 sockets, the recipe example and the 48 checks <svg class="icon right" aria-hidden="true" focusable="false" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.7"><path d="M4 12h16m-7-7 7 7-7 7"/></svg></a>
             </div>
           </div>
         </div>

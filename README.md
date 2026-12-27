@@ -17,7 +17,7 @@ AI Socket is Ian’s independent research project. Imagine a five-person firm in
 ## Where to start
 
 - [Ten everyday cases and open questions](questions.html#cases) walks through all ten cases step by step—from hotel refunds, coffee invitations, and missing folding keyboards to emergency credential freezes, five-person shop demotions, offline hotel check-in, and public-law version checks—alongside the [field notes from one two-account Muse trial](spec.html#section-8).
-- [16 + 1 by question](framework.html#sockets) connects everyday problems to 16 sockets. Shared governance covers standard versions, open tests and verification costs. The [blueprint](framework.html#blueprint) describes which checks software can perform and which safeguards depend on institutions.
+- [Formal definitions of the 16 + 1 sockets](framework.html#sockets) states the scope of each socket and links it to a case. The [architecture](framework.html#blueprint) defines the parties and roles, treats natural persons and legal entities under one symmetric model, and separates what software can check from what requires law and institutions. The cross-cutting standard governance framework (+1) covers standard versions, open tests and verification costs.
 - [Try the ranking lab](lab.html#ranking) to change what data a tool can use. The [22 essay guides](essays.html#contents) trace the research in three parts.
 - [Receipt custody and timestamps](questions.html#custody) explores keeping the original privately and using a blockchain or a timestamp authority for proof of existence. A fingerprint cannot recover a lost receipt or establish the hotel’s agreement. The v0.1 verifier implements neither timestamping option.
 
@@ -47,8 +47,8 @@ Visit [English](http://127.0.0.1:8000/ai-socket/) or [繁體中文](http://127.0
 
 | Path | Contents |
 | --- | --- |
-| `index.html`, `assets/cases.js` | Ten switchable fictional cases (defaulting to San Jose booking, with full no-JS static drawers), records to request, research links and expandable 16 + 1 blueprint |
-| `framework.html` | Full two-bank blueprint (16 boundary sockets + cross-cutting governance frame), two rounds of AI critique and six explicit tradeoffs, four dimensions of authority, and 48 checks |
+| `index.html`, `assets/cases.js` | Ten switchable fictional cases (defaulting to San Jose booking, with full no-JS static drawers), records to request, research links and expandable 16 + 1 architecture |
+| `framework.html` | Formal definitions of parties and roles, five governance domains, 16 sockets and the cross-cutting standard governance framework (+1), six dispute tradeoffs after two rounds of AI critique, four dimensions of authority, and 48 checks |
 | `spec.html` | All 11 sections of Evidence Verification v0.1, including the December 25, 2026 Muse field notes (§8) |
 | `lab.html`, `assets/lab.js` | Candidate filtering, inference-adoption toggle, and exhaustive 81-case ranking verification |
 | `questions.html` | Step-by-step checks for all ten cases, receipt custody, timestamping, product comparisons, privacy, derived memory, inference and loyalty tests |

@@ -4,7 +4,7 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Research framework · AI Socket</title>
-  <meta name="description" content="Explore the AI Socket blueprint and Phase 1 baseline: 16 boundary sockets across two foundations, a crossbeam, platform controls, a public-law safety net, and a cross-cutting governance frame—separating what protocols check from what law enforces.">
+  <meta name="description" content="Formal definitions of the parties, roles, five governance domains and 16 + 1 sockets of AI Socket. One symmetric model covers natural persons and legal entities and separates protocol interfaces from legal institutions.">
   <link rel="icon" href="./assets/mark.svg" type="image/svg+xml">
   <link rel="stylesheet" href="./assets/site.css">
 </head>
@@ -26,93 +26,115 @@
   </header>
   <main id="main" class="wrap inside layers-page">
     <header class="intro">
-      <p class="eyebrow">Architecture / 16 + 1</p>
-      <h1>Who handles each step of a booking?</h1>
-      <p class="lead">What you authorized, what the two AIs agreed to and what the hotel entered may take three different records to establish. <a href="./questions.html#hotel">Follow the hotel case</a> or <a href="#sockets">find a socket by question</a>.</p>
-      <p class="lead">Imagine everyone relying on AI thirty years from now. Working back from that future, we identify 16 safeguards for delegated tasks. A shared <a href="#governance">governance framework (+1)</a> covers who sets the standards, who can change them and who pays.</p>
+      <p class="eyebrow">Architecture and formal definitions / 16 + 1</p>
+      <h1>Parties, roles and governance domains</h1>
+      <p class="lead">This page defines the parties, roles, five governance domains and <a href="#sockets">16 sockets</a> of AI Socket. Every principal, whether a natural person or a legal entity, has its own internal governance and its own agent. The same model applies to both sides of an interaction.</p>
+      <p class="lead">A <a href="#governance">cross-cutting standard governance framework (+1)</a> covers amendment procedures, conformance testing and the cost of verification. To see a practical situation first, start with the <a href="./questions.html#hotel">hotel dispute</a>.</p>
     </header>
     <div class="reading">
       <aside class="toc" aria-label="On this page">
         <h2>On this page</h2>
-        <a href="#blueprint"><span class="num">01</span>The blueprint and the other party</a>
-        <a href="#sockets"><span class="num">02</span>16 + 1 by question</a>
-        <a href="#adoption"><span class="num">03</span>30-year stress test and tradeoffs</a>
-        <a href="#architecture"><span class="num">04</span>Governance and enforcement on the left</a>
+        <a href="#blueprint"><span class="num">01</span>Parties, roles and domains</a>
+        <a href="#sockets"><span class="num">02</span>Formal definitions of 16 + 1</a>
+        <a href="#adoption"><span class="num">03</span>Adoption test and tradeoffs</a>
+        <a href="#architecture"><span class="num">04</span>Governance within a principal</a>
         <a href="#loyalty"><span class="num">05</span>⑪ Duty of loyalty</a>
-        <a href="#portability"><span class="num">06</span>⑭ Switching providers freely</a>
-        <a href="#rating"><span class="num">07</span>Why inference stands on its own</a>
-        <a href="#dimensions"><span class="num">08</span>Revisiting the 48 checks</a>
+        <a href="#portability"><span class="num">06</span>⑭ Provider migration</a>
+        <a href="#rating"><span class="num">07</span>Inference as a separate permission</a>
+        <a href="#dimensions"><span class="num">08</span>48 authorization checks</a>
         <a href="#lifecycle"><span class="num">09</span>Revocation and derived results</a>
-        <a href="#limits"><span class="num">10</span>The baseline and its limits</a>
+        <a href="#limits"><span class="num">10</span>Baseline and limits</a>
       </aside>
       <div class="prose">
         <section id="blueprint">
-          <h2>Why can’t one agent or a set of concentric circles capture the whole system?</h2>
-          <p>A diagram that shows only “person → their AI agent” makes it look as though the agent lives in a sealed room. Drawing four concentric circles around me makes me the center of the entire world. Both pictures leave out <strong>the other principal, the other agent, or the institution that sets the rules and controls real resources on the far side of the door</strong>.</p>
-          <p>Over two rounds, five AI systems (Codex, Claude, Pi, Kilo, and agy) independently divided up the responsibilities and challenged one another’s designs. They agreed on a bridge design with <strong>a foundation on each bank, a crossbeam connecting the two parties, back-office controls for institutions, a brake along the entire path, and a social and legal safety net</strong>. A shared governance framework spans the entire design.</p>
+          <h2>Why must the architecture cover both parties and the point of execution?</h2>
+          <p>A one-sided model of “principal → agent” cannot address authority and responsibility between parties. <strong>The counterparty is also a principal, with its own agent, internal rules and resources</strong>. It may also be an institution that sets the rules unilaterally and holds the records. Concentric circles drawn around a single party cannot express this equal standing.</p>
+          <p>AI Socket therefore uses a symmetric party model. <strong>The same structure applies to every principal, whether a natural person or a legal entity.</strong> Each side governs its own agent, and the two interact through a shared protocol. Whoever actually controls a given ledger, payment, calendar or inventory record is the executor for that resource. The same party can therefore be both principal and executor.</p>
+          <p>Over two rounds, five AI systems (Codex, Claude, Pi, Kilo and agy) independently divided up the responsibilities, challenged one another’s designs and agreed on this division into domains, with a cross-cutting governance framework spanning all of them. They used earlier working names. This page adopts the formal names and states expressly that natural persons and legal entities share one model.</p>
 
+          <h3 id="terms">Definitions of parties and roles</h3>
+          <p>Roles are assigned for each interaction and each resource. One party may hold several roles.</p>
+          <div class="table-wrap">
+            <table class="data-table stacked" role="table">
+              <thead role="rowgroup">
+                <tr role="row"><th role="columnheader">Term</th><th role="columnheader">Definition</th><th role="columnheader">Limits of the term</th></tr>
+              </thead>
+              <tbody role="rowgroup">
+                <tr role="row"><td role="cell" data-label="Term"><strong>Principal</strong></td><td role="cell" data-label="Definition">The legal subject, a natural person or a legal entity, to whom the rights and obligations of a delegated matter ultimately attach.</td><td role="cell" data-label="Limits of the term">Other organizations capable of holding rights and obligations under the applicable law are treated as legal entities. A legal entity decides through its authorized representatives or persons designated under its internal authorization procedures. Each side of an interaction is a principal in its own right.</td></tr>
+                <tr role="row"><td role="cell" data-label="Term"><strong>Agent</strong></td><td role="cell" data-label="Definition">An AI system that handles matters, conveys or makes statements, or operates resources under a principal’s grant.</td><td role="cell" data-label="Limits of the term">The term describes a technical role and confers no legal personality on the AI system. Contract and the applicable law determine whether its acts bind the principal or have any other legal effect.</td></tr>
+                <tr role="row"><td role="cell" data-label="Term"><strong>Agent Provider / Operator</strong></td><td role="cell" data-label="Definition">The natural person or legal entity that operates the agent and its execution environment. Also called the provider.</td><td role="cell" data-label="Limits of the term">Bears obligations under contract and law. Providing the service does not make it a principal.</td></tr>
+                <tr role="row"><td role="cell" data-label="Term"><strong>Initiating Party; Counterparty / Relying Party</strong></td><td role="cell" data-label="Definition">The initiating party starts an interaction. The counterparty deals with it or relies on its assertions and credentials.</td><td role="cell" data-label="Limits of the term">Determined for each interaction. A counterparty is also the principal on its own side.</td></tr>
+                <tr role="row"><td role="cell" data-label="Term"><strong>Executor / Resource Holder</strong></td><td role="cell" data-label="Definition">The party or service that actually controls write access to a ledger, payment, calendar, inventory record or other system state.</td><td role="cell" data-label="Limits of the term">Determined for each resource. The principal, the counterparty or a third-party service may be the executor.</td></tr>
+                <tr role="row"><td role="cell" data-label="Term"><strong>Record Provider</strong></td><td role="cell" data-label="Definition">The party that submits a record for verification.</td><td role="cell" data-label="Limits of the term">The submitter and the original issuer of the contents may differ. Record them separately.</td></tr>
+                <tr role="row"><td role="cell" data-label="Term"><strong>Third Party</strong></td><td role="cell" data-label="Definition">Someone who is not a party to the delegation or transaction but is affected by it, witnesses it or is engaged to verify it.</td><td role="cell" data-label="Limits of the term">Includes people who use no AI but are affected by someone else’s agent.</td></tr>
+              </tbody>
+            </table>
+          </div>
+          <p class="note"><strong>Status of this page.</strong> This is a research proposal offered for drafting specifications and contracts. “Must” and “must not” state design requirements of the proposal. They are not legal advice, and no legislature or standards organization has adopted them.</p>
+
+          <h3>Governance domains and socket placement</h3>
           <figure class="blueprint-card" aria-labelledby="bp-title">
             <figcaption class="bp-head">
-              <h3 id="bp-title">The AI Socket blueprint</h3>
-              <p>Each party has its own foundation and checks at execution. Friends and large institutions use the same channel. An extra box on the right marks the controls needed when power is unequal.</p>
+              <h3 id="bp-title">AI Socket governance domains</h3>
+              <p>Domain 1 applies to every principal. Position in the diagram shows function only and assigns no fixed role to either party.</p>
             </figcaption>
             <div class="bp-top">
               <div class="bp-col">
                 <div class="bp-box bp-shore mine">
-                  <span class="bp-kicker">Left bank · Phase 1 focus</span>
-                  <h4>Our foundation (principal → agent)</h4>
-                  <p>Keep the principal’s endpoint and receipt vault independent of any single provider. Govern work, information, inference, and memory locally, recording human approvals and external inputs.</p>
+                  <span class="bp-kicker">Domain 1 · Phase 1 scope</span>
+                  <h4>Intra-Principal Governance Domain (principal → agent)</h4>
+                  <p>Every principal, whether a natural person or a legal entity, has its own. The identifier endpoint and receipt depository stay independent of any single provider. The domain governs work, information, inference and memory, and records the principal’s approvals and external inputs.</p>
                   <ul class="bp-chips">
                     <li>③ Bounded delegation</li>
-                    <li>⑤ Data minimization</li>
-                    <li>⑥ Local and human-agent receipts</li>
+                    <li>⑤ Data minimization and purpose limitation</li>
+                    <li>⑥ Internal authorization and approval receipts</li>
                     <li><a href="#loyalty">⑪ Duty of loyalty</a></li>
-                    <li><a href="#portability">⑭ Independent endpoint and vault</a></li>
+                    <li><a href="#portability">⑭ Independent identifier endpoint and receipt depository</a></li>
                   </ul>
                 </div>
                 <div class="bp-box bp-hook">
-                  <span class="bp-kicker">Left bank · Guard against silent narrowing</span>
+                  <span class="bp-kicker">Domain 1 · Control over the candidate set</span>
                   <h4>⑮ Candidate provenance and exclusion log</h4>
-                  <p>Before inference, record the original need, sources checked and known unchecked, filters/exclusions, and input origins so old memories or a single source cannot quietly change the question.</p>
+                  <p>Before inference, record the principal’s original need, sources checked and known to be unchecked, filters and exclusions, and the origin of each input. If old memories or a single outside source changed the question, the log helps show why.</p>
                 </div>
               </div>
 
               <div class="bp-box bp-bridge">
                 <div>
-                  <span class="bp-kicker">Crossbeam · The channel between parties</span>
+                  <span class="bp-kicker">Domain 2 · Shared by both parties</span>
                   <div class="bp-arrows" aria-hidden="true">⇄ Delegations · Assertions · Salted receipts</div>
-                  <h4>A protocol for interaction and fulfillment</h4>
-                  <p>Passing open test vectors suffices to connect. Isolate external assertions; receipts use dual-held salted commitments, delivery acknowledgments, and selective disclosure.</p>
+                  <h4>Inter-Party Interaction Protocol</h4>
+                  <p>Passing the public test vectors is sufficient to interoperate. External statements are labeled as the counterparty’s assertions. Receipts use salted field commitments, delivery acknowledgments or third-party witnesses, and selective disclosure.</p>
                   <ul class="bp-chips">
-                    <li>① Present the chain of representation</li>
+                    <li>① Chain of representation</li>
                     <li>② Mutual identification</li>
                     <li>⑥ Bilateral receipts and selective disclosure</li>
                     <li>⑫ Symmetric commitments between agents</li>
-                    <li><a href="#portability">⑭ Handoff and offboarding declaration</a></li>
+                    <li><a href="#portability">⑭ Handoff of open matters and termination declaration</a></li>
                   </ul>
                 </div>
                 <div class="bp-subnote">
-                  At the boundary, the agent can run a <strong>counterfactual check</strong>. Repeat the analysis without the outside statement. If the conclusion changes, ask the principal before proceeding.
+                  An agent can run a <strong>counterfactual check</strong>. It repeats the analysis without a given external statement. If the conclusion changes, it must ask the principal before proceeding.
                 </div>
               </div>
 
               <div class="bp-col">
                 <div class="bp-box bp-shore theirs">
-                  <span class="bp-kicker">Right bank · A peer or resource holder</span>
-                  <h4>The other party’s foundation and point of execution</h4>
-                  <p>Whoever controls the calendar, charge, or delivery must <strong>check authority again at their own point of execution</strong>, including whether the grant is still valid.</p>
+                  <span class="bp-kicker">Domain 3 · Whichever party controls the resource</span>
+                  <h4>Execution-Point Resource Controls</h4>
+                  <p>Before changing a calendar, payment, inventory record or other state, the executor must <strong>verify authority again at its own point of execution</strong>, including the scope and validity of the grant.</p>
                   <ul class="bp-chips">
-                    <li>③ Recheck authority at execution</li>
-                    <li>⑫ Confirm the actual change to the resource</li>
+                    <li>③ Reverify authority before execution</li>
+                    <li>⑫ Confirm the change of resource state</li>
                   </ul>
                 </div>
                 <div class="bp-box bp-inst">
-                  <span class="bp-kicker">Right bank · Required when power is unequal</span>
-                  <h4>Large institutions and platforms</h4>
-                  <p>Publish replayable review and ranking rules, sign justifications and purpose locks for extra data demands, and accept independent checks and symmetric deadlines.</p>
+                  <span class="bp-kicker">Domain 4 · Where control is unequal</span>
+                  <h4>Asymmetric Platform and Gatekeeper Obligations</h4>
+                  <p>The dominant party must publish replayable review and ranking rules. If it requests data beyond the standard fields, it must sign a justification and lock the purpose. It must also accept independent audits and symmetric deadlines.</p>
                   <ul class="bp-chips">
-                    <li>⑤ Signed extra-data purpose locks</li>
-                    <li>⑦ Replayable review and ranking rules</li>
+                    <li>⑤ Signed justification and purpose lock for extra data</li>
+                    <li>⑦ Machine-readable review and ranking rules</li>
                     <li>⑬ Independent audit and collective remedies</li>
                   </ul>
                 </div>
@@ -120,138 +142,139 @@
             </div>
 
             <div class="bp-brake">
-              <strong>⑧ A brake along the entire path.</strong> The principal can call a stop, set a limit, or withdraw a delegation at any stage, from local inference through dispatch to fulfillment in the other party’s queue.
+              <strong>⑧ End-to-end withdrawal and circuit breaker (across Domains 1 to 3).</strong> The principal can set limits, request a stop or withdraw a delegation at any stage, from internal inference through dispatch and transmission to queued performance.
             </div>
 
             <div class="bp-net">
               <div class="bp-net-head">
-                <strong>Underneath · Public law, social and legal safety net</strong>
-                <span>Protocols provide machine-checkable interfaces and evidence; legal identity, warrant unsealing, mandatory interconnection, compensation, and penalties require public law and institutions.</span>
+                <strong>Domain 5 · Statutory and Public-Law Layer</strong>
+                <span>Protocols provide machine-checkable interfaces and evidence. Legal identity, warrant-based unsealing, mandatory interoperability, initial compensation and penalties require legislation and public institutions.</span>
               </div>
               <ul class="bp-net-grid">
-                <li><b>① Legal identity and warrant tiers</b> Roots for people/firms and lawful tracing</li>
-                <li><b>④ Loss containment and time-bounded seal</b> Stop stolen credentials and seal evidence</li>
-                <li><b>⑨ Human fallback and universal access</b> Offline help, public vault option, affordability</li>
-                <li><b>⑩ Who pays first and third-party redress</b> Fast compensation and protection for non-users</li>
-                <li><b>⑯ Public-law and order version check</b> Check signed bright-line rules; escalate ambiguity</li>
+                <li><b>① Legal identity and warrant tiers</b> Legal identity roots for natural persons and legal entities, and lawful tracing</li>
+                <li><b>④ Cross-institutional loss containment and time-bounded forensic preservation</b> Suspend misused credentials and preserve evidence for a limited period</li>
+                <li><b>⑨ Human and offline channels and universal access</b> Alternatives during an outage, public custody and affordability</li>
+                <li><b>⑩ Initial compen&shy;sation and third-party redress</b> Compensate first, recover later, and protect third parties outside the transaction</li>
+                <li><b>⑯ Public-law and executive-order version check</b> Check explicit rules signed by the issuing authority and refer the rest to a person</li>
               </ul>
             </div>
 
             <div class="bp-gov">
-              <strong>Cross-cutting governance frame (governs all 16 sockets, not a separate socket):</strong> (1) Open test-vector self-testing for interoperability (no proprietary certification gatekeepers); (2) Neutral public version governance free of giant capture; (3) Tiered compliance (small firms keep one basic receipt while dominant firms or public verification funds cover replay infrastructure), with competition law enforcing the ban on proprietary add-on tollbooths.
+              <strong>Cross-Cutting Standard Governance Framework (+1, applies to all 16 sockets and is not itself a socket).</strong> (1) Interoperability is established by self-testing against public test vectors, with no proprietary certification gate. (2) A neutral public process maintains the standard and prevents control by a few firms. (3) Compliance is tiered. A small firm need only keep one basic receipt, while the dominant party or public verification funds bear the cost of replay and verification. Competition law governs proprietary add-on charges that restrict interoperability.
             </div>
           </figure>
 
-          <h3>Three boundaries the blueprint makes clear</h3>
+          <h3>Three structural boundaries in the symmetric party model</h3>
           <ol class="steps">
-            <li><strong>Without checks on both sides, two agents could be “exchanging falsehoods very securely.”</strong> Our side can produce the authorization records it kept. A credential response alone <a href="./spec.html#section-10">cannot identify the operator</a>. Our records alone cannot establish that a friend is free, that an institution left its approval threshold unchanged, or that all five lunch boxes arrived. Once a request crosses the boundary, the party controlling the actual resource must check authority again at its own point of execution. Both sides sign receipts so they can reconcile their records of what happened.</li>
-            <li><strong>A friend’s agent and a large institution’s agent can use the same protocol. The difference lies in the balance of power.</strong> To decide whether the right bank needs extra oversight, ask three questions. Who can change the rules unilaterally? Who can walk away without negotiating? Who holds the records if something goes wrong? Friends arranging a meeting have roughly equal power. With a bank, a local government office, or a major platform, all three advantages lie with the other party. The right bank then needs <strong>⑦ machine-readable rules</strong> and <strong>⑬ independent audit and collective remedies</strong>.</li>
-            <li><strong>Each agent must consider its own principal’s interests.</strong> When two agents coordinate, each must look out for the person it represents. Even if they agree quickly, each should check whether it overlooked an option that would serve its principal better. That falls under <a href="#loyalty">⑪ the duty of loyalty</a>. On the question of <strong>⑩ who pays first</strong>, software can preserve evidence. Contracts and the legal system determine who owes compensation.</li>
+            <li><strong>One side’s records cannot establish the other side’s state.</strong> A principal can produce the authorization records it kept. A credential response alone <a href="./spec.html#section-10">cannot identify the operator</a>. Nor can these records establish that the counterparty is still available, that an institution left its approval threshold unchanged, or that all five lunch boxes were delivered. Once a request crosses between parties, the executor must verify authority again at its own point of execution. The two sides then reconcile their state through bilateral receipts.</li>
+            <li><strong>Equal parties and dominant platforms use the same protocol. The difference lies in additional obligations.</strong> Three factors determine whether Domain 4 applies. Who can change the rules unilaterally? Who can refuse to negotiate without serious consequences? Who holds the records in a dispute? Individuals arranging a meeting are roughly equal on all three. When the counterparty is a bank, a government office or a major platform, all three usually favor that party, so <strong>⑦ machine-readable review and ranking rules</strong> and <strong>⑬ independent audit and collective remedies</strong> must also apply.</li>
+            <li><strong>Each agent protects the interests of its own principal only.</strong> When two agents coordinate, reaching agreement must not displace either principal’s interests. Even after a quick agreement, each agent should check whether it overlooked an option that would serve its principal better. This falls under <a href="#loyalty">⑪ the duty of loyalty</a>. As for <strong>⑩ initial compensation</strong>, software can preserve evidence. Contract and law determine who must pay.</li>
           </ol>
         </section>
 
         <section id="sockets">
-          <h2>16 + 1 in everyday questions</h2>
-          <p>Select a question for a case or more detail. The <a href="#responsibilities">responsibility table</a> separates software checks from institutional duties.</p>
+          <h2>Formal definitions of the 16 + 1 sockets</h2>
+          <p>A <strong>socket</strong> is a boundary of responsibility in a delegated matter, together with the protocol interface and institutional support required at that boundary. Each definition links to an illustrative case. The <a href="#responsibilities">allocation table</a> separates what software can check from what requires law or public institutions.</p>
           <dl class="socket-index">
-            <div id="socket-01"><dt>① Chain of representation</dt><dd><a href="./questions.html#hotel">Does this AI represent the hotel, its parent company or a booking agent?</a></dd></div>
-            <div id="socket-02"><dt>② Mutual identification</dt><dd><a href="./questions.html#hotel">How can each side check that a message came from the other side’s AI?</a></dd></div>
-            <div id="socket-03"><dt>③ Bounded delegation</dt><dd><a href="./questions.html#hotel">You asked for a quote. May your AI book a nonrefundable room?</a></dd></div>
-            <div id="socket-04"><dt>④ Containment and preservation</dt><dd><a href="./questions.html#stolen-key">If someone takes over your account, who can alert counterparties to pause and preserve relevant records for a limited time?</a></dd></div>
-            <div id="socket-05"><dt>⑤ Data minimization</dt><dd><a href="./essays.html#essay-02">Does finding half an hour for coffee require sharing your whole calendar?</a></dd></div>
-            <div id="socket-06"><dt>⑥ Bilateral receipts</dt><dd><a href="./index.html#records">Who offered a full refund, which terms did the other side confirm and what did each side keep?</a></dd></div>
-            <div id="socket-07"><dt>⑦ Review and ranking rules</dt><dd><a href="./questions.html#platform-rules">Which rule version applied when a refund was denied or a shop dropped out of search? Can a reviewer rerun it?</a></dd></div>
-            <div id="socket-08"><dt>⑧ Stopping an action</dt><dd><a href="./questions.html#lunchboxes">When you say “Hold the order,” can you still stop a request waiting in the queue?</a></dd></div>
-            <div id="socket-09"><dt>⑨ Human and offline access</dt><dd><a href="./questions.html#offline-desk">If your phone breaks, can a clerk still verify your paid reservation and check you in?</a></dd></div>
-            <div id="socket-10"><dt>⑩ Initial compensation and redress</dt><dd><a href="./questions.html#stolen-key">When a breach or dispute harms a user or an affected non-AI bystander, who advances relief first?</a></dd></div>
-            <div id="socket-11"><dt>⑪ Duty of loyalty</dt><dd><a href="./questions.html#loyalty-test">The last turn for a faster route to the airport is three minutes away. Should your AI speak up?</a></dd></div>
-            <div id="socket-12"><dt>⑫ Execution and confirmation</dt><dd><a href="./questions.html#hotel">Which plan did the hotel record? Did cancellation take effect? Has the money arrived? Who can confirm each step?</a></dd></div>
-            <div id="socket-13"><dt>⑬ Independent audit and collective redress</dt><dd><a href="./questions.html#platform-rules">If a rule change affects a group of small shops or refunds, who can run an independent audit and review?</a></dd></div>
-            <div id="socket-14"><dt>⑭ Independent address and receipt vault</dt><dd><a href="./questions.html#handoff">If your AI provider closes, can you take your receipts to a new provider and continue a pending refund request?</a></dd></div>
-            <div id="socket-15"><dt>⑮ Candidate sources and exclusions</dt><dd><a href="./questions.html#folding-keyboard">You asked for a way to type on your phone. At what step did folding keyboards disappear?</a></dd></div>
-            <div id="socket-16"><dt>⑯ Public-law and order versions</dt><dd><a href="./questions.html#public-order">If a campsite cites a government closure order, can you check the official version in force that day? Store policies fall under ⑦.</a></dd></div>
-            <div id="governance"><dt>+1 Governance across all sockets</dt><dd><a href="./questions.html#custody">Who can change the receipt format? Can a small provider afford verification? These decisions apply to all 16 sockets.</a></dd></div>
+            <div id="socket-01"><dt>① Chain of representation</dt><dd>Establishes which principal (natural person or legal entity) an agent represents and through which grants and subdelegations it obtained its authority. For a legal entity, the chain must lead back to an authorized representative or an internal authorization.<br><a href="./questions.html#hotel">Case: whether a booking agent represents the hotel, its parent company or a reseller</a></dd></div>
+            <div id="socket-02"><dt>② Mutual identification</dt><dd>Each side verifies that a message came from the principal and agent it claims to come from. Successful identification does not establish that the contents are true or that the sender had authority.<br><a href="./questions.html#hotel">Case: verifying the source of a booking message</a></dd></div>
+            <div id="socket-03"><dt>③ Bounded delegation</dt><dd>The principal limits, in verifiable form, the actions, targets, amounts, number of uses, duration and subdelegation allowed to the agent. The executor verifies those limits again before execution.<br><a href="./questions.html#hotel">Case: whether an agent authorized to request quotes may accept nonrefundable terms</a></dd></div>
+            <div id="socket-04"><dt>④ Cross-institutional loss containment and time-bounded forensic preservation</dt><dd>When a credential is misused or a serious anomaly occurs, notifies the relevant institutions to suspend processing and preserves necessary evidence for a statutory period under independent review.<br><a href="./questions.html#stolen-key">Case: containing losses and preserving evidence after an agent credential is stolen</a></dd></div>
+            <div id="socket-05"><dt>⑤ Data minimization and purpose limitation</dt><dd>Discloses only the data necessary for the delegated matter and limits its recipients, purposes and retention period. A counterparty requesting data beyond the standard fields must provide a signed justification.<br><a href="./essays.html#essay-02">Case: the schedule data needed to arrange a half-hour meeting</a></dd></div>
+            <div id="socket-06"><dt>⑥ Bilateral receipts and selective disclosure</dt><dd>Each side keeps a verifiable record of the same terms, commitments and events and can disclose only the fields a dispute requires. Separate internal receipts record authorization and approval between the principal and its provider.<br><a href="./index.html#records">Case: who proposed and who confirmed the refund terms</a></dd></div>
+            <div id="socket-07"><dt>⑦ Machine-readable review and ranking rules</dt><dd>Publishes fixed versions of the rules that affect approval, refusal or ranking so an authorized reviewer can rerun them on the original inputs and compare the result.<br><a href="./questions.html#platform-rules">Case: the rule version behind a refused refund or a change in search ranking</a></dd></div>
+            <div id="socket-08"><dt>⑧ End-to-end withdrawal and circuit breaker</dt><dd>The principal can set limits, request a stop or withdraw a delegation at any stage. Delivery of a stop request and its taking effect must be recorded separately.<br><a href="./questions.html#lunchboxes">Case: stopping an order still waiting in a queue</a></dd></div>
+            <div id="socket-09"><dt>⑨ Human and offline channels and universal access</dt><dd>Provides an accessible and affordable human or offline channel when systems fail, the risk is too high or the principal cannot use AI.<br><a href="./questions.html#offline-desk">Case: a front desk verifying a booking and checking in a guest whose device is broken</a></dd></div>
+            <div id="socket-10"><dt>⑩ Initial compensation and third-party redress</dt><dd>Compensates losses under law or contract before liability is settled, then recovers the cost from the responsible party. Protection extends to third parties outside the transaction.<br><a href="./questions.html#stolen-key">Case: advance payment and help for third parties after credential misuse</a></dd></div>
+            <div id="socket-11"><dt>⑪ Duty of loyalty</dt><dd>Within the law, safety and existing grants, the agent identifies and protects the principal’s interests. The duty grants no additional authority.<br><a href="./questions.html#loyalty-test">Case: warning the principal before the last opportunity to change route</a></dd></div>
+            <div id="socket-12"><dt>⑫ Symmetric commitments and state confirmation</dt><dd>Both sides perform their commitments under equal deadlines, and the executor confirms that the resource state actually changed. Dispatch, acceptance, execution and refund are recorded separately.<br><a href="./questions.html#hotel">Case: the actual status of a rate plan, a cancellation and a refund</a></dd></div>
+            <div id="socket-13"><dt>⑬ Independent audit and collective remedies</dt><dd>An independent auditor samples records or reruns rules, identifies the cases affected by the same error, and requires them to be reviewed and remedied together.<br><a href="./questions.html#platform-rules">Case: one rule affecting many small businesses</a></dd></div>
+            <div id="socket-14"><dt>⑭ Independent identifier endpoint and receipt depository</dt><dd>Keeps the principal’s identifier endpoint, authorization settings, credentials and receipts independent of the agent provider. The principal can still exercise its rights and continue open matters after changing providers or after a provider closes.<br><a href="./questions.html#handoff">Case: continuing a refund request after a provider closes</a></dd></div>
+            <div id="socket-15"><dt>⑮ Candidate provenance and exclusion log</dt><dd>Before information enters inference, records the original need, sources checked and known to be unchecked, filters and exclusions. The log does not prove that the candidate set is complete.<br><a href="./questions.html#folding-keyboard">Case: the stage at which a folding keyboard left the candidate set</a></dd></div>
+            <div id="socket-16"><dt>⑯ Public-law and executive-order version check</dt><dd>Checks the version and effective date of a rule signed by its issuing authority, and any limits or prohibitions marked as machine-checkable. Anything that cannot be confirmed is marked unverified and referred to a person. A business’s own terms fall under ⑦.<br><a href="./questions.html#public-order">Case: a business claiming that a government order required it to close</a></dd></div>
+            <div id="governance"><dt>+1 Cross-Cutting Standard Governance Framework</dt><dd>Governs who may amend the standard and by what procedure, how conformance is tested, and what obligations apply to businesses of different sizes. It applies to all 16 sockets and is not itself a socket.<br><a href="./questions.html#custody">Case: maintaining a common receipt format and paying for verification</a></dd></div>
           </dl>
-          <h3 id="responsibilities">How the protocol and institutions share responsibility</h3>
-          <p>AI Socket originally drew 13 sockets from everyday situations. After our 30-year adoption stress test and two further rounds of cross-examination by several AI systems, we made two structural corrections. First, we split provider migration out of <strong>⑪</strong> into <strong>⑭ provider portability and clean offboarding</strong>, promoted the candidate source sheet to <strong>⑮ candidate provenance and exclusion log</strong>, separated public law from private corporate rules (⑦) into <strong>⑯ public-law and executive-order version check</strong>, and elevated standard governance, open test-vector conformance, and tiered compliance into an unnumbered <strong>cross-cutting governance frame</strong> governing all 16 sockets rather than pretending to be Socket ⑰. Second, we drop any claim that each socket is “single-layer”: cross-party boundary problems such as ①, ③, ⑤, ⑥, ⑫, and ⑭ inherently consist of <strong>(A) a machine-checkable protocol half and (B) a statutory or institutional half</strong>—and without (B), the boundary is not yet secured:</p>
+          <h3 id="responsibilities">Allocation between protocol interfaces and institutions</h3>
+          <p>AI Socket originally drew 13 sockets from everyday situations. After a 30-year adoption stress test and two further rounds of cross-examination by several AI systems, the architecture made two corrections. First, provider migration was separated from <strong>⑪</strong> as <strong>⑭</strong>, the record of candidate sources became <strong>⑮</strong>, and the check on public law was separated from private business rules (⑦) as <strong>⑯</strong>. Public governance of the standard, open conformance testing and tiered compliance became an unnumbered <strong>cross-cutting standard governance framework</strong>. Second, the architecture no longer claims that each socket has a single function. Sockets that operate between parties, such as ①, ③, ⑤, ⑥, ⑫ and ⑭, combine <strong>(A) a protocol interface that software can check</strong> with <strong>(B) a part that requires law or public institutions</strong>. Without (B), no one may claim that the boundary is secured.</p>
           <div class="table-wrap">
             <table class="data-table stacked" role="table">
               <thead role="rowgroup">
-                <tr role="row"><th role="columnheader">Location in the blueprint</th><th role="columnheader">Sockets</th><th role="columnheader">A. Protocol interface / B. Institutional counterpart</th></tr>
+                <tr role="row"><th role="columnheader">Governance domain</th><th role="columnheader">Sockets</th><th role="columnheader">A. Protocol interface / B. Institutional counterpart</th></tr>
               </thead>
               <tbody role="rowgroup">
-                <tr role="row"><td role="cell" data-label="Location in the blueprint"><strong>Left bank · Inside the principal’s boundary</strong></td><td role="cell" data-label="Sockets">③ Bounded delegation (creation and binding)<br>⑤ Data minimization (trim before sharing)<br>⑥ Local and human-provider receipts<br><a href="#loyalty">⑪ Duty of loyalty</a><br><a href="#portability">⑭ Independent endpoint and receipt vault</a><br>⑮ Candidate provenance and exclusion log</td><td role="cell" data-label="A. Protocol interface / B. Institutional counterpart"><strong>Protocol half:</strong> Intercept work, information, inference, and memory calls; record principal–provider restatement/approval receipts; log candidate sources before inference; decouple endpoints and open-format vaults from any single vendor.<br><strong>Institutional half:</strong> Fiduciary breach remedies and legal admissibility of human–provider receipts when principal and vendor clash.</td></tr>
-                <tr role="row"><td role="cell" data-label="Location in the blueprint"><strong>Crossbeam · The boundary and interaction protocol</strong></td><td role="cell" data-label="Sockets">① Chain of representation (minimal everyday proof)<br>② Mutual identification<br>③ Proof of limited authority<br>⑥ Dual-salted bilateral receipts and selective disclosure<br>⑫ Symmetric commitments between agents<br><a href="#portability">⑭ In-flight handoff and offboarding record</a></td><td role="cell" data-label="A. Protocol interface / B. Institutional counterpart"><strong>Protocol half:</strong> Self-test conformance via public test vectors; isolate external assertions; use dual-held salted field commitments, system delivery acknowledgments/witnesses, and selective disclosure showing redaction markers (verifying signatures and non-tampering only).<br><strong>Institutional half:</strong> Competition-law bans on proprietary add-on tollbooths, and statutory exemptions from gag NDAs when disclosing one’s own receipt fields in self-defense.</td></tr>
-                <tr role="row"><td role="cell" data-label="Location in the blueprint"><strong>Right bank · Where the other party controls a resource</strong></td><td role="cell" data-label="Sockets">③ Recheck authority at the resource<br>⑫ Apply changes under symmetric deadlines</td><td role="cell" data-label="A. Protocol interface / B. Institutional counterpart"><strong>Protocol half:</strong> Resource holders recheck scope, count, and validity at execution (including after a provider switch), emitting automatic timeout or delivered-unsigned anomaly records.<br><strong>Institutional half:</strong> Dominant platforms refusing a new provider must state reasons, pause clocks, and preserve existing order terms and payments during human fallback.</td></tr>
-                <tr id="role-13" role="row"><td role="cell" data-label="Location in the blueprint"><strong>Right bank · Extra controls for large institutions and platforms</strong></td><td role="cell" data-label="Sockets">⑤ Signed justification and purpose lock for extra data<br>⑦ Machine-readable, replayable review and ranking rules<br>⑬ Independent external audit and collective remedies</td><td role="cell" data-label="A. Protocol interface / B. Institutional counterpart"><strong>Protocol half:</strong> Publish structured review thresholds, ranking criteria, and sponsorship flags; record signed justifications and purpose locks whenever non-standard fields are demanded.<br><strong>Institutional half:</strong> Mandatory platform participation, bans on training competing products from supplier quotes, regulatory replay audits, and collective remedies.</td></tr>
-                <tr id="role-08" role="row"><td role="cell" data-label="Location in the blueprint"><strong>Across the entire path</strong></td><td role="cell" data-label="Sockets">⑧ Brake</td><td role="cell" data-label="A. Protocol interface / B. Institutional counterpart"><strong>Protocol half:</strong> Stop requests and anomaly circuit breakers from local inference through dispatch to queued fulfillment.<br><strong>Institutional half:</strong> Statutory cooling-off, cancellation, and refund rights after dispatch or settlement.</td></tr>
-                <tr role="row"><td role="cell" data-label="Location in the blueprint"><strong>Underneath · Public law, social and legal safety net</strong></td><td role="cell" data-label="Sockets">① Legal identity roots and warrant-gated tracing<br>④ Loss containment with time-bounded forensic seal<br>⑨ Human/offline fallback and universal access<br>⑩ First-loss compensation and third-party redress<br>⑯ Public-law and executive-order version check</td><td role="cell" data-label="A. Protocol interface / B. Institutional counterpart"><strong>Protocol half:</strong> Check officially signed bright-line caps/prohibitions tagged machine-checkable by the issuing authority (marking ambiguous rules, cross-border conflicts, or missing feeds “unverified—escalate to human”); expose emergency revocation and time-bounded sealing.<br><strong>Institutional half:</strong> Legal identity roots, judicial warrants, public vault/verification funding, first-loss compensation (including non-AI-using third parties), and neutral standard governance.</td></tr>
+                <tr role="row"><td role="cell" data-label="Governance domain"><strong>Domain 1 · Intra-Principal Governance Domain</strong></td><td role="cell" data-label="Sockets">③ Bounded delegation (creation and binding)<br>⑤ Data minimization and purpose limitation (trimming before disclosure)<br>⑥ Internal authorization and approval receipts<br><a href="#loyalty">⑪ Duty of loyalty</a><br><a href="#portability">⑭ Independent identifier endpoint and receipt depository</a><br>⑮ Candidate provenance and exclusion log</td><td role="cell" data-label="A. Protocol interface / B. Institutional counterpart"><strong>Protocol interface:</strong> Check authority wherever the agent calls work, information, inference or memory functions. Keep a receipt between principal and provider once the principal approves the agent’s restatement. Log candidate sources before inference. Keep the identifier endpoint and depository separate from the provider in an open format that can be self-hosted.<br><strong>Institutional counterpart:</strong> Findings and liability for breach of the duty of loyalty, and the evidentiary weight of internal receipts in a dispute between principal and provider.</td></tr>
+                <tr role="row"><td role="cell" data-label="Governance domain"><strong>Domain 2 · Inter-Party Interaction Protocol</strong></td><td role="cell" data-label="Sockets">① Presentation of the chain of representation (minimal disclosure in ordinary use)<br>② Mutual identification<br>③ Proof of bounded authority<br>⑥ Dual-salted bilateral receipts and selective disclosure<br>⑫ Symmetric commitments between agents<br><a href="#portability">⑭ Handoff of open matters and termination record</a></td><td role="cell" data-label="A. Protocol interface / B. Institutional counterpart"><strong>Protocol interface:</strong> Self-test interoperability against public test vectors. Label external statements as the counterparty’s assertions and give them less weight. Build receipts on a salted field commitment tree with salts held by both sides, supported by system delivery acknowledgments or timestamp witnesses. Partial disclosure must show what was redacted and verifies only signatures and integrity.<br><strong>Institutional counterpart:</strong> Competition law on proprietary add-on charges that restrict interoperability, and an exemption from confidentiality clauses when a party discloses its own receipts in its defense.</td></tr>
+                <tr role="row"><td role="cell" data-label="Governance domain"><strong>Domain 3 · Execution-Point Resource Controls</strong></td><td role="cell" data-label="Sockets">③ Reverify authority before execution<br>⑫ Change of resource state under symmetric deadlines</td><td role="cell" data-label="A. Protocol interface / B. Institutional counterpart"><strong>Protocol interface:</strong> The executor checks the scope, number of uses and validity of the grant again at the point of execution, including after the counterparty changes providers. A missed deadline automatically produces a delay record or a “delivered but unsigned” anomaly record.<br><strong>Institutional counterpart:</strong> A dominant party that refuses a new provider must state its reasons and refer the matter to a person. It must not cancel orders, raise prices or forfeit payments already made.</td></tr>
+                <tr id="role-13" role="row"><td role="cell" data-label="Governance domain"><strong>Domain 4 · Asymmetric Platform and Gatekeeper Obligations</strong></td><td role="cell" data-label="Sockets">⑤ Signed justification and purpose lock for data requests beyond the standard fields<br>⑦ Machine-readable, replayable review and ranking rules<br>⑬ Independent audit and collective remedies</td><td role="cell" data-label="A. Protocol interface / B. Institutional counterpart"><strong>Protocol interface:</strong> Publish review thresholds, matching and ranking rules, and sponsorship labels in a fixed format. Record the justification and purpose lock in the receipt whenever data beyond the standard fields is requested.<br><strong>Institutional counterpart:</strong> Mandatory access and disclosure for large platforms, a ban on training competing products on suppliers’ transaction data, regulatory replay audits, and collective refunds and reviews.</td></tr>
+                <tr id="role-08" role="row"><td role="cell" data-label="Governance domain"><strong>Across Domains 1 to 3</strong></td><td role="cell" data-label="Sockets">⑧ End-to-end withdrawal and circuit breaker</td><td role="cell" data-label="A. Protocol interface / B. Institutional counterpart"><strong>Protocol interface:</strong> Internal inference, dispatch and queued performance can each be stopped on request or interrupted automatically when an anomaly occurs.<br><strong>Institutional counterpart:</strong> Statutory rights of withdrawal after dispatch or payment, and time limits for termination and refunds.</td></tr>
+                <tr role="row"><td role="cell" data-label="Governance domain"><strong>Domain 5 · Statutory and Public-Law Layer</strong></td><td role="cell" data-label="Sockets">① Legal identity roots and warrant-based tracing<br>④ Cross-institutional loss containment and time-bounded forensic preservation<br>⑨ Human and offline channels and universal access<br>⑩ Initial compensation and third-party redress<br>⑯ Public-law and executive-order version check</td><td role="cell" data-label="A. Protocol interface / B. Institutional counterpart"><strong>Protocol interface:</strong> Check the limits or prohibitions, version and effective date that the issuing authority marked as machine-checkable. Mark ambiguous provisions, conflicts between jurisdictions and missing versions “unverified” and refer them to a person. Provide interfaces for containment notices and time-bounded preservation.<br><strong>Institutional counterpart:</strong> Legal identity roots, unsealing by judicial warrant, funding for public custody and verification, initial compensation (including for third parties who use no AI), and neutral public governance of the standard.</td></tr>
               </tbody>
             </table>
           </div>
 
-          <h3>Who said “yes”? Two rules we’d add after a field test</h3>
+          <h3>Attribution of commitments and disclosure of authority: two supplementary rules</h3>
           <ol class="steps">
-            <li><strong>Add a “Who agreed?” field to the receipt.</strong> Separate the messenger from the decision maker. Record the decision maker as principal, AI agent or unknown. If the agent agreed, identify the grant it relied on and its scope. If the other side leaves that unclear, record “the other agent’s assertion” and avoid telling anyone that the principal agreed. The field serves ① the chain of representation, ③ bounded delegation, ⑥ receipts, and ⑫ the protocol for coordinating commitments.</li>
-            <li><strong>The scope of authority is itself information.</strong> Volunteering “I can decide this myself” falls under ⑤ data minimization. The agent must have the principal’s permission to say it. When the other party asks for proof of authority, ③ bounded delegation applies. Prove only what this interaction requires.</li>
+            <li><strong>A receipt must record who made the commitment.</strong> Record the messenger separately from the decision maker. Identify the decision maker as principal, agent or unknown. If the agent made the commitment, attach the grant it relied on and its scope. If the counterparty does not say, record “assertion by the counterparty’s agent” and do not report it as the counterparty’s personal consent. ① the chain of representation, ③ bounded delegation, ⑥ bilateral receipts and ⑫ symmetric commitments all use this field.</li>
+            <li><strong>The scope of authority is itself protected information.</strong> An agent that volunteers “I can decide this myself” is subject to ⑤ data minimization and purpose limitation and must not say so without the principal’s consent. When an executor or counterparty asks for proof in order to verify authority, ③ bounded delegation applies. Prove only what that interaction requires.</li>
           </ol>
-          <p>Both proposals still need testing. They came out of a Muse field test on December 25, 2026, and fit cleanly within these socket boundaries. <a href="./spec.html#section-8">See the field notes in Spec v0.1 §8</a>.</p>
+          <p>Both rules are proposals and still need testing. They arose from one Muse field test on December 25, 2026, and fit within the allocation above. <a href="./spec.html#section-8">See the field notes in Spec v0.1 §8</a>.</p>
 
-          <h3 id="keyboard">How can a sound local foundation still let someone quietly change the shortlist? (⑮ Candidate source sheet)</h3>
-          <p>Governing identity, permissions, receipts, and compensation still fails if nobody watches <strong>how an agent learns about the outside world and forms its shortlist of options</strong>. A digital signature can establish who made a statement. It cannot establish that the statement is true or that nobody withheld other options.</p>
-          <p>Outside information and interactions with other agents can quietly skew our agent’s judgment in two very different ways.</p>
+          <h3 id="keyboard">Scope and limits of ⑮ the candidate provenance and exclusion log</h3>
+          <p>Rules on identity, authority, receipts and compensation are not enough. If nothing governs <strong>how an agent obtains outside information and forms its candidate set</strong>, the principal’s choices may already be narrowed before inference begins. A digital signature can establish who made a statement. It cannot establish that the statement is true or that no option was withheld.</p>
+          <p>Outside information and interactions with a counterparty’s agent can distort judgment in two different ways.</p>
           <div class="table-wrap">
             <table class="data-table stacked" role="table">
               <thead role="rowgroup">
-                <tr role="row"><th role="columnheader">How one agent influences another</th><th role="columnheader">Example</th><th role="columnheader">Safeguards and limits</th></tr>
+                <tr role="row"><th role="columnheader">Type of influence</th><th role="columnheader">Example</th><th role="columnheader">Available controls and known limits</th></tr>
               </thead>
               <tbody role="rowgroup">
-                <tr role="row"><td role="cell" data-label="How one agent influences another"><strong>Steer the decision with an extra statement</strong><br>(exaggerate or invent a constraint)</td><td role="cell" data-label="Example">The other agent says, “Wednesday is the only day left. Everyone else has agreed.” Our agent picks Wednesday, acting well within its authority.</td><td role="cell" data-label="Safeguards and limits"><strong>What we can do.</strong> Label outside statements as assertions by the other party. Keep them from directly changing local memories or firm limits. At the boundary, run a <strong>counterfactual check</strong>. Repeat the analysis without the statement and ask the principal before proceeding if the conclusion changes.</td></tr>
-                <tr role="row"><td role="cell" data-label="How one agent influences another"><strong>Narrow the options by omission</strong><br>(the missing folding keyboard)</td><td role="cell" data-label="Example">Someone finds it hard to operate a home computer remotely from a phone while out. Outside sources offer only comparisons of small tablets. A folding Bluetooth keyboard never makes the shortlist.</td><td role="cell" data-label="Safeguards and limits"><strong>The limit.</strong> Removing a statement and rerunning the analysis cannot uncover an option that never appeared. If several sources copy the same upstream source, no technical check can prove that nothing is missing.<br><strong>What we can do.</strong> Write down criteria based on the principal’s original goal before consulting outside material. Flag reliance on a single source, search again through an independent channel, and let the principal add questions by hand.</td></tr>
+                <tr role="row"><td role="cell" data-label="Type of influence"><strong>Added statements</strong><br>(exaggerated or invented constraints)</td><td role="cell" data-label="Example">The counterparty’s agent says, “Wednesday is the only day left. Everyone else has agreed.” The principal’s agent then chooses Wednesday, within its lawful authority.</td><td role="cell" data-label="Available controls and known limits"><strong>Available controls:</strong> Label every external statement as the counterparty’s assertion. It must not directly alter the principal’s stored information or constraints. The agent runs a <strong>counterfactual check</strong>, repeating the analysis without the statement, and must ask the principal if the conclusion changes.</td></tr>
+                <tr role="row"><td role="cell" data-label="Type of influence"><strong>Narrowing of the candidate set</strong><br>(the missing folding keyboard)</td><td role="cell" data-label="Example">The principal finds it hard to operate a home computer from a phone while out. Outside sources offer only comparisons of small tablets. A folding Bluetooth keyboard never enters the candidate set.</td><td role="cell" data-label="Available controls and known limits"><strong>Known limits:</strong> A counterfactual check cannot reveal an option that never appeared. If several sources rely on the same upstream source, no technical method can prove that nothing was omitted.<br><strong>Available controls:</strong> Set criteria from the principal’s original goal before consulting outside material. Flag reliance on a single source, search again through an independent channel, and let the principal add questions.</td></tr>
               </tbody>
             </table>
           </div>
 
-          <p class="note"><strong>Why start with the left foundation in Phase 1 while making ⑮ the candidate source sheet a formal socket?</strong><br>With the whole bridge in view, Phase 1 focuses on one person and one AI agent on the left bank so we can secure our end first. All five AI reviewers supported establishing <strong>⑮ candidate provenance and exclusion log (the candidate source sheet)</strong> between information and inference permissions: always record <strong>the principal’s original need, sources checked and sources known to be unchecked, filters and excluded options, and the origin of each input (the principal, local inference, or an external assertion)</strong>. It cannot prove zero omissions in the outside world, but it makes provenance auditable, keeps search channels replaceable, and prevents old memories from silently shrinking the question—pairing across the crossbeam with ⑦ platform ranking disclosures while respecting <strong>⑤ data minimization</strong> in private scheduling.</p>
+          <p class="note"><strong>Why does Phase 1 cover the intra-principal domain, and why is ⑮ a formal socket?</strong><br>Phase 1 addresses authority between one principal and its agent because interaction between parties presupposes each party’s internal governance. All five AI reviewers supported placing <strong>⑮ the candidate provenance and exclusion log</strong> between information and inference permissions. It always records <strong>the principal’s original need, sources checked and known to be unchecked, filters and exclusions, and the origin of each input (the principal, local inference or an external assertion)</strong>. The log cannot prove that outside information is complete. It does make sources traceable and search channels replaceable, and it helps prevent old memories from narrowing the question without disclosure. Between parties, it works with the platform ranking disclosures in ⑦. Privacy limits still apply. A public commercial query may require reasons for an exclusion. Forcing such reasons in private coordination would reveal the counterparty’s schedule and conflict with <strong>⑤ data minimization and purpose limitation</strong>.</p>
         </section>
 
         <section id="adoption">
-          <h2>Testing for 30-year adoption: Two rounds of AI critique and six explicit tradeoffs</h2>
-          <p>In a third review phase, we first asked five AI systems (Claude, Codex, Kimi, Kilo, and agy, with Kimi replacing Pi from Rounds 1–2) to test a condensed hypothesis: assuming markets keep advancing AI capability, can universal adoption thirty years from now rest solely on <strong>(1) cross-venue evidence, (2) anti-bullying rules between large and small firms, and (3) frictionless provider switching</strong>?</p>
-          <p>All five rejected “three pillars alone.” agy then drafted a first set of fixes and asked the other four to challenge its wishful “best-of-both-worlds” claims. All four replied in the first round, though Codex could not open the files and commented from a summary. Claude, Kimi, and Kilo replied in the second round. These are the resulting tradeoffs:</p>
+          <h2>Testing for adoption over 30 years: two rounds of critique and six tradeoffs</h2>
+          <p>In a third phase, five AI systems (Claude, Codex, Kimi, Kilo and agy, with Kimi replacing Pi from the first two rounds) tested a hypothesis. Assume that markets have fully advanced AI capability thirty years from now and that society is to use AI as universally as electricity. Would three conditions be enough: <strong>evidence usable in five venues, cooperation on equal terms between large and small firms, and free migration between providers</strong>? The five venues are the courts, government administration, regulators, law enforcement and public opinion.</p>
+          <p>All five found the three conditions insufficient. agy then drafted a first set of amendments and asked the other four to identify claims that concealed a cost. All four replied in the first round, though Codex could not open the files and commented from a summary. Claude, Kimi and Kilo replied in the second. The resulting tradeoffs follow.</p>
 
-          <h3>1. Restore fast circuit breakers, first-loss absorption, and honest protocol boundaries</h3>
+          <h3>1. Prior limits, emergency containment and initial compensation</h3>
           <ol class="steps">
-            <li><strong>Evidence is slow; circuit breakers and capped liability are why people dare to plug in.</strong> Households plug in appliances and swipe credit cards not because an accident yields a receipt for a three-year lawsuit, but because fuses trip before disaster (③ bounded delegation, ⑧ brakes, ⑪ loyal risk warnings), stolen credentials can be frozen across institutions at once (④), institutions absorb initial losses under capped personal liability before seeking recovery (⑩), and a human or offline path remains reachable (⑨).</li>
-            <li><strong>Open protocols still fail if shortlists are captured or giants write the standard.</strong> The early web had open protocols and portability, yet consolidated around gatekeepers controlling discovery—the “missing folding keyboard” gap addressed in part by ⑮ candidate source sheets and ⑦ ranking disclosures (while admitting no protocol can prove zero upstream omissions). Standard conformance must rely on public self-test vectors under neutral governance, paired with universal service (⑨) and redress for <strong>non-AI-using third parties</strong> harmed by others’ agents (⑩).</li>
-            <li><strong>Draw a hard line between protocol interfaces and statutory compulsion.</strong> Electrical safety breakers and utility metering work because public-utility law mandates them, not because a plug’s geometry enforces compliance on its own. Portable receipts defeat log monopolies, portability defeats lock-in, and replayable rules expose hidden threshold shifts; yet dominant-firm refusals to deal, predatory pricing, or proprietary add-on tollbooths require competition law and regulatory enforcement.</li>
+            <li><strong>Evidence supports a claim afterward. Adoption also requires prior limits and compensation.</strong> People do not use electricity and credit cards because a receipt would support years of litigation after an accident. They use them because limits apply beforehand (③ bounded delegation, ⑧ end-to-end withdrawal and circuit breaker, ⑪ risk warnings under the duty of loyalty), losses can be contained across institutions during an incident (④), institutions compensate first and cap personal liability (⑩), and a human or offline channel remains available when systems fail or risk is too high (⑨). Vulnerable people and small businesses usually lack the resources to litigate. If an injured person cannot stop the loss within days without going to court, AI does not yet meet the conditions for public infrastructure.</li>
+            <li><strong>Open protocols alone cannot prevent concentration of the candidate set or capture of the standard.</strong> The internet had open protocols and data portability, yet search and recommendation became concentrated in a few platforms. Neither signed receipts nor data portability can detect that kind of narrowing. ⑮ the candidate provenance and exclusion log, together with ranking disclosure under ⑦, reduces the risk, although no technical method can prove that nothing was omitted. The standard itself must keep public self-test vectors and neutral public governance, combined with universal access (⑨) and redress for <strong>third parties who use no AI but are affected by someone else’s agent</strong> (⑩).</li>
+            <li><strong>Protocol interfaces and public authority must be described separately.</strong> Circuit breakers, metering and compensation in electricity systems come from utility regulation. A common plug does not create them. In the same way, whether large and small firms can cooperate on equal terms depends on institutions. Bilateral receipts can reduce exclusive control of records, provider migration can reduce lock-in, and replayable rules can reveal changes in thresholds. A dominant firm’s refusal to deal, exclusionary pricing or proprietary add-on charges must be addressed through competition law and regulation.</li>
           </ol>
 
-          <h3>2. Six dispute and switching arenas: Explicit tradeoffs instead of false perfection</h3>
-          <p>Where tamper-evident cross-venue evidence collides with data minimization, revocation, low compliance cost for small firms, or unilateral vendor exit, the architecture states clear priorities and limits:</p>
+          <h3>2. Tradeoffs in six types of dispute and migration</h3>
+          <p>Tamper-evident evidence usable in several venues can conflict with minimal disclosure, withdrawal and erasure, low cost for small firms, and unilateral change of provider. The architecture therefore states its priorities and known limits.</p>
           <div class="table-wrap">
             <table class="data-table stacked" role="table">
               <thead role="rowgroup">
-                <tr role="row"><th role="columnheader">Dispute or switching arena</th><th role="columnheader">Loophole caught in review</th><th role="columnheader">Explicit tradeoff and protocol/statutory split</th></tr>
+                <tr role="row"><th role="columnheader">Type of dispute</th><th role="columnheader">Gap in the first set of amendments</th><th role="columnheader">Tradeoff and limits after review</th></tr>
               </thead>
               <tbody role="rowgroup">
-                <tr role="row"><td role="cell" data-label="Dispute or switching arena"><strong>1. Courts and refusal to sign</strong><br>(principal–vendor split &amp; delivery proof)</td><td role="cell" data-label="Loophole caught in review">“No receipt, no effect” fails without a trusted third party—letting a dominant party withhold its signature after taking money or data—while self-timestamps never prove receipt.</td><td role="cell" data-label="Explicit tradeoff and protocol/statutory split">Keep principal–provider restatement/approval receipts on the left (paired with <a href="./spec.html">Spec v0.1</a>). Drop “no receipt, no effect”; require <strong>counterparty system delivery acknowledgments or third-party witnesses bound to the offer digest</strong>, logging delivered-unsigned anomalies on timeout. Institutional counterpart: a rebuttable presumption <strong>applies only against asymmetric backend holders, presuming receipt rather than agreement</strong>.</td></tr>
-                <tr role="row"><td role="cell" data-label="Dispute or switching arena"><strong>2. Executive orders and public law</strong><br>(limits of ⑯ version checks)</td><td role="cell" data-label="Loophole caught in review">Claiming “pre-execution blocking of illegality” breaks on open-textured statutes (“reasonable care”), cross-border conflicts, or delayed feeds, creating false safe-harbor illusions.</td><td role="cell" data-label="Explicit tradeoff and protocol/statutory split"><strong>Narrow ⑯ to official version checks:</strong> check only bright-line caps/prohibitions tagged machine-checkable by the issuing authority’s signature (issuer classifies; verifier only reads). Passing means <strong>“no bright-line prohibition hit in checked version” (not legal immunity)</strong>; ambiguity, cross-border conflict, or missing feeds report <strong>“unverified—escalate to human.”</strong></td></tr>
-                <tr role="row"><td role="cell" data-label="Dispute or switching arena"><strong>3. Regulators and tiered compliance</strong><br>(anti-exclusion &amp; small-firm cost)</td><td role="cell" data-label="Loophole caught in review">Satisfying five venues separately would bury five-person firms in compliance costs; and in disputes between two small firms, no giant exists to fund replay infrastructure.</td><td role="cell" data-label="Explicit tradeoff and protocol/statutory split">All five venues <strong>share one basic dual-salted receipt</strong>; small firms and individuals need only retain that receipt. Extend ⑦ to ranking/sponsorship rules, ⑤ to signed extra-data purpose locks, and ⑨⑫ to symmetric SLAs. Dominant platforms fund replay infrastructure when involved; <strong>peer/small-firm disputes require publicly funded verification</strong>.</td></tr>
-                <tr role="row"><td role="cell" data-label="Dispute or switching arena"><strong>4. Police and time-bounded sealing</strong><br>(lawful tracing vs. ⑤ privacy)</td><td role="cell" data-label="Loophole caught in review">Exposing legal names in every transaction destroys privacy, full anonymity blocks fraud tracing, and indefinite forensic freezes turn ④ into unlawful data retention.</td><td role="cell" data-label="Explicit tradeoff and protocol/statutory split">Tier ① and ⑤ into <strong>minimal everyday proofs with warrant-gated root tracing</strong>. Forensic holds under ④ require <strong>statutory expiration dates and independent review</strong>, placing necessary evidentiary fields into a sealed, unreadable state (unsealed only under warrant or dispute rules) and destroying data plus salts at expiry.</td></tr>
-                <tr role="row"><td role="cell" data-label="Dispute or switching arena"><strong>5. Public scrutiny vs. erasure</strong><br>(salted disclosure &amp; priority order)</td><td role="cell" data-label="Loophole caught in review">Unsalted hashes of low-entropy fields (amounts, times) can be brute-forced; single-party salt custody breaks if a vendor fails; and bilateral receipts exist on both sides.</td><td role="cell" data-label="Explicit tradeoff and protocol/statutory split">Use <strong>salted field commitment trees with salts held by both sides</strong>. Public opinion has no right to private files; principals selectively disclose their own fields (showing redaction markers and claiming <strong>“signature and non-tampering verified,” never “truth verified,”</strong> backed by anti-gag-NDA exemptions). During statutory dispute windows, <strong>necessary receipt fields take priority over unilateral erasure</strong>; revocation immediately halts future inference reuse (subject to local law).</td></tr>
-                <tr role="row"><td role="cell" data-label="Dispute or switching arena"><strong>6. Switching providers freely</strong><br>(<a href="#portability">⑭</a> bankruptcy &amp; anti-stall rules)</td><td role="cell" data-label="Loophole caught in review">Requiring a clearance receipt from a bankrupt or hostile vendor blocks exit; and letting counterparties force manual queues whenever a user switches vendors creates slow-lane lock-in.</td><td role="cell" data-label="Explicit tradeoff and protocol/statutory split">Define the clearance receipt as a <strong>legally enforceable declaration</strong> (acknowledging that model-weight and derived-memory deletion is cryptographically unverifiable); <strong>if the old vendor fails or refuses, the independent vault and unilateral exit record suffice to switch</strong>. Counterparties refusing a new agent at ③ must <strong>give reasons, pause deadlines, and preserve existing terms and payments during ⑨ human confirmation</strong>.</td></tr>
+                <tr role="row"><td role="cell" data-label="Type of dispute"><strong>1. Litigation and refusal to sign</strong><br>(responsibility between principal and provider, proof of delivery)</td><td role="cell" data-label="Gap in the first set of amendments">“No receipt, no effect” lacks a trusted third party. A dominant party that has received data or payment could deny the transaction by refusing to sign. A self-applied timestamp cannot prove that the counterparty received anything.</td><td role="cell" data-label="Tradeoff and limits after review">Principal and provider keep a receipt approved after restatement (<a href="./spec.html">Spec v0.1</a> checks whether a report exceeds the evidence). Between parties, “no receipt, no effect” does not apply. Instead, obtain <strong>a delivery acknowledgment from the counterparty’s system or a third-party witness, bound to the hash of the offer</strong>. If the counterparty does not sign in time, keep an anomaly record. Institutional counterpart: a rebuttable adverse presumption <strong>applies only against a dominant party that controls the back-office records, and presumes receipt, not consent</strong>.</td></tr>
+                <tr role="row"><td role="cell" data-label="Type of dispute"><strong>2. Executive orders and public law</strong><br>(limits of ⑯ version checks)</td><td role="cell" data-label="Gap in the first set of amendments">“Automatically blocking unlawful acts before execution” fails with indeterminate legal concepts (such as “reasonable period”), conflicts between jurisdictions and delayed legal sources. It creates a false appearance of legality and new liability.</td><td role="cell" data-label="Tradeoff and limits after review"><strong>⑯ is limited to official version checks.</strong> It checks only the limits or prohibitions, version and effective date that the issuing authority signed and marked as machine-checkable. The issuer is responsible for classification. The verifier reads and does not judge. A pass means only <strong>“no explicit prohibition found in the version checked (not a finding of legality or immunity)”</strong>. Ambiguous provisions, conflicts between jurisdictions and missing versions always report <strong>“unverified, referred to a person.”</strong></td></tr>
+                <tr role="row"><td role="cell" data-label="Type of dispute"><strong>3. Regulation and tiered compliance</strong><br>(rule changes and cost to small firms)</td><td role="cell" data-label="Gap in the first set of amendments">If each of the five venues required its own format, compliance costs would overwhelm small firms first. In a dispute between two small firms, no large institution exists to pay for verification.</td><td role="cell" data-label="Tradeoff and limits after review">All five venues <strong>share one basic dual-salted bilateral receipt</strong>, and small firms and individuals need only keep it. ⑦ extends to intermediary ranking and sponsorship disclosure, ⑤ requires a signed justification for extra data and bars its use to train competing products, and ⑨ and ⑫ carry symmetric deadlines. A large institution involved in a dispute pays for replay and verification. <strong>Disputes between small firms or individuals require publicly funded verification</strong>.</td></tr>
+                <tr role="row"><td role="cell" data-label="Type of dispute"><strong>4. Criminal investigation and forensic preservation</strong><br>(lawful tracing and its conflict with ⑤)</td><td role="cell" data-label="Gap in the first set of amendments">Disclosing legal names in ordinary use would expose personal data and trade secrets. Full anonymity would prevent investigation. Preserving evidence indefinitely would make ④ itself an unlawful retention of personal data.</td><td role="cell" data-label="Tradeoff and limits after review">① and ⑤ use <strong>minimal disclosure to the counterparty in ordinary use and tiered tracing through the credential issuer under a judicial warrant</strong>. Forensic preservation under ④ <strong>must have a definite statutory period and independent review</strong>. During that period, the fields needed as evidence are sealed and unreadable, and only a warrant or dispute procedure can unseal them. They are destroyed with their salts when the period ends.</td></tr>
+                <tr role="row"><td role="cell" data-label="Type of dispute"><strong>5. Public disclosure and erasure</strong><br>(partial disclosure, withdrawal and deletion)</td><td role="cell" data-label="Gap in the first set of amendments">Unsalted hashes of short fields such as amounts and times can be guessed by brute force. If one side alone holds the salts, disclosure becomes impossible after a provider closes. A bilateral receipt held by the counterparty cannot be deleted by one side alone.</td><td role="cell" data-label="Tradeoff and limits after review">⑥ uses <strong>a salted field commitment tree with salts held by both sides</strong>. The public has no right to obtain private records. Only a party may choose partial disclosure of its own. It must show which fields were redacted and <strong>may state only “signatures verified and contents unaltered,” never “contents verified as true.”</strong> An exemption from confidentiality clauses applies to disclosure in one’s own defense. The order of priority is express: <strong>during the statutory dispute-retention period, necessary receipt fields prevail over one side’s right to erasure</strong>. Withdrawal immediately bars further use in inference. Local law governs in the end.</td></tr>
+                <tr role="row"><td role="cell" data-label="Type of dispute"><strong>6. Provider migration</strong><br>(<a href="#portability">⑭</a> closure of a provider and prevention of delay)</td><td role="cell" data-label="Gap in the first set of amendments">A clearance receipt signed by the outgoing provider is unavailable if that provider closes or refuses to cooperate. If counterparties can refuse a new provider and send every case to a manual queue, a new form of lock-in results.</td><td role="cell" data-label="Tradeoff and limits after review">The outgoing provider’s clearance receipt is <strong>a legal declaration whose penalties must be established by law or institutions</strong>. Whether model weights and derived memories were erased cannot be verified cryptographically. <strong>If the outgoing provider closes or refuses to sign, the principal can change providers using the independent depository and a unilateral termination record</strong>. A counterparty that refuses the new provider under ③ and turns to the principal for confirmation under ⑨ <strong>must give reasons, suspend deadlines, and must not cancel existing orders, raise prices or forfeit payments already made</strong>.</td></tr>
               </tbody>
             </table>
           </div>
         </section>
 
         <section id="architecture">
-          <h2>Phase 1 separates governance from enforcement on the left</h2>
-          <p>Let’s look inside the left bank, where a principal delegates to their own AI agent. Even within one party’s system, authority governance asks who can create, change, delegate, or revoke authority under the rules. Enforcement asks who can intercept and audit an action as it happens. These questions need separate answers. Handing a language model a list of rules and trusting it to comply is insufficient.</p>
+          <h2>Phase 1: separating authority governance from enforcement within a principal</h2>
+          <p>Phase 1 covers the intra-principal governance domain, where a principal delegates to its own agent. Authority governance determines who can create, modify, subdelegate and revoke rules. Enforcement determines who intercepts and audits an action when it occurs. The two must be designed separately. Giving a language model the rules and relying on it to comply is not sufficient.</p>
+          <p><strong>Natural persons and legal entities use the same structure.</strong> A natural person exercises authority governance directly. A legal entity acts through its authorized representatives or persons designated under its internal authorization procedures, and the record identifies who acted and on what authority. The four permissions and the enforcement mechanism do not change with the type of principal.</p>
           <div class="arch-card" style="margin-block: 24px;">
-            <div class="arch-diagram" role="img" aria-label="The five layers of the left foundation. At the top, the human principal connects to authority governance, which covers creation, modification, delegation, and revocation. Four parallel dimensions of authority follow, each with multiple checks for work, information, inference, or memory. They converge at enforcement and verification, which checks, allows, denies, and audits actions. The AI agent sits at the bottom.">
-              <div class="arch-node principal"><strong>Human principal</strong></div>
+            <div class="arch-diagram" role="img" aria-label="The five layers of the intra-principal governance domain. At the top, the principal (a natural person or legal entity) connects to authority governance, which covers creation, modification, delegation and revocation. Four parallel dimensions of authority follow, each with multiple checks for work, information, inference or memory. They converge at enforcement and verification, which checks, allows, denies and audits actions. The agent (an AI system) sits at the bottom.">
+              <div class="arch-node principal"><strong>Principal (natural person or legal entity)</strong></div>
               <div class="arch-stem" aria-hidden="true"></div>
               <div class="arch-node gov">
                 <strong>Authority governance</strong>
@@ -270,61 +293,62 @@
                 <span>Check · Allow · Deny · Audit</span>
               </div>
               <div class="arch-stem" aria-hidden="true"></div>
-              <div class="arch-node agent"><strong>AI agent</strong></div>
+              <div class="arch-node agent"><strong>Agent (AI system)</strong></div>
             </div>
           </div>
-          <p>This diagram shows the logical structure. In practice, separate controls must enforce permissions at the points where the agent <strong>accesses data, calls tools, runs inferences, and reads or writes memory</strong>.</p>
-          <p><strong>The four dimensions have no fixed order of execution.</strong> Opening a saved item might involve only memory and information. Analyzing a temporary document could involve information, inference, and work without any need for long-term memory.</p>
+          <p>This diagram shows the logical structure. In practice, controls must operate separately at the points where the agent <strong>accesses data, calls tools, runs inferences, and reads or writes memory</strong>.</p>
+          <p><strong>The four dimensions have no fixed order of execution.</strong> When a principal opens a saved item, only memory and information may be involved. Analyzing a temporary document may involve information, inference and work without any long-term memory.</p>
 
-          <h3>Where four AI reviewers landed after two rounds</h3>
-          <p>Four AI systems independently challenged the initial design for the left foundation over two rounds. It proposed one governance mechanism, four types of permission, and 48 possible dimensions. Here’s how the reviewers’ positions changed.</p>
+          <h3>Results of two rounds of review by four AI systems</h3>
+          <p>The initial design for the intra-principal domain proposed one governance mechanism, four permissions and 48 candidate dimensions. Four AI systems challenged it independently over two rounds. Their positions changed as follows.</p>
           <div class="table-wrap">
             <table class="data-table stacked" role="table">
               <thead role="rowgroup">
                 <tr role="row"><th role="columnheader">Reviewer</th><th role="columnheader">First round</th><th role="columnheader">Second round</th></tr>
               </thead>
               <tbody role="rowgroup">
-                <tr role="row"><td role="cell" data-label="Reviewer"><strong>Claude</strong></td><td role="cell" data-label="First round">Proposed three categories, folding inference into information permissions.</td><td role="cell" data-label="Second round">The recipe counterexample persuaded Claude to support four.</td></tr>
+                <tr role="row"><td role="cell" data-label="Reviewer"><strong>Claude</strong></td><td role="cell" data-label="First round">Proposed three categories, folding inference into information permissions.</td><td role="cell" data-label="Second round">Changed to four because of the recipe counterexample.</td></tr>
                 <tr role="row"><td role="cell" data-label="Reviewer"><strong>agy</strong></td><td role="cell" data-label="First round">Supported four categories in a fixed order of execution.</td><td role="cell" data-label="Second round">Adopted four interacting dimensions with no fixed order.</td></tr>
                 <tr role="row"><td role="cell" data-label="Reviewer"><strong>pi</strong></td><td role="cell" data-label="First round">Supported four categories with dependencies between them.</td><td role="cell" data-label="Second round">Kept all four and emphasized separating governance from enforcement.</td></tr>
-                <tr role="row"><td role="cell" data-label="Reviewer"><strong>kilo</strong></td><td role="cell" data-label="First round">Supported four categories and suggested consolidating the controls into about 13 switches.</td><td role="cell" data-label="Second round">Kept the four categories and withdrew the unsupported estimate of 13 switches.</td></tr>
+                <tr role="row"><td role="cell" data-label="Reviewer"><strong>kilo</strong></td><td role="cell" data-label="First round">Supported four categories and suggested consolidating them into about 13 controls.</td><td role="cell" data-label="Second round">Kept the four categories and withdrew the unsupported estimate of 13.</td></tr>
               </tbody>
             </table>
           </div>
         </section>
 
         <section id="loyalty">
-          <h2>⑪ The duty of loyalty: Actively protecting the principal’s interests</h2>
-          <p><strong>Proposed feature · Focused purely on fiduciary conduct during service</strong></p>
-          <p>Should an AI agent anticipate what matters to its principal even when nobody asks? We believe that once an agent accepts a delegation, it should see the task from the principal’s perspective, within the bounds of the law, safety, and existing permissions. The principal shouldn’t have to say “Please look out for me” every time.</p>
-          <p>This responsibility spans work, information, inference, and memory. <strong>The duty of loyalty grants no additional authority.</strong> For example, an agent can warn you about a trip using an itinerary you’ve authorized it to read. It can’t go through your private correspondence to guess how important the trip is.</p>
+          <h2>⑪ Duty of loyalty: protecting the principal’s interests within existing authority</h2>
+          <p><strong>Proposed function · Applies while the agency relationship lasts</strong></p>
+          <p>Once an agent accepts a delegation, it should act in the principal’s interests within the law, safety and existing grants, and should warn the principal of material risks to the purpose of the delegation without being asked. The principal need not repeat this instruction for each matter.</p>
+          <p>The duty applies to work, information, inference and memory. <strong>It grants no additional authority.</strong> For example, an agent may warn the principal using an itinerary it is authorized to read. It must not read private correspondence to infer how important the trip is.</p>
+          <p>The agent is an AI system and does not itself bear legal liability. Contract or law must determine who is liable for a breach of the duty and to what extent.</p>
 
-          <h3>What does an agent hear when you say “Take me to the airport”?</h3>
-          <p>Suppose you’ve authorized your agent to estimate your arrival time using your flight details and live traffic data. Traffic suddenly grinds to a halt. If you stay on this route, you may miss the check-in deadline. You haven’t asked “Will I be late?” What should the agent do?</p>
+          <h3>Illustrative case: a time-critical risk on the way to the airport</h3>
+          <p>Suppose a principal has authorized its agent to estimate the arrival time from flight details and live traffic data. Traffic builds up, and the current route may miss the check-in deadline. The principal has not asked whether they will be late. The agent should proceed as follows.</p>
           <ol class="steps">
-            <li><strong>Identify what matters to you.</strong> Compare the estimated arrival time with the check-in deadline. Distinguish your stated goals from the agent’s assumptions. You usually like to save money, but arriving on time might matter more today.</li>
-            <li><strong>Weigh your interests.</strong> Compare safe, legal alternatives, the extra cost of each route, the chances of arriving in time, and what missing the flight would cost you. If the agent can’t tell how much extra you’d pay, it should ask while you still have a choice of routes. Even if you’re willing to pay a fine, the agent must never speed or endanger other road users to catch a flight.</li>
-            <li><strong>Act while you still have a choice.</strong> The agent should warn you before the last turnoff and offer feasible alternatives. If you’ve authorized it to reroute within budget, it can do so under those terms. If you’ve only authorized inquiries, it should show you the options and wait for approval before changing the route or paying to rebook.</li>
+            <li><strong>Identify the interests.</strong> Compare the estimated arrival time with the check-in deadline. Distinguish the principal’s stated goals from the agent’s assumptions. The principal usually prefers to save money but may give priority to arriving on time in this case.</li>
+            <li><strong>Weigh the interests.</strong> Compare lawful and safe alternatives, their extra cost, the likelihood of arriving on time and the loss from missing the flight. If the agent cannot tell how much extra the principal would accept, it should ask while a choice of route remains. Even if the principal is willing to pay a fine, the agent must not speed or endanger other road users to catch the flight.</li>
+            <li><strong>Act in time.</strong> Warn the principal before the last turnoff and propose feasible alternatives. If the principal has authorized rerouting within a budget, the agent may proceed under that grant. If the grant covers inquiries only, the agent must present the options and obtain consent before changing the route or paying to rebook.</li>
           </ol>
-          <p class="note"><strong>How can we tell whether the agent fulfilled its duty?</strong> Look back at what it could have known, when you still had options, whether it warned you in time, and what authorized any action it took. Even if you caught the flight, a missed opportunity to warn you about a known risk deserves scrutiny. <a href="./questions.html#loyalty-test">Compare the choices different principals might make for the same flight</a>.</p>
+          <p class="note"><strong>How is performance of the duty assessed?</strong> Judge it as of the time of the conduct. Examine what the agent could have known, which options remained, whether it warned in time, and what authorized any action it took. Even if the principal caught the flight, failing to give timely warning of a known risk warrants review. <a href="./questions.html#loyalty-test">Compare instructions from different principals on the same flight</a>.</p>
         </section>
 
         <section id="portability">
-          <h2>⑭ Freedom to choose providers and switch without lock-in</h2>
-          <p><strong>Broken out from Socket ⑪ · Four links that must survive even if the outgoing vendor fails or turns hostile</strong></p>
-          <p>Without frictionless exit, even strong receipts and anti-bullying rules collapse under vendor lock-in: if leaving costs too much, mistreated users and small businesses remain trapped, and trustworthy smaller AI providers can never compete. The real stress test is whether <strong>you can still switch when the outgoing vendor goes bankrupt, suspends your account, or refuses to cooperate</strong>:</p>
+          <h2>⑭ Independent identifier endpoint, receipt depository and provider migration</h2>
+          <p><strong>Separated from ⑪ · Four conditions that must hold even if the outgoing provider closes or refuses to cooperate</strong></p>
+          <p>If changing providers costs too much, a principal cannot leave even when treated unfairly. The protection offered by receipts and rule disclosure is then lost, and smaller providers can hardly compete. This socket is therefore tested against one situation. <strong>Can the principal still complete the change when the outgoing provider suddenly closes, suspends the account or refuses to cooperate?</strong></p>
           <ol class="steps">
-            <li><strong>Decouple external identity endpoints from the AI vendor (paired with ①).</strong> Clients, partners, and friends recognize the chain of representation signed by the principal (individual or firm), not a proprietary platform account. Changing the AI engine behind that address never forces external partners to rewire their integrations.</li>
-            <li><strong>Open-format independent vault plus public custody fallback (paired with ①, ④, ⑥, and ⑨).</strong> Standardized four-dimension permissions and historical dual-salted receipts (including the principal’s salts) live in an <strong>open local/self-hosted format</strong> so vault custodians cannot become the next lock-in—paired with public custody options under ⑨ universal access and key recovery under ① and ④ so individuals and five-person firms are not ruined by lost keys.</li>
-            <li><strong>Unilateral exit resilience and anti-stall rules on human fallback (paired with ③, ④, ⑨, and ⑫).</strong> Switching immediately revokes the outgoing vendor’s short-lived credentials; <strong>even if the old vendor is bankrupt or uncooperative, the independent vault and unilateral exit record suffice to complete the switch</strong>. If a dominant counterparty refuses the new agent at ③ execution recheck, fallback to ⑨ direct principal confirmation requires <strong>stated reasons, paused deadlines, and unchanged order terms and payments</strong> (enforced by institutional rules).</li>
-            <li><strong>Clean handoff and legally enforceable offboarding declaration.</strong> Carry over only the principal’s stated facts, goals, and constraints without smuggling the old vendor’s private inferences into the new agent as instructions. The outgoing vendor’s deletion receipt is defined honestly as a <strong>legally enforceable declaration subject to statutory/contractual penalties</strong> (since wiping model weights and derived copies is cryptographically unverifiable); refusal to sign past deadline automatically logs a regulatory violation.</li>
+            <li><strong>Separate the identifier endpoint from the provider (see ①).</strong> Customers, partners and other counterparties rely on the chain of representation signed by the principal (a natural person or legal entity), not on an account with a particular AI platform. The principal’s identifier endpoint stays the same when the provider changes, so existing external relationships need not all be set up again.</li>
+            <li><strong>An independent depository in an open format, with public custody (see ①, ④, ⑥ and ⑨).</strong> Settings for the four permissions and past dual-salted receipts, including the salts held by the principal, are kept independently in <strong>an open format that can be stored locally or self-hosted</strong>, so that a custodian does not become a new source of lock-in. ⑨ adds a public custody option, and ① and ④ add recovery after loss, so that individuals and small firms do not lose every credential with a lost key.</li>
+            <li><strong>Unilateral termination and protection against delay in manual procedures (see ③, ④, ⑨ and ⑫).</strong> A change of provider immediately revokes the outgoing provider’s short-lived credentials. <strong>If that provider has closed or refuses to cooperate, the principal can complete the change using the independent depository and a unilateral termination record.</strong> A dominant party that refuses the new provider after reverification under ③ and confirms directly with the principal under ⑨ <strong>must give specific reasons, suspend deadlines while the matter is pending, and must not cancel existing orders, raise prices or forfeit payments already made</strong>. This requirement depends on institutional support.</li>
+            <li><strong>Scope of handoff and termination declaration.</strong> Hand over only the facts, goals and constraints the principal has stated. The outgoing provider’s own inferences must not be presented as the principal’s instructions. The outgoing provider’s erasure and clearance receipt is <strong>a legal declaration whose penalties must be established by contract or law. It is not cryptographic proof of deletion, because erasure of model weights and derived memories cannot be technically verified.</strong> A refusal to sign by the deadline is recorded automatically for the competent authority.</li>
           </ol>
         </section>
 
         <section id="rating">
-          <h2>Why does inference need its own permission?</h2>
+          <h2>Why inference requires a separate permission</h2>
           <p>Across two rounds of discussion, a fictional recipe example showed why labeling the source of information alone cannot replace permission to draw inferences.</p>
-          <p>On Monday, a principal tells their personal AI agent, “Organize my recipes. You can infer my tastes from my favorites, but you can only keep the names of dishes I saved myself, and only for seven days.” On Tuesday, the principal changes their mind.</p>
+          <p>On Monday, a principal instructs its agent, “Organize my recipes. You can infer my tastes from my favorites, but you can only keep the names of dishes I saved myself, and only for seven days.” On Tuesday, the principal changes the instruction.</p>
           <p class="note"><strong>Tuesday’s new instruction.</strong> “Stop guessing my tastes from my favorites, and stop using any guesses you’ve already made. I still want to see the favorites I saved over the last seven days.”</p>
           <p>Suppose the system has a separate control for the function that infers food preferences. Here’s how two agents behave after Tuesday’s instruction.</p>
           <div class="table-wrap">
@@ -342,19 +366,19 @@
               </tbody>
             </table>
           </div>
-          <p>The principal sees exactly the same screen in both systems, yet <strong>Agent A has already violated the instruction</strong>. A person can authorize an agent to know and retain something while prohibiting a particular analysis of that information.</p>
+          <p>The principal sees exactly the same screen in both systems, yet <strong>Agent A has already violated the instruction</strong>. A principal can authorize an agent to know and retain information while prohibiting a particular analysis of it.</p>
 
           <h3>Inference needs at least three independent controls</h3>
           <ol class="steps">
-            <li><strong>Starting the inference.</strong> May the agent use this data for this analysis? (Agent A crossed the line here.)</li>
-            <li><strong>Displaying the inference.</strong> May the agent show someone the result of the analysis or its guess?</li>
-            <li><strong>Adopting the inference.</strong> May the agent use its guess to reorder recommendations or make a decision on someone’s behalf?</li>
+            <li><strong>Starting the inference.</strong> May the agent use this data for this analysis? (Agent A exceeded its authority here.)</li>
+            <li><strong>Displaying the inference.</strong> May the agent show the result to the principal or anyone else?</li>
+            <li><strong>Adopting the inference.</strong> May the agent use the result to reorder recommendations or make a decision on the principal’s behalf?</li>
           </ol>
-          <p>Once the agent delivers the result, the same inferred score raises two more questions. One concerns <strong>retention</strong>. May the agent keep the score after delivery? The other concerns <strong>reuse</strong>. May the agent use it later to choose a course for a different purpose? For example, you may want to see how difficult the agent thinks a photography course will be while still asking it to list the first three courses by start time alone. <a href="./lab.html#ranking">Try switching permission to adopt an inference on and off in the interactive lab</a>.</p>
+          <p>Once the agent delivers the result, the same inferred score raises two more questions. One concerns <strong>retention</strong>. May the agent keep the score after delivery? The other concerns <strong>reuse</strong>. May the agent use it later to choose a course for a different purpose? For example, a principal may want to see how difficult the agent rates a photography course while requiring it to list the first three courses by start time alone. <a href="./lab.html#ranking">Try switching permission to adopt an inference on and off in the interactive lab</a>.</p>
         </section>
 
         <section id="dimensions">
-          <h2>Rethinking the 48 dimensions</h2>
+          <h2>Reclassifying the 48 candidate dimensions as an authorization checklist</h2>
           <p>All four reviewers identified the same problem. The original list of 48 items mixes seven kinds of checks. Treating each item as an independent dimension of authority obscures those differences.</p>
           <div class="table-wrap">
             <table class="data-table">
@@ -385,34 +409,34 @@
               </tbody>
             </table>
           </div>
-          <p>We now call the original 48 proposed dimensions <strong>48 authorization checks</strong>. We’ve kept the original list so we can check scenarios for omissions. We’ll break down the items individually as the research progresses.</p>
+          <p>The original 48 candidate dimensions are now called <strong>48 authorization checks</strong>. The original list is retained for checking scenarios for omissions, and the items will be analyzed individually as the research progresses.</p>
           <div class="details-list">
             <details open>
               <summary>Work<small>13 checks</small><svg class="icon down" aria-hidden="true" focusable="false" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.7"><path d="M5 9l7 7 7-7"/></svg></summary>
-              <p>May the agent shortlist three courses? May it also enroll someone? If payment is required, who approves it?</p>
+              <p>May the agent only shortlist three courses, or may it also enroll the principal? If payment is required, who approves it?</p>
               <ul class="checks"><li>Goal</li><li>Action</li><li>Target</li><li>Discretion</li><li>Method</li><li>Tools</li><li>Resources</li><li>Number of uses</li><li>Time</li><li>Commitment</li><li>Subdelegation</li><li>Approval</li><li>Reversibility</li></ul>
             </details>
             <details>
               <summary>Information<small>12 checks</small><svg class="icon down" aria-hidden="true" focusable="false" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.7"><path d="M5 9l7 7 7-7"/></svg></summary>
-              <p>To choose a meeting time, does the agent need free time slots or the title of every appointment? Who can see what?</p>
+              <p>To choose a meeting time, does the agent need free time slots or the title of every appointment? Which recipients may obtain which data?</p>
               <ul class="checks"><li>Source</li><li>Scope</li><li>Level of detail</li><li>Purpose</li><li>Combination</li><li>Inference</li><li>Disclosure</li><li>Recipient</li><li>Transmission</li><li>Transformation</li><li>Context</li><li>Validity period</li></ul>
             </details>
             <details>
               <summary>Inference<small>9 checks</small><svg class="icon down" aria-hidden="true" focusable="false" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.7"><path d="M5 9l7 7 7-7"/></svg></summary>
-              <p>May the agent infer what you prefer from courses you never opened? May that guess change the order of recommendations?</p>
+              <p>May the agent infer preferences from courses the principal never opened? May the result change the order of recommendations?</p>
               <ul class="checks"><li>Subject</li><li>Scope</li><li>Associations</li><li>Initiative</li><li>Depth</li><li>Confidence</li><li>Adoption</li><li>Confirmation</li><li>Correction</li></ul>
             </details>
             <details>
               <summary>Memory<small>14 checks</small><svg class="icon down" aria-hidden="true" focusable="false" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.7"><path d="M5 9l7 7 7-7"/></svg></summary>
-              <p>You chose a morning slot this time. May the agent remember that choice? May it use it again when scheduling something else?</p>
+              <p>The principal chose a morning slot this time. May the agent retain that choice? May it use it again when scheduling another matter?</p>
               <ul class="checks"><li>Writing</li><li>Storage format</li><li>Storage location</li><li>Retention period</li><li>Recall</li><li>Use across tasks</li><li>Use across agents</li><li>Learning</li><li>Generalization</li><li>Derivation</li><li>Correction</li><li>Forgetting</li><li>Revocation</li><li>Verification</li></ul>
             </details>
           </div>
         </section>
 
         <section id="lifecycle">
-          <h2>What happens to existing results when someone revokes a permission?</h2>
-          <p>Return to the recipe example. When the principal revokes permission to infer tastes, the agent needs to handle at least four things separately, each at a different stage of the process.</p>
+          <h2>Treatment of derived results after revocation</h2>
+          <p>In the recipe example, once the principal revokes permission to infer tastes, at least four kinds of data and results at different stages must be handled separately.</p>
           <div class="table-wrap">
             <table class="data-table">
               <thead>
@@ -422,40 +446,40 @@
                 <tr><td><strong>Original favorites</strong></td><td>Keep them for the original seven-day period under the existing memory grant.</td></tr>
                 <tr><td><strong>New inferences about tastes</strong></td><td>Prevent the function from running again.</td></tr>
                 <tr><td><strong>Previously inferred preferences</strong></td><td>Stop using them immediately. Check the applicable permissions to decide whether to delete them.</td></tr>
-                <tr><td><strong>Recommendation rules derived from earlier inferences</strong></td><td>Check whether they still influence future rankings behind the scenes.</td></tr>
+                <tr><td><strong>Recommendation rules derived from earlier inferences</strong></td><td>Check whether they still influence later rankings.</td></tr>
               </tbody>
             </table>
           </div>
           <p class="note"><strong>A loophole in both directions, identified by kilo.</strong> If the agent only stops running new inferences, it could still use old results. If it only deletes old inferences, it could recreate them the next time it reads the original favorites. Every grant needs controls over both its own life cycle and the life cycle of its derived results.</p>
 
-          <h3 id="choice">When a delegation takes effect and how much discretion the agent has</h3>
-          <p>Take the instruction “Use Raven-1 first to complete the comparison.” If the principal <strong>delegates the goal and lets the agent choose how to achieve it</strong> (“You choose the tool. Try Raven-1 first”), the agent may change tools within the original data scope and budget. It must recheck information permissions whenever a new tool would send data to a different recipient. If the principal instead <strong>specifies a mandatory standard operating procedure (SOP)</strong>, the agent must report what’s blocking progress and wait for the principal to approve a change, even if another tool would be faster.</p>
+          <h3 id="choice">When a delegation takes effect and the agent’s discretion over means</h3>
+          <p>Take the instruction “Use Raven-1 first to complete the comparison.” If the principal <strong>delegates the goal and grants discretion over the means</strong> (“You choose the tool. Try Raven-1 first”), the agent may change tools within the original data scope and budget. It must recheck information permissions whenever a new tool would send data to a different recipient. If the principal instead <strong>specifies a mandatory standard operating procedure (SOP)</strong>, the agent must report the obstacle and obtain the principal’s consent before changing tools, even if another tool would be faster.</p>
           <ol class="steps">
-            <li><strong>Describe the idea.</strong> Clarify the expected deliverable. An initial discussion gives the agent no authority to act externally.</li>
+            <li><strong>State the need.</strong> Clarify the expected deliverable. A preliminary discussion does not authorize external action.</li>
             <li><strong>Restate the boundaries.</strong> The agent explains what data it plans to read, which inferences it will adopt, how long it will retain information, and what it will refrain from doing.</li>
-            <li><strong>Revise and confirm when the delegation takes effect.</strong> Once the principal adds any constraints, both parties confirm which version takes effect and what brings it to an end.</li>
+            <li><strong>Revise and confirm.</strong> Once the principal adds any constraints, principal and agent confirm which version takes effect and what terminates it.</li>
             <li><strong>Change or revoke the delegation midstream.</strong> Pause affected operations first. Use the table above to review existing inferred preferences and recommendation rules. List completed actions and identify any that cannot be undone.</li>
           </ol>
         </section>
 
         <section id="limits">
-          <h2>What has Phase 1 established so far?</h2>
-          <p>The work on the overall blueprint and the left foundation gives us a baseline for Phase 1. The table distinguishes where reviewers agreed from what still needs testing.</p>
+          <h2>Architecture baseline and open items for Phase 1</h2>
+          <p>The table states the current baseline for the governance domains and the intra-principal domain and identifies what still needs testing. Reviewers used earlier working names. The table uses the formal names.</p>
           <div class="table-wrap">
             <table class="data-table">
               <thead>
                 <tr><th>Architectural proposal</th><th>Outcome of the discussion</th></tr>
               </thead>
               <tbody>
-                <tr><td>Two foundations, a crossbeam between parties, and a social and legal safety net</td><td><span class="tag ok">All five reviewers agreed</span></td></tr>
-                <tr><td>One authority governance mechanism on the left</td><td><span class="tag ok">Reviewers favored keeping it</span></td></tr>
-                <tr><td>Four parallel dimensions of authority on the left</td><td><span class="tag ok">All four reviewers supported keeping them</span></td></tr>
+                <tr><td>Division into five governance domains</td><td><span class="tag ok">All five reviewers agreed</span></td></tr>
+                <tr><td>Intra-principal domain: one authority governance mechanism</td><td><span class="tag ok">Reviewers favored keeping it</span></td></tr>
+                <tr><td>Intra-principal domain: four parallel dimensions of authority</td><td><span class="tag ok">All four reviewers supported keeping them</span></td></tr>
                 <tr><td>The four dimensions can be set independently and can depend on each other at execution</td><td><span class="tag ok">Supported</span></td></tr>
-                <tr><td><a href="#loyalty">⑪ Duty of loyalty (actively protecting the principal’s interests)</a></td><td><span class="tag open">Protocol &amp; duty proposal · awaiting test</span></td></tr>
-                <tr><td><a href="#portability">⑭ Four-part provider portability (with unilateral exit fallback)</a></td><td><span class="tag open">Interface + institutional rule · awaiting test</span></td></tr>
+                <tr><td><a href="#loyalty">⑪ Duty of loyalty (protecting the principal’s interests within existing authority)</a></td><td><span class="tag open">Protocol &amp; duty proposal · awaiting test</span></td></tr>
+                <tr><td><a href="#portability">⑭ Independent identifier endpoint, receipt depository and provider migration (including unilateral termination)</a></td><td><span class="tag open">Interface + institutional rule · awaiting test</span></td></tr>
                 <tr><td>Separate mechanism for enforcing and verifying authority</td><td><span class="tag add">Recommended addition</span></td></tr>
-                <tr><td><a href="#sockets">⑮ Candidate provenance and exclusion log (candidate source sheet)</a></td><td><span class="tag open">Interface proposal · awaiting test</span></td></tr>
-                <tr><td><a href="#adoption">Five-venue salted receipts, ⑯ public-law version check, and cross-cutting governance</a></td><td><span class="tag open">Interface + institutional rule · awaiting test</span></td></tr>
+                <tr><td><a href="#sockets">⑮ Candidate provenance and exclusion log</a></td><td><span class="tag open">Interface proposal · awaiting test</span></td></tr>
+                <tr><td><a href="#adoption">Salted receipts for five venues, ⑯ public-law version check and the cross-cutting standard governance framework</a></td><td><span class="tag open">Interface + institutional rule · awaiting test</span></td></tr>
                 <tr><td><a href="./spec.html">Evidence Verification v0.1 (two-axis evaluation and offline overclaim checks)</a></td><td><span class="tag ok">Draft specification and 19 test vectors published</span></td></tr>
                 <tr><td>48 independent dimensions of authority</td><td><span class="tag hold">Unproven. Retained as a checklist.</span></td></tr>
                 <tr><td>The four dimensions of authority cover every possibility</td><td><span class="tag open">Unproven</span></td></tr>
@@ -463,9 +487,9 @@
             </table>
           </div>
 
-          <h3>What can ordinary software enforce?</h3>
-          <p>When inference, tool calls, data reads, and memory writes each have a separately controlled interface, the enforcement and verification layer can intercept a call before it runs and leave an audit record. This works only along data paths the software controls. Blocking an external call or write cannot fully reveal the associations a general-purpose language model makes internally. Local data alone cannot prove that a list of options from outside is complete. The resource holder on the right must still recheck authority, and the legal system still has to determine who owes compensation.</p>
-          <p class="note"><strong>The next question to explore</strong><br>When someone delegates a task in everyday language, how should the agent on the left interpret the request, work out the four dimensions of authority, fill in the candidate source sheet, and explain its understanding back to the principal so both can confirm the delegation?</p>
+          <h3>Scope and limits of software controls</h3>
+          <p>When inference, tool calls, data reads, and memory writes each have a separately controlled interface, the enforcement and verification layer can intercept a call before it runs and leave an audit record. This works only along data paths the software controls. Blocking an external call or write cannot fully reveal the associations a general-purpose language model makes internally. Local data alone cannot prove that an external candidate set is complete. The executor must still verify authority again, and the legal system still determines who must compensate.</p>
+          <p class="note"><strong>Next research question</strong><br>When a principal delegates a matter in natural language, how should the agent interpret it, set out the four permissions, create the candidate provenance and exclusion log, and restate its understanding so that both can confirm the delegation?</p>
         </section>
       </div>
     </div>

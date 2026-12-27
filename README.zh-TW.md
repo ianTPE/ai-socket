@@ -27,6 +27,13 @@ AI Socket 是 Ian 的獨立研究。假設替你管理個人 AI 的是新竹一�
 
 [英文主版](spec/ai-socket-evidence-verification-v0.1.md) 與[完整繁體中文版](spec/ai-socket-evidence-verification-v0.1.zh-TW.md) 是從整體架構抽出的第一份可機械查驗規格，分開查驗登記憑證的答覆與獨立確認流程的佐證，並檢查 AI 的回報是否超出當時可取得的證據。執行 `python3 -B spec/verify.py` 即可離線驗算 [19 個測試案例](spec/test-vectors-v0.1.json)、打亂紀錄順序及重複加入紀錄。全站驗證也會執行這套檢查。程式以來源已驗證、格式已整理的資料為前提，無法驗證原始簽章，也無法判斷按下核准的是誰。
 
+[擴充測試集](spec/test-vectors-v0.1-extended.json)另有 209 組正向案例與 51 組錯誤輸入，原本的 V01–V19 維持不變。
+
+```sh
+python3 -B spec/verify.py spec/test-vectors-v0.1-extended.json
+node spec/verify.mjs spec/test-vectors-v0.1-extended.json
+```
+
 ## AI Socket 治理與接續規格 v0.2（草案）
 
 [繁體中文網頁](zh-tw/spec-v02.html) · [英文網頁](spec-v02.html)
@@ -40,6 +47,13 @@ v0.1 假設本人一直存在，簽署的人也有權決定。v0.2 處理這些�
 ```sh
 python3 -B spec/verify_v02.py
 node spec/verify_v02.mjs
+```
+
+[擴充測試集](spec/test-vectors-v0.2-extended.json)另有 1,081 組正向案例與 214 組錯誤輸入。[覆蓋與減法診斷報告](docs/test-vector-subtraction-analysis.zh-TW.md)說明測試保護了什麼、沒有保護什麼，以及最小核心案例。
+
+```sh
+python3 -B spec/verify_v02.py spec/test-vectors-v0.2-extended.json
+node spec/verify_v02.mjs spec/test-vectors-v0.2-extended.json
 ```
 
 兩套程式結果一致，表示規格可以被一致地實作，不表示規則合法或已涵蓋所有情況。本草案補充 v0.1，不取代 v0.1，也不構成法律意見。
@@ -74,7 +88,7 @@ python3 tools/preview.py
 python3 -B tools/check.py
 ```
 
-這個離線檢查涵蓋中英文共 14 頁與雙向語言切換，也會逐字比對 v0.1 與 v0.2 兩份規格的中英文網頁與各自的 Markdown 正文，確認案例分組完整、連往插座定義的文字與架構頁的正式名稱一致，並執行 `spec/verify.py` 的 19 組證據測試向量，以及 `spec/verify_v02.py` 的 122 組案例與 72 組錯誤輸入。Node.js 版本須另外執行 `node spec/verify_v02.mjs`。程式會在記憶體中向預覽程式送出 HTTP 請求，檢查子路徑、檔案回應、站內連結、錨點、18＋1 索引、導讀與檢查項數量，並用 Python 獨立枚舉課表和評分。外部資料來源只核對 HTTPS 網址與網域，不連線、不啟動瀏覽器。新增頁面或資產時，請同步更新 `tools/preview.py` 中的 `SITE_PAGES` 或 `FILES`。主選單項目則列在 `NAV_PAGES`。
+這個離線檢查涵蓋中英文共 14 頁與雙向語言切換，也會逐字比對 v0.1 與 v0.2 兩份規格的中英文網頁與各自的 Markdown 正文，確認案例分組完整、連往插座定義的文字與架構頁的正式名稱一致，並以 `spec/verify.py` 與 `spec/verify_v02.py` 執行全部四份測試向量（1,431 組正向案例與 337 組錯誤輸入，約需七秒）。Node.js 版本須另外執行 `node spec/verify.mjs` 與 `node spec/verify_v02.mjs`。程式會在記憶體中向預覽程式送出 HTTP 請求，檢查子路徑、檔案回應、站內連結、錨點、18＋1 索引、導讀與檢查項數量，並用 Python 獨立枚舉課表和評分。外部資料來源只核對 HTTPS 網址與網域，不連線、不啟動瀏覽器。新增頁面或資產時，請同步更新 `tools/preview.py` 中的 `SITE_PAGES` 或 `FILES`。主選單項目則列在 `NAV_PAGES`。
 
 ### 操作驗收
 

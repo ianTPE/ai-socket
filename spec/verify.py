@@ -147,26 +147,53 @@ def verify_malformed():
     return len(checks)
 
 
+def verify_rejected(case):
+    """Check that one malformed corpus item raises ValueError through the normal code path."""
+    source = "input_text" if "input_text" in case else "input"
+    fields(case, ("id", "description", source), "malformed case")
+    require(isinstance(case["description"], str) and case["description"].strip(), "missing description")
+    require(source == "input" or isinstance(case["input_text"], str), "input_text must be text")
+    try:
+        value = parse_json(case["input_text"]) if source == "input_text" else case["input"]
+        fields(value, ("query", "records", "claims"), "input")
+        evaluate(value["query"], value["records"], value["claims"])
+    except ValueError:
+        return
+    raise ValueError("malformed input accepted")
+
+
 def verify_suite(path=VECTORS):
-    """Run the complete v0.1 corpus. Raise on invalid data or any failed check."""
+    """Run one v0.1 corpus. Raise on invalid data or any failed check.
+
+    The default file must contain exactly V01-V19 (section 9). Any other file may use its own
+    distinct case IDs and may add a top-level "malformed" array of inputs that must be rejected.
+    """
     suite = parse_json(Path(path).read_text(encoding="utf-8"))
-    fields(suite, ("version", "date", "copyright", "cases"), "suite")
+    fixed = Path(path).resolve() == VECTORS.resolve()
+    optional = ("malformed",) if not fixed and isinstance(suite, dict) and "malformed" in suite else ()
+    fields(suite, ("version", "date", "copyright", "cases", *optional), "suite")
     require(suite["version"] == "0.1", "expected version 0.1")
     require(all(isinstance(suite[k], str) and suite[k].strip() for k in ("date", "copyright")),
             "invalid suite metadata")
-    cases = suite["cases"]
+    cases, malformed = suite["cases"], suite.get("malformed", [])
     required = {f"V{n:02d}" for n in range(1, 20)}
-    require(isinstance(cases, list) and len(cases) == len(required), "expected 19 cases")
-    rng = random.Random(0)
-    for case in cases:
+    require(isinstance(cases, list) and cases, "expected a nonempty array of cases")
+    require(isinstance(malformed, list) and (malformed or not optional),
+            "expected a nonempty array of malformed inputs")
+    require(not fixed or len(cases) == len(required), "expected 19 cases")
+    rng, seen = random.Random(0), set()
+    checks = [(case, lambda case: verify_case(case, rng)) for case in cases]
+    checks += [(case, verify_rejected) for case in malformed]
+    for case, check in checks:
         key = case.get("id") if isinstance(case, dict) else None
-        require(isinstance(key, str) and key in required, f"unexpected or repeated case ID {key!r}")
-        required.remove(key)
+        require(isinstance(key, str) and key.strip() and key not in seen and (key in required or not fixed),
+                f"unexpected or repeated case ID {key!r}")
+        seen.add(key)
         try:
-            verify_case(case, rng)
+            check(case)
         except ValueError as error:
             raise ValueError(f"{key}: {error}") from error
-    rejected = verify_malformed()
+    rejected = verify_malformed() + len(malformed)
     claims = sum(len(case["claims"]) for case in cases)
     records = sum(len(case["records"]) for case in cases)
     print(f"AI Socket v0.1 PASS | {len(cases)} cases | {claims} claims checked | "
@@ -176,7 +203,7 @@ def verify_suite(path=VECTORS):
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("vectors", type=Path, nargs="?", default=VECTORS,
-                        help="complete v0.1 test vector file")
+                        help="v0.1 test vector file (default: the 19 cases fixed by section 9)")
     args = parser.parse_args()
     try:
         verify_suite(args.vectors)

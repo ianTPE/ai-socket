@@ -35,6 +35,13 @@ python3 -B spec/verify.py
 
 The suite also shuffles record orders, duplicates individual records, and verifies that malformed inputs fail with a nonzero exit code.
 
+An [extended set](spec/test-vectors-v0.1-extended.json) adds 209 positive cases and 51 malformed inputs. V01–V19 stay fixed.
+
+```sh
+python3 -B spec/verify.py spec/test-vectors-v0.1-extended.json
+node spec/verify.mjs spec/test-vectors-v0.1-extended.json
+```
+
 ## Governance and Succession v0.2 (draft)
 
 [English web page](spec-v02.html) · [Traditional Chinese web page](zh-tw/spec-v02.html)
@@ -48,6 +55,13 @@ The vectors contain 122 positive cases and 72 malformed inputs that must be reje
 ```sh
 python3 -B spec/verify_v02.py
 node spec/verify_v02.mjs
+```
+
+An [extended set](spec/test-vectors-v0.2-extended.json) adds 1,081 positive cases and 214 malformed inputs. The [coverage report](docs/test-vector-subtraction-analysis.zh-TW.md) (Traditional Chinese) lists what the tests protect, what they do not, and a minimal core set.
+
+```sh
+python3 -B spec/verify_v02.py spec/test-vectors-v0.2-extended.json
+node spec/verify_v02.mjs spec/test-vectors-v0.2-extended.json
 ```
 
 Agreement between the two programs shows that the text can be implemented consistently. It does not show that the rules are lawful or cover every situation. The draft complements v0.1, does not replace it, and is not legal advice.
@@ -82,7 +96,7 @@ Both editions share local assets and relative links with no build step, external
 python3 -B tools/check.py
 ```
 
-This offline check exercises the preview server in memory across all 14 pages, verifies bidirectional language switches, links, anchors, assets, and the 18 + 1 index and structural counts, compares both specifications in both languages word for word against their Markdown sources, checks the case groups and that links to socket definitions use the formal names, enumerates the lab combinations independently, and runs `spec/verify.py` and `spec/verify_v02.py`. Run the Node.js verifier separately with `node spec/verify_v02.mjs`. External links are checked for HTTPS and allowed domains without network requests. Update `SITE_PAGES` or `FILES` in `tools/preview.py` when adding pages or assets. Main menu items are listed in `NAV_PAGES`.
+This offline check exercises the preview server in memory across all 14 pages, verifies bidirectional language switches, links, anchors, assets, and the 18 + 1 index and structural counts, compares both specifications in both languages word for word against their Markdown sources, checks the case groups and that links to socket definitions use the formal names, enumerates the lab combinations independently, and runs `spec/verify.py` and `spec/verify_v02.py` on all four vector files (1,431 positive cases and 337 malformed inputs, about seven seconds). Run the Node.js verifiers separately with `node spec/verify.mjs` and `node spec/verify_v02.mjs`. External links are checked for HTTPS and allowed domains without network requests. Update `SITE_PAGES` or `FILES` in `tools/preview.py` when adding pages or assets. Main menu items are listed in `NAV_PAGES`.
 
 ### Browser checks
 

@@ -5,8 +5,10 @@ from html.parser import HTMLParser
 from http.client import HTTPResponse
 from io import BytesIO
 from itertools import permutations, product
+import json
 import re
-from runpy import run_path
+import subprocess
+import sys
 from urllib.parse import urljoin, urlsplit
 from xml.etree import ElementTree
 from preview import FILES, NAV_PAGES, PAGES, PREFIX, ROOT, SITE_PAGES, Preview
@@ -29,6 +31,13 @@ CASE_GROUPS = (
 )
 CASE_COUNT = 14
 SOCKET_COUNT = 18
+# 查驗程式與測試向量。擴充集的組數寫在 README，因此一併核對。
+VECTOR_SUITES = (
+    ("verify.py", "test-vectors-v0.1.json", 19, 0),
+    ("verify.py", "test-vectors-v0.1-extended.json", 209, 51),
+    ("verify_v02.py", "test-vectors-v0.2.json", 122, 72),
+    ("verify_v02.py", "test-vectors-v0.2-extended.json", 1081, 214),
+)
 
 
 class Request:
@@ -324,8 +333,27 @@ def check_math():
     print("獨立驗算通過。64 → 19 → 2 → ABCD。81 組中 66 組改變、15 組相同，共 23 種。")
 
 
+def start_vectors():
+    """四份測試向量互不相依，因此同時執行，並在網站檢查期間進行。"""
+    spec = ROOT / "spec"
+    return [subprocess.Popen([sys.executable, "-B", str(spec / verifier), str(spec / name)],
+                             stdout=subprocess.PIPE, stderr=subprocess.STDOUT, text=True)
+            for verifier, name, _, _ in VECTOR_SUITES]
+
+
+def check_vectors(runs):
+    results = [run.communicate()[0].strip() for run in runs]
+    print("\n".join(results))
+    for run, result, (_, name, cases, malformed) in zip(runs, results, VECTOR_SUITES):
+        assert run.returncode == 0, (name, result)
+        suite = json.loads((ROOT / "spec" / name).read_text(encoding="utf-8"))
+        assert (len(suite["cases"]), len(suite.get("malformed", []))) == (cases, malformed), name
+    totals = [sum(row[i] for row in VECTOR_SUITES) for i in (2, 3)]
+    print(f"測試向量共 {totals[0]:,} 組正向案例與 {totals[1]} 組錯誤輸入，全部通過。")
+
+
 if __name__ == "__main__":
+    vector_runs = start_vectors()
     check_site()
     check_math()
-    for verifier in ("verify.py", "verify_v02.py"):
-        run_path(str(ROOT / "spec" / verifier))["verify_suite"]()
+    check_vectors(vector_runs)

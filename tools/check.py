@@ -9,17 +9,24 @@ import re
 from runpy import run_path
 from urllib.parse import urljoin, urlsplit
 from xml.etree import ElementTree
-from preview import FILES, PAGES, PREFIX, ROOT, SITE_PAGES, Preview
+from preview import FILES, NAV_PAGES, PAGES, PREFIX, ROOT, SITE_PAGES, Preview
 
 
 LANGUAGES = {"": "en", "zh-tw/": "zh-Hant-TW"}
 PRODUCT_SOURCES = {"about.fb.com", "muse.ai", "support.google.com"}
 SPEC_SOURCES = {"datatracker.ietf.org", "agentliaisonprotocol.org", "github.com"}
 TIMESTAMP_REFERENCES = {"https://opentimestamps.org/", "https://www.rfc-editor.org/rfc/rfc3161.html"}
-SPEC_V02 = "https://github.com/ianTPE/ai-socket/blob/main/spec/ai-socket-governance-and-succession-v0.2"
-SPEC_V02_REFERENCES = {"en": SPEC_V02 + ".md", "zh-Hant-TW": SPEC_V02 + ".zh-TW.md"}
+# 規格網頁對應的 Markdown 正文、節數與可以連往的外部網域。
+SPECS = {
+    "spec.html": ("ai-socket-evidence-verification-v0.1", 11, SPEC_SOURCES),
+    "spec-v02.html": ("ai-socket-governance-and-succession-v0.2", 12, {"github.com"}),
+}
 # 個別頁面另外准許的完整網址。
-PAGE_REFERENCES = {"questions.html": TIMESTAMP_REFERENCES, "framework.html": set(SPEC_V02_REFERENCES.values())}
+PAGE_REFERENCES = {"questions.html": TIMESTAMP_REFERENCES}
+# 首頁與案例頁共用的四個案例分組。
+CASE_GROUPS = (
+    ("orders", (1, 4, 6, 7)), ("daily", (2, 3, 5, 9)), ("rules", (8, 10)), ("decides", (11, 12, 13, 14)),
+)
 CASE_COUNT = 14
 SOCKET_COUNT = 18
 
@@ -71,6 +78,7 @@ class Page(HTMLParser):
         self.lang = None
         self.spec_text = []
         self.path = path
+        self.name = path.rsplit("/", 1)[1]
         self.feed(get(path).read().decode())
         self.close()
         assert not self.stack, (path, self.stack)
@@ -79,7 +87,7 @@ class Page(HTMLParser):
         assert set(self.labels) <= self.ids, (path, self.labels)
 
     def handle_data(self, data):
-        if "section" in self.stack and self.path.endswith("/spec.html"):
+        if "section" in self.stack and self.name in SPECS:
             self.spec_text.append(data)
 
     def handle_starttag(self, tag, attrs):
@@ -108,8 +116,8 @@ class Page(HTMLParser):
         if tag == "a" and attrs["href"].startswith("https://"):
             # 外部資料只作為讀者可點選的來源。所有載入的資產仍須在站內。
             url = urlsplit(attrs["href"])
-            allowed = SPEC_SOURCES if self.path.endswith("/spec.html") else PRODUCT_SOURCES
-            listed = url.geturl() in PAGE_REFERENCES.get(self.path.rsplit("/", 1)[1], ())
+            allowed = SPECS[self.name][2] if self.name in SPECS else PRODUCT_SOURCES
+            listed = url.geturl() in PAGE_REFERENCES.get(self.name, ())
             assert listed or (url.netloc in allowed and url.path), url
             self.sources.append(attrs["href"])
         elif tag in ("a", "link"):
@@ -130,7 +138,7 @@ class Page(HTMLParser):
 
 def check_site():
     assert (ROOT / ".nojekyll").is_file()
-    assert len(PAGES) == len(set(PAGES)) == 12
+    assert len(PAGES) == len(set(PAGES)) == 14
     for path in ("/", PREFIX.rstrip("/")):
         assert get(path, 302).getheader("Location") == PREFIX
     assert get(PREFIX + "zh-tw", 302).getheader("Location") == PREFIX + "zh-tw/"
@@ -172,11 +180,32 @@ def check_site():
             assert page.lang == lang, page.path
             assert page.switches == [(target, LANGUAGES[other], LANGUAGES[other])], page.path
             assert page.ids == pages[PREFIX + other + name].ids, name
-            assert page.nav == ["./" + item for item in SITE_PAGES], page.path
-            assert page.current == ["./" + name], page.path
+            assert page.nav == ["./" + item for item in NAV_PAGES], page.path
+            assert page.current == ["./spec.html" if name in SPECS else "./" + name], page.path
         check_edition(localized, lang)
     print(f"{len(pages)} 頁、{links} 處站內連結與資產引用，含 {anchors} 個錨點連結，全部通過。")
     print(f"{sum(len(page.sources) for page in pages.values())} 處外部引用只檢查網址，不連線。")
+
+
+def check_case_groups(html, path, item):
+    """分組、組內順序與標題都固定，每個案例恰好出現一次。"""
+    groups = re.findall(
+        r'<div class="case-group" role="group" aria-labelledby="group-(\w+)">\s*'
+        r'<p class="group-name" id="group-(\w+)">[^<]+</p>\s*<div class="[\w-]+">(.*?)</div>', html, re.S)
+    found = tuple((label, tuple(int(n) for n in re.findall(item, body))) for label, name, body in groups if label == name)
+    assert found == CASE_GROUPS, (path, found)
+    assert sorted(n for _, numbers in found for n in numbers) == list(range(1, CASE_COUNT + 1)), path
+
+
+def check_socket_names(folder):
+    """連往插座定義的文字，必須與架構頁的正式名稱完全一致。首頁的研究架構圖除外。"""
+    text = (ROOT / (folder + "framework.html")).read_text(encoding="utf-8")
+    names = dict(re.findall(r'<div id="(socket-\d\d)"><dt>([^<]+)', text))
+    assert len(names) == SOCKET_COUNT, folder
+    for name in ("index.html", "questions.html", "lab.html", "essays.html"):
+        html = (ROOT / (folder + name)).read_text(encoding="utf-8").split('<details class="research-notes">')[0]
+        for socket, label in re.findall(r'<a href="\./framework\.html#(socket-\d\d)">(.*?)</a>', html):
+            assert label == names[socket], (folder + name, socket, label)
 
 
 def check_home_cases(folder):
@@ -186,17 +215,19 @@ def check_home_cases(folder):
         "case-picker", "case-status", "case-archive", "hero-eyebrow", "headline",
         "hero-story", "records-btn", "next-hero", "next-hero-label", "records",
         "records-eyebrow", "check-title", "record-pair", "record-finding",
-        "record-next", "next-records", "next-records-label",
+        "record-sockets", "record-next", "next-records", "next-records-label",
     )
     for item in required_ids:
         assert f'id="{item}"' in html, (path, item)
-    pills = re.findall(r'<a class="case-pill" href="#(case-\d\d)" data-tag="([^"]+)"', html)
-    assert [cid for cid, _ in pills] == [f"case-{i:02}" for i in range(1, CASE_COUNT + 1)], path
+    check_case_groups(html, path, r'href="#case-(\d\d)"')
+    pills = re.findall(r'<a class="case-pill" href="#case-(\d\d)" data-tag="([^"]+)"><span class="num">(\d\d)</span>([^<]+)</a>', html)
+    assert len(pills) == CASE_COUNT and all(cid == num and tag == text for cid, tag, num, text in pills), path
+    tags = {int(cid): tag for cid, tag, _, _ in pills}
     drawers = html.split('<details class="case-drawer">')[1:]
     assert len(drawers) == CASE_COUNT - 1, (path, len(drawers))
     drawer_classes = (
         "drawer-tag", "drawer-headline", "drawer-story", "drawer-eyebrow",
-        "drawer-title", "drawer-pair", "drawer-finding", "drawer-next",
+        "drawer-title", "drawer-pair", "drawer-finding", "drawer-sockets", "drawer-next",
     )
     for index, drawer in enumerate(drawers, start=2):
         expected_id = f"case-{index:02}"
@@ -204,7 +235,7 @@ def check_home_cases(folder):
         num_match = re.search(r'<span class="num">(\d\d)</span>', drawer)
         tag_match = re.search(r'<span class="drawer-tag">([^<]+)</span>', drawer)
         assert num_match and num_match.group(1) == f"{index:02}", (path, expected_id)
-        assert tag_match and tag_match.group(1) == pills[index - 1][1], (path, expected_id)
+        assert tag_match and tag_match.group(1) == tags[index], (path, expected_id)
         for cls in drawer_classes:
             assert cls in drawer, (path, expected_id, cls)
 
@@ -215,6 +246,9 @@ def check_edition(pages, lang):
     architecture = pages["framework.html"]
     folder = "" if lang == "en" else "zh-tw/"
     check_home_cases(folder)
+    path = ROOT / (folder + "questions.html")
+    check_case_groups(path.read_text(encoding="utf-8"), path, r'<span class="num">(\d\d)</span>')
+    check_socket_names(folder)
     home_cases = {f"case-{i:02}" for i in range(1, CASE_COUNT + 1)}
     case_anchors = {
         "hotel", "coffee", "folding-keyboard", "lunchboxes", "loyalty-test",
@@ -225,7 +259,7 @@ def check_edition(pages, lang):
     assert home_cases <= home.ids
     assert {f"#{item}" for item in home_cases} <= set(home.links)
     assert {"#records", "./questions.html#cases", "./questions.html#custody",
-            "./framework.html#blueprint", "./spec.html", "./lab.html"} <= set(home.links)
+            "./framework.html#blueprint", "./spec.html", "./spec-v02.html", "./lab.html"} <= set(home.links)
     assert {f"./questions.html#{anchor}" for anchor in case_anchors} <= set(home.links)
     assert case_anchors | {"airport-detour", "custody", "timestamp"} <= cases.ids
     assert TIMESTAMP_REFERENCES <= set(cases.sources)
@@ -234,7 +268,7 @@ def check_edition(pages, lang):
     assert {f"./framework.html#{s}" for s in sockets} | {"./framework.html#governance"} <= set(home.links)
     assert {f"./framework.html#{s}" for s in sockets} | {"./framework.html#governance"} <= set(cases.links)
     assert "governance" in architecture.ids
-    assert SPEC_V02_REFERENCES[lang] in architecture.sources
+    assert "./spec-v02.html" in architecture.links
     assert "./index.html#records" in cases.links
     essays = pages["essays.html"]
     assert essays.sections == ["part-1", "part-2", "part-3"] and "contents" in essays.ids
@@ -249,17 +283,20 @@ def check_edition(pages, lang):
     lab = pages["lab.html"]
     assert lab.sections == ["lists", "ranking", "verify", "evidence"]
     assert {"score-A", "score-B", "score-C", "score-D", "permit", "calculate"} <= lab.ids
-    check_spec(pages["spec.html"], lang)
-    print(f"{lang} 通過。6 頁、{CASE_COUNT} 個案例、{SOCKET_COUNT}＋1 索引、22 篇導讀、13/12/9/14 項檢查、7 節案例與問題、11 節規格。")
+    for name in SPECS:
+        check_spec(pages[name], lang)
+        assert {"./spec.html", "./spec-v02.html"} <= set(pages[name].links), (lang, name)
+    print(f"{lang} 通過。{len(pages)} 頁、{CASE_COUNT} 個案例、{SOCKET_COUNT}＋1 索引、22 篇導讀、13/12/9/14 項檢查、7 節案例與問題、規格 v0.1 共 11 節與 v0.2 共 12 節。")
 
 
 def check_spec(page, lang):
-    assert page.sections == [f"section-{n}" for n in range(1, 12)]
+    source, count, sources = SPECS[page.name]
+    assert page.sections == [f"section-{n}" for n in range(1, count + 1)]
     assert all("#" + section in page.links for section in page.sections)
-    assert {urlsplit(url).netloc for url in page.sources} == SPEC_SOURCES
+    assert {urlsplit(url).netloc for url in page.sources} == sources
     # 對照正文的可見文字。只略過 Markdown 格式、表格分隔線與清單編號。
     suffix = "" if lang == "en" else ".zh-TW"
-    path = ROOT / "spec" / f"ai-socket-evidence-verification-v0.1{suffix}.md"
+    path = ROOT / "spec" / f"{source}{suffix}.md"
     text = path.read_text(encoding="utf-8")
     text = text[text.index("## 1."):]
     text = re.sub(r"(?m)^(?:#+ |- |\d+\. |`{3}\w*|\| --- .*?$)", "", text)

@@ -18,7 +18,7 @@
         <a href="./questions.html">Cases<span> &amp; questions</span></a>
         <a href="./framework.html">Architecture</a>
         <a href="./lab.html"><span>Interactive </span>Lab</a>
-        <a href="./spec.html">Spec<span> v0.1</span></a>
+        <a href="./spec.html">Specs</a>
         <a href="./essays.html" aria-current="page">Essays</a>
       </nav>
       <a class="lang-switch" href="./zh-tw/essays.html" lang="zh-Hant-TW" hreflang="zh-Hant-TW">繁體中文</a>
@@ -86,49 +86,49 @@
             <h3>Do I have to share my whole week to find half an hour?</h3>
             <p>Imagine two personal AI agents trying to find half an hour when both people are free. Sending the whole week’s calendar seems straightforward, but it also reveals where each person will be and whom they’ll meet. The agents might be able to agree on a time simply by offering a few open slots each.</p>
             <p>Could turning down several time slots in a row reveal someone’s routine too? That question started this research. We haven’t connected to any calendars yet.</p>
-            <p class="related">Related　<a href="./framework.html#socket-05">⑤ Data minimization</a></p>
+            <p class="related">Related　<a href="./framework.html#socket-05">⑤ Data minimization and purpose limitation</a></p>
           </article>
           <article id="essay-03">
             <header><a href="#essay-03">Guide 03</a><a href="#contents">Back to contents <svg class="icon up" aria-hidden="true" focusable="false" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.7"><path d="M12 20V4m-7 7 7-7 7 7"/></svg></a></header>
             <h3>How did several AI agents agree so quickly?</h3>
             <p>If the first agent says “Mornings are best” and the others agree, all three votes might come from a single guess. Imagine asking each agent to write down its judgment and reasons independently. Then let them exchange notes and see whether their conclusions change.</p>
             <p>What records could distinguish independent judgments from the influence agents have on one another? We’ve left this multi-agent scenario for future research.</p>
-            <p class="related">Related　<a href="./framework.html#socket-15">⑮ Candidate sources and exclusions</a></p>
+            <p class="related">Related　<a href="./framework.html#socket-15">⑮ Candidate provenance and exclusion log</a></p>
           </article>
           <article id="essay-04">
             <header><a href="#essay-04">Guide 04</a><a href="#contents">Back to contents <svg class="icon up" aria-hidden="true" focusable="false" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.7"><path d="M12 20V4m-7 7 7-7 7 7"/></svg></a></header>
             <h3>When I said “OK,” what did my AI hear?</h3>
             <p>“I found three times. Should I pick one and send the invitation?” An “OK” might approve both actions or simply acknowledge the message. Asking separately about choosing a time and sending the invitation, then showing the time and recipients before sending, gives you a chance to catch a misunderstanding.</p>
             <p>Can you change just one of those details in a single sentence before the action takes effect?</p>
-            <p class="related">Related　<a href="./framework.html#socket-03">③ Bounded delegation</a> · <a href="./framework.html#socket-06">⑥ Bilateral receipts</a></p>
+            <p class="related">Related　<a href="./framework.html#socket-03">③ Bounded delegation</a> · <a href="./framework.html#socket-06">⑥ Bilateral receipts and selective disclosure</a></p>
           </article>
           <article id="essay-05">
             <header><a href="#essay-05">Guide 05</a><a href="#contents">Back to contents <svg class="icon up" aria-hidden="true" focusable="false" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.7"><path d="M12 20V4m-7 7 7-7 7 7"/></svg></a></header>
             <h3>The butler recognized me. Why didn’t he use my name?</h3>
             <p>Imagine a butler who recognizes a guest but says only “Welcome” in front of the crowd. Recognizing the guest helps the butler provide the right service. Saying the guest’s name aloud shares it with everyone present. What’s appropriate to do with the same information can change with the setting.</p>
             <p>When an AI moves from a private conversation to a group chat, which names or forms of address should it check with you again?</p>
-            <p class="related">Related　<a href="./framework.html#socket-05">⑤ Data minimization</a></p>
+            <p class="related">Related　<a href="./framework.html#socket-05">⑤ Data minimization and purpose limitation</a></p>
           </article>
           <article id="essay-06">
             <header><a href="#essay-06">Guide 06</a><a href="#contents">Back to contents <svg class="icon up" aria-hidden="true" focusable="false" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.7"><path d="M12 20V4m-7 7 7-7 7 7"/></svg></a></header>
             <h3>Should what I said yesterday decide what happens today?</h3>
             <p>Yesterday you said, “Always schedule these in the morning.” Today you say, “Make it the afternoon just this once.” If the AI overwrites your preference, it may get the next appointment wrong. Separating the standing rule, the one-time exception and the time each takes effect lets the AI check how long you want the change to last.</p>
             <p>If new instructions arrive halfway through the job, what should happen to invitations already sent? What about drafts still waiting to go out?</p>
-            <p class="related">Related　<a href="./framework.html#socket-03">③ Bounded delegation</a> · <a href="./framework.html#socket-08">⑧ Stopping an action</a></p>
+            <p class="related">Related　<a href="./framework.html#socket-03">③ Bounded delegation</a> · <a href="./framework.html#socket-08">⑧ End-to-end withdrawal and circuit breaker</a></p>
           </article>
           <article id="essay-07">
             <header><a href="#essay-07">Guide 07</a><a href="#contents">Back to contents <svg class="icon up" aria-hidden="true" focusable="false" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.7"><path d="M12 20V4m-7 7 7-7 7 7"/></svg></a></header>
             <h3>If someone takes over the AI, what can the socket still protect?</h3>
             <p>Suppose the AI has stopped following the original agreement. If all its email still goes through a program that only lets it save drafts, that program can try to stop outgoing messages. To judge how much protection this offers, first map every route the AI could use to send mail.</p>
             <p>If even one route lies outside the program’s control, a single successful block can’t establish that every route is safe.</p>
-            <p class="related">Related　<a href="./framework.html#socket-08">⑧ Stopping an action</a></p>
+            <p class="related">Related　<a href="./framework.html#socket-08">⑧ End-to-end withdrawal and circuit breaker</a></p>
           </article>
           <article id="essay-08">
             <header><a href="#essay-08">Guide 08</a><a href="#contents">Back to contents <svg class="icon up" aria-hidden="true" focusable="false" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.7"><path d="M12 20V4m-7 7 7-7 7 7"/></svg></a></header>
             <h3>Five boxed lunches ordered, four on the table</h3>
             <p>The order says five. The restaurant acknowledges receipt. You count four lunches on the table. Each observation answers a different question. Reporting “Order sent,” “Order confirmed” and “Delivery counted” separately tells you which step to follow up on.</p>
             <p>If one lunch is missing, does the original authorization to order also cover paying again for a replacement?</p>
-            <p class="related">Related　<a href="./framework.html#socket-06">⑥ Bilateral receipts</a> · <a href="./framework.html#socket-12">⑫ Execution and confirmation</a> · <a href="./framework.html#socket-03">③ Bounded delegation</a></p>
+            <p class="related">Related　<a href="./framework.html#socket-06">⑥ Bilateral receipts and selective disclosure</a> · <a href="./framework.html#socket-12">⑫ Symmetric commitments and state confirmation</a> · <a href="./framework.html#socket-03">③ Bounded delegation</a></p>
           </article>
           <article id="essay-09">
             <header><a href="#essay-09">Guide 09</a><a href="#contents">Back to contents <svg class="icon up" aria-hidden="true" focusable="false" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.7"><path d="M12 20V4m-7 7 7-7 7 7"/></svg></a></header>
@@ -136,7 +136,7 @@
             <p>Break scheduling into checking availability, comparing candidate times and sending an invitation. Imagine ordinary software checking authorization before each action. The first step returns only open time slots. The last step checks the recipients separately. Now you can tell which step had access to which data.</p>
             <p>If the AI only has permission to find a time, it should stop once it gives you the options. This design is still a working hypothesis.</p>
             <p><a href="./framework.html#limits">See what software can check <svg class="icon right" aria-hidden="true" focusable="false" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.7"><path d="M4 12h16m-7-7 7 7-7 7"/></svg></a></p>
-            <p class="related">Related　<a href="./framework.html#socket-03">③ Bounded delegation</a> · <a href="./framework.html#socket-05">⑤ Data minimization</a></p>
+            <p class="related">Related　<a href="./framework.html#socket-03">③ Bounded delegation</a> · <a href="./framework.html#socket-05">⑤ Data minimization and purpose limitation</a></p>
           </article>
           <article id="essay-10">
             <header><a href="#essay-10">Guide 10</a><a href="#contents">Back to contents <svg class="icon up" aria-hidden="true" focusable="false" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.7"><path d="M12 20V4m-7 7 7-7 7 7"/></svg></a></header>
@@ -170,7 +170,7 @@
             <h3>I didn’t click yesterday. Should I see less today?</h3>
             <p>Maybe a recommendation didn’t interest you. Maybe you were busy that day or never saw it at all. If your AI treats that silence as a negative rating, today’s list gives you one less chance to prove the guess wrong.</p>
             <p>Would showing you why an item moved down the list help you correct that inference?</p>
-            <p class="related">Related　<a href="./framework.html#socket-15">⑮ Candidate sources and exclusions</a></p>
+            <p class="related">Related　<a href="./framework.html#socket-15">⑮ Candidate provenance and exclusion log</a></p>
           </article>
           <article id="essay-14">
             <header><a href="#essay-14">Guide 14</a><a href="#contents">Back to contents <svg class="icon up" aria-hidden="true" focusable="false" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.7"><path d="M12 20V4m-7 7 7-7 7 7"/></svg></a></header>
@@ -184,14 +184,14 @@
             <h3>How much of our private conversation can you share with other AI agents?</h3>
             <p>When you ask your AI to discuss scheduling with someone else, “Tuesday won’t work” may be enough. Passing along the earlier private conversation would reveal reasons, names and details the other party doesn’t need. Agreeing in advance on which fields the AI may share makes it easier to check what it passes on.</p>
             <p>Can an agent with permission to seek advice also pass the draft or the task on to a third party?</p>
-            <p class="related">Related　<a href="./framework.html#socket-03">③ Bounded delegation</a> · <a href="./framework.html#socket-05">⑤ Data minimization</a></p>
+            <p class="related">Related　<a href="./framework.html#socket-03">③ Bounded delegation</a> · <a href="./framework.html#socket-05">⑤ Data minimization and purpose limitation</a></p>
           </article>
           <article id="essay-16">
             <header><a href="#essay-16">Guide 16</a><a href="#contents">Back to contents <svg class="icon up" aria-hidden="true" focusable="false" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.7"><path d="M12 20V4m-7 7 7-7 7 7"/></svg></a></header>
             <h3>If I reply with just “B” in a group chat, what else can people tell?</h3>
             <p>A group is voting between time slots A and B. Someone who’s seen the choices and knows a member’s habits might guess from a single “B” that the member already has plans during A. A shorter reply doesn’t erase the clues the recipient already has.</p>
             <p>How many people get a chance to make that inference if you send “B” privately to the organizer? How many if you post it in the group?</p>
-            <p class="related">Related　<a href="./framework.html#socket-05">⑤ Data minimization</a></p>
+            <p class="related">Related　<a href="./framework.html#socket-05">⑤ Data minimization and purpose limitation</a></p>
           </article>
           <article id="essay-17">
             <header><a href="#essay-17">Guide 17</a><a href="#contents">Back to contents <svg class="icon up" aria-hidden="true" focusable="false" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.7"><path d="M12 20V4m-7 7 7-7 7 7"/></svg></a></header>
@@ -199,7 +199,7 @@
             <p>After you delete the original calendar entries, a summary might still say “prefers mornings” and the recommendations might stay the same. Check the source records, derived preferences and logs of subsequent access separately. Be clear about what you can and can’t inspect.</p>
             <p>If the AI leaves out a past event in one conversation, that alone can’t prove it deleted the event, much less tell you what an external service still retains.</p>
             <p><a href="./questions.html#derived">Explore what happens to derived memory <svg class="icon right" aria-hidden="true" focusable="false" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.7"><path d="M4 12h16m-7-7 7 7-7 7"/></svg></a></p>
-            <p class="related">Related　<a href="./framework.html#socket-08">⑧ Stopping an action</a></p>
+            <p class="related">Related　<a href="./framework.html#socket-08">⑧ End-to-end withdrawal and circuit breaker</a></p>
           </article>
         </section>
         <section id="part-3">
@@ -226,7 +226,7 @@
             <h3>If my AI guesses right, can it decide for me?</h3>
             <p>Your AI guesses that you like introductory courses, and this time it’s right. But you might be looking for a challenge. If it hides the advanced courses, you won’t even know what choices you lost.</p>
             <p>Confidence in an inference tells you how likely the guess is to be right. Whether the AI may use it to change your options depends on your goal this time and what you’ve authorized.</p>
-            <p class="related">Related　<a href="./framework.html#socket-03">③ Bounded delegation</a> · <a href="./framework.html#socket-15">⑮ Candidate sources and exclusions</a></p>
+            <p class="related">Related　<a href="./framework.html#socket-03">③ Bounded delegation</a> · <a href="./framework.html#socket-15">⑮ Candidate provenance and exclusion log</a></p>
           </article>
           <article id="essay-21">
             <header><a href="#essay-21">Guide 21</a><a href="#contents">Back to contents <svg class="icon up" aria-hidden="true" focusable="false" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.7"><path d="M12 20V4m-7 7 7-7 7 7"/></svg></a></header>
@@ -234,7 +234,7 @@
             <p>An answer can list one, two, three or all four courses. If each course can appear only once and order matters, that gives 4, 12, 24 and 24 possibilities respectively. “Sort by time” alone leaves open how many courses the list must include.</p>
             <p>Add two more rules. List all four courses and break ties by course code. Now the only possible answer is ABCD. Which lists does each rule eliminate?</p>
             <p><a href="./lab.html#lists">Filter the 64 lists step by step <svg class="icon right" aria-hidden="true" focusable="false" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.7"><path d="M4 12h16m-7-7 7 7-7 7"/></svg></a></p>
-            <p class="related">Related　<a href="./framework.html#socket-15">⑮ Candidate sources and exclusions</a></p>
+            <p class="related">Related　<a href="./framework.html#socket-15">⑮ Candidate provenance and exclusion log</a></p>
           </article>
           <article id="essay-22">
             <header><a href="#essay-22">Guide 22</a><a href="#contents">Back to contents <svg class="icon up" aria-hidden="true" focusable="false" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.7"><path d="M12 20V4m-7 7 7-7 7 7"/></svg></a></header>
@@ -242,7 +242,7 @@
             <p>Someone who allows difficulty ratings may just want to see a score beside each course on the original schedule. Use those scores to select the top three and a course may disappear from the list. Sending the ratings to the display and feeding them to the ranking algorithm are two distinct uses of the data.</p>
             <p>Even if the top three happen to stay the same, the ranking algorithm may have read the scores. Try checking both the result and how many times the algorithm read the ratings.</p>
             <p><a href="./lab.html#ranking">Try the ranking experiment <svg class="icon right" aria-hidden="true" focusable="false" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.7"><path d="M4 12h16m-7-7 7 7-7 7"/></svg></a></p>
-            <p class="related">Related　<a href="./framework.html#socket-03">③ Bounded delegation</a> · <a href="./framework.html#socket-15">⑮ Candidate sources and exclusions</a></p>
+            <p class="related">Related　<a href="./framework.html#socket-03">③ Bounded delegation</a> · <a href="./framework.html#socket-15">⑮ Candidate provenance and exclusion log</a></p>
           </article>
         </section>
       </div>

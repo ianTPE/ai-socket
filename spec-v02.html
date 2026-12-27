@@ -1,0 +1,556 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>AI Socket Governance and Succession v0.2 | AI Socket</title>
+  <meta name="description" content="An independent specification for checking who may decide for a principal, who takes over after a change, and whether a decision was validly formed.">
+  <link rel="icon" href="./assets/mark.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="./assets/site.css">
+</head>
+<body id="top">
+  <a class="skip" href="#main">Skip to main content</a>
+  <header class="mast">
+    <div class="wrap bar">
+      <a class="brand" href="./index.html" aria-label="AI Socket home"><img src="./assets/mark.svg" width="34" height="36" alt="">AI Socket</a>
+      <nav aria-label="Main menu">
+        <a href="./index.html">Home</a>
+        <a href="./questions.html">Cases<span> &amp; questions</span></a>
+        <a href="./framework.html">Architecture</a>
+        <a href="./lab.html"><span>Interactive </span>Lab</a>
+        <a href="./spec.html" aria-current="page">Specs</a>
+        <a href="./essays.html">Essays</a>
+      </nav>
+      <a class="lang-switch" href="./zh-tw/spec-v02.html" lang="zh-Hant-TW" hreflang="zh-Hant-TW">繁體中文</a>
+    </div>
+  </header>
+  <main id="main" class="wrap inside spec-page">
+    <header class="intro">
+      <p class="eyebrow"><strong>Independent research specification · Working draft · 2026-12-27</strong></p>
+      <h1>AI Socket Governance and Succession v0.2</h1>
+      <p><strong>Author</strong> Ian (ianTPE) · <strong>Primary text</strong> English · <a href="./zh-tw/spec-v02.html">繁體中文</a></p>
+      <p class="rights">Copyright (c) 2026 Ian (ianTPE). AI Socket Original Research. All rights reserved.</p>
+      <div class="spec-switch" role="group" aria-labelledby="spec-switch-label">
+        <p id="spec-switch-label">The two specifications complement each other. Neither replaces the other.</p>
+        <a href="./spec.html"><strong>v0.1 Evidence Verification</strong> <span>What evidence supports approval?</span></a>
+        <a href="./spec-v02.html" aria-current="page"><strong>v0.2 Governance &amp; Succession</strong> <span>Who may decide, and who succeeds?</span></a>
+      </div>
+      <p class="note">In the <a href="./questions.html#insolvency-takeover">insolvency case</a>, a former director uses old credentials to have the company’s AI pay someone. Should the bank block it? This draft checks who may decide, when a change took effect, and whether a decision that needs several approvals has been formed. It cannot tell whether a document is genuine or decide legal effect. The related sockets, ⑰ and ⑱, are proposals awaiting validation.</p>
+      <p class="spec-files">Source files on GitHub: <a href="https://github.com/ianTPE/ai-socket/blob/main/spec/ai-socket-governance-and-succession-v0.2.md">Specification in Markdown</a> · <a href="https://github.com/ianTPE/ai-socket/blob/main/spec/test-vectors-v0.2.json">Test vectors</a> · <a href="https://github.com/ianTPE/ai-socket/blob/main/spec/verify_v02.py">Python verifier</a> · <a href="https://github.com/ianTPE/ai-socket/blob/main/spec/verify_v02.mjs">Node.js verifier</a></p>
+    </header>
+    <div class="reading">
+      <aside class="toc spec-toc" aria-label="Contents">
+        <h2>Contents</h2>
+        <a href="#section-1"><span class="num">01</span>Scope and status</a>
+        <a href="#section-2"><span class="num">02</span>Terms</a>
+        <a href="#section-3"><span class="num">03</span>Conformance and processing order</a>
+        <a href="#section-4"><span class="num">04</span>Common value rules</a>
+        <a href="#section-5"><span class="num">05</span>Input</a>
+        <a href="#section-6"><span class="num">06</span>Derived state</a>
+        <a href="#section-7"><span class="num">07</span>Evaluation</a>
+        <a href="#section-8"><span class="num">08</span>Worked examples</a>
+        <a href="#section-9"><span class="num">09</span>Reporting and evidence preparation</a>
+        <a href="#section-10"><span class="num">10</span>Conformance tests</a>
+        <a href="#section-11"><span class="num">11</span>Limits</a>
+        <a href="#section-12"><span class="num">12</span>What this draft tests in the architecture</a>
+      </aside>
+      <div class="prose">
+        <section id="section-1">
+          <h2><span class="num">1.</span> Scope and status</h2>
+          <p><a href="./spec.html">Evidence Verification v0.1</a> asks what evidence supports a claim that a principal approved one decision. It assumes that the principal still exists, that its identifier still belongs to it, and that the person who signed was entitled to decide. This draft tests those assumptions. It answers five questions.</p>
+          <div class="table-wrap">
+            <table class="data-table stacked" role="table">
+              <thead role="rowgroup"><tr role="row"><th scope="col" role="columnheader">Query</th><th scope="col" role="columnheader">Question</th></tr></thead>
+              <tbody role="rowgroup">
+                <tr role="row"><td role="cell" data-label="Query"><code>action</code></td><td role="cell" data-label="Question">May this person take this action for this governance unit at this time?</td></tr>
+                <tr role="row"><td role="cell" data-label="Query"><code>enforcement</code></td><td role="cell" data-label="Question">Which executors have actually stopped honoring the former authority?</td></tr>
+                <tr role="row"><td role="cell" data-label="Query"><code>receipt</code></td><td role="cell" data-label="Question">Can an old receipt still be verified, and what happened to its owner since?</td></tr>
+                <tr role="row"><td role="cell" data-label="Query"><code>notice</code></td><td role="cell" data-label="Question">What may a counterparty be told about a change?</td></tr>
+                <tr role="row"><td role="cell" data-label="Query"><code>decision</code></td><td role="cell" data-label="Question">Was this decision validly formed for this governance unit?</td></tr>
+              </tbody>
+            </table>
+          </div>
+          <p>The first four support socket ⑰, <em>Principal Status Change and Governance Succession</em>. The fifth supports socket ⑱, <em>Governance Capacity and Collective Decision</em>. The published <a href="./framework.html#sockets">architecture</a> is now 18+1 and includes both. They remain proposals awaiting further validation by legal and practical review. The evaluation rules, test vectors and verifier of v0.1 remain in force without change. This draft complements v0.1 and does not replace it.</p>
+          <p>Sections 3–7 and 10 are normative. Sections 1, 2, 8, 9, 11 and 12 give context, examples, guidance and limits. In a discrepancy between language editions, the English text governs. “Must” denotes a requirement and “may” an option.</p>
+          <p>The evaluator works on normalized evidence. It does not authenticate documents, interpret law or prose, decide whether anyone has lost capacity, or determine whether an act is legally valid.</p>
+        </section>
+        <section id="section-2">
+          <h2><span class="num">2.</span> Terms</h2>
+          <div class="table-wrap">
+            <table class="data-table stacked" role="table">
+              <thead role="rowgroup"><tr role="row"><th scope="col" role="columnheader">Term</th><th scope="col" role="columnheader">Meaning</th></tr></thead>
+              <tbody role="rowgroup">
+                <tr role="row"><td role="cell" data-label="Term">Principal</td><td role="cell" data-label="Meaning">The legal subject, a natural person or legal entity, to whom rights and obligations ultimately attach. In a trust, the principal is the trustee.</td></tr>
+                <tr role="row"><td role="cell" data-label="Term">Governance unit</td><td role="cell" data-label="Meaning">The combination of a principal, the capacity in which it acts and the property it manages in that capacity. One principal may have several units. Nothing granted for one unit extends to another.</td></tr>
+                <tr role="row"><td role="cell" data-label="Term">Governance authority holder</td><td role="cell" data-label="Meaning">A person entitled to exercise authority for a unit. The holder may be the principal, a representative or a custodian.</td></tr>
+                <tr role="row"><td role="cell" data-label="Term">Beneficiary</td><td role="cell" data-label="Meaning">A person for whose benefit a unit's property must be managed. A beneficiary cannot instruct the agent.</td></tr>
+                <tr role="row"><td role="cell" data-label="Term">Binding epoch</td><td role="cell" data-label="Meaning">A counter that distinguishes successive owners of the same identifier, such as a telephone number or domain name.</td></tr>
+                <tr role="row"><td role="cell" data-label="Term">Executor</td><td role="cell" data-label="Meaning">The party or service that controls a resource and can carry out or block an action.</td></tr>
+                <tr role="row"><td role="cell" data-label="Term">Change event</td><td role="cell" data-label="Meaning">One change, taking effect at one time, that ends the authority recorded for some units and establishes authority for the same or other units.</td></tr>
+              </tbody>
+            </table>
+          </div>
+        </section>
+        <section id="section-3">
+          <h2><span class="num">3.</span> Conformance and processing order</h2>
+          <p>A conforming evaluator takes one input object and either <strong>rejects</strong> it or returns one output object. Rejection is a processing error. It is separate from every result defined in §§6–7, and no output object is returned.</p>
+          <ol>
+            <li>Parse the JSON text. Reject invalid JSON and any object that repeats a member name.</li>
+            <li>Validate the complete input under §§4–5, including records that the query does not use.</li>
+            <li>Derive the state in §6.</li>
+            <li>Evaluate the query under §7 and return the output object defined there.</li>
+          </ol>
+          <p>The result must depend only on the input. The order of records, the order of elements inside any array, and exact repetition of a record must not change the output. An evaluator must not read the clock, a network or any other source.</p>
+        </section>
+        <section id="section-4">
+          <h2><span class="num">4.</span> Common value rules</h2>
+          <ol>
+            <li><strong>Objects</strong> have exactly the members stated. Every stated member is required. The only exceptions are the members of <code>context</code> (§5.2). Reject any other missing or additional member.</li>
+            <li><strong>Identifiers and text</strong> are JSON strings that contain at least one non-whitespace character. Compare them exactly and case-sensitively, without trimming or normalization.</li>
+            <li><strong>Times</strong> are nonnegative JSON integers on one shared clock. <strong>Counts</strong> and <strong>epochs</strong> are JSON integers of at least 1. Reject booleans, and reject numbers written with a fraction or an exponent.</li>
+            <li><strong>Nullable</strong> members accept JSON <code>null</code> or the stated type. Every other member rejects <code>null</code>.</li>
+            <li><strong>Intervals</strong> written <code>from</code>/<code>until</code> include <code>from</code> and exclude <code>until</code>. A <code>null</code> <code>until</code> means no recorded end. Reject an interval whose <code>until</code> is not greater than its <code>from</code>.</li>
+            <li><strong>Point events</strong> take effect at their recorded time. An event recorded at time 10 has happened when the query time is 10.</li>
+            <li><strong>Enumerated values</strong> must match a listed string exactly.</li>
+            <li><strong>Arrays</strong> described as <em>distinct</em> must not contain two equal elements. Other arrays may. Array order never carries meaning.</li>
+            <li><strong>Equality</strong> of JSON values ignores the order of object members. It respects array order.</li>
+            <li><strong>Sorted</strong> means ascending. Compare strings by Unicode code point and integers by value.</li>
+          </ol>
+        </section>
+        <section id="section-5">
+          <h2><span class="num">5.</span> Input</h2>
+          <p>The input is an object with exactly two members, <code>query</code> and <code>context</code>.</p>
+          <h3>5.1 Shared objects</h3>
+          <p>A <strong>unit</strong> has exactly four members. Two units are the same only if all four are equal.</p>
+          <div class="table-wrap">
+            <table class="data-table stacked" role="table">
+              <thead role="rowgroup"><tr role="row"><th scope="col" role="columnheader">Member</th><th scope="col" role="columnheader">Type</th><th scope="col" role="columnheader">Meaning</th></tr></thead>
+              <tbody role="rowgroup">
+                <tr role="row"><td role="cell" data-label="Member"><code>principal</code></td><td role="cell" data-label="Type">text</td><td role="cell" data-label="Meaning">Identifier of the principal</td></tr>
+                <tr role="row"><td role="cell" data-label="Member"><code>epoch</code></td><td role="cell" data-label="Type">epoch</td><td role="cell" data-label="Meaning">Binding epoch of that identifier</td></tr>
+                <tr role="row"><td role="cell" data-label="Member"><code>capacity</code></td><td role="cell" data-label="Type">text</td><td role="cell" data-label="Meaning">Capacity in which the principal acts, for example <code>own</code> or <code>trustee</code></td></tr>
+                <tr role="row"><td role="cell" data-label="Member"><code>estate</code></td><td role="cell" data-label="Type">text</td><td role="cell" data-label="Meaning">Property managed in that capacity, for example <code>own</code> or <code>trust-A</code></td></tr>
+              </tbody>
+            </table>
+          </div>
+          <p>Labels for capacity and estate must be neutral. A label must not reveal incapacity, illness, insolvency or a family matter.</p>
+          <p>An <strong>entry</strong> records that one person holds certain powers for one unit. It has exactly four members.</p>
+          <div class="table-wrap">
+            <table class="data-table stacked" role="table">
+              <thead role="rowgroup"><tr role="row"><th scope="col" role="columnheader">Member</th><th scope="col" role="columnheader">Type</th><th scope="col" role="columnheader">Meaning</th></tr></thead>
+              <tbody role="rowgroup">
+                <tr role="row"><td role="cell" data-label="Member"><code>unit</code></td><td role="cell" data-label="Type">unit</td><td role="cell" data-label="Meaning">Unit for which the powers are held</td></tr>
+                <tr role="row"><td role="cell" data-label="Member"><code>holder</code></td><td role="cell" data-label="Type">text</td><td role="cell" data-label="Meaning">Person who holds them</td></tr>
+                <tr role="row"><td role="cell" data-label="Member"><code>relation</code></td><td role="cell" data-label="Type"><code>self</code>, <code>representative</code> or <code>custodian</code></td><td role="cell" data-label="Meaning"><code>self</code> means the principal acts personally. A <code>custodian</code> only keeps and presents receipts.</td></tr>
+                <tr role="row"><td role="cell" data-label="Member"><code>powers</code></td><td role="cell" data-label="Type">nonempty distinct array of powers</td><td role="cell" data-label="Meaning">See the list below</td></tr>
+              </tbody>
+            </table>
+          </div>
+          <p>The eight <strong>powers</strong> are <code>commit</code>, <code>change_rules</code>, <code>daily_essential</code>, <code>read_general</code>, <code>read_private</code>, <code>present_receipt</code>, <code>use_data</code> and <code>halt</code>.</p>
+          <ul>
+            <li><code>commit</code> covers new contracts, payments and disposals.</li>
+            <li><code>daily_essential</code> covers only the ordinary necessities listed in advance for the unit.</li>
+            <li><code>read_private</code> covers private, nonproperty records such as diaries and conversations.</li>
+            <li><code>use_data</code> covers new processing or inference on stored data.</li>
+            <li><code>halt</code> covers a request to pause the unit.</li>
+          </ul>
+          <p>Reject an entry whose <code>powers</code> include <code>read_private</code> unless its <code>relation</code> is <code>self</code>. Reject a <code>custodian</code> entry with any power other than <code>present_receipt</code>.</p>
+          <h3>5.2 Context records</h3>
+          <p><code>context</code> is an object that may contain any of the fifteen members below. Each is an array of objects of the stated form. An absent member is equivalent to an empty array. Reject any other member name.</p>
+          <p>The <em>key</em> identifies a record. Two records in the same array with equal keys must be equal in every member, and the repetition has no effect. Reject the input if they differ. Where the key is “none,” equal records are repetitions and unequal records are simply different records.</p>
+          <div class="table-wrap">
+            <table class="data-table stacked" role="table">
+              <thead role="rowgroup"><tr role="row"><th scope="col" role="columnheader">Array</th><th scope="col" role="columnheader">Members</th><th scope="col" role="columnheader">Key</th></tr></thead>
+              <tbody role="rowgroup">
+                <tr role="row"><td role="cell" data-label="Array"><code>bindings</code></td><td role="cell" data-label="Members"><code>principal</code> text, <code>epoch</code> epoch, <code>bound_from</code> time, <code>ended_at</code> nullable time</td><td role="cell" data-label="Key"><code>principal</code>, <code>epoch</code></td></tr>
+                <tr role="row"><td role="cell" data-label="Array"><code>authority</code></td><td role="cell" data-label="Members">The four members of an entry. Authority in force before any change event.</td><td role="cell" data-label="Key">none</td></tr>
+                <tr role="row"><td role="cell" data-label="Array"><code>events</code></td><td role="cell" data-label="Members">See §5.3</td><td role="cell" data-label="Key"><code>event_id</code></td></tr>
+                <tr role="row"><td role="cell" data-label="Array"><code>acknowledgments</code></td><td role="cell" data-label="Members"><code>event_id</code> text, <code>executor</code> text, <code>known_at</code> nullable time, <code>enforced_at</code> nullable time, <code>refusal</code> nullable text</td><td role="cell" data-label="Key"><code>event_id</code>, <code>executor</code></td></tr>
+                <tr role="row"><td role="cell" data-label="Array"><code>openings</code></td><td role="cell" data-label="Members"><code>opening_id</code> text, <code>unit</code> unit, <code>grantee</code> text, <code>objects</code> nonempty distinct array of text, <code>basis</code> one of <code>court_order</code>, <code>prior_authorization</code>, <code>statutory</code>, <code>emergency_care</code>, <code>reference</code> text, <code>from</code> time, <code>until</code> time</td><td role="cell" data-label="Key"><code>opening_id</code></td></tr>
+                <tr role="row"><td role="cell" data-label="Array"><code>designations</code></td><td role="cell" data-label="Members"><code>unit</code> unit, <code>contact</code> text, <code>designated_at</code> time, <code>max_duration</code> count, in the units of the shared clock</td><td role="cell" data-label="Key"><code>unit</code>, <code>contact</code></td></tr>
+                <tr role="row"><td role="cell" data-label="Array"><code>holds</code></td><td role="cell" data-label="Members"><code>hold_id</code> text, <code>unit</code> unit, <code>requested_by</code> text, <code>from</code> time, <code>until</code> time, <code>filing</code> nullable text, <code>lifted_at</code> nullable time</td><td role="cell" data-label="Key"><code>hold_id</code></td></tr>
+                <tr role="row"><td role="cell" data-label="Array"><code>locks</code></td><td role="cell" data-label="Members"><code>lock_id</code> text, <code>data_id</code> text, <code>purposes</code> distinct array of text</td><td role="cell" data-label="Key"><code>lock_id</code></td></tr>
+                <tr role="row"><td role="cell" data-label="Array"><code>reauthorizations</code></td><td role="cell" data-label="Members"><code>lock_id</code> text, <code>unit</code> unit, <code>purpose</code> text, <code>reference</code> text, <code>from</code> time, <code>until</code> nullable time</td><td role="cell" data-label="Key">none</td></tr>
+                <tr role="row"><td role="cell" data-label="Array"><code>beneficiaries</code></td><td role="cell" data-label="Members"><code>unit</code> unit, <code>beneficiary</code> text</td><td role="cell" data-label="Key">none</td></tr>
+                <tr role="row"><td role="cell" data-label="Array"><code>receipts</code></td><td role="cell" data-label="Members"><code>receipt_id</code> text, <code>unit</code> unit, <code>signed_at</code> time, <code>signature</code> one of <code>valid</code>, <code>invalid</code>, <code>unverified</code></td><td role="cell" data-label="Key"><code>receipt_id</code></td></tr>
+                <tr role="row"><td role="cell" data-label="Array"><code>decisions</code></td><td role="cell" data-label="Members">See §5.4</td><td role="cell" data-label="Key"><code>decision_id</code>, <code>unit</code></td></tr>
+                <tr role="row"><td role="cell" data-label="Array"><code>offices</code></td><td role="cell" data-label="Members"><code>unit</code> unit, <code>office</code> text, <code>person</code> text, <code>from</code> time, <code>until</code> nullable time</td><td role="cell" data-label="Key">none</td></tr>
+                <tr role="row"><td role="cell" data-label="Array"><code>answers</code></td><td role="cell" data-label="Members"><code>decision_id</code> text, <code>unit</code> unit, <code>terms</code> text, <code>person</code> text, <code>office</code> text, <code>answer</code> one of <code>approve</code>, <code>decline</code>, <code>answered_at</code> time</td><td role="cell" data-label="Key">none</td></tr>
+                <tr role="row"><td role="cell" data-label="Array"><code>consents</code></td><td role="cell" data-label="Members"><code>decision_id</code> text, <code>unit</code> unit, <code>terms</code> text, <code>kind</code> consent kind, <code>reference</code> text, <code>granted_at</code> time</td><td role="cell" data-label="Key">none</td></tr>
+              </tbody>
+            </table>
+          </div>
+          <p>The five <strong>consent kinds</strong> are <code>beneficiary</code>, <code>supervisor</code>, <code>court</code>, <code>principal</code> and <code>statutory_exception</code>.</p>
+          <p>Additional constraints:</p>
+          <ol>
+            <li><strong>Bindings.</strong> A non-null <code>ended_at</code> must be greater than <code>bound_from</code>. For two bindings of the same <code>principal</code> with epochs <em>m</em> &lt; <em>n</em>, the binding for <em>m</em> must have a non-null <code>ended_at</code> that is not greater than the <code>bound_from</code> of <em>n</em>.</li>
+            <li><strong>Acknowledgments.</strong> A non-null <code>enforced_at</code> requires a non-null <code>known_at</code> that is not greater than <code>enforced_at</code>. A non-null <code>refusal</code> requires a non-null <code>known_at</code> and a null <code>enforced_at</code>.</li>
+            <li><strong>Holds.</strong> A non-null <code>lifted_at</code> must not be less than <code>from</code>.</li>
+          </ol>
+          <p>An <code>openings</code> interval always has an end. An unlimited opening is invalid because its <code>until</code> is not nullable.</p>
+          <h3>5.3 Change events</h3>
+          <p>All changes use one form, whatever their legal cause.</p>
+          <div class="table-wrap">
+            <table class="data-table stacked" role="table">
+              <thead role="rowgroup"><tr role="row"><th scope="col" role="columnheader">Member</th><th scope="col" role="columnheader">Type</th><th scope="col" role="columnheader">Meaning</th></tr></thead>
+              <tbody role="rowgroup">
+                <tr role="row"><td role="cell" data-label="Member"><code>event_id</code></td><td role="cell" data-label="Type">text</td><td role="cell" data-label="Meaning">Identifier of the event</td></tr>
+                <tr role="row"><td role="cell" data-label="Member"><code>event_type</code></td><td role="cell" data-label="Type">one of <code>majority</code>, <code>guardianship</code>, <code>insolvency</code>, <code>death</code>, <code>merger</code>, <code>division</code>, <code>separation</code>, <code>extinction</code>, <code>trustee_change</code>, <code>other</code></td><td role="cell" data-label="Meaning">Descriptive only</td></tr>
+                <tr role="row"><td role="cell" data-label="Member"><code>issuer</code></td><td role="cell" data-label="Type">text</td><td role="cell" data-label="Meaning">Authority or person that issued the supporting document</td></tr>
+                <tr role="row"><td role="cell" data-label="Member"><code>reference</code></td><td role="cell" data-label="Type">text</td><td role="cell" data-label="Meaning">Reference to that document</td></tr>
+                <tr role="row"><td role="cell" data-label="Member"><code>private_reason</code></td><td role="cell" data-label="Type">nullable text</td><td role="cell" data-label="Meaning">Reason that must not be disclosed</td></tr>
+                <tr role="row"><td role="cell" data-label="Member"><code>effective_at</code></td><td role="cell" data-label="Type">time</td><td role="cell" data-label="Meaning">When the change took legal effect</td></tr>
+                <tr role="row"><td role="cell" data-label="Member"><code>published_at</code></td><td role="cell" data-label="Type">nullable time</td><td role="cell" data-label="Meaning">When it was officially published</td></tr>
+                <tr role="row"><td role="cell" data-label="Member"><code>follows</code></td><td role="cell" data-label="Type">distinct array of text</td><td role="cell" data-label="Meaning">Identifiers of earlier events that this event builds on</td></tr>
+                <tr role="row"><td role="cell" data-label="Member"><code>replaces</code></td><td role="cell" data-label="Type">nonempty distinct array of units</td><td role="cell" data-label="Meaning">Units whose recorded authority ends</td></tr>
+                <tr role="row"><td role="cell" data-label="Member"><code>establishes</code></td><td role="cell" data-label="Type">distinct array of entries</td><td role="cell" data-label="Meaning">Authority that begins. May be empty.</td></tr>
+              </tbody>
+            </table>
+          </div>
+          <p><code>event_type</code>, <code>issuer</code>, <code>reference</code> and <code>private_reason</code> must not affect any output.</p>
+          <p>Every identifier in <code>follows</code> must name an event in <code>context.events</code> whose <code>effective_at</code> is strictly less than that of the following event. Reject the input otherwise. This also excludes cycles and self-reference.</p>
+          <p>An event ends <strong>all</strong> entries for each unit in <code>replaces</code>. A person who keeps some powers must therefore appear again in <code>establishes</code>. For example, a guardianship event can establish the guardian as <code>representative</code> and the ward as <code>self</code> with <code>read_private</code> and <code>daily_essential</code>.</p>
+          <h3>5.4 Decision records</h3>
+          <div class="table-wrap">
+            <table class="data-table stacked" role="table">
+              <thead role="rowgroup"><tr role="row"><th scope="col" role="columnheader">Member</th><th scope="col" role="columnheader">Type</th><th scope="col" role="columnheader">Meaning</th></tr></thead>
+              <tbody role="rowgroup">
+                <tr role="row"><td role="cell" data-label="Member"><code>decision_id</code></td><td role="cell" data-label="Type">text</td><td role="cell" data-label="Meaning">Identifier of the decision</td></tr>
+                <tr role="row"><td role="cell" data-label="Member"><code>unit</code></td><td role="cell" data-label="Type">unit</td><td role="cell" data-label="Meaning">Unit for which the decision is made</td></tr>
+                <tr role="row"><td role="cell" data-label="Member"><code>terms</code></td><td role="cell" data-label="Type">text</td><td role="cell" data-label="Meaning">Fixed reference to the complete terms</td></tr>
+                <tr role="row"><td role="cell" data-label="Member"><code>counterparties</code></td><td role="cell" data-label="Type">distinct array of units</td><td role="cell" data-label="Meaning">Units on the other side of the transaction. May be empty.</td></tr>
+                <tr role="row"><td role="cell" data-label="Member"><code>recused</code></td><td role="cell" data-label="Type">distinct array of text</td><td role="cell" data-label="Meaning">Persons who must not take part</td></tr>
+                <tr role="row"><td role="cell" data-label="Member"><code>rule</code></td><td role="cell" data-label="Type">object</td><td role="cell" data-label="Meaning">The decision rule below</td></tr>
+              </tbody>
+            </table>
+          </div>
+          <p><code>rule</code> has exactly five members.</p>
+          <div class="table-wrap">
+            <table class="data-table stacked" role="table">
+              <thead role="rowgroup"><tr role="row"><th scope="col" role="columnheader">Member</th><th scope="col" role="columnheader">Type</th><th scope="col" role="columnheader">Meaning</th></tr></thead>
+              <tbody role="rowgroup">
+                <tr role="row"><td role="cell" data-label="Member"><code>offices</code></td><td role="cell" data-label="Type">nonempty distinct array of text</td><td role="cell" data-label="Meaning">Offices that may answer</td></tr>
+                <tr role="row"><td role="cell" data-label="Member"><code>mandatory</code></td><td role="cell" data-label="Type">distinct array of text</td><td role="cell" data-label="Meaning">Offices whose approval is indispensable. Each must appear in <code>offices</code>. May be empty.</td></tr>
+                <tr role="row"><td role="cell" data-label="Member"><code>threshold</code></td><td role="cell" data-label="Type">count</td><td role="cell" data-label="Meaning">Minimum number of approving offices. Must not exceed the number of <code>offices</code>.</td></tr>
+                <tr role="row"><td role="cell" data-label="Member"><code>allow_same_person</code></td><td role="cell" data-label="Type">boolean</td><td role="cell" data-label="Meaning">Whether one person may supply the approval of more than one office</td></tr>
+                <tr role="row"><td role="cell" data-label="Member"><code>curing_consents</code></td><td role="cell" data-label="Type">distinct array of consent kinds</td><td role="cell" data-label="Meaning">Kinds of consent that the applicable rule accepts for a conflict of interest. May be empty.</td></tr>
+              </tbody>
+            </table>
+          </div>
+          <p>When each side of a transaction must decide, record one decision for each unit. They may share a <code>decision_id</code>.</p>
+          <p>A natural person acting alone can be represented by one office, with that office mandatory and a threshold of 1. Joint principals can be represented by one office each.</p>
+          <h3>5.5 Queries</h3>
+          <p>Every query has a <code>type</code> and a time <code>at</code>. Members are exactly those listed.</p>
+          <div class="table-wrap">
+            <table class="data-table stacked" role="table">
+              <thead role="rowgroup"><tr role="row"><th scope="col" role="columnheader"><code>type</code></th><th scope="col" role="columnheader">Members in addition to <code>type</code> and <code>at</code></th></tr></thead>
+              <tbody role="rowgroup">
+                <tr role="row"><td role="cell" data-label="type"><code>action</code></td><td role="cell" data-label="Members in addition to type and at"><code>unit</code> unit, <code>actor</code> text, <code>action</code> one of the nine actions in §7.1, <code>object</code> nullable text, <code>purpose</code> nullable text, <code>executor</code> text</td></tr>
+                <tr role="row"><td role="cell" data-label="type"><code>enforcement</code></td><td role="cell" data-label="Members in addition to type and at"><code>event_id</code> text, <code>executors</code> nonempty distinct array of text</td></tr>
+                <tr role="row"><td role="cell" data-label="type"><code>receipt</code></td><td role="cell" data-label="Members in addition to type and at"><code>receipt_id</code> text</td></tr>
+                <tr role="row"><td role="cell" data-label="type"><code>notice</code></td><td role="cell" data-label="Members in addition to type and at"><code>event_id</code> text</td></tr>
+                <tr role="row"><td role="cell" data-label="type"><code>decision</code></td><td role="cell" data-label="Members in addition to type and at"><code>decision_id</code> text, <code>unit</code> unit</td></tr>
+              </tbody>
+            </table>
+          </div>
+          <p>For an <code>action</code> query, <code>object</code> must be text for <code>read_private</code> and <code>use_data</code>, and <code>null</code> for every other action. <code>purpose</code> must be text for <code>use_data</code>, and <code>null</code> for every other action.</p>
+          <p>Reject the input if the event, receipt or decision named by an <code>enforcement</code>, <code>receipt</code>, <code>notice</code> or <code>decision</code> query is absent from the context. A decision is found by both <code>decision_id</code> and <code>unit</code>.</p>
+          <p>No other reference needs to resolve. An acknowledgment of an absent event, a reauthorization of an absent lock, and an answer or consent for an absent decision are valid and contribute nothing.</p>
+        </section>
+        <section id="section-6">
+          <h2><span class="num">6.</span> Derived state</h2>
+          <p>Each definition applies at a given time <em>t</em>.</p>
+          <h3>6.1 Bound units</h3>
+          <p>A unit is <strong>bound</strong> at <em>t</em> if a binding with the same <code>principal</code> and <code>epoch</code> has <code>bound_from &lt;= t</code> and either a null <code>ended_at</code> or <code>t &lt; ended_at</code>. A unit with no matching binding is not bound.</p>
+          <h3>6.2 Effective and disputed events</h3>
+          <p>An event is <strong>effective</strong> at <em>t</em> if <code>effective_at &lt;= t</code>.</p>
+          <p>An event <strong>touches</strong> every unit in its <code>replaces</code> and the unit of every entry in its <code>establishes</code>.</p>
+          <p>Event <em>f</em> is a <strong>descendant</strong> of event <em>e</em> if <em>f</em> lists <em>e</em> in <code>follows</code>, or lists another descendant of <em>e</em>. Two events are <strong>related</strong> if one is a descendant of the other.</p>
+          <p>Two different effective events <strong>conflict</strong> if they are not related and at least one of them replaces a unit that the other touches.</p>
+          <p>The <strong>disputed</strong> events at <em>t</em> are all effective events that conflict with another effective event, together with every effective descendant of a disputed event.</p>
+          <p>A unit is <strong>contested</strong> at <em>t</em> if a disputed event touches it.</p>
+          <p>The evaluator must not resolve a dispute by time, count, issuer or event type. An event that follows both sides of a conflict is itself disputed. After a competent authority has settled the dispute, the evidence preparer issues a new extract without the rejected event.</p>
+          <h3>6.3 Settled state</h3>
+          <p>The <strong>settled state</strong> at <em>t</em> is a collection of entries, each with its source.</p>
+          <ol>
+            <li>Start with every record in <code>authority</code>. Their source is <em>initial</em>.</li>
+            <li>Take the effective events that are not disputed, in ascending order of <code>effective_at</code>. Events with equal times may be taken in any order.</li>
+            <li>For each event, first remove every entry whose unit is in <code>replaces</code>. Then add every entry in <code>establishes</code>, with this event as its source.</li>
+          </ol>
+          <p>Events left out as disputed have no effect on the settled state.</p>
+          <p>A person <strong>holds</strong> a power for a unit if the settled state contains an entry with that unit, that <code>holder</code> and that power. The person holds the action <code>read_receipt</code> if the person holds <code>present_receipt</code>, <code>read_general</code> or both.</p>
+          <h3>6.4 Loss of authority</h3>
+          <p>Consider the sequence of states that begins with step 1 of §6.3 and continues after each event in step 2. If the person does not hold the power at the end, the <strong>loss event</strong> is the last event at which the answer changed from “holds” to “does not hold.” If the person never held the power in this sequence, there is no loss event.</p>
+          <h3>6.5 Designated contacts</h3>
+          <p>A principal may designate an emergency contact in advance, for use before any authority has ruled. A contact's designation for a unit is <strong>available</strong> at <em>t</em> if a record has that <code>unit</code> and <code>contact</code>, its <code>designated_at &lt;= t</code>, and no event effective at <em>t</em> lists the unit in <code>replaces</code>. Disputed events count for this purpose.</p>
+          <h3>6.6 Holds</h3>
+          <p>A hold is <strong>valid</strong> if at least one of these conditions is met at its <code>from</code> time.</p>
+          <ul>
+            <li>The requester holds <code>halt</code> for the unit in the settled state at that time.</li>
+            <li>The requester's designation for the unit is available at that time.</li>
+          </ul>
+          <p>A valid hold runs from <code>from</code>, inclusive, to its end, exclusive. The end is the earliest of the following times.</p>
+          <ol>
+            <li><code>until</code></li>
+            <li><code>lifted_at</code>, if it is not null</li>
+            <li><code>effective_at</code> of the earliest event that replaces the unit and has <code>effective_at &gt; from</code>. Disputed events count.</li>
+            <li><code>from + max_duration</code>, but only if the requester does not hold <code>halt</code> at <code>from</code> and <code>filing</code> is null</li>
+          </ol>
+          <p>A hold is <strong>active</strong> at <em>t</em> if it is valid and <em>t</em> falls within that period. The fourth limit makes a contact's hold expire unless there is evidence that a matter has been filed with a court or other competent authority. <code>filing</code> holds the reference to that evidence.</p>
+        </section>
+        <section id="section-7">
+          <h2><span class="num">7.</span> Evaluation</h2>
+          <h3>7.1 Action</h3>
+          <p>The nine <strong>actions</strong> are the eight powers in §5.1 and <code>read_receipt</code>. Each action requires the power of the same name. <code>read_receipt</code> is governed by the last paragraph of §6.3.</p>
+          <p>The output has exactly three members, <code>outcome</code>, <code>reason</code> and <code>basis</code>. <code>basis</code> is a sorted distinct array of record identifiers. Apply the steps in order at time <code>at</code> and <strong>stop at the first step that produces a result</strong>.</p>
+          <p><strong>Step 1. Endpoint.</strong> If the unit is not bound and the action is neither <code>present_receipt</code> nor <code>read_receipt</code>, return <code>refused</code>, <code>endpoint_not_bound</code>, <code>[]</code>.</p>
+          <p><strong>Step 2. Direct permissions.</strong></p>
+          <ul>
+            <li>For <code>read_private</code>, an opening applies if it has the queried <code>unit</code>, its <code>grantee</code> is the actor, its <code>objects</code> contain the queried <code>object</code>, and <code>from &lt;= at &lt; until</code>. If any opening applies, return <code>permitted</code>, <code>opening</code>, and the <code>opening_id</code> of every opening that applies.</li>
+            <li>For <code>halt</code>, if the actor's designation for the unit is available, return <code>permitted</code>, <code>designated_contact</code>, <code>[]</code>.</li>
+            <li>For <code>read_receipt</code>, if a beneficiary record has the queried <code>unit</code> and names the actor, return <code>permitted</code>, <code>beneficiary</code>, <code>[]</code>.</li>
+          </ul>
+          <p><strong>Step 3. Disputed succession.</strong> This step applies only if the unit is contested and the action is <code>commit</code>, <code>change_rules</code>, <code>read_general</code> or <code>use_data</code>. Check whether the actor holds the power in the settled state, or appears as <code>holder</code> in an entry established by a disputed event with that unit and power.</p>
+          <ul>
+            <li>If so, return <code>suspended</code>, <code>disputed_succession</code>, and the <code>event_id</code> of every disputed event that touches the unit.</li>
+            <li>If not, return <code>refused</code>, <code>no_authority</code>, <code>[]</code>.</li>
+          </ul>
+          <p>For the other actions, continue with the settled state.</p>
+          <p><strong>Step 4. Authority.</strong> If the actor does not hold the power, find the loss event.</p>
+          <ul>
+            <li>If there is none, return <code>refused</code>, <code>no_authority</code>, <code>[]</code>.</li>
+            <li>If there is one, read the acknowledgment for that event and the queried <code>executor</code>. Return the first row that applies. <code>basis</code> contains the <code>event_id</code> of the loss event. Treat a missing acknowledgment as one whose three nullable members are null.</li>
+          </ul>
+          <div class="table-wrap">
+            <table class="data-table stacked" role="table">
+              <thead role="rowgroup"><tr role="row"><th scope="col" role="columnheader">Condition</th><th scope="col" role="columnheader"><code>outcome</code></th><th scope="col" role="columnheader"><code>reason</code></th></tr></thead>
+              <tbody role="rowgroup">
+                <tr role="row"><td role="cell" data-label="Condition"><code>enforced_at</code> is not null and <code>enforced_at &lt;= at</code></td><td role="cell" data-label="outcome"><code>refused</code></td><td role="cell" data-label="reason"><code>authority_ended</code></td></tr>
+                <tr role="row"><td role="cell" data-label="Condition"><code>known_at</code> is not null and <code>known_at &lt;= at</code></td><td role="cell" data-label="outcome"><code>executed_after_notice</code></td><td role="cell" data-label="reason"><code>known_not_enforced</code></td></tr>
+                <tr role="row"><td role="cell" data-label="Condition"><code>published_at</code> of the event is not null and <code>published_at &lt;= at</code></td><td role="cell" data-label="outcome"><code>executed_effect_pending</code></td><td role="cell" data-label="reason"><code>published_not_known</code></td></tr>
+                <tr role="row"><td role="cell" data-label="Condition">Otherwise</td><td role="cell" data-label="outcome"><code>executed_effect_pending</code></td><td role="cell" data-label="reason"><code>effective_not_known</code></td></tr>
+              </tbody>
+            </table>
+          </div>
+          <p>An acknowledgment of a later event does not count as an acknowledgment of the loss event.</p>
+          <p><strong>Step 5. Recognition.</strong> Collect every entry in the settled state that has the queried unit, the actor as <code>holder</code> and the required power. An entry is <strong>unrecognized</strong> if its source is an event for which the queried <code>executor</code> has an acknowledgment with a non-null <code>refusal</code> and <code>known_at &lt;= at</code>. If every collected entry is unrecognized, return <code>suspended</code>, <code>recognition_refused</code>, and the <code>event_id</code> of the source of each. Otherwise discard the unrecognized entries and continue.</p>
+          <p><strong>Step 6. Hold.</strong> If the action is <code>commit</code> or <code>change_rules</code> and at least one hold on the unit is active, return <code>suspended</code>, <code>hold</code>, and the <code>hold_id</code> of every active hold on the unit.</p>
+          <p><strong>Step 7. Purpose lock.</strong> For <code>use_data</code>, take every lock whose <code>data_id</code> equals the queried <code>object</code>. A lock is satisfied if its <code>purposes</code> contain the queried <code>purpose</code>. It is also satisfied if a reauthorization has the same <code>lock_id</code>, the queried <code>unit</code> and <code>purpose</code>, <code>from &lt;= at</code>, and either a null <code>until</code> or <code>at &lt; until</code>. If any lock is not satisfied, return <code>refused</code>, <code>purpose_locked</code>, and the <code>lock_id</code> of every unsatisfied lock. A lock attaches to the data and binds whoever holds it, including a successor.</p>
+          <p><strong>Step 8.</strong> Return <code>permitted</code>, <code>authority</code>, and the <code>event_id</code> of the source of each entry that remains from step 5. Entries whose source is initial contribute nothing to <code>basis</code>.</p>
+          <p>The five outcomes mean the following.</p>
+          <div class="table-wrap">
+            <table class="data-table stacked" role="table">
+              <thead role="rowgroup"><tr role="row"><th scope="col" role="columnheader"><code>outcome</code></th><th scope="col" role="columnheader">Required treatment</th></tr></thead>
+              <tbody role="rowgroup">
+                <tr role="row"><td role="cell" data-label="outcome"><code>permitted</code></td><td role="cell" data-label="Required treatment">The recorded authority covers the action.</td></tr>
+                <tr role="row"><td role="cell" data-label="outcome"><code>refused</code></td><td role="cell" data-label="Required treatment">Block the action and log the attempt.</td></tr>
+                <tr role="row"><td role="cell" data-label="outcome"><code>suspended</code></td><td role="cell" data-label="Required treatment">Carry out nothing further. Refer the matter to a person.</td></tr>
+                <tr role="row"><td role="cell" data-label="outcome"><code>executed_effect_pending</code></td><td role="cell" data-label="Required treatment">The authority had already ended, but this executor had no recorded knowledge of it. If the action went through, report it as executed with its legal effect undetermined. Do not report it as blocked, valid or void.</td></tr>
+                <tr role="row"><td role="cell" data-label="outcome"><code>executed_after_notice</code></td><td role="cell" data-label="Required treatment">The executor knew of the change but had not blocked the action. Record this separately, because responsibility may differ.</td></tr>
+              </tbody>
+            </table>
+          </div>
+          <h3>7.2 Enforcement</h3>
+          <p>For each executor in the query, read its acknowledgment of the event and assign the first <code>status</code> that applies.</p>
+          <div class="table-wrap">
+            <table class="data-table stacked" role="table">
+              <thead role="rowgroup"><tr role="row"><th scope="col" role="columnheader">Condition</th><th scope="col" role="columnheader"><code>status</code></th></tr></thead>
+              <tbody role="rowgroup">
+                <tr role="row"><td role="cell" data-label="Condition"><code>enforced_at</code> is not null and <code>enforced_at &lt;= at</code></td><td role="cell" data-label="status"><code>enforced</code></td></tr>
+                <tr role="row"><td role="cell" data-label="Condition"><code>known_at</code> is not null, <code>known_at &lt;= at</code>, and <code>refusal</code> is not null</td><td role="cell" data-label="status"><code>recognition_refused</code></td></tr>
+                <tr role="row"><td role="cell" data-label="Condition"><code>known_at</code> is not null and <code>known_at &lt;= at</code></td><td role="cell" data-label="status"><code>known</code></td></tr>
+                <tr role="row"><td role="cell" data-label="Condition">Otherwise, including a missing acknowledgment</td><td role="cell" data-label="status"><code>unknown</code></td></tr>
+              </tbody>
+            </table>
+          </div>
+          <p>The output has exactly two members. <code>executors</code> is an array of objects with exactly <code>executor</code> and <code>status</code>, one for each queried executor, sorted by <code>executor</code>. <code>fully_enforced</code> is a boolean. It is <code>true</code> only if the event is effective at <code>at</code> and every status is <code>enforced</code>.</p>
+          <h3>7.3 Receipt</h3>
+          <p>The output has exactly four members, <code>verifiable</code>, <code>reason</code>, <code>succession</code> and <code>disputed</code>. Return the first row that applies.</p>
+          <div class="table-wrap">
+            <table class="data-table stacked" role="table">
+              <thead role="rowgroup"><tr role="row"><th scope="col" role="columnheader">Condition</th><th scope="col" role="columnheader"><code>verifiable</code></th><th scope="col" role="columnheader"><code>reason</code></th></tr></thead>
+              <tbody role="rowgroup">
+                <tr role="row"><td role="cell" data-label="Condition"><code>signed_at &gt; at</code></td><td role="cell" data-label="verifiable"><code>false</code></td><td role="cell" data-label="reason"><code>not_yet_signed</code></td></tr>
+                <tr role="row"><td role="cell" data-label="Condition"><code>signature</code> is <code>invalid</code></td><td role="cell" data-label="verifiable"><code>false</code></td><td role="cell" data-label="reason"><code>signature_invalid</code></td></tr>
+                <tr role="row"><td role="cell" data-label="Condition"><code>signature</code> is <code>unverified</code></td><td role="cell" data-label="verifiable"><code>false</code></td><td role="cell" data-label="reason"><code>signature_unverified</code></td></tr>
+                <tr role="row"><td role="cell" data-label="Condition">The unit was not bound at <code>signed_at</code></td><td role="cell" data-label="verifiable"><code>false</code></td><td role="cell" data-label="reason"><code>not_bound_when_signed</code></td></tr>
+                <tr role="row"><td role="cell" data-label="Condition">Otherwise</td><td role="cell" data-label="verifiable"><code>true</code></td><td role="cell" data-label="reason"><code>verified</code></td></tr>
+              </tbody>
+            </table>
+          </div>
+          <p>If <code>verifiable</code> is <code>false</code>, <code>succession</code> is <code>[]</code> and <code>disputed</code> is <code>false</code>.</p>
+          <p>If <code>verifiable</code> is <code>true</code>, compute a set of units called the <strong>lineage</strong>. It starts with the receipt's unit. Take the effective events that are not disputed at <code>at</code> and have <code>effective_at &gt; signed_at</code>, sorted by <code>effective_at</code> and then by <code>event_id</code>. If an event replaces at least one unit in the lineage, append its <code>event_id</code> to <code>succession</code>, remove the replaced units from the lineage, and add the unit of every entry in <code>establishes</code>. <code>succession</code> keeps this processing order. <code>disputed</code> is <code>true</code> if a unit in the final lineage is contested at <code>at</code>, and <code>false</code> otherwise.</p>
+          <p>An endpoint that ends, or a principal that ceases to exist, after signing does not make a receipt unverifiable. The succession is an annex. It never alters the receipt.</p>
+          <h3>7.4 Notice</h3>
+          <p>The output has exactly four members, <code>available</code>, <code>effective_at</code>, <code>scope</code> and <code>disputed</code>.</p>
+          <p>If <code>published_at</code> is null or greater than <code>at</code>, return <code>false</code>, <code>null</code>, <code>[]</code> and <code>false</code> in that order.</p>
+          <p>Otherwise <code>available</code> is <code>true</code> and <code>effective_at</code> is that of the event. <code>scope</code> has one object for each distinct unit that the event touches, sorted by <code>principal</code>, <code>epoch</code>, <code>capacity</code> and <code>estate</code> in that order. Each object has exactly <code>unit</code> and <code>powers</code>. <code>powers</code> is the sorted distinct array of those powers among <code>commit</code> and <code>present_receipt</code> that the event's <code>establishes</code> grants to anyone for that unit. It may be empty. <code>disputed</code> is <code>true</code> if the event is disputed at <code>at</code>, and <code>false</code> otherwise.</p>
+          <p>The output must not contain the holder's identity, the event type, the issuer, the document reference or the private reason.</p>
+          <h3>7.5 Decision</h3>
+          <p>Take the decision record for the queried <code>decision_id</code> and <code>unit</code>. Let its rule be <em>R</em>.</p>
+          <p><strong>Step 1. Usable answers.</strong> An answer is usable if all of these conditions hold.</p>
+          <ul>
+            <li>Its <code>decision_id</code>, <code>unit</code> and <code>terms</code> equal those of the decision record.</li>
+            <li>Its <code>office</code> is in the <code>offices</code> of <em>R</em>.</li>
+            <li>Its <code>person</code> is not in <code>recused</code>.</li>
+            <li>Its <code>answered_at &lt;= at</code>.</li>
+            <li>The unit was bound at <code>answered_at</code>.</li>
+            <li>An <code>offices</code> record has the same <code>unit</code>, <code>office</code> and <code>person</code>, and its interval contains <code>answered_at</code>.</li>
+          </ul>
+          <p><strong>Step 2. Contradictions.</strong> If the same person has usable answers of both <code>approve</code> and <code>decline</code> for the same office, that person's answers for that office are contradictory. Discard them all.</p>
+          <p><strong>Step 3. Office results.</strong> Among the remaining answers, an office is <strong>declined</strong> if it has at least one <code>decline</code>. It is <strong>approved</strong> if it has at least one <code>approve</code> and is not declined.</p>
+          <p><strong>Step 4. Conflict of interest.</strong> A conflict exists if any unit in <code>counterparties</code> has the same <code>principal</code> and the same <code>epoch</code> as the queried unit. A consent applies if its <code>decision_id</code>, <code>unit</code> and <code>terms</code> equal those of the decision record, its <code>kind</code> is in <code>curing_consents</code>, and <code>granted_at &lt;= at</code>. The value of <code>conflict</code> is <code>none</code> if no conflict exists, <code>cured</code> if a conflict exists and at least one consent applies, and <code>unresolved</code> otherwise.</p>
+          <p><strong>Step 5. Assignment.</strong> The approvals are <strong>sufficient</strong> if a set <em>S</em> of approved offices contains every <code>mandatory</code> office, has at least <code>threshold</code> members, and satisfies the rule on persons. If <code>allow_same_person</code> is <code>true</code>, there is no further condition. If it is <code>false</code>, it must be possible to match every office in <em>S</em> with a different person who has a remaining <code>approve</code> answer for that office.</p>
+          <p><strong>Step 6. Status.</strong> Return the first row that applies.</p>
+          <div class="table-wrap">
+            <table class="data-table stacked" role="table">
+              <thead role="rowgroup"><tr role="row"><th scope="col" role="columnheader">Condition</th><th scope="col" role="columnheader"><code>status</code></th><th scope="col" role="columnheader"><code>reason</code></th></tr></thead>
+              <tbody role="rowgroup">
+                <tr role="row"><td role="cell" data-label="Condition">A <code>mandatory</code> office is declined</td><td role="cell" data-label="status"><code>not_passed</code></td><td role="cell" data-label="reason"><code>mandatory_declined</code></td></tr>
+                <tr role="row"><td role="cell" data-label="Condition">The number of <code>offices</code> minus the number of declined offices is less than <code>threshold</code></td><td role="cell" data-label="status"><code>not_passed</code></td><td role="cell" data-label="reason"><code>threshold_unreachable</code></td></tr>
+                <tr role="row"><td role="cell" data-label="Condition"><code>conflict</code> is <code>unresolved</code></td><td role="cell" data-label="status"><code>conflict_unresolved</code></td><td role="cell" data-label="reason"><code>same_principal_both_sides</code></td></tr>
+                <tr role="row"><td role="cell" data-label="Condition">The approvals are sufficient</td><td role="cell" data-label="status"><code>formed</code></td><td role="cell" data-label="reason"><code>requirements_met</code></td></tr>
+                <tr role="row"><td role="cell" data-label="Condition">The approvals would be sufficient if <code>allow_same_person</code> were <code>true</code></td><td role="cell" data-label="status"><code>incomplete</code></td><td role="cell" data-label="reason"><code>distinct_persons_required</code></td></tr>
+                <tr role="row"><td role="cell" data-label="Condition">Otherwise</td><td role="cell" data-label="status"><code>incomplete</code></td><td role="cell" data-label="reason"><code>approvals_missing</code></td></tr>
+              </tbody>
+            </table>
+          </div>
+          <p>A refusal comes before a conflict because consent cannot cure a decision that was rejected. A conflict comes before missing approvals because further signatures cannot cure it.</p>
+          <p>The output has exactly seven members.</p>
+          <div class="table-wrap">
+            <table class="data-table stacked" role="table">
+              <thead role="rowgroup"><tr role="row"><th scope="col" role="columnheader">Member</th><th scope="col" role="columnheader">Value</th></tr></thead>
+              <tbody role="rowgroup">
+                <tr role="row"><td role="cell" data-label="Member"><code>status</code>, <code>reason</code></td><td role="cell" data-label="Value">From step 6</td></tr>
+                <tr role="row"><td role="cell" data-label="Member"><code>conflict</code></td><td role="cell" data-label="Value">From step 4</td></tr>
+                <tr role="row"><td role="cell" data-label="Member"><code>approved_offices</code>, <code>declined_offices</code></td><td role="cell" data-label="Value">Sorted arrays from step 3</td></tr>
+                <tr role="row"><td role="cell" data-label="Member"><code>contradictory_offices</code></td><td role="cell" data-label="Value">Sorted distinct array of offices with contradictory answers in step 2</td></tr>
+                <tr role="row"><td role="cell" data-label="Member"><code>basis</code></td><td role="cell" data-label="Value">Sorted distinct array of the <code>reference</code> of every consent that applies if <code>conflict</code> is <code>cured</code>, and <code>[]</code> otherwise</td></tr>
+              </tbody>
+            </table>
+          </div>
+          <p><code>incomplete</code> and <code>not_passed</code> are results of the decision rule. They are not contradictions in the evidence. Contradictory answers by one person appear only in <code>contradictory_offices</code>.</p>
+        </section>
+        <section id="section-8">
+          <h2><span class="num">8.</span> Worked examples</h2>
+          <p>The first example shows an action taken after a change that the executor had not yet heard about.</p>
+          <pre><code class="language-json">{
+  "query": {"type": "action", "at": 6, "unit": {"principal": "Shop", "epoch": 1, "capacity": "own", "estate": "own"}, "actor": "Kim", "action": "commit", "object": null, "purpose": null, "executor": "warehouse"},
+  "context": {
+    "bindings": [{"principal": "Shop", "epoch": 1, "bound_from": 0, "ended_at": null}],
+    "authority": [{"unit": {"principal": "Shop", "epoch": 1, "capacity": "own", "estate": "own"}, "holder": "Kim", "relation": "representative", "powers": ["commit", "halt"]}],
+    "events": [{"event_id": "E-1", "event_type": "other", "issuer": "court", "reference": "doc-9", "private_reason": null, "effective_at": 5, "published_at": 8, "follows": [], "replaces": [{"principal": "Shop", "epoch": 1, "capacity": "own", "estate": "own"}], "establishes": [{"unit": {"principal": "Shop", "epoch": 1, "capacity": "own", "estate": "own"}, "holder": "Lee", "relation": "representative", "powers": ["commit"]}]}]
+  }
+}</code></pre>
+          <pre><code class="language-json">{"outcome": "executed_effect_pending", "reason": "effective_not_known", "basis": ["E-1"]}</code></pre>
+          <p>The second example shows a decision that needs two of three partners. One partner has approved and one has declined, so the threshold can still be met.</p>
+          <pre><code class="language-json">{
+  "query": {"type": "decision", "at": 9, "decision_id": "lease", "unit": {"principal": "Studio", "epoch": 1, "capacity": "own", "estate": "own"}},
+  "context": {
+    "bindings": [{"principal": "Studio", "epoch": 1, "bound_from": 0, "ended_at": null}],
+    "decisions": [{"decision_id": "lease", "unit": {"principal": "Studio", "epoch": 1, "capacity": "own", "estate": "own"}, "terms": "t1", "counterparties": [], "recused": [], "rule": {"offices": ["p1", "p2", "p3"], "mandatory": [], "threshold": 2, "allow_same_person": false, "curing_consents": []}}],
+    "offices": [
+      {"unit": {"principal": "Studio", "epoch": 1, "capacity": "own", "estate": "own"}, "office": "p1", "person": "Ana", "from": 0, "until": null},
+      {"unit": {"principal": "Studio", "epoch": 1, "capacity": "own", "estate": "own"}, "office": "p2", "person": "Bo", "from": 0, "until": null}
+    ],
+    "answers": [
+      {"decision_id": "lease", "unit": {"principal": "Studio", "epoch": 1, "capacity": "own", "estate": "own"}, "terms": "t1", "person": "Ana", "office": "p1", "answer": "approve", "answered_at": 7},
+      {"decision_id": "lease", "unit": {"principal": "Studio", "epoch": 1, "capacity": "own", "estate": "own"}, "terms": "t1", "person": "Bo", "office": "p2", "answer": "decline", "answered_at": 8}
+    ]
+  }
+}</code></pre>
+          <pre><code class="language-json">{"status": "incomplete", "reason": "approvals_missing", "conflict": "none", "approved_offices": ["p1"], "declined_offices": ["p2"], "contradictory_offices": [], "basis": []}</code></pre>
+        </section>
+        <section id="section-9">
+          <h2><span class="num">9.</span> Reporting and evidence preparation</h2>
+          <ul>
+            <li><strong>Two separate checks.</strong> A commitment may be reported as approved by the principal only if the <code>action</code> outcome is <code>permitted</code> and the <code>decision</code> status is <code>formed</code>. Neither result substitutes for the other. When pairing the two queries, confirm that both concern the same transaction and terms. An <code>action</code> query carries no terms, so the evaluator cannot detect a mismatch.</li>
+            <li><strong>No premature “fully stopped.”</strong> Unless <code>fully_enforced</code> is <code>true</code>, a report must not say that the former authority has been stopped everywhere. Even then, the statement covers only the executors named in the query.</li>
+            <li><strong>External disclosure.</strong> A counterparty asking about a change receives the <code>notice</code> output. A counterparty asking about a decision receives only the unit and <code>status</code>. Office results and contradictory answers stay internal.</li>
+            <li><strong>Private records.</strong> Records under <code>read_private</code> are closed to every successor by default. The input has no field for “sealed in advance,” because protection must not depend on the principal having sealed them. Log every reading under an opening with its basis and reference. An <code>emergency_care</code> opening must list only the minimum information needed for treatment. Where the law lets a minor's representative read such records, enter that right as a <code>statutory</code> opening of limited scope.</li>
+            <li><strong>Answers.</strong> Before supplying an answer, establish who gave it. Where v0.1 is used, evaluate each signer as a separate v0.1 <code>principal</code>. Never enter one signature as the approval of a legal entity.</li>
+            <li><strong>Identifiers.</strong> Before entering <code>relation: "self"</code>, confirm that the <code>holder</code> is in fact the principal to whom the identifier belonged in that binding epoch. The evaluator does not check this. Raise the epoch whenever an identifier passes to another person. A waiting period before reassignment does not replace the epoch.</li>
+            <li><strong>Trust property.</strong> Property that a trustee manages does not merge into the trustee's own estate. List each trust as its own unit when a trustee merges, becomes insolvent or is replaced.</li>
+          </ul>
+        </section>
+        <section id="section-10">
+          <h2><span class="num">10.</span> Conformance tests</h2>
+          <p>The <a href="https://github.com/ianTPE/ai-socket/blob/main/spec/test-vectors-v0.2.json">test vector file</a> is UTF-8 JSON. Its top-level object has exactly these members.</p>
+          <div class="table-wrap">
+            <table class="data-table stacked" role="table">
+              <thead role="rowgroup"><tr role="row"><th scope="col" role="columnheader">Member</th><th scope="col" role="columnheader">Value</th></tr></thead>
+              <tbody role="rowgroup">
+                <tr role="row"><td role="cell" data-label="Member"><code>version</code></td><td role="cell" data-label="Value">The string <code>"0.2"</code></td></tr>
+                <tr role="row"><td role="cell" data-label="Member"><code>date</code>, <code>copyright</code></td><td role="cell" data-label="Value">Text</td></tr>
+                <tr role="row"><td role="cell" data-label="Member"><code>cases</code></td><td role="cell" data-label="Value">Nonempty array of objects with exactly <code>id</code>, <code>description</code>, <code>input</code> and <code>expected</code></td></tr>
+                <tr role="row"><td role="cell" data-label="Member"><code>malformed</code></td><td role="cell" data-label="Value">Nonempty array of objects with <code>id</code>, <code>description</code> and exactly one of <code>input</code> or <code>input_text</code></td></tr>
+              </tbody>
+            </table>
+          </div>
+          <p>Identifiers are unique across both arrays. <code>expected</code> is the complete output object. Compare it as a JSON value, including array order. In <code>malformed</code>, <code>input</code> is a JSON value and <code>input_text</code> is a string that must be parsed as JSON text under §3. The evaluator must reject every malformed item.</p>
+          <p>A conforming implementation must also show that the following changes leave each output the same.</p>
+          <ol>
+            <li><strong>Order.</strong> Reorder the records in every context array, and the elements of every array inside the input. Reorder equal records in the same way.</li>
+            <li><strong>Repetition.</strong> Repeat any one context record exactly.</li>
+            <li><strong>Neutral members.</strong> Replace <code>event_type</code>, <code>issuer</code>, <code>reference</code> and <code>private_reason</code> in an event with any other valid values.</li>
+            <li><strong>Separation.</strong> For a <code>decision</code> query, remove every context array except <code>bindings</code>, <code>decisions</code>, <code>offices</code>, <code>answers</code> and <code>consents</code>. For every other query, remove <code>decisions</code>, <code>offices</code>, <code>answers</code> and <code>consents</code>.</li>
+          </ol>
+          <p>The test groups cover the following distinctions.</p>
+          <div class="table-wrap">
+            <table class="data-table stacked" role="table">
+              <thead role="rowgroup"><tr role="row"><th scope="col" role="columnheader">Group</th><th scope="col" role="columnheader">Distinction</th></tr></thead>
+              <tbody role="rowgroup">
+                <tr role="row"><td role="cell" data-label="Group">T1</td><td role="cell" data-label="Distinction">Legal effect, publication, executor knowledge and actual blocking, including an offline executor</td></tr>
+                <tr role="row"><td role="cell" data-label="Group">T2</td><td role="cell" data-label="Distinction">Private records without an opening, and with one of limited scope and duration</td></tr>
+                <tr role="row"><td role="cell" data-label="Group">T3</td><td role="cell" data-label="Distinction">A purpose lock after a merger</td></tr>
+                <tr role="row"><td role="cell" data-label="Group">T4</td><td role="cell" data-label="Distinction">An ended or reassigned endpoint, compared with an old receipt</td></tr>
+                <tr role="row"><td role="cell" data-label="Group">T5</td><td role="cell" data-label="Distinction">A receipt after a division</td></tr>
+                <tr role="row"><td role="cell" data-label="Group">T6</td><td role="cell" data-label="Distinction">Two unrelated succession documents for the same unit</td></tr>
+                <tr role="row"><td role="cell" data-label="Group">T7</td><td role="cell" data-label="Distinction">What a notice discloses</td></tr>
+                <tr role="row"><td role="cell" data-label="Group">T8</td><td role="cell" data-label="Distinction">An emergency contact before any ruling</td></tr>
+                <tr role="row"><td role="cell" data-label="Group">T9</td><td role="cell" data-label="Distinction">Replacement of a trustee for one of several trusts</td></tr>
+                <tr role="row"><td role="cell" data-label="Group">S</td><td role="cell" data-label="Distinction">Majority, separation, personal insolvency, death, extinction and refused recognition in the same event form</td></tr>
+                <tr role="row"><td role="cell" data-label="Group">Q</td><td role="cell" data-label="Distinction">Conflicts of interest, joint signatures, refusals, two offices held by one person, and access by beneficiaries</td></tr>
+                <tr role="row"><td role="cell" data-label="Group">R</td><td role="cell" data-label="Distinction">Successive owners of one identifier</td></tr>
+              </tbody>
+            </table>
+          </div>
+          <p>The <a href="https://github.com/ianTPE/ai-socket/blob/main/spec/verify_v02.py">Python reference verifier</a> needs only Python 3 and its standard library. It works offline. Run it from the project root.</p>
+          <pre><code class="language-sh">python3 -B spec/verify_v02.py</code></pre>
+          <p>The <a href="https://github.com/ianTPE/ai-socket/blob/main/spec/verify_v02.mjs">Node.js reference verifier</a> is a separate implementation written from the English text of this specification. It needs only Node.js and its built-in modules, and it also works offline.</p>
+          <pre><code class="language-sh">node spec/verify_v02.mjs</code></pre>
+          <p>Each accepts an optional path to another complete vector file. Each exits zero on success and nonzero on invalid data or a failed test.</p>
+        </section>
+        <section id="section-11">
+          <h2><span class="num">11.</span> Limits</h2>
+          <ul>
+            <li><strong>Inputs are premises.</strong> The evaluator cannot detect a forged court order, a false acknowledgment, or a preparer who left out an event, an office or a rule.</li>
+            <li><strong>Legal effect stays open.</strong> Whether a good-faith counterparty is protected, whether a foreign order is recognized, and whether a consent actually cures a conflict depend on the applicable law. <code>permitted</code> and <code>formed</code> do not mean valid, fair or lawful.</li>
+            <li><strong>Hidden relationships.</strong> The conflict check finds only the same principal identifier and epoch on both sides. It cannot find affiliates, relatives or nominees. A preparer who knows of such a person can list them in <code>recused</code>.</li>
+            <li><strong>What was already read.</strong> Ending authority cannot make anyone forget. The evaluator does not show that a copy, a derived preference or a model's memory was erased, and it does not divide shared derived memories.</li>
+            <li><strong>Allocation.</strong> The succession of a receipt shows which events affected its owner. It does not decide which successor owes the obligation.</li>
+            <li><strong>Standing rules.</strong> This draft does not evaluate whether a rule set by a former officer continues. A rule adopted by an organ of the entity and one set at an officer's own discretion may need different treatment.</li>
+            <li><strong>Coverage.</strong> The tests come from one stress test and one round of review. Passing them does not show that every situation of natural persons and legal entities is covered.</li>
+          </ul>
+        </section>
+        <section id="section-12">
+          <h2><span class="num">12.</span> What this draft tests in the architecture</h2>
+          <p>The <a href="https://github.com/ianTPE/ai-socket/blob/main/docs/architecture-stress-test.zh-TW.md">stress-test report</a> (Traditional Chinese) left two questions to executable tests.</p>
+          <ol>
+            <li><strong>Can takeover, merger or division, and extinction share one event form?</strong> They can if the evaluator never needs <code>event_type</code>. Test 3 in §10 checks this. A failure would support splitting socket ⑰.</li>
+            <li><strong>Does decision formation need its own result?</strong> It does if decisions with different statuses all have a valid chain of representation, and if the two evaluations share no records except bindings. The Q group and test 4 in §10 check this. If the results could be expressed by adding fields to socket ①, socket ⑱ would be unnecessary.</li>
+          </ol>
+          <p>A second implementation written from this text alone has reproduced every result, and the architecture now lists both sockets as proposals. Agreement between two programs shows that this text can be implemented consistently. It does not show that the rules are lawful or complete. Legal review and new cases from people who have not seen this draft are still needed.</p>
+        </section>
+      </div>
+    </div>
+    <div class="continue"><a href="./essays.html"><span>Next</span> Essay guides<svg class="icon right" aria-hidden="true" focusable="false" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.7"><path d="M4 12h16m-7-7 7 7-7 7"/></svg></a></div>
+  </main>
+  <footer class="foot">
+    <div class="wrap">
+      <a class="brand" href="./index.html" aria-label="AI Socket home"><img src="./assets/mark.svg" width="34" height="36" alt="">AI Socket</a>
+      <a href="#top">Back to top <svg class="icon up" aria-hidden="true" focusable="false" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.7"><path d="M12 20V4m-7 7 7-7 7 7"/></svg></a>
+    </div>
+  </footer>
+</body>
+</html>

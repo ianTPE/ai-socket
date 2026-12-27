@@ -2,7 +2,7 @@
 
 # AI Socket
 
-[Cases and questions](https://iantpe.github.io/ai-socket/questions.html) · [Architecture](https://iantpe.github.io/ai-socket/framework.html) · [Interactive lab](https://iantpe.github.io/ai-socket/lab.html) · [Evidence Spec v0.1](https://iantpe.github.io/ai-socket/spec.html) · [Essay guides](https://iantpe.github.io/ai-socket/essays.html)
+[Cases and questions](https://iantpe.github.io/ai-socket/questions.html) · [Architecture](https://iantpe.github.io/ai-socket/framework.html) · [Interactive lab](https://iantpe.github.io/ai-socket/lab.html) · [Evidence Spec v0.1](https://iantpe.github.io/ai-socket/spec.html) · [Governance and Succession v0.2](https://iantpe.github.io/ai-socket/spec-v02.html) · [Essay guides](https://iantpe.github.io/ai-socket/essays.html)
 
 ## What did the hotel agree to?
 
@@ -37,6 +37,8 @@ The suite also shuffles record orders, duplicates individual records, and verifi
 
 ## Governance and Succession v0.2 (draft)
 
+[English web page](spec-v02.html) · [Traditional Chinese web page](zh-tw/spec-v02.html)
+
 [English specification](spec/ai-socket-governance-and-succession-v0.2.md) · [Traditional Chinese translation](spec/ai-socket-governance-and-succession-v0.2.zh-TW.md) · [Test vectors](spec/test-vectors-v0.2.json)
 
 Evidence Verification v0.1 assumes that the principal still exists and that the person who signed was entitled to decide. The v0.2 draft covers situations where those assumptions fail, such as insolvency, guardianship, death, merger and a change of trustee, and decisions that need several signatures or involve a conflict of interest. It supports sockets ⑰ and ⑱, both proposals awaiting validation.
@@ -62,13 +64,14 @@ Visit [English](http://127.0.0.1:8000/ai-socket/) or [繁體中文](http://127.0
 
 | Path | Contents |
 | --- | --- |
-| `index.html`, `assets/cases.js` | Fourteen switchable fictional cases (defaulting to San Jose booking, with full no-JS static drawers), records to request, research links and expandable 18 + 1 architecture |
+| `index.html`, `assets/cases.js` | Fourteen switchable fictional cases in four groups (defaulting to San Jose booking, with full no-JS static drawers), records to request, research links and expandable 18 + 1 architecture |
 | `framework.html` | Formal definitions of parties and roles, five governance domains, 18 sockets and the cross-cutting standard governance framework (+1), six dispute tradeoffs after two rounds of AI critique, four dimensions of authority, and 48 checks |
 | `spec.html` | All 11 sections of Evidence Verification v0.1, including the December 25, 2026 Muse field notes (§8) |
+| `spec-v02.html` | All 12 sections of Governance and Succession v0.2. “Specs” in the main menu opens v0.1, and a switch at the top of each specification links the two |
 | `lab.html`, `assets/lab.js` | Candidate filtering, inference-adoption toggle, and exhaustive 81-case ranking verification |
 | `questions.html` | Step-by-step checks for all fourteen cases, receipt custody, timestamping, product comparisons, privacy, derived memory, inference and loyalty tests |
 | `essays.html` | Three parts and 22 essay guides (`#essay-01` through `#essay-22`) |
-| `zh-tw/` | Complete Traditional Chinese editions of all six HTML pages |
+| `zh-tw/` | Complete Traditional Chinese editions of all seven HTML pages |
 | `assets/site.css`, `assets/mark.svg`, `assets/hero.webp` | Shared responsive and print styles, mark, and editorial illustration |
 
 Both editions share local assets and relative links with no build step, external packages, model calls, database writes, or tracking scripts. All pages remain readable with JavaScript disabled.
@@ -79,11 +82,11 @@ Both editions share local assets and relative links with no build step, external
 python3 -B tools/check.py
 ```
 
-This offline check exercises the preview server in memory across all 12 pages, verifies bidirectional language switches, links, anchors, assets, and the 18 + 1 index and structural counts, compares `spec.html` and `zh-tw/spec.html` against their Markdown sources, enumerates the lab combinations independently, and runs `spec/verify.py` and `spec/verify_v02.py`. Run the Node.js verifier separately with `node spec/verify_v02.mjs`. External links are checked for HTTPS and allowed domains without network requests. Update `SITE_PAGES` or `FILES` in `tools/preview.py` when adding pages or assets.
+This offline check exercises the preview server in memory across all 14 pages, verifies bidirectional language switches, links, anchors, assets, and the 18 + 1 index and structural counts, compares both specifications in both languages word for word against their Markdown sources, checks the case groups and that links to socket definitions use the formal names, enumerates the lab combinations independently, and runs `spec/verify.py` and `spec/verify_v02.py`. Run the Node.js verifier separately with `node spec/verify_v02.mjs`. External links are checked for HTTPS and allowed domains without network requests. Update `SITE_PAGES` or `FILES` in `tools/preview.py` when adding pages or assets. Main menu items are listed in `NAV_PAGES`.
 
 ### Browser checks
 
-1. At mobile and desktop widths, verify navigation, language switches, and headings in both editions. Jump from Part 2 to Guide 17 and back to contents, and confirm readability with JavaScript off.
+1. At mobile and desktop widths, verify navigation, language switches, and headings in both editions. On the home page, select cases in each group, move between them with the left and right arrow keys, and confirm that the language switch keeps the same case. Switch between v0.1 and v0.2 on the specification pages. Jump from Part 2 to Guide 17 and back to contents, and confirm readability with JavaScript off.
 2. In the lab, check that adding constraints narrows lists from 64 to 19 to 2 to 1 (`ABCD`). Without inference-adoption permission, both presets yield `ABC` with 0 score reads; with permission, they yield `BDC` and `BDA` with 4 reads each; equal scores yield `ABC` under different read counts.
 3. Run all 81 combinations and confirm 66 changes, 15 matches, and 23 distinct top-three orders (0 vs. 324 cumulative reads).
 
@@ -91,8 +94,8 @@ This offline check exercises the preview server in memory across all 12 pages, v
 
 In `ianTPE/ai-socket`, keep sources, documentation, and tools on `main`, and publish the static website separately from `gh-pages`.
 
-1. Verify and commit changes on `main`. Copy the six root HTML pages, the six pages under `zh-tw/`, `assets/`, and `.nojekyll` to the root of `gh-pages`, review the diff, and push.
+1. Verify and commit changes on `main`. Copy the seven root HTML pages, the seven pages under `zh-tw/`, `assets/`, and `.nojekyll` to the root of `gh-pages`, review the diff, and push.
 2. In **Settings → Pages → Deploy from a branch**, select `gh-pages` and `/ (root)`.
-3. After deployment, test both homepages, language switches, images, and links to `framework.html#adoption`, `essays.html#essay-22`, `lab.html#ranking`, and `spec.html#section-11` in both languages. Preserve relative paths and existing anchors.
+3. After deployment, test both homepages, language switches, images, and links to `framework.html#adoption`, `essays.html#essay-22`, `lab.html#ranking`, `spec.html#section-11`, and `spec-v02.html#section-12` in both languages. Preserve relative paths and existing anchors.
 
 Copyright (c) 2026 Ian (ianTPE). AI Socket Original Research. All rights reserved.

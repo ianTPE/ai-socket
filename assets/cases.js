@@ -9,6 +9,8 @@
   const element = id => document.getElementById(id);
   const pills = Array.from(picker.querySelectorAll(".case-pill"));
   const total = pills.length;
+  // 按鈕依情境分組，頁面順序與案例編號不同，因此一律用 href 對應案例。
+  const pillFor = id => pills.find(pill => pill.getAttribute("href") === "#" + id);
   const langSwitch = document.querySelector(".lang-switch");
   const baseLangHref = langSwitch ? langSwitch.getAttribute("href").split("#")[0] : "";
 
@@ -24,6 +26,7 @@
   const checkTitle = element("check-title");
   const recordPair = element("record-pair");
   const recordFinding = element("record-finding");
+  const recordSockets = element("record-sockets");
   const recordNext = element("record-next");
   const nextRecords = element("next-records");
   const nextRecordsLabel = element("next-records-label");
@@ -37,7 +40,7 @@
     {
       id: "case-01",
       num: "01",
-      tag: pills[0].dataset.tag || "",
+      tag: pillFor("case-01").dataset.tag || "",
       heroEyebrow: heroEyebrow.textContent,
       headline: headline.innerHTML,
       headlineText: cleanText(headline),
@@ -46,6 +49,7 @@
       checkTitle: checkTitle.textContent,
       pair: recordPair.innerHTML,
       finding: recordFinding.innerHTML,
+      sockets: recordSockets.innerHTML,
       next: recordNext.innerHTML
     },
     ...drawers.map(drawer => {
@@ -69,6 +73,7 @@
           .replace(/<h5\b/g, "<h3")
           .replace(/<\/h5>/g, "</h3>"),
         finding: drawer.querySelector(".drawer-finding").innerHTML,
+        sockets: drawer.querySelector(".drawer-sockets").innerHTML,
         next: drawer.querySelector(".drawer-next").innerHTML
       };
     })
@@ -105,6 +110,7 @@
     checkTitle.textContent = item.checkTitle;
     recordPair.innerHTML = item.pair;
     recordFinding.innerHTML = item.finding;
+    recordSockets.innerHTML = item.sockets;
     recordNext.innerHTML = item.next;
 
     const nextText = zh
@@ -115,8 +121,9 @@
     nextHero.setAttribute("href", "#" + following.id);
     nextRecords.setAttribute("href", "#" + following.id);
 
-    pills.forEach((pill, i) => {
-      if (i === current) pill.setAttribute("aria-current", "true");
+    const selected = pillFor(item.id);
+    pills.forEach(pill => {
+      if (pill === selected) pill.setAttribute("aria-current", "true");
       else pill.removeAttribute("aria-current");
     });
 
@@ -143,7 +150,8 @@
     }
   }
 
-  pills.forEach((pill, index) => {
+  pills.forEach((pill, position) => {
+    const index = indexFromHash(pill.getAttribute("href"));
     pill.addEventListener("click", event => {
       if (!isPlainLeftClick(event)) return;
       event.preventDefault();
@@ -154,9 +162,10 @@
       if (event.key !== "ArrowRight" && event.key !== "ArrowLeft") return;
       event.preventDefault();
       const step = event.key === "ArrowRight" ? 1 : -1;
-      const target = (index + step + cases.length) % cases.length;
-      pills[target].focus();
-      selectCase(target, { historyMode: "replace", announce: true });
+      // 方向鍵依畫面上的順序移動，下一個案例按鈕則依編號前進。
+      const target = pills[(position + step + total) % total];
+      target.focus();
+      selectCase(indexFromHash(target.getAttribute("href")), { historyMode: "replace", announce: true });
     });
   });
 

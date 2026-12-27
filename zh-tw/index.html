@@ -19,7 +19,7 @@
         <a href="./questions.html"><span>生活</span>案例</a>
         <a href="./framework.html"><span>研究</span>架構</a>
         <a href="./lab.html"><span>互動</span>實驗</a>
-        <a href="./spec.html">規格<span> v0.1</span></a>
+        <a href="./spec.html">規格</a>
         <a href="./essays.html">隨筆<span>導讀</span></a>
       </nav>
       <a class="lang-switch" href="../index.html" lang="en" hreflang="en">English</a>
@@ -30,24 +30,44 @@
       <div class="case-picker" id="case-picker" role="group" aria-labelledby="picker-label">
         <div class="picker-head">
           <p class="picker-label" id="picker-label">十四個假想案例</p>
-          <p class="picker-hint">點選任一情境，對照手上有的說法與還缺的紀錄（涵蓋 18＋1 插座）</p>
+          <p class="picker-hint">挑一個情境，看看手上有什麼說法、還缺哪些紀錄</p>
         </div>
         <p class="sr-only" id="case-status" role="status" aria-live="polite"></p>
-        <div class="case-pills">
-          <a class="case-pill" href="#case-01" data-tag="訂房退費"><span class="num">01</span>訂房退費</a>
-          <a class="case-pill" href="#case-02" data-tag="咖啡邀約"><span class="num">02</span>咖啡邀約</a>
-          <a class="case-pill" href="#case-03" data-tag="折疊鍵盤"><span class="num">03</span>折疊鍵盤</a>
-          <a class="case-pill" href="#case-04" data-tag="五個便當"><span class="num">04</span>五個便當</a>
-          <a class="case-pill" href="#case-05" data-tag="機場改道"><span class="num">05</span>機場改道</a>
-          <a class="case-pill" href="#case-06" data-tag="換商追款"><span class="num">06</span>換商追款</a>
-          <a class="case-pill" href="#case-07" data-tag="盜刷止血"><span class="num">07</span>盜刷止血</a>
-          <a class="case-pill" href="#case-08" data-tag="排序驟降"><span class="num">08</span>排序驟降</a>
-          <a class="case-pill" href="#case-09" data-tag="手機摔壞"><span class="num">09</span>手機摔壞</a>
-          <a class="case-pill" href="#case-10" data-tag="停業命令"><span class="num">10</span>停業命令</a>
-          <a class="case-pill" href="#case-11" data-tag="破產接管"><span class="num">11</span>破產接管</a>
-          <a class="case-pill" href="#case-12" data-tag="失智監護"><span class="num">12</span>失智監護</a>
-          <a class="case-pill" href="#case-13" data-tag="身故繼承"><span class="num">13</span>身故繼承</a>
-          <a class="case-pill" href="#case-14" data-tag="雙信託交易"><span class="num">14</span>雙信託交易</a>
+        <div class="case-groups">
+          <div class="case-group" role="group" aria-labelledby="group-orders">
+            <p class="group-name" id="group-orders">訂單與付款</p>
+            <div class="case-pills">
+              <a class="case-pill" href="#case-01" data-tag="訂房退費"><span class="num">01</span>訂房退費</a>
+              <a class="case-pill" href="#case-04" data-tag="五個便當"><span class="num">04</span>五個便當</a>
+              <a class="case-pill" href="#case-06" data-tag="換商追款"><span class="num">06</span>換商追款</a>
+              <a class="case-pill" href="#case-07" data-tag="盜刷止血"><span class="num">07</span>盜刷止血</a>
+            </div>
+          </div>
+          <div class="case-group" role="group" aria-labelledby="group-daily">
+            <p class="group-name" id="group-daily">日常幫忙</p>
+            <div class="case-pills">
+              <a class="case-pill" href="#case-02" data-tag="咖啡邀約"><span class="num">02</span>咖啡邀約</a>
+              <a class="case-pill" href="#case-03" data-tag="折疊鍵盤"><span class="num">03</span>折疊鍵盤</a>
+              <a class="case-pill" href="#case-05" data-tag="機場改道"><span class="num">05</span>機場改道</a>
+              <a class="case-pill" href="#case-09" data-tag="手機摔壞"><span class="num">09</span>手機摔壞</a>
+            </div>
+          </div>
+          <div class="case-group" role="group" aria-labelledby="group-rules">
+            <p class="group-name" id="group-rules">誰訂規則</p>
+            <div class="case-pills">
+              <a class="case-pill" href="#case-08" data-tag="排序驟降"><span class="num">08</span>排序驟降</a>
+              <a class="case-pill" href="#case-10" data-tag="停業命令"><span class="num">10</span>停業命令</a>
+            </div>
+          </div>
+          <div class="case-group" role="group" aria-labelledby="group-decides">
+            <p class="group-name" id="group-decides">誰能作主</p>
+            <div class="case-pills">
+              <a class="case-pill" href="#case-11" data-tag="破產接管"><span class="num">11</span>破產接管</a>
+              <a class="case-pill" href="#case-12" data-tag="失智監護"><span class="num">12</span>失智監護</a>
+              <a class="case-pill" href="#case-13" data-tag="身故繼承"><span class="num">13</span>身故繼承</a>
+              <a class="case-pill" href="#case-14" data-tag="雙信託交易"><span class="num">14</span>雙信託交易</a>
+            </div>
+          </div>
         </div>
       </div>
 
@@ -83,11 +103,12 @@
           </div>
           <div>
             <h3>還得向誰要？</h3>
-            <p><strong>向雙方索取</strong>　訊息真的來自對方的 AI 嗎（<a href="./framework.html#socket-02">雙向驗明 ②</a>）？兩個 AI 當時各自提出、確認了哪些條件，有沒有對應同一筆訂房的<a href="./framework.html#socket-06">雙邊收據 ⑥</a>？</p>
-            <p><strong>向飯店索取</strong>　訂房系統當時實際登記哪個方案？請飯店提供<a href="./framework.html#socket-12">訂單紀錄 ⑫</a>及當時適用的退費條款。</p>
+            <p><strong>向雙方索取</strong>　訊息真的來自對方的 AI 嗎？兩個 AI 當時各自提出、確認了哪些條件？雙方有沒有留下同一筆訂房的收據？</p>
+            <p><strong>向飯店索取</strong>　訂房系統當時實際登記哪個方案？請飯店提供訂單紀錄及當時適用的退費條款。</p>
           </div>
         </div>
         <p class="finding" id="record-finding">這些紀錄可能從未留下。光憑兩句回覆，還無法判斷飯店當初是否同意全額退款。</p>
+        <p class="related" id="record-sockets">相關插座　<a href="./framework.html#socket-02">② 雙向身分驗證</a> · <a href="./framework.html#socket-06">⑥ 雙邊收據與選擇性揭露</a> · <a href="./framework.html#socket-12">⑫ 對稱履約與狀態確認</a></p>
         <div class="case-foot">
           <p class="case-next" id="record-next"><a href="./questions.html#hotel">如果兩份紀錄對不上，下一步查什麼？</a></p>
           <a class="button" href="#case-02" id="next-records"><span id="next-records-label">下一個案例：02 咖啡邀約</span> <svg class="icon right" aria-hidden="true" focusable="false" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.7"><path d="M4 12h16m-7-7 7 7-7 7"/></svg></a>
@@ -118,11 +139,12 @@
                 </div>
                 <div>
                   <h5>還得向誰要？</h5>
-                  <p><strong>向雙方索取收據與來源</strong>　比對<a href="./framework.html#socket-06">雙邊收據 ⑥</a>與證據來源：對方 AI 是依<a href="./framework.html#socket-03">長期規則 ③</a>代答，還是只報空檔（在收據加註「誰答應的」仍屬待驗證提案）？協調時是否守住<a href="./framework.html#socket-05">少交資料 ⑤</a>？</p>
-                  <p><strong>向日曆服務查證</strong>　核對<a href="./framework.html#socket-12">履約與狀態確認 ⑫</a>：邀請有沒有真正寫進阿哲的日曆並留下回條？</p>
+                  <p><strong>向雙方索取收據與來源</strong>　對方 AI 是依主人先前訂的長期規則代答，還是只回報有空？雙方是否只交換了約時間必要的資料？（在收據加註「誰答應的」仍是待驗證的提案。）</p>
+                  <p><strong>向日曆服務查證</strong>　邀請有沒有真正寫進阿哲的日曆，並留下回條？</p>
                 </div>
               </div>
               <p class="finding drawer-finding">在雙帳號實測中，對方 AI 依平日下午規則自動回覆「確認好了」，曾被我方 AI 超譯成「本人親自答應」（規格 v0.1 一律列為超譯，憑證與獨立確認兩軸都無法證明誰親自回覆）。若未留下來源紀錄，只看「已完成」分不出誰點頭。</p>
+              <p class="related drawer-sockets">相關插座　<a href="./framework.html#socket-03">③ 有限委託</a> · <a href="./framework.html#socket-05">⑤ 資料最小化與用途限制</a> · <a href="./framework.html#socket-06">⑥ 雙邊收據與選擇性揭露</a> · <a href="./framework.html#socket-12">⑫ 對稱履約與狀態確認</a></p>
               <p class="case-next drawer-next"><a href="./questions.html#coffee">看三個 AI 都回「週四可以」時怎麼拆解</a></p>
             </div>
           </details>
@@ -139,7 +161,7 @@
                 </div>
                 <p class="lead">三台平板的規格都沒寫錯。<strong>那把折疊鍵盤是在哪一步消失的？</strong></p>
               </div>
-              <p class="eyebrow drawer-eyebrow">案例 03・消失的折疊鍵盤　／　候選來源單</p>
+              <p class="eyebrow drawer-eyebrow">案例 03・消失的折疊鍵盤　／　AI 查過哪些選項</p>
               <h4 class="drawer-title">推薦清單看似客觀，中間缺了哪份紀錄？</h4>
               <div class="record-pair drawer-pair">
                 <div>
@@ -149,11 +171,12 @@
                 </div>
                 <div>
                   <h5>還得向誰要？</h5>
-                  <p><strong>查本機有無候選紀錄</strong>　看推論前是否留有<a href="./framework.html#socket-15">候選來源與排除紀錄 ⑮</a>（介面提案）：是舊記憶先把題目縮成「買平板」，還是只查了單一導購站？你准它直接篩掉其他品類嗎（<a href="./framework.html#socket-03">有限委託 ③</a>）？</p>
-                  <p><strong>向外部比價入口索取</strong>　外部清單是否公開了商業贊助與篩選條件（<a href="./framework.html#socket-07">審核與排序規則 ⑦</a>）？</p>
+                  <p><strong>查 AI 有沒有記下查找過程</strong>　它查過哪些選項、排除了什麼？是舊記憶先把題目縮成「買平板」，還是只查了單一導購站？你准它直接篩掉其他品類嗎？（這種紀錄目前是介面提案。）</p>
+                  <p><strong>向外部比價入口索取</strong>　外部清單是否公開了商業贊助與篩選條件？</p>
                 </div>
               </div>
-              <p class="finding drawer-finding">數位簽章只能證明報價沒被竄改，抓不到「從未進入候選清單」的選項。若當初沒記下候選來源單，事後只看平板規格表無從追查；就算有記，若多方都抄同一上游，技術上仍無法證明零遺漏。</p>
+              <p class="finding drawer-finding">數位簽章只能證明報價沒被竄改，抓不到「從未進入候選清單」的選項。若當初沒記下查過哪些選項、排除了什麼，事後只看平板規格表無從追查；就算有記，若多方都抄同一上游，技術上仍無法證明零遺漏。</p>
+              <p class="related drawer-sockets">相關插座　<a href="./framework.html#socket-03">③ 有限委託</a> · <a href="./framework.html#socket-07">⑦ 機器可讀的審核與排序規則</a> · <a href="./framework.html#socket-15">⑮ 候選來源與排除紀錄</a></p>
               <p class="case-next drawer-next"><a href="./questions.html#folding-keyboard">看怎麼檢查選項在哪一步被靜默收窄</a></p>
             </div>
           </details>
@@ -170,7 +193,7 @@
                 </div>
                 <p class="lead">一句「已調整」蓋住了三件事。<strong>喊停有沒有攔住原單？誰准它刷第二筆錢？</strong></p>
               </div>
-              <p class="eyebrow drawer-eyebrow">案例 04・五個便當　／　煞車與履約紀錄</p>
+              <p class="eyebrow drawer-eyebrow">案例 04・五個便當　／　停止要求與履約紀錄</p>
               <h4 class="drawer-title">少送一個又多扣一筆，該拆開哪幾份紀錄？</h4>
               <div class="record-pair drawer-pair">
                 <div>
@@ -180,11 +203,12 @@
                 </div>
                 <div>
                   <h5>還得向誰要？</h5>
-                  <p><strong>查煞車與委託紀錄</strong>　看<a href="./framework.html#socket-08">煞車紀錄 ⑧</a>：喊停送出時原單還在本地佇列，還是店家已接單？原來的<a href="./framework.html#socket-03">有限委託 ③</a>有准許不問本人就再刷第二筆嗎？</p>
-                  <p><strong>向店家核對收據與出餐</strong>　比對兩張<a href="./framework.html#socket-06">雙邊收據 ⑥</a>與<a href="./framework.html#socket-12">履約狀態 ⑫</a>，把「已送單」「店家已確認」「現場點收」拆開對帳。</p>
+                  <p><strong>查停止要求與原來的委託</strong>　你喊停時，原單還在等待送出，還是店家已接單？原來的委託有准許不問本人就再刷第二筆嗎？</p>
+                  <p><strong>向店家核對收據與出餐</strong>　比對兩張收據與實際出餐紀錄，把「已送單」「店家已確認」「現場點收」拆開對帳。</p>
                 </div>
               </div>
               <p class="finding drawer-finding">「喊停已送出」不等於「取消已生效」，「店家已接單」也不等於「便當已送齊」。若缺少各階段時間點，事後很難分清哪一步出錯；已出餐訂單能否退費，仍視店家條款與消保規範而定。</p>
+              <p class="related drawer-sockets">相關插座　<a href="./framework.html#socket-03">③ 有限委託</a> · <a href="./framework.html#socket-06">⑥ 雙邊收據與選擇性揭露</a> · <a href="./framework.html#socket-08">⑧ 全程撤回與緊急斷路</a> · <a href="./framework.html#socket-12">⑫ 對稱履約與狀態確認</a></p>
               <p class="case-next drawer-next"><a href="./questions.html#lunchboxes">看怎麼把喊停、扣款與點收拆成三步查證</a></p>
             </div>
           </details>
@@ -211,11 +235,12 @@
                 </div>
                 <div>
                   <h5>還得向誰要？</h5>
-                  <p><strong>向自家服務商索取時間軸</strong>　對照<a href="./framework.html#socket-11">忠實義務 ⑪</a>（功能提案・待驗證）：系統何時首次算出原路會晚於報到截止？當時距離最後岔路還剩幾分鐘？</p>
-                  <p><strong>核對委託邊界紀錄</strong>　比對<a href="./framework.html#socket-03">有限委託 ③</a>：未獲准直接花 800 元改道，是否仍應在還能選路時先回報方案由本人決定？</p>
+                  <p><strong>向自家服務商索取時間軸</strong>　系統何時首次算出原路會晚於報到截止？當時距離最後岔路還剩幾分鐘？（AI 主動提醒本人的義務是功能提案，待驗證。）</p>
+                  <p><strong>核對委託範圍</strong>　AI 未獲准直接花 800 元改道。它是否仍應在還能選路時先回報方案，由你決定？</p>
                 </div>
               </div>
               <p class="finding drawer-finding">服務商未必留有內部路況推算紀錄。若有留存，時間軸只能呈現「何時得知會遲到、離岔路還剩幾分鐘」；就算最後因班機延誤趕上，紀錄也只反映錯過提醒時機，是否構成失職或違約仍須由契約與法律認定。</p>
+              <p class="related drawer-sockets">相關插座　<a href="./framework.html#socket-03">③ 有限委託</a> · <a href="./framework.html#socket-11">⑪ 忠實義務</a></p>
               <p class="case-next drawer-next"><a href="./questions.html#loyalty-test">比較同一班飛機、兩位不同旅客的測試方法</a></p>
             </div>
           </details>
@@ -226,27 +251,28 @@
               <div class="drawer-story">
                 <p class="lead">新竹一家五人公司替你管理 AI。你剛依規定取消一堂預付費攝影課，還在等主辦平台退錢，這家五人 AI 公司卻突然歇業了。</p>
                 <div class="exchange">
-                  <p><strong>新換的 AI</strong>「已從你的收據保險箱讀出取消憑證，向課程平台查詢未結退款。」</p>
+                  <p><strong>新換的 AI</strong>「已從你的收據保管庫讀出取消憑證，向課程平台查詢未結退款。」</p>
                   <p>原來的五人 AI 公司伺服器已經關機，再也拿不到任何結清簽章。</p>
                   <p><strong>課程平台的 AI</strong>「不接受新代理商接手。請用原代理帳號發起，或重排人工審核，逾十四天視同放棄。」</p>
                 </div>
                 <p class="lead">你手上有收據。<strong>舊廠商已經關機，這筆未結退款需要哪些紀錄才能接手？</strong></p>
               </div>
-              <p class="eyebrow drawer-eyebrow">案例 06・換商追款　／　保險箱與退場交接</p>
+              <p class="eyebrow drawer-eyebrow">案例 06・換商追款　／　收據保管與退場交接</p>
               <h4 class="drawer-title">舊廠商倒閉時，手邊與對方各缺哪份紀錄？</h4>
               <div class="record-pair drawer-pair">
                 <div>
                   <h5>你手上有的</h5>
-                  <p><strong>自己保管的收據</strong>　若當初有存進<a href="./framework.html#socket-14">獨立收據保險箱 ⑭</a>，手邊會有報名編號、下單時的退費條款快照與取消回執。</p>
+                  <p><strong>自己保管的收據</strong>　若當初有存進自己選的收據保管庫，手邊會有報名編號、下單時的退費條款快照與取消回執。</p>
                   <p><strong>平台的拒接回覆</strong>　要求原代理帳號或重排人工，並稱逾十四天視同放棄。</p>
                 </div>
                 <div>
                   <h5>還得向誰要？</h5>
-                  <p><strong>整理退場與最小交接紀錄</strong>　查核能否只交出這筆退款必要欄位（<a href="./framework.html#socket-05">少交資料 ⑤</a>）與單方退場紀錄（<a href="./framework.html#socket-14">⑭</a>），向平台查詢<a href="./framework.html#socket-12">退款狀態紀錄 ⑫</a>。</p>
-                  <p><strong>向平台索取拒接理由與人工紀錄</strong>　平台在<a href="./framework.html#socket-03">執行點再驗權 ③</a>拒絕新代理並退回<a href="./framework.html#socket-09">人工管道 ⑨</a>時，是否記下拒接理由與申請時點？共同格式維護則屬<a href="./framework.html#governance">跨層標準治理（＋1）</a>。</p>
+                  <p><strong>整理退場與最小交接紀錄</strong>　能不能只交出這筆退款必要的欄位，並附上原業者已退場的紀錄？再向平台查詢退款進度。</p>
+                  <p><strong>向平台索取拒接理由與人工紀錄</strong>　平台檢查授權後拒絕新代理、改由人工處理時，是否記下拒接理由與申請時點？共同格式由誰維護，則要靠跨業者的共同規則。</p>
                 </div>
               </div>
               <p class="finding drawer-finding">若收據原本只放在舊服務商那裡，歇業時可能一併遺失。就算自己留了收據，協定也只能證明「當初訂過、已在期限內取消」；平台若拒認新代理並照算逾期，能否禁止沒收款項仍取決於契約與法規。</p>
+              <p class="related drawer-sockets">相關插座　<a href="./framework.html#socket-03">③ 有限委託</a> · <a href="./framework.html#socket-05">⑤ 資料最小化與用途限制</a> · <a href="./framework.html#socket-09">⑨ 人工與離線管道及普遍接入</a> · <a href="./framework.html#socket-12">⑫ 對稱履約與狀態確認</a> · <a href="./framework.html#socket-14">⑭ 獨立身分端點與憑證收據保管庫</a> · <a href="./framework.html#governance">＋1 跨層標準治理架構</a></p>
               <p class="case-next drawer-next"><a href="./questions.html#handoff">看換服務商時怎麼測試乾淨交接與收據保管</a></p>
             </div>
           </details>
@@ -269,15 +295,16 @@
                 <div>
                   <h5>你手上有的</h5>
                   <p><strong>異常扣款與取消推播</strong>　凌晨 02:14 至 02:15 的四筆交易通知，以及車隊寄來的取消確認。</p>
-                  <p><strong>本機作廢操作時間</strong>　你在 02:16 按下<a href="./framework.html#socket-08">撤回憑證 ⑧</a>的本機紀錄，但還不知道各家何時收到。</p>
+                  <p><strong>本機作廢操作時間</strong>　你在 02:16 按下撤回憑證的本機紀錄，但還不知道各家何時收到。</p>
                 </div>
                 <div>
                   <h5>還得向誰要？</h5>
-                  <p><strong>向各機構索取接收回執與封存紀錄</strong>　查銀行、飯店與車隊何時收到<a href="./framework.html#socket-04">止損與限時封存通知 ④</a>、在<a href="./framework.html#socket-03">執行點再驗權 ③</a>時哪幾筆尚未交割，以及相關欄位是否已限時封存。</p>
-                  <p><strong>查溯源與救濟適用條件</strong>　跨機構追查盜用源頭須憑令狀向<a href="./framework.html#socket-01">發證根 ①</a>調閱；個人盜刷損失上限與林小姐能否獲緊急補救，則看是否具備<a href="./framework.html#socket-10">先行賠付與第三人救濟 ⑩</a>制度。</p>
+                  <p><strong>向各機構索取接收回執與封存紀錄</strong>　銀行、飯店與車隊何時收到停用與封存通知？各家在執行前重新檢查授權時，哪幾筆尚未交割？相關欄位是否已限時封存？</p>
+                  <p><strong>查溯源與救濟適用條件</strong>　跨機構追查盜用源頭，須憑司法令狀調閱。個人盜刷損失上限與林小姐能否獲緊急補救，則看有沒有先行賠付的制度。</p>
                 </div>
               </div>
               <p class="finding drawer-finding">送出停權通知不等於各家系統已經停下，各機構也未必支援限時封存。紀錄最多能對齊「何時通知、誰已收到、哪筆在通知前已扣款」；至於盜刷損失上限、先賠後追與無辜第三人補救，協定本身無法提供，須靠金融與公法制度。</p>
+              <p class="related drawer-sockets">相關插座　<a href="./framework.html#socket-01">① 代理權限鏈</a> · <a href="./framework.html#socket-03">③ 有限委託</a> · <a href="./framework.html#socket-04">④ 跨機構緊急止損與限時鑑識封存</a> · <a href="./framework.html#socket-08">⑧ 全程撤回與緊急斷路</a> · <a href="./framework.html#socket-10">⑩ 先行賠付與第三人救濟</a></p>
               <p class="case-next drawer-next"><a href="./questions.html#stolen-key">看跨機構止損紀錄與第三人救濟怎麼分工</a></p>
             </div>
           </details>
@@ -294,7 +321,7 @@
                 </div>
                 <p class="lead">規則和紀錄都在平台伺服器裡。<strong>搜不到只是時間巧合，還是因為沒交底價？</strong></p>
               </div>
-              <p class="eyebrow drawer-eyebrow">案例 08・五人烘焙坊　／　索資紀錄與排序規則版本</p>
+              <p class="eyebrow drawer-eyebrow">案例 08・五人烘焙坊　／　額外要資料的紀錄與排序規則版本</p>
               <h4 class="drawer-title">曝光突然歸零，小店手上缺哪幾份紀錄？</h4>
               <div class="record-pair drawer-pair">
                 <div>
@@ -304,11 +331,12 @@
                 </div>
                 <div>
                   <h5>還得向誰要？</h5>
-                  <p><strong>向平台索取索資簽章與規則版本</strong>　查平台要求非標準欄位時，是否留有索資理由簽章與用途限制（<a href="./framework.html#socket-05">⑤</a>），以及前後適用的<a href="./framework.html#socket-07">審核與排序規則版本 ⑦</a>。</p>
-                  <p><strong>查有無外部抽查與分級規範</strong>　看是否有<a href="./framework.html#socket-13">獨立查核 ⑬</a>抽樣重跑紀錄；小店只留基本收據、誰負擔查驗設施，屬<a href="./framework.html#governance">跨層標準治理（＋1）</a>的討論範圍。</p>
+                  <p><strong>向平台索取額外要資料的理由與規則版本</strong>　平台要求標準以外的欄位時，有沒有簽署理由並限定用途？曝光下降前後，各適用哪一版審核與排序規則？</p>
+                  <p><strong>查有無外部抽查與分級規範</strong>　有沒有獨立第三方抽樣重跑的紀錄？小店只留基本收據、誰負擔查驗設施，則要靠跨業者的共同規則。</p>
                 </div>
               </div>
               <p class="finding drawer-finding">隔天搜不到只是時間先後，單憑這兩件事還不能證明報復。若規則與原始輸入都握在平台手上，平台未公開或交出不實輸入時，外部重跑也驗不出來；能否強制抽查並禁止拿報價訓練自有競品，取決於競爭法與監理。</p>
+              <p class="related drawer-sockets">相關插座　<a href="./framework.html#socket-05">⑤ 資料最小化與用途限制</a> · <a href="./framework.html#socket-07">⑦ 機器可讀的審核與排序規則</a> · <a href="./framework.html#socket-13">⑬ 獨立查核與整批補救</a> · <a href="./framework.html#governance">＋1 跨層標準治理架構</a></p>
               <p class="case-next drawer-next"><a href="./questions.html#platform-rules">看對岸握有後台規則時能查什麼、哪裡要靠競爭法</a></p>
             </div>
           </details>
@@ -335,11 +363,12 @@
                 </div>
                 <div>
                   <h5>還得向誰要？</h5>
-                  <p><strong>向旅館核對訂單與收據欄位</strong>　查旅館的<a href="./framework.html#socket-12">訂單紀錄 ⑫</a>為何漏登入住人姓名，以及當初<a href="./framework.html#socket-06">雙邊收據 ⑥</a>是否在飯店端或紙本留有可供真人核對的指定入住人／離線欄位（介面提案・待驗證）。</p>
-                  <p><strong>確認人工程序與重刷憑證</strong>　看旅館是否提供<a href="./framework.html#socket-09">人工與離線核對管道 ⑨</a>；若當晚被迫重刷入住，務必留存第二筆收據，供事後對帳或依<a href="./framework.html#socket-10">先行救濟機制 ⑩</a>申請退還差額。</p>
+                  <p><strong>向旅館核對訂單與收據欄位</strong>　旅館的訂單紀錄為何漏登入住人姓名？當初的收據是否在飯店端或紙本，留有可供真人核對的指定入住人／離線欄位（介面提案・待驗證）？</p>
+                  <p><strong>確認人工程序與重刷憑證</strong>　旅館是否提供人工與離線核對？若當晚被迫重刷入住，務必留存第二筆收據，供事後對帳或申請先行退還差額。</p>
                 </div>
               </div>
               <p class="finding drawer-finding">若備援碼只存在同一支手機裡，手機摔壞時照樣拿不出來。事後對帳只能查清當初訂單有沒有寫入入住人姓名、現場是否重複扣款；至於旅館是否必須保留真人核對管道與先行退還差額，取決於服務契約與法規。</p>
+              <p class="related drawer-sockets">相關插座　<a href="./framework.html#socket-06">⑥ 雙邊收據與選擇性揭露</a> · <a href="./framework.html#socket-09">⑨ 人工與離線管道及普遍接入</a> · <a href="./framework.html#socket-10">⑩ 先行賠付與第三人救濟</a> · <a href="./framework.html#socket-12">⑫ 對稱履約與狀態確認</a></p>
               <p class="case-next drawer-next"><a href="./questions.html#offline-desk">看手機故障或斷網時離線欄位與人工兜底怎麼配合</a></p>
             </div>
           </details>
@@ -362,15 +391,16 @@
                 <div>
                   <h5>你手上有的</h5>
                   <p><strong>營區 AI 的取消通知</strong>　宣稱依縣府防颱停業令自動判定，只退一半訂金，但沒附上命令文號。</p>
-                  <p><strong>預訂當下的收據</strong>　<a href="./framework.html#socket-06">雙邊收據 ⑥</a>上記錄的營區位置與原訂退費條件，以及你查到的前一天山區管制公告。</p>
+                  <p><strong>預訂當下的收據</strong>　上面記錄的營區位置與原訂退費條件，以及你查到的前一天山區管制公告。</p>
                 </div>
                 <div>
                   <h5>還得向誰要？</h5>
-                  <p><strong>查官方簽章的命令版本</strong>　對照<a href="./framework.html#socket-16">公法與行政命令版本查證 ⑯</a>：取消當下是否有縣府官方簽章並標明機器可核的最新公告版本與生效時點？</p>
-                  <p><strong>向營區索取自家退費規則</strong>　請營區分開提供其系統套用的<a href="./framework.html#socket-07">審核與扣款規則版本 ⑦</a>，確認「只退五成」出自官方規定還是店家自訂條款。</p>
+                  <p><strong>查官方簽章的命令版本</strong>　取消當下，縣府是否已發布附官方簽章、標明機器可核的最新公告版本與生效時點？</p>
+                  <p><strong>向營區索取自家退費規則</strong>　請營區分開提供其系統套用的扣款規則版本，確認「只退五成」出自官方規定還是店家自訂條款。</p>
                 </div>
               </div>
-              <p class="finding drawer-finding">第 ⑯ 號插座只能核對發布機關官方簽章且標明可機器查驗的明確版本與禁令；營區是否落在管制範圍若涉及地理或條文解釋、或查無官方版本，只能標示「未查證／轉人工」。拆開 ⑯ 與 ⑦ 能協助看清扣款依據，但無法阻止業者各說各話。</p>
+              <p class="finding drawer-finding">程式只能核對發布機關官方簽章且標明可機器查驗的明確版本與禁令；營區是否落在管制範圍若涉及地理或條文解釋、或查無官方版本，只能標示「未查證／轉人工」。把官方命令與店家條款拆開，能協助看清扣款依據，但無法阻止業者各說各話。</p>
+              <p class="related drawer-sockets">相關插座　<a href="./framework.html#socket-06">⑥ 雙邊收據與選擇性揭露</a> · <a href="./framework.html#socket-07">⑦ 機器可讀的審核與排序規則</a> · <a href="./framework.html#socket-16">⑯ 公法與行政命令版本查證</a></p>
               <p class="case-next drawer-next"><a href="./questions.html#public-order">看公法版本查證的極限與為何模糊條文必須轉人工</a></p>
             </div>
           </details>
@@ -381,8 +411,8 @@
               <div class="drawer-story">
                 <p class="lead">你是一家貿易公司的會計。週一上午九點，法院裁定公司破產，並選任破產管理人。從這時起，公司的錢該由管理人處理。</p>
                 <div class="exchange">
-                  <p><strong>前任負責人</strong>（10:20）「匯 80 萬元給這家老客戶，再把 AI 服務和收據保險箱搬到新的服務商。」</p>
-                  <p><strong>公司的 AI</strong>「80 萬元已匯出，搬移保險箱的申請也送出了。」</p>
+                  <p><strong>前任負責人</strong>（10:20）「匯 80 萬元給這家老客戶，再把 AI 服務和收據保管庫搬到新的服務商。」</p>
+                  <p><strong>公司的 AI</strong>「80 萬元已匯出，搬移保管庫的申請也送出了。」</p>
                   <p>下午兩點，管理人的通知才送到銀行。</p>
                   <p><strong>破產管理人</strong>「上午九點以後，前任負責人就不能動用公司的錢。這筆匯款是誰准的？」</p>
                 </div>
@@ -394,16 +424,17 @@
                 <div>
                   <h5>你手上有的</h5>
                   <p><strong>法院裁定</strong>　寫明由誰擔任管理人，並從上午九點生效。</p>
-                  <p><strong>匯款紀錄</strong>　前任負責人 10:20 下指示。AI 原來的<a href="./framework.html#socket-01">代理權限 ①</a>當時看起來仍然有效。</p>
+                  <p><strong>匯款紀錄</strong>　前任負責人 10:20 下指示。AI 原來的代理權限當時看起來仍然有效。</p>
                 </div>
                 <div>
                   <h5>還得向誰要？</h5>
-                  <p><strong>向銀行查兩個時間</strong>　銀行何時知道負責人換了，又從何時起真的擋下舊憑證（<a href="./framework.html#socket-17">主體變動與接續 ⑰</a>提案、<a href="./framework.html#socket-03">執行前再驗權 ③</a>）？有沒有收到<a href="./framework.html#socket-04">法院的凍結裁定 ④</a>或<a href="./framework.html#socket-08">停止要求 ⑧</a>？</p>
-                  <p><strong>向 AI 服務商查保險箱</strong>　是誰申請搬走<a href="./framework.html#socket-14">收據保險箱 ⑭</a>？接管期間，前任負責人不應單方換商。AI 要維護的也是<a href="./framework.html#socket-11">公司的利益 ⑪</a>，不是前任負責人的利益。</p>
+                  <p><strong>向銀行查兩個時間</strong>　銀行何時知道負責人換了，又從何時起真的擋下舊憑證？有沒有收到法院的凍結裁定或停止要求？</p>
+                  <p><strong>向 AI 服務商查保管庫</strong>　是誰申請搬走收據保管庫？接管期間，前任負責人不應單方換商。AI 要維護的也是公司的利益，不是前任負責人的利益。</p>
                 </div>
               </div>
               <p class="finding drawer-finding">銀行知道之前匯出的錢，只能標示「已執行，效力待定」。紀錄可以對齊時間，但錢能不能追回，要由法院依破產法規判斷。如果銀行知道後仍然付款，那是另一個問題，要分開標示。</p>
-              <p class="case-next drawer-next"><a href="./questions.html#insolvency-takeover">看四個時間怎麼拆開，以及誰能搬走保險箱</a></p>
+              <p class="related drawer-sockets">相關插座　<a href="./framework.html#socket-01">① 代理權限鏈</a> · <a href="./framework.html#socket-03">③ 有限委託</a> · <a href="./framework.html#socket-04">④ 跨機構緊急止損與限時鑑識封存</a> · <a href="./framework.html#socket-08">⑧ 全程撤回與緊急斷路</a> · <a href="./framework.html#socket-11">⑪ 忠實義務</a> · <a href="./framework.html#socket-14">⑭ 獨立身分端點與憑證收據保管庫</a> · <a href="./framework.html#socket-17">⑰ 主體變動與治理權接續</a>（提案）</p>
+              <p class="case-next drawer-next"><a href="./questions.html#insolvency-takeover">看四個時間怎麼拆開，以及誰能搬走保管庫</a></p>
             </div>
           </details>
 
@@ -430,11 +461,12 @@
                 </div>
                 <div>
                   <h5>還得向誰要？</h5>
-                  <p><strong>查文件准許的範圍</strong>　管理財產和閱讀私人記憶是兩回事（<a href="./framework.html#socket-17">主體變動與接續 ⑰</a>提案）。<a href="./framework.html#socket-14">保險箱 ⑭</a>裡的日記預設封存，除非爸爸事前同意，或法院另外准許。就算可以打開，也只打開<a href="./framework.html#socket-05">必要的部分 ⑤</a>。</p>
-                  <p><strong>查這筆錢對誰有利</strong>　對照<a href="./framework.html#socket-03">付款的範圍與額度 ③</a>。AI 仍要維護<a href="./framework.html#socket-11">爸爸的利益 ⑪</a>。裁定下來前，緊急聯絡人只能<a href="./framework.html#socket-08">限時暫停 ⑧</a>。</p>
+                  <p><strong>查文件准許的範圍</strong>　管理財產和閱讀私人記憶是兩回事。保管庫裡的日記預設封存，除非爸爸事前同意，或法院另外准許。就算可以打開，也只打開必要的部分。</p>
+                  <p><strong>查這筆錢對誰有利</strong>　對照獲准付款的範圍與額度。AI 仍要維護爸爸的利益。裁定下來前，緊急聯絡人只能要求限時暫停。</p>
                 </div>
               </div>
               <p class="finding drawer-finding">「誰能下指示」和「為誰的利益」是兩個問題。哥哥可以下指示，但 AI 服務的仍是爸爸。AI 可以先暫停可疑的要求，並通知有權監督監護人的單位。它不能自己認定哥哥違法，這要由法院判斷。</p>
+              <p class="related drawer-sockets">相關插座　<a href="./framework.html#socket-03">③ 有限委託</a> · <a href="./framework.html#socket-05">⑤ 資料最小化與用途限制</a> · <a href="./framework.html#socket-08">⑧ 全程撤回與緊急斷路</a> · <a href="./framework.html#socket-11">⑪ 忠實義務</a> · <a href="./framework.html#socket-14">⑭ 獨立身分端點與憑證收據保管庫</a> · <a href="./framework.html#socket-17">⑰ 主體變動與治理權接續</a>（提案）</p>
               <p class="case-next drawer-next"><a href="./questions.html#guardianship">看監護人能做什麼、哪些內容仍然不能看</a></p>
             </div>
           </details>
@@ -449,7 +481,7 @@
                   <p>幾天後，阿姨的老同學打電話給你。</p>
                   <p><strong>老同學</strong>「她昨天還回信說會來同學會。她不是已經過世了嗎？」</p>
                 </div>
-                <p class="lead">你要查清楚還沒結束的契約，保險箱裡卻混著帳單、日記和朋友的私事。<strong>誰能讓這個 AI 停下來？你又能打開哪些紀錄？</strong></p>
+                <p class="lead">你要查清楚還沒結束的契約，保管庫裡卻混著帳單、日記和朋友的私事。<strong>誰能讓這個 AI 停下來？你又能打開哪些紀錄？</strong></p>
               </div>
               <p class="eyebrow drawer-eyebrow">案例 13・身故之後　／　停止新承諾與紀錄分流</p>
               <h4 class="drawer-title">要讓 AI 停下來，又不能弄丟收據，該怎麼分？</h4>
@@ -461,11 +493,12 @@
                 </div>
                 <div>
                   <h5>還得向誰要？</h5>
-                  <p><strong>向 AI 服務商和商家查</strong>　他們何時收到過世的通知？阿姨的 AI 有沒有標示為<a href="./framework.html#socket-17">已終止 ⑰</a>（提案），不再<a href="./framework.html#socket-01">代表她接受新委託 ①</a>，也<a href="./framework.html#socket-08">停止自動扣款 ⑧</a>？你沒有數位憑證時，有沒有<a href="./framework.html#socket-09">人工窗口 ⑨</a>可以申辦？</p>
-                  <p><strong>只取出處理遺產需要的紀錄</strong>　未結契約和多年前的<a href="./framework.html#socket-06">雙邊收據 ⑥</a>可以查驗。日記、私下談話和別人的資料，仍留在<a href="./framework.html#socket-14">保險箱 ⑭</a>裡<a href="./framework.html#socket-05">封存 ⑤</a>。</p>
+                  <p><strong>向 AI 服務商和商家查</strong>　他們何時收到過世的通知？阿姨的 AI 有沒有標示為「已終止」，不再代表她接受新委託，也停止自動扣款？你沒有數位憑證時，有沒有人工窗口可以申辦？</p>
+                  <p><strong>只取出處理遺產需要的紀錄</strong>　未結契約和多年前的收據可以查驗。日記、私下談話和別人的資料，仍封存在保管庫裡。</p>
                 </div>
               </div>
               <p class="finding drawer-finding">AI 停下來之後，舊收據仍要能查驗。協定可以停止新的承諾，並把財產收據和私人記憶分開。誰能繼承、續約費能不能退、私人記憶能不能打開，要看法律、遺囑與契約。公司清算完畢後也會遇到同樣的問題，因為仍要有人代管收據。</p>
+              <p class="related drawer-sockets">相關插座　<a href="./framework.html#socket-01">① 代理權限鏈</a> · <a href="./framework.html#socket-05">⑤ 資料最小化與用途限制</a> · <a href="./framework.html#socket-06">⑥ 雙邊收據與選擇性揭露</a> · <a href="./framework.html#socket-08">⑧ 全程撤回與緊急斷路</a> · <a href="./framework.html#socket-09">⑨ 人工與離線管道及普遍接入</a> · <a href="./framework.html#socket-14">⑭ 獨立身分端點與憑證收據保管庫</a> · <a href="./framework.html#socket-17">⑰ 主體變動與治理權接續</a>（提案）</p>
               <p class="case-next drawer-next"><a href="./questions.html#death-succession">看哪些要停、哪些要保留、哪些不能打開</a></p>
             </div>
           </details>
@@ -487,16 +520,17 @@
               <div class="record-pair drawer-pair">
                 <div>
                   <h5>你手上有的</h5>
-                  <p><strong>AI 的授權與簽章</strong>　兩者都有效。<a href="./framework.html#socket-01">代理權限鏈 ①</a>證明這個 AI 代表這家銀行。</p>
+                  <p><strong>AI 的授權與簽章</strong>　兩者都有效，能證明這個 AI 代表這家銀行。</p>
                   <p><strong>一個人的簽名</strong>　投資長已核准，法遵長還沒回覆。</p>
                 </div>
                 <div>
                   <h5>還得向誰要？</h5>
-                  <p><strong>向銀行要決定紀錄</strong>　這項決定是替哪一個信託作的？應該由誰簽、已經簽了幾位？買賣雙方是同一家銀行，又取得了誰的同意（<a href="./framework.html#socket-18">治理資格與集體決議 ⑱</a>提案）？</p>
-                  <p><strong>分開查兩個信託</strong>　兩邊的<a href="./framework.html#socket-03">授權額度 ③</a>、<a href="./framework.html#socket-05">資料 ⑤</a>和<a href="./framework.html#socket-06">收據 ⑥</a>不該混用。AI 也要分別維護<a href="./framework.html#socket-11">兩邊受益人的利益 ⑪</a>。</p>
+                  <p><strong>向銀行要決定紀錄</strong>　這項決定是替哪一個信託作的？應該由誰簽、已經簽了幾位？買賣雙方是同一家銀行，又取得了誰的同意？</p>
+                  <p><strong>分開查兩個信託</strong>　兩邊的授權額度、資料和收據不該混用。AI 也要分別維護兩邊受益人的利益。</p>
                 </div>
               </div>
               <p class="finding drawer-finding">這筆交易有兩個問題。買賣雙方是同一家銀行，必須另外取得規則允許的同意。應該兩個人簽名，實際上只有一個人簽。兩個問題都解決之前，不能回報「已完成核准」。程式可以找出缺少的簽名和重複的當事人，但不能判斷價格是否公平，也不能決定交易是否有效。</p>
+              <p class="related drawer-sockets">相關插座　<a href="./framework.html#socket-01">① 代理權限鏈</a> · <a href="./framework.html#socket-03">③ 有限委託</a> · <a href="./framework.html#socket-05">⑤ 資料最小化與用途限制</a> · <a href="./framework.html#socket-06">⑥ 雙邊收據與選擇性揭露</a> · <a href="./framework.html#socket-11">⑪ 忠實義務</a> · <a href="./framework.html#socket-18">⑱ 治理資格與集體決議</a>（提案）</p>
               <p class="case-next drawer-next"><a href="./questions.html#dual-trust">看為什麼「有權代表」不等於「已經核准」</a></p>
             </div>
           </details>
@@ -517,7 +551,7 @@
           <a class="card" href="./questions.html#cases">
             <svg class="icon question" aria-hidden="true" focusable="false" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.7"><path fill="#e3eeff" d="M12 2a9.5 9.5 0 1 1-4 18.1L2.5 22 4 16.6A9.5 9.5 0 0 1 12 2Z"/><path d="M9.4 9a2.6 2.6 0 1 1 4 2.3c-.9.6-1.4 1-1.4 2M12 16.6h.01" stroke-width="1.9"/></svg><svg class="icon diag" aria-hidden="true" focusable="false" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.7"><path d="M5 19 19 5M6 5h13v13"/></svg>
             <h3>十四個生活案例與未解問題</h3>
-            <p>從訂房退費、咖啡邀約、折疊鍵盤、盜刷止血、小店曝光驟降，到公司破產、監護與繼承，逐步查證並連到負責的插座。</p>
+            <p>從訂房退費、咖啡邀約、折疊鍵盤、盜刷止血、小店曝光驟降，到公司破產、監護與繼承，逐步查證並連到相關的插座。</p>
           </a>
           <a class="card" href="./framework.html#blueprint">
             <svg class="icon layers" aria-hidden="true" focusable="false" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.7"><path fill="#dceaff" d="m12 2 10.5 5.5L12 13 1.5 7.5z"/><path d="M1.5 12 12 17.5 22.5 12m-21 4.5L12 22l10.5-5.5"/></svg><svg class="icon diag" aria-hidden="true" focusable="false" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.7"><path d="M5 19 19 5M6 5h13v13"/></svg>
@@ -698,7 +732,7 @@
                   <tr><td><a href="./framework.html#socket-17">⑰ 主體變動與治理權接續</a></td><td><span class="tag open">介面提案＋需制度配合・待驗證</span></td></tr>
                   <tr><td><a href="./framework.html#socket-18">⑱ 治理資格與集體決議</a></td><td><span class="tag open">介面提案＋需制度配合・待驗證</span></td></tr>
                   <tr><td><a href="./spec.html">證據查驗規格 v0.1（雙軸判讀與防超譯離線驗算）</a></td><td><span class="tag ok">已發布草案與 19 組測試向量</span></td></tr>
-                  <tr><td><a href="./framework.html#limits">治理與接續規格 v0.2（變動事件與決定紀錄）</a></td><td><span class="tag ok">122 組測試案例，Python 與 Node.js 獨立實作交叉驗證通過</span></td></tr>
+                  <tr><td><a href="./spec-v02.html">治理與接續規格 v0.2（變動事件與決定紀錄）</a></td><td><span class="tag ok">122 組測試案例，Python 與 Node.js 獨立實作交叉驗證通過</span></td></tr>
                   <tr><td>48 個獨立授權維度</td><td><span class="tag hold">尚未成立・保留為檢查清單</span></td></tr>
                   <tr><td>四種授權已涵蓋所有可能性</td><td><span class="tag open">尚未證明</span></td></tr>
                 </tbody>

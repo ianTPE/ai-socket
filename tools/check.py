@@ -24,7 +24,14 @@ SPECS = {
     "spec-v02.html": ("ai-socket-governance-and-succession-v0.2", 12, {"github.com"}),
 }
 # Extra full URLs allowed on individual pages.
-PAGE_REFERENCES = {"questions.html": TIMESTAMP_REFERENCES}
+PAGE_REFERENCES = {
+    "index.html": {
+        "https://about.fb.com/news/2026/12/muse-network-connect-your-muses-and-get-more-done-together/",
+        "https://openai.com/index/introducing-dots/",
+        "https://docs.grok.com/grok-bot/overview",
+    },
+    "questions.html": TIMESTAMP_REFERENCES,
+}
 # The four case groups on the case page.
 CASE_GROUPS = (
     ("orders", (1, 4, 6, 7)), ("daily", (2, 3, 5, 9)), ("rules", (8, 10)), ("decides", (11, 12, 13, 14)),
@@ -233,6 +240,8 @@ def check_socket_names(folder):
 
 def check_home(page, folder):
     """The home page introduces the project, links to every part of the site and states the test totals correctly."""
+    assert page.tags.count("section") == 4, page.path
+    assert PAGE_REFERENCES["index.html"] <= set(page.sources), page.path
     assert HOME_TARGETS <= {link.split("#")[0] for link in page.main_links}, page.path
     assert {"./questions.html#hotel", "./questions.html#custody", "./framework.html#responsibilities",
             "./framework.html#sockets"} <= set(page.main_links), page.path

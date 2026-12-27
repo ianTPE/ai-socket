@@ -3,8 +3,8 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>AI Socket｜AI 插座：AI 替你答應的事，日後查得清楚嗎？</title>
-  <meta name="description" content="AI Socket 是一項公開的獨立規格研究。個人和公司各有自己的 AI 時，誰有權作主、要留下哪些紀錄、換服務商或原公司歇業時怎麼帶走收據，哪些事又必須交給契約和法律。">
+  <title>當每個人都有自己的 AI 小幫手｜AI Socket・AI 插座</title>
+  <meta name="description" content="從 Muse、ChatGPT dot、Grok Bot 到在地服務，誰來保管 AI 小幫手替你辦事的紀錄？AI Socket 研究開放規格，讓你換了服務商也能帶走收據，遇到糾紛時交給第三方查驗。">
   <link rel="alternate" hreflang="en" href="../index.html">
   <link rel="alternate" hreflang="zh-Hant-TW" href="./index.html">
   <link rel="alternate" hreflang="x-default" href="../index.html">
@@ -31,86 +31,81 @@
   <main id="main" class="home">
     <section class="wrap hero" aria-labelledby="headline">
       <div class="hero-copy">
-        <p class="eyebrow">AI Socket・AI 插座</p>
-        <h1 id="headline">AI 替你答應的事，<br>日後查得<em>清楚</em>嗎？</h1>
-        <p class="lead"><strong>AI Socket 是一項公開的獨立規格研究。</strong>以後，個人和公司都可能有自己的 AI，替自己溝通、訂約、辦事。家裡的插座和斷路器有共同規格，不歸哪個電器品牌管。AI 之間也需要這樣的規則：</p>
+        <p class="eyebrow">AI Socket・AI 插座・獨立研究</p>
+        <h1 id="headline">當每個人都有<br>自己的 <em>AI 小幫手</em></h1>
+        <p class="lead">大型科技公司推出的 <span class="agent-name">AI 小幫手</span>，能替你做哪些事？</p>
         <ul class="hero-points">
-          <li>限定誰有權替你作主</li>
-          <li>留下雙方和第三方都能查驗的紀錄</li>
-          <li>換服務商，或原公司歇業，收據仍帶得走</li>
+          <li>Meta 的 <a href="https://about.fb.com/news/2026/12/muse-network-connect-your-muses-and-get-more-done-together/">Muse</a> 能和朋友的 Muse 一起找出你們都有空的時間。</li>
+          <li>你買的電視降價了，OpenAI 的 <a href="https://openai.com/index/introducing-dots/">ChatGPT dot</a> 可以在你同意後，向店家申請退差價。</li>
+          <li><a href="https://docs.grok.com/grok-bot/overview">Grok Bot</a> 能幫你訂餐廳、更新行事曆。</li>
         </ul>
-        <p class="lead">我們也劃清界線：哪些事能由軟體查驗，哪些事必須交給契約和法律。</p>
+        <p class="lead"><strong>AI Socket</strong> 研究怎麼讓你自己也留一份紀錄，日後能查清楚小幫手替你做了什麼。</p>
         <div class="actions">
-          <a class="button primary" href="./questions.html">看生活案例 <svg class="icon right" aria-hidden="true" focusable="false" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.7"><path d="M4 12h16m-7-7 7 7-7 7"/></svg></a>
-          <a class="button" href="#results">看架構與規格 <svg class="icon" aria-hidden="true" focusable="false" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.7"><path d="M12 4v16m-7-7 7 7 7-7"/></svg></a>
+          <a class="button primary" href="#why">看訂房糾紛 <svg class="icon" aria-hidden="true" focusable="false" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.7"><path d="M12 4v16m-7-7 7 7 7-7"/></svg></a>
+          <a class="button" href="#results">看研究成果 <svg class="icon" aria-hidden="true" focusable="false" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.7"><path d="M12 4v16m-7-7 7 7 7-7"/></svg></a>
         </div>
       </div>
-      <img class="hero-art" src="../assets/hero.webp" width="600" height="520" alt="人站在授權範圍圓環中心手握金色的決定權鑰匙，背後浮現多隻手的藍色 AI 替身幫忙整理卡片、擋掉雜訊，並低頭等待本人點頭確認。">
+      <img class="hero-art" src="../assets/hero.webp" width="600" height="520" alt="一個人握著金色鑰匙，身後藍色的 AI 小幫手用多隻手整理卡片，等他點頭確認。">
     </section>
 
-    <section class="project" aria-labelledby="why">
+    <section class="project" aria-labelledby="provider">
       <div class="wrap">
-        <h2 id="why">為什麼需要？先看一筆訂房</h2>
-        <p>你請 AI 訂 San Jose 的飯店，它說入住前 72 小時取消可以全退。離入住還有兩週，你要取消，飯店的 AI 卻說不能退。你手上只有兩句轉述，和一份沒寫退費條款的摘要。</p>
-        <p><strong>當初雙方到底確認過什麼，能不能請你信任的人查驗？</strong>如果替你管理 AI 的五人公司也歇業了，收據還帶得走嗎？</p>
-        <p class="also"><a href="./questions.html#hotel">看這筆訂房怎麼查</a> · <a href="./questions.html#custody">看收據怎麼帶走</a></p>
+        <h2 id="provider">你會選誰來提供<br>這項服務？</h2>
+        <div>
+          <p>我們相信，未來每個人、每家公司，甚至每個政府機關，都會有自己的 <span class="agent-name">AI 小幫手</span>。</p>
+          <p>你請小幫手安排出差，讓它看你的行事曆。除了工作會議，它也看得到家人的回診時間。<strong>你願意讓哪家公司接觸這些資料？</strong></p>
+          <p>你也許會選熟悉的大平台，也可能想找新竹一家五人公司，直接請工程師照你家的習慣設定小幫手。</p>
+          <blockquote>「家人回診那天別排出差。有人問起，只說我沒空。」</blockquote>
+        </div>
+      </div>
+    </section>
+
+    <section class="project" id="why" aria-labelledby="dispute">
+      <div class="wrap">
+        <h2 id="dispute">發生糾紛時，<br>紀錄在誰手上？</h2>
+        <div>
+          <p>假設你要去 San Jose 出差。你請小幫手直接跟飯店的 <span class="agent-name">AI 小幫手</span>訂房。</p>
+          <div class="exchange">
+            <p><strong>你的小幫手</strong>「訂好了。最晚在入住前 72 小時取消，可以全額退款。」</p>
+            <p>離入住還有兩週，行程改了，你請小幫手取消訂房。</p>
+            <p><strong>飯店的小幫手</strong>「這筆訂房不能退款。」</p>
+          </div>
+          <p>你翻出訂房摘要，上面只有日期和房價。<strong>飯店當初答應過可以退款嗎？</strong></p>
+          <p>如果只有服務商留著完整紀錄，你跟這家公司起了爭議，還拿得到副本嗎？萬一公司已經歇業了呢？</p>
+          <p class="also"><a href="./questions.html#hotel">看這筆訂房怎麼查</a> · <a href="./questions.html#custody">看收據怎麼帶走</a></p>
+        </div>
       </div>
     </section>
 
     <section class="explore" id="results" aria-labelledby="results-title">
       <div class="wrap">
-        <h2 id="results-title">目前做出了什麼</h2>
-        <div class="paths">
+        <h2 id="results-title">為什麼要做 AI Socket？</h2>
+        <p class="lead">AI Socket（AI 插座）是 Ian 的獨立研究。就像電器插座有共同規格，我們希望小幫手辦事的收據也有一套開放格式，<strong>換了服務商，收據照樣能查。</strong></p>
+        <p class="lead">拿訂房來說，你和飯店應該各留一份收據。上面寫清楚你授權小幫手做什麼、雙方同意哪些退費條件，以及飯店最後登記了哪個方案。</p>
+        <p class="lead">我們的目標是讓你自己選誰來保管收據。遇到糾紛時，你能只拿出這筆訂房的必要紀錄，交給調解人或法院查驗，不用公開整份行事曆。</p>
+        <div class="paths" id="start-title">
           <div class="card">
             <svg class="icon" aria-hidden="true" focusable="false" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.7"><path fill="#dceaff" d="m12 2 10.5 5.5L12 13 1.5 7.5z"/><path d="M1.5 12 12 17.5 22.5 12m-21 4.5L12 22l10.5-5.5"/></svg>
             <h3>18＋1 架構</h3>
-            <p>18 個「插座」各處理委託中的一個問題，另有一層共同治理。個人和公司適用同一套，從日常委託到破產、監護、繼承與信託。</p>
-            <p class="card-links"><a href="./framework.html">看架構</a></p>
+            <p>從誰能代你訂房，到公司歇業後誰保管收據，<a href="./framework.html#sockets">18 個插座</a>各處理一個問題。另有一套共同規則，說明誰能修改標準。</p>
+            <p class="card-links"><a href="./framework.html">研究架構</a> · <a href="./framework.html#responsibilities">技術與制度的分工</a></p>
           </div>
           <div class="card">
             <svg class="icon" aria-hidden="true" focusable="false" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.7"><path fill="#e3eeff" d="M12 6Q8.5 3 2 4v15q6.5-1 10 2m0-15q3.5-3 10-2v15q-6.5-1-10 2z"/><path d="M12 6v15M5.5 8.5l3 .6M5.5 12l3 .6m7-3.5 3-.6m-3 4.1 3-.6"/></svg>
             <h3>兩份規格草案</h3>
-            <p>v0.1 檢查 AI 的說法有沒有證據，v0.2 檢查誰有權決定。Python 與 Node.js 兩套程式都通過 1,431 組正向測試，並擋下 337 組錯誤輸入。</p>
+            <p>v0.1 檢查紀錄能否支持小幫手的說法。v0.2 檢查誰有權決定。Python 與 Node.js 兩套程式都通過 1,431 組正向測試，並擋下 337 組錯誤輸入。</p>
             <p class="card-links"><a href="./spec.html">證據查驗 v0.1</a> · <a href="./spec-v02.html">治理與接續 v0.2</a></p>
           </div>
           <div class="card">
             <svg class="icon" aria-hidden="true" focusable="false" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.7"><path fill="#e3eeff" d="M12 2a9.5 9.5 0 1 1-4 18.1L2.5 22 4 16.6A9.5 9.5 0 0 1 12 2Z"/><path d="M9.4 9a2.6 2.6 0 1 1 4 2.3c-.9.6-1.4 1-1.4 2M12 16.6h.01" stroke-width="1.9"/></svg>
-            <h3>14 個案例與一個實驗</h3>
-            <p>逐案說明該查哪些紀錄，也可以動手改變一份排序。</p>
+            <h3>14 個案例與互動實驗</h3>
+            <p><a href="./questions.html#coffee">小幫手說咖啡約好了</a>，朋友本人答應了嗎？看看該查哪些紀錄，再動手試試難度評分怎麼改變課程排名。</p>
             <p class="card-links"><a href="./questions.html">生活案例</a> · <a href="./lab.html">排序實驗</a></p>
           </div>
         </div>
-        <p class="note"><strong>研究的界線：</strong>這是公開的研究草案，不是商業產品，部分設計仍待驗證。查驗程式只檢查既有紀錄是否支持某個說法，不能判斷現實真假，也不能代替契約或法院決定誰該退款。</p>
+        <p class="note">這些設計仍是公開草案。查驗程式只能檢查現有紀錄支持哪些說法，無法還原全部經過，也不能代替法院決定誰該退款。</p>
+        <p class="related">想了解這項研究的來龍去脈，可以從<a href="./essays.html">22 篇隨筆導讀</a>讀起。</p>
       </div>
-    </section>
-
-    <section class="wrap start" aria-labelledby="start-title">
-      <h2 id="start-title">從哪裡開始</h2>
-      <dl>
-        <div>
-          <dt>一般讀者</dt>
-          <dd>挑一個切身的問題：
-            <ul>
-              <li>訂單與付款：<a href="./questions.html#hotel">AI 說能退，飯店說不行</a></li>
-              <li>日常幫忙：<a href="./questions.html#coffee">AI 說約好了，朋友沒來</a></li>
-              <li>誰訂規則：<a href="./questions.html#platform-rules">拒交底價，小店從搜尋消失</a></li>
-              <li>誰能作主：<a href="./questions.html#insolvency-takeover">公司破產，前老闆還在匯錢</a></li>
-            </ul>
-            或<a href="./lab.html">動手試排序實驗</a>。</dd>
-        </div>
-        <div>
-          <dt>工程師與標準實作者</dt>
-          <dd><a href="./spec.html">證據查驗規格 v0.1</a> · <a href="./spec-v02.html">治理與接續規格 v0.2</a></dd>
-        </div>
-        <div>
-          <dt>法務與政策研究者</dt>
-          <dd><a href="./framework.html#responsibilities">協定介面與制度配合的分工</a> · <a href="./framework.html#sockets">18＋1 插座正式定義</a></dd>
-        </div>
-        <div>
-          <dt>想了解研究脈絡</dt>
-          <dd><a href="./essays.html">22 篇隨筆導讀</a></dd>
-        </div>
-      </dl>
     </section>
   </main>
   <footer class="foot">

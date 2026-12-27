@@ -319,7 +319,7 @@ nav a[aria-current]::after {
 }
 .prose .bp-gov strong, .bp-gov strong { color: var(--blue-dark); }
 .bp-net-grid li {
-  flex: 1 1 180px;
+  flex: 1 1 calc(33.333% - 6px);
   background: #1a2b4a; border: 1px solid #304770; border-radius: 7px;
   padding: 7px 9px; font-size: .81rem; line-height: 1.45; color: #e5edfb;
 }

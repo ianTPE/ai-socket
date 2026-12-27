@@ -16,6 +16,12 @@ LANGUAGES = {"": "en", "zh-tw/": "zh-Hant-TW"}
 PRODUCT_SOURCES = {"about.fb.com", "muse.ai", "support.google.com"}
 SPEC_SOURCES = {"datatracker.ietf.org", "agentliaisonprotocol.org", "github.com"}
 TIMESTAMP_REFERENCES = {"https://opentimestamps.org/", "https://www.rfc-editor.org/rfc/rfc3161.html"}
+SPEC_V02 = "https://github.com/ianTPE/ai-socket/blob/main/spec/ai-socket-governance-and-succession-v0.2"
+SPEC_V02_REFERENCES = {"en": SPEC_V02 + ".md", "zh-Hant-TW": SPEC_V02 + ".zh-TW.md"}
+# 個別頁面另外准許的完整網址。
+PAGE_REFERENCES = {"questions.html": TIMESTAMP_REFERENCES, "framework.html": set(SPEC_V02_REFERENCES.values())}
+CASE_COUNT = 14
+SOCKET_COUNT = 18
 
 
 class Request:
@@ -103,8 +109,8 @@ class Page(HTMLParser):
             # 外部資料只作為讀者可點選的來源。所有載入的資產仍須在站內。
             url = urlsplit(attrs["href"])
             allowed = SPEC_SOURCES if self.path.endswith("/spec.html") else PRODUCT_SOURCES
-            timestamp = self.path.endswith("/questions.html") and url.geturl() in TIMESTAMP_REFERENCES
-            assert timestamp or (url.netloc in allowed and url.path), url
+            listed = url.geturl() in PAGE_REFERENCES.get(self.path.rsplit("/", 1)[1], ())
+            assert listed or (url.netloc in allowed and url.path), url
             self.sources.append(attrs["href"])
         elif tag in ("a", "link"):
             self.links.append(attrs["href"])
@@ -185,9 +191,9 @@ def check_home_cases(folder):
     for item in required_ids:
         assert f'id="{item}"' in html, (path, item)
     pills = re.findall(r'<a class="case-pill" href="#(case-\d\d)" data-tag="([^"]+)"', html)
-    assert [cid for cid, _ in pills] == [f"case-{i:02}" for i in range(1, 11)], path
+    assert [cid for cid, _ in pills] == [f"case-{i:02}" for i in range(1, CASE_COUNT + 1)], path
     drawers = html.split('<details class="case-drawer">')[1:]
-    assert len(drawers) == 9, (path, len(drawers))
+    assert len(drawers) == CASE_COUNT - 1, (path, len(drawers))
     drawer_classes = (
         "drawer-tag", "drawer-headline", "drawer-story", "drawer-eyebrow",
         "drawer-title", "drawer-pair", "drawer-finding", "drawer-next",
@@ -209,11 +215,13 @@ def check_edition(pages, lang):
     architecture = pages["framework.html"]
     folder = "" if lang == "en" else "zh-tw/"
     check_home_cases(folder)
-    home_cases = {f"case-{i:02}" for i in range(1, 11)}
+    home_cases = {f"case-{i:02}" for i in range(1, CASE_COUNT + 1)}
     case_anchors = {
         "hotel", "coffee", "folding-keyboard", "lunchboxes", "loyalty-test",
         "handoff", "stolen-key", "platform-rules", "offline-desk", "public-order",
+        "insolvency-takeover", "guardianship", "death-succession", "dual-trust",
     }
+    assert len(case_anchors) == CASE_COUNT
     assert home_cases <= home.ids
     assert {f"#{item}" for item in home_cases} <= set(home.links)
     assert {"#records", "./questions.html#cases", "./questions.html#custody",
@@ -221,11 +229,12 @@ def check_edition(pages, lang):
     assert {f"./questions.html#{anchor}" for anchor in case_anchors} <= set(home.links)
     assert case_anchors | {"airport-detour", "custody", "timestamp"} <= cases.ids
     assert TIMESTAMP_REFERENCES <= set(cases.sources)
-    sockets = {f"socket-{i:02}" for i in range(1, 17)}
+    sockets = {f"socket-{i:02}" for i in range(1, SOCKET_COUNT + 1)}
     assert {x for x in architecture.ids if x.startswith("socket-")} == sockets
     assert {f"./framework.html#{s}" for s in sockets} | {"./framework.html#governance"} <= set(home.links)
     assert {f"./framework.html#{s}" for s in sockets} | {"./framework.html#governance"} <= set(cases.links)
     assert "governance" in architecture.ids
+    assert SPEC_V02_REFERENCES[lang] in architecture.sources
     assert "./index.html#records" in cases.links
     essays = pages["essays.html"]
     assert essays.sections == ["part-1", "part-2", "part-3"] and "contents" in essays.ids
@@ -241,7 +250,7 @@ def check_edition(pages, lang):
     assert lab.sections == ["lists", "ranking", "verify", "evidence"]
     assert {"score-A", "score-B", "score-C", "score-D", "permit", "calculate"} <= lab.ids
     check_spec(pages["spec.html"], lang)
-    print(f"{lang} 通過。6 頁、10 個案例、16＋1 索引、22 篇導讀、13/12/9/14 項檢查、7 節案例與問題、11 節規格。")
+    print(f"{lang} 通過。6 頁、{CASE_COUNT} 個案例、{SOCKET_COUNT}＋1 索引、22 篇導讀、13/12/9/14 項檢查、7 節案例與問題、11 節規格。")
 
 
 def check_spec(page, lang):
@@ -281,4 +290,5 @@ def check_math():
 if __name__ == "__main__":
     check_site()
     check_math()
-    run_path(str(ROOT / "spec" / "verify.py"))["verify_suite"]()
+    for verifier in ("verify.py", "verify_v02.py"):
+        run_path(str(ROOT / "spec" / verifier))["verify_suite"]()

@@ -52,18 +52,18 @@
           <h2><span class="num">1.</span> AI 插座的原創架構與本規格的由來</h2>
           <p>當 AI 代理人或交易平台宣稱「本人已經核准最後這筆訂單」時，回報當下手上究竟有哪些證據支持這句話？AI 插座關心誰把工作交給誰、證據對應哪一次決定，以及誰有能力證實結果。</p>
           <p>這是從 <a href="./framework.html#blueprint">AI 插座獨立原創研究架構</a>抽出的第一份可機械查驗規格。判讀規則源自這項研究。第 11 節引用外部提案，僅供比較。本規格獨立成立，未從任何外部商業規格衍生，也不以採用這些規格為前提。</p>
-          <p>母體架構採用對稱主體模型。每一位本人（Principal），不論是自然人（Natural Person）或法人（Legal Entity），都有自己的內部治理機制與代理人。互動雙方適用同一套結構，不預設固定的角色位置。架構劃分五個治理作用域，另設一層跨層標準治理架構。<a href="./framework.html#sockets">16 個插座</a>標示各責任邊界的協定介面與制度分工，同一插座可以適用於多個作用域。</p>
+          <p>母體架構採用對稱主體模型。每一位本人（Principal），不論是自然人（Natural Person）或法人（Legal Entity），都有自己的內部治理機制與代理人。互動雙方適用同一套結構，不預設固定的角色位置。架構劃分五個治理作用域，另設一層跨層標準治理架構。<a href="./framework.html#sockets">18 個插座</a>標示各責任邊界的協定介面與制度分工，同一插座可以適用於多個作用域。其中 ⑰ 與 ⑱ 是待驗證的提案，規則另見<a href="https://github.com/ianTPE/ai-socket/blob/main/spec/ai-socket-governance-and-succession-v0.2.zh-TW.md">治理與接續規格 v0.2</a>。</p>
           <div class="table-wrap">
             <table class="data-table stacked" role="table">
               <thead role="rowgroup"><tr role="row"><th scope="col" role="columnheader">治理作用域</th><th scope="col" role="columnheader">責任</th></tr></thead>
               <tbody role="rowgroup">
-                <tr role="row"><td role="cell" data-label="治理作用域">作用域 1：主體內部治理域，適用於每一位本人</td><td role="cell" data-label="責任">③ 有限委託、⑤ 資料最小化與用途限制、⑥ 內部授權與核准收據、⑪ 忠實義務、⑭ 獨立身分端點與憑證收據保管庫、⑮ 候選來源與排除紀錄</td></tr>
-                <tr role="row"><td role="cell" data-label="治理作用域">作用域 2：跨主體互動協定域，由雙方共用</td><td role="cell" data-label="責任">① 代理權限鏈的出示、② 雙向身分驗證、③ 有限委託的證明、⑥ 雙邊加鹽收據與選擇性揭露、⑫ 代理人間的對稱履約、⑭ 未結事項移交與終止服務聲明</td></tr>
-                <tr role="row"><td role="cell" data-label="治理作用域">作用域 3：資源執行端控管域，適用於控制該項資源的一方</td><td role="cell" data-label="責任">③ 執行前重新驗證授權、⑫ 確認資源狀態的實際變更與對稱時效</td></tr>
+                <tr role="row"><td role="cell" data-label="治理作用域">作用域 1：主體內部治理域，適用於每一位本人</td><td role="cell" data-label="責任">③ 有限委託、⑤ 資料最小化與用途限制、⑥ 內部授權與核准收據、⑪ 忠實義務、⑭ 獨立身分端點與憑證收據保管庫、⑮ 候選來源與排除紀錄、⑰ 主體變動與治理權接續、⑱ 治理資格與集體決議</td></tr>
+                <tr role="row"><td role="cell" data-label="治理作用域">作用域 2：跨主體互動協定域，由雙方共用</td><td role="cell" data-label="責任">① 代理權限鏈的出示、② 雙向身分驗證、③ 有限委託的證明、⑥ 雙邊加鹽收據與選擇性揭露、⑫ 代理人間的對稱履約、⑭ 未結事項移交與終止服務聲明、⑰ 變動通知的最小揭露、⑱ 決定結果的最小出示</td></tr>
+                <tr role="row"><td role="cell" data-label="治理作用域">作用域 3：資源執行端控管域，適用於控制該項資源的一方</td><td role="cell" data-label="責任">③ 執行前重新驗證授權、⑫ 確認資源狀態的實際變更與對稱時效、⑰ 回覆知悉與實際阻擋的時點、⑱ 執行前確認決定已成立</td></tr>
                 <tr role="row"><td role="cell" data-label="治理作用域">作用域 4：不對稱優勢方與平台特別義務</td><td role="cell" data-label="責任">⑤ 超出標準欄位之資料要求的理由簽署與用途鎖定、⑦ 機器可讀且可重跑的審核與排序規則、⑬ 獨立查核與整批補救</td></tr>
-                <tr role="row"><td role="cell" data-label="治理作用域">作用域 5：公法管制與法定救濟層</td><td role="cell" data-label="責任">① 法定身分根與令狀分級、④ 跨機構緊急止損與限時鑑識封存、⑨ 人工與離線管道及普遍接入、⑩ 先行賠付與第三人救濟、⑯ 公法與行政命令版本查證</td></tr>
+                <tr role="row"><td role="cell" data-label="治理作用域">作用域 5：公法管制與法定救濟層</td><td role="cell" data-label="責任">① 法定身分根與令狀分級、④ 跨機構緊急止損與限時鑑識封存、⑨ 人工與離線管道及普遍接入、⑩ 先行賠付與第三人救濟、⑯ 公法與行政命令版本查證、⑰ 法定接管憑證與收據代管</td></tr>
                 <tr role="row"><td role="cell" data-label="治理作用域">貫穿作用域 1 至 3</td><td role="cell" data-label="責任">⑧ 全程撤回與緊急斷路。從內部推論到排隊履約，本人均可設定上限、要求停止或撤回委託</td></tr>
-                <tr role="row"><td role="cell" data-label="治理作用域">跨層標準治理架構（＋1）</td><td role="cell" data-label="責任">適用於全部 16 個插座的標準版本公共治理、公開符合性測試與分級合規</td></tr>
+                <tr role="row"><td role="cell" data-label="治理作用域">跨層標準治理架構（＋1）</td><td role="cell" data-label="責任">適用於全部 18 個插座的標準版本公共治理、公開符合性測試與分級合規</td></tr>
               </tbody>
             </table>
           </div>
@@ -247,6 +247,7 @@ python3 -B tools/check.py</code></pre>
             <li><strong>紀錄涵蓋範圍。</strong> 缺紀錄可能是漏記、篩除或遺失。查驗器無法據此推論事件沒發生、模型沒做過某項推論，或偏好的所有副本都已刪除。</li>
             <li><strong>信任與隱私。</strong> 不同實作判讀一致，表示在相同前提下可以重現結果，無法藉此驗證輸入真偽。匯出時儘量減少識別資料，排除私人對話與不相干紀錄，並說明如何判定來源類別。</li>
             <li><strong>救濟與責任。</strong> 查驗結果不決定證據在法律上能否採用、責任歸屬、⑩ 先行賠付的順位、紀錄保存義務，或機構是否有權調閱。</li>
+            <li><strong>職務、門檻、重新配發與利益衝突。</strong> v0.1 只查驗單一決定識別碼下已整理成統一格式的答覆集合。它不檢查簽署人行為時的職務與在職權限、法人或共同本人要求的簽署門檻（quorum），以及識別碼重新配發後的綁定世代（binding epoch），也不檢查同一受託人代表不同治理單位（例如兩份信託財產）交易時的利益衝突。未達法定或約定門檻的單一簽署，整理證據時不得填為本人已完成核准。</li>
           </ul>
         </section>
         <section id="section-11">

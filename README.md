@@ -10,14 +10,14 @@ Imagine asking your AI to contact a hotel’s AI for a work trip to San Jose. Yo
 
 You have two replies and a summary that lists only the dates and price. **Can you take the original records to someone you trust for an independent check?**
 
-[The fictional booking](index.html#records) starts with two records to look for, and the home page lets you switch across **ten everyday and small-business cases** (hotel refund, coffee invitation, missing folding keyboard, five lunch boxes, airport detour, provider shutdown, stolen AI key, sudden search drop, broken phone at check-in, and cited government closure orders) spanning all 16 + 1 sockets. A bilateral receipt could show which terms each side confirmed. The hotel’s reservation record could show which plan it actually booked. Either record might be missing. The replies alone cannot settle the refund.
+[The fictional booking](index.html#records) starts with two records to look for, and the home page lets you switch across **fourteen cases from everyday life and business** (hotel refund, coffee invitation, missing folding keyboard, five lunch boxes, airport detour, provider shutdown, stolen AI key, sudden search drop, broken phone at check-in, cited government closure orders, insolvency takeover, guardianship, death and estate, and a sale between two trusts) spanning all 18 + 1 sockets. A bilateral receipt could show which terms each side confirmed. The hotel’s reservation record could show which plan it actually booked. Either record might be missing. The replies alone cannot settle the refund.
 
 AI Socket is Ian’s independent research project. Imagine a five-person firm in Hsinchu, Taiwan, running your personal AI. The goal is for you to choose separate providers for record storage and verification. Even if the original firm closes, you should be able to share just the evidence relevant to this dispute.
 
 ## Where to start
 
-- [Ten everyday cases and open questions](questions.html#cases) walks through all ten cases step by step—from hotel refunds, coffee invitations, and missing folding keyboards to emergency credential freezes, five-person shop demotions, offline hotel check-in, and public-law version checks—alongside the [field notes from one two-account Muse trial](spec.html#section-8).
-- [Formal definitions of the 16 + 1 sockets](framework.html#sockets) states the scope of each socket and links it to a case. The [architecture](framework.html#blueprint) defines the parties and roles, treats natural persons and legal entities under one symmetric model, and separates what software can check from what requires law and institutions. The cross-cutting standard governance framework (+1) covers standard versions, open tests and verification costs.
+- [Fourteen everyday cases and open questions](questions.html#cases) walks through all fourteen cases step by step—from hotel refunds, coffee invitations, and missing folding keyboards to emergency credential freezes, five-person shop demotions, offline hotel check-in, public-law version checks, insolvency, guardianship, estates, and trusts—alongside the [field notes from one two-account Muse trial](spec.html#section-8).
+- [Formal definitions of the 18 + 1 sockets](framework.html#sockets) states the scope of each socket and links it to a case. ⑰ *Principal status change and governance succession* and ⑱ *Governance capacity and collective decision* are proposals awaiting validation. The [architecture](framework.html#blueprint) defines the parties and roles, treats natural persons and legal entities under one symmetric model, and separates what software can check from what requires law and institutions. The cross-cutting standard governance framework (+1) covers standard versions, open tests and verification costs.
 - [Try the ranking lab](lab.html#ranking) to change what data a tool can use. The [22 essay guides](essays.html#contents) trace the research in three parts.
 - [Receipt custody and timestamps](questions.html#custody) explores keeping the original privately and using a blockchain or a timestamp authority for proof of existence. A fingerprint cannot recover a lost receipt or establish the hotel’s agreement. The v0.1 verifier implements neither timestamping option.
 
@@ -35,6 +35,21 @@ python3 -B spec/verify.py
 
 The suite also shuffles record orders, duplicates individual records, and verifies that malformed inputs fail with a nonzero exit code.
 
+## Governance and Succession v0.2 (draft)
+
+[English specification](spec/ai-socket-governance-and-succession-v0.2.md) · [Traditional Chinese translation](spec/ai-socket-governance-and-succession-v0.2.zh-TW.md) · [Test vectors](spec/test-vectors-v0.2.json)
+
+Evidence Verification v0.1 assumes that the principal still exists and that the person who signed was entitled to decide. The v0.2 draft covers situations where those assumptions fail, such as insolvency, guardianship, death, merger and a change of trustee, and decisions that need several signatures or involve a conflict of interest. It supports sockets ⑰ and ⑱, both proposals awaiting validation.
+
+The vectors contain 122 positive cases and 72 malformed inputs that must be rejected. Two separately written verifiers each run the full set and check that record order, repeated records and unrelated fields do not change a result.
+
+```sh
+python3 -B spec/verify_v02.py
+node spec/verify_v02.mjs
+```
+
+Agreement between the two programs shows that the text can be implemented consistently. It does not show that the rules are lawful or cover every situation. The draft complements v0.1, does not replace it, and is not legal advice.
+
 ## Local preview
 
 Open `index.html` or `zh-tw/index.html` directly, or run this command from the project root to reproduce the GitHub Pages subpath using only the Python 3 standard library:
@@ -47,11 +62,11 @@ Visit [English](http://127.0.0.1:8000/ai-socket/) or [繁體中文](http://127.0
 
 | Path | Contents |
 | --- | --- |
-| `index.html`, `assets/cases.js` | Ten switchable fictional cases (defaulting to San Jose booking, with full no-JS static drawers), records to request, research links and expandable 16 + 1 architecture |
-| `framework.html` | Formal definitions of parties and roles, five governance domains, 16 sockets and the cross-cutting standard governance framework (+1), six dispute tradeoffs after two rounds of AI critique, four dimensions of authority, and 48 checks |
+| `index.html`, `assets/cases.js` | Fourteen switchable fictional cases (defaulting to San Jose booking, with full no-JS static drawers), records to request, research links and expandable 18 + 1 architecture |
+| `framework.html` | Formal definitions of parties and roles, five governance domains, 18 sockets and the cross-cutting standard governance framework (+1), six dispute tradeoffs after two rounds of AI critique, four dimensions of authority, and 48 checks |
 | `spec.html` | All 11 sections of Evidence Verification v0.1, including the December 25, 2026 Muse field notes (§8) |
 | `lab.html`, `assets/lab.js` | Candidate filtering, inference-adoption toggle, and exhaustive 81-case ranking verification |
-| `questions.html` | Step-by-step checks for all ten cases, receipt custody, timestamping, product comparisons, privacy, derived memory, inference and loyalty tests |
+| `questions.html` | Step-by-step checks for all fourteen cases, receipt custody, timestamping, product comparisons, privacy, derived memory, inference and loyalty tests |
 | `essays.html` | Three parts and 22 essay guides (`#essay-01` through `#essay-22`) |
 | `zh-tw/` | Complete Traditional Chinese editions of all six HTML pages |
 | `assets/site.css`, `assets/mark.svg`, `assets/hero.webp` | Shared responsive and print styles, mark, and editorial illustration |
@@ -64,7 +79,7 @@ Both editions share local assets and relative links with no build step, external
 python3 -B tools/check.py
 ```
 
-This offline check exercises the preview server in memory across all 12 pages, verifies bidirectional language switches, links, anchors, assets, and the 16 + 1 index and structural counts, compares `spec.html` and `zh-tw/spec.html` against their Markdown sources, enumerates the lab combinations independently, and runs `spec/verify.py`. External links are checked for HTTPS and allowed domains without network requests. Update `SITE_PAGES` or `FILES` in `tools/preview.py` when adding pages or assets.
+This offline check exercises the preview server in memory across all 12 pages, verifies bidirectional language switches, links, anchors, assets, and the 18 + 1 index and structural counts, compares `spec.html` and `zh-tw/spec.html` against their Markdown sources, enumerates the lab combinations independently, and runs `spec/verify.py` and `spec/verify_v02.py`. Run the Node.js verifier separately with `node spec/verify_v02.mjs`. External links are checked for HTTPS and allowed domains without network requests. Update `SITE_PAGES` or `FILES` in `tools/preview.py` when adding pages or assets.
 
 ### Browser checks
 

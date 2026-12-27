@@ -1,4 +1,4 @@
-[繁體中文說明](README.zh-TW.md) · [English website](https://iantpe.github.io/ai-socket/) · [繁體中文網站](https://iantpe.github.io/ai-socket/zh-tw/)
+[Traditional Chinese README](README.zh-TW.md) · [English website](https://iantpe.github.io/ai-socket/) · [Traditional Chinese website](https://iantpe.github.io/ai-socket/zh-tw/)
 
 # AI Socket
 
@@ -48,7 +48,7 @@ node spec/verify.mjs spec/test-vectors-v0.1-extended.json
 
 [English specification](spec/ai-socket-governance-and-succession-v0.2.md) · [Traditional Chinese translation](spec/ai-socket-governance-and-succession-v0.2.zh-TW.md) · [Test vectors](spec/test-vectors-v0.2.json)
 
-Evidence Verification v0.1 assumes that the principal still exists and that the person who signed was entitled to decide. The v0.2 draft covers situations where those assumptions fail, such as insolvency, guardianship, death, merger and a change of trustee, and decisions that need several signatures or involve a conflict of interest. It supports sockets ⑰ and ⑱, both proposals awaiting validation.
+Evidence Verification v0.1 assumes that the principal still exists and that the person who signed was entitled to decide. The v0.2 draft covers situations where those assumptions fail, such as insolvency, guardianship, death, merger and a change of trustee, and decisions that need several signatures or involve a conflict of interest. It supports sockets ⑰ and ⑱, both proposals awaiting validation. The [architecture stress test](docs/architecture-stress-test.md) explains how they arose and records all 47 cases tested.
 
 The vectors contain 122 positive cases and 72 malformed inputs that must be rejected. Two separately written verifiers each run the full set and check that record order, repeated records and unrelated fields do not change a result.
 
@@ -57,7 +57,7 @@ python3 -B spec/verify_v02.py
 node spec/verify_v02.mjs
 ```
 
-An [extended set](spec/test-vectors-v0.2-extended.json) adds 1,081 positive cases and 214 malformed inputs. The [coverage report](docs/test-vector-subtraction-analysis.zh-TW.md) (Traditional Chinese) lists what the tests protect, what they do not, and a minimal core set.
+An [extended set](spec/test-vectors-v0.2-extended.json) adds 1,081 positive cases and 214 malformed inputs. The [coverage report](docs/test-vector-subtraction-analysis.md) lists what the tests protect, what they do not, and a minimal core set.
 
 ```sh
 python3 -B spec/verify_v02.py spec/test-vectors-v0.2-extended.json
@@ -74,7 +74,7 @@ Open `index.html` or `zh-tw/index.html` directly, or run this command from the p
 python3 tools/preview.py
 ```
 
-Visit [English](http://127.0.0.1:8000/ai-socket/) or [繁體中文](http://127.0.0.1:8000/ai-socket/zh-tw/). Stop with Ctrl+C, or pass `--port 8080` if port 8000 is busy. The server listens only on localhost and serves an explicit file list.
+Visit [English](http://127.0.0.1:8000/ai-socket/) or [Traditional Chinese](http://127.0.0.1:8000/ai-socket/zh-tw/). Stop with Ctrl+C, or pass `--port 8080` if port 8000 is busy. The server listens only on localhost and serves an explicit file list.
 
 | Path | Contents |
 | --- | --- |

@@ -1,4 +1,4 @@
-"""只在本機提供 AI Socket 靜態檔案，保留專案子路徑。"""
+"""Serve the AI Socket static files on this computer only, under the project subpath."""
 
 import argparse
 from http.server import BaseHTTPRequestHandler, ThreadingHTTPServer
@@ -7,7 +7,7 @@ from urllib.parse import urlsplit
 
 ROOT = Path(__file__).resolve().parents[1]
 PREFIX = "/ai-socket/"
-# 主選單只列六頁。規格 v0.2 由規格頁頂端的切換列進入。
+# The main menu lists six pages. Spec v0.2 is reached from the switch at the top of the specification page.
 NAV_PAGES = ("index.html", "questions.html", "framework.html", "lab.html", "spec.html", "essays.html")
 SITE_PAGES = NAV_PAGES + ("spec-v02.html",)
 PAGES = SITE_PAGES + tuple("zh-tw/" + name for name in SITE_PAGES)

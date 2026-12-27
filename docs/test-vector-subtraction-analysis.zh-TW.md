@@ -1,4 +1,5 @@
 # 測試向量覆蓋與減法診斷
+[English primary edition](test-vector-subtraction-analysis.md)
 
 **研究報告 · 2026-12-27 · 第一版，未經法律專業人士複核**
 

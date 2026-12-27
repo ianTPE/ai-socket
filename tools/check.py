@@ -1,4 +1,4 @@
-"""離線檢查預覽路由、頁面連結、導讀與實驗數字。只用 Python 標準函式庫。"""
+"""Check preview routes, page links, essay guides and lab figures offline, using only the Python standard library."""
 
 from collections import Counter
 from html.parser import HTMLParser
@@ -18,20 +18,20 @@ LANGUAGES = {"": "en", "zh-tw/": "zh-Hant-TW"}
 PRODUCT_SOURCES = {"about.fb.com", "muse.ai", "support.google.com"}
 SPEC_SOURCES = {"datatracker.ietf.org", "agentliaisonprotocol.org", "github.com"}
 TIMESTAMP_REFERENCES = {"https://opentimestamps.org/", "https://www.rfc-editor.org/rfc/rfc3161.html"}
-# 規格網頁對應的 Markdown 正文、節數與可以連往的外部網域。
+# For each specification page: its Markdown source, number of sections and allowed external domains.
 SPECS = {
     "spec.html": ("ai-socket-evidence-verification-v0.1", 11, SPEC_SOURCES),
     "spec-v02.html": ("ai-socket-governance-and-succession-v0.2", 12, {"github.com"}),
 }
-# 個別頁面另外准許的完整網址。
+# Extra full URLs allowed on individual pages.
 PAGE_REFERENCES = {"questions.html": TIMESTAMP_REFERENCES}
-# 首頁與案例頁共用的四個案例分組。
+# The four case groups shared by the home page and the case page.
 CASE_GROUPS = (
     ("orders", (1, 4, 6, 7)), ("daily", (2, 3, 5, 9)), ("rules", (8, 10)), ("decides", (11, 12, 13, 14)),
 )
 CASE_COUNT = 14
 SOCKET_COUNT = 18
-# 查驗程式與測試向量。擴充集的組數寫在 README，因此一併核對。
+# Verifiers and test vectors. The README states the size of the extended sets, so the counts are checked too.
 VECTOR_SUITES = (
     ("verify.py", "test-vectors-v0.1.json", 19, 0),
     ("verify.py", "test-vectors-v0.1-extended.json", 209, 51),
@@ -41,7 +41,7 @@ VECTOR_SUITES = (
 
 
 class Request:
-    """將同一份 HTTP 處理器的輸入與輸出都留在記憶體中。"""
+    """Keep the input and output of the same HTTP handler in memory."""
 
     def __init__(self, path):
         self.source = BytesIO(f"GET {path} HTTP/1.0\r\n\r\n".encode())
@@ -123,7 +123,7 @@ class Page(HTMLParser):
         if tag == "input":
             self.inputs[attrs.get("id") or attrs.get("value")] = attrs["type"]
         if tag == "a" and attrs["href"].startswith("https://"):
-            # 外部資料只作為讀者可點選的來源。所有載入的資產仍須在站內。
+            # External material is only a source that readers can open. Every loaded asset must be local.
             url = urlsplit(attrs["href"])
             allowed = SPECS[self.name][2] if self.name in SPECS else PRODUCT_SOURCES
             listed = url.geturl() in PAGE_REFERENCES.get(self.name, ())
@@ -192,12 +192,12 @@ def check_site():
             assert page.nav == ["./" + item for item in NAV_PAGES], page.path
             assert page.current == ["./spec.html" if name in SPECS else "./" + name], page.path
         check_edition(localized, lang)
-    print(f"{len(pages)} 頁、{links} 處站內連結與資產引用，含 {anchors} 個錨點連結，全部通過。")
-    print(f"{sum(len(page.sources) for page in pages.values())} 處外部引用只檢查網址，不連線。")
+    print(f"{len(pages)} pages passed, with {links:,} internal links and asset references, including {anchors} anchor links.")
+    print(f"{sum(len(page.sources) for page in pages.values())} external references checked by URL only, without connecting.")
 
 
 def check_case_groups(html, path, item):
-    """分組、組內順序與標題都固定，每個案例恰好出現一次。"""
+    """Groups, order within each group and headings are fixed, and every case appears exactly once."""
     groups = re.findall(
         r'<div class="case-group" role="group" aria-labelledby="group-(\w+)">\s*'
         r'<p class="group-name" id="group-(\w+)">[^<]+</p>\s*<div class="[\w-]+">(.*?)</div>', html, re.S)
@@ -207,7 +207,7 @@ def check_case_groups(html, path, item):
 
 
 def check_socket_names(folder):
-    """連往插座定義的文字，必須與架構頁的正式名稱完全一致。首頁的研究架構圖除外。"""
+    """Text linking to a socket definition must match the formal name on the architecture page. The home page diagram is exempt."""
     text = (ROOT / (folder + "framework.html")).read_text(encoding="utf-8")
     names = dict(re.findall(r'<div id="(socket-\d\d)"><dt>([^<]+)', text))
     assert len(names) == SOCKET_COUNT, folder
@@ -295,7 +295,8 @@ def check_edition(pages, lang):
     for name in SPECS:
         check_spec(pages[name], lang)
         assert {"./spec.html", "./spec-v02.html"} <= set(pages[name].links), (lang, name)
-    print(f"{lang} 通過。{len(pages)} 頁、{CASE_COUNT} 個案例、{SOCKET_COUNT}＋1 索引、22 篇導讀、13/12/9/14 項檢查、7 節案例與問題、規格 v0.1 共 11 節與 v0.2 共 12 節。")
+    print(f"{lang} passed: {len(pages)} pages, {CASE_COUNT} cases, {SOCKET_COUNT} + 1 index, 22 essay guides, 13/12/9/14 checklist items, "
+          "7 sections of cases and questions, 11 sections in Spec v0.1 and 12 in v0.2.")
 
 
 def check_spec(page, lang):
@@ -303,7 +304,7 @@ def check_spec(page, lang):
     assert page.sections == [f"section-{n}" for n in range(1, count + 1)]
     assert all("#" + section in page.links for section in page.sections)
     assert {urlsplit(url).netloc for url in page.sources} == sources
-    # 對照正文的可見文字。只略過 Markdown 格式、表格分隔線與清單編號。
+    # Compare the visible text with the source, ignoring only Markdown syntax, table rules and list numbers.
     suffix = "" if lang == "en" else ".zh-TW"
     path = ROOT / "spec" / f"{source}{suffix}.md"
     text = path.read_text(encoding="utf-8")
@@ -315,7 +316,7 @@ def check_spec(page, lang):
 
 
 def check_math():
-    # 獨立枚舉，以代號代表已按時間排序的四堂課。
+    # Enumerate independently. The letters stand for four classes already sorted by time.
     times = dict(zip("ABCD", ("09:00", "09:00", "13:00", "15:30")))
     lists = [p for n in range(1, 5) for p in permutations(times, n)]
     ordered = [p for p in lists if list(map(times.get, p)) == sorted(map(times.get, p))]
@@ -330,11 +331,11 @@ def check_math():
     assert rank([3, 1, 2, 1]) == "BDC" and rank([3, 1, 3, 1]) == "BDA"
     counts = Counter(rank(s) for s in product(range(1, 4), repeat=4))
     assert (sum(counts.values()), counts["ABC"], len(counts)) == (81, 15, 23)
-    print("獨立驗算通過。64 → 19 → 2 → ABCD。81 組中 66 組改變、15 組相同，共 23 種。")
+    print("Independent calculation passed: 64 -> 19 -> 2 -> ABCD. Of 81 combinations, 66 change and 15 stay the same, with 23 distinct orders.")
 
 
 def start_vectors():
-    """四份測試向量互不相依，因此同時執行，並在網站檢查期間進行。"""
+    """The four vector suites are independent, so they run at the same time, alongside the site checks."""
     spec = ROOT / "spec"
     return [subprocess.Popen([sys.executable, "-B", str(spec / verifier), str(spec / name)],
                              stdout=subprocess.PIPE, stderr=subprocess.STDOUT, text=True)
@@ -349,7 +350,7 @@ def check_vectors(runs):
         suite = json.loads((ROOT / "spec" / name).read_text(encoding="utf-8"))
         assert (len(suite["cases"]), len(suite.get("malformed", []))) == (cases, malformed), name
     totals = [sum(row[i] for row in VECTOR_SUITES) for i in (2, 3)]
-    print(f"測試向量共 {totals[0]:,} 組正向案例與 {totals[1]} 組錯誤輸入，全部通過。")
+    print(f"All test vectors passed: {totals[0]:,} positive cases and {totals[1]} malformed inputs.")
 
 
 if __name__ == "__main__":

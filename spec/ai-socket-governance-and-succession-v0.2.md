@@ -514,7 +514,7 @@ Each accepts an optional path to another complete vector file. Each exits zero o
 
 ## 12. What this draft tests in the architecture
 
-The [stress-test report](../docs/architecture-stress-test.zh-TW.md) (Traditional Chinese) left two questions to executable tests.
+The [stress-test report](../docs/architecture-stress-test.md) left two questions to executable tests.
 
 1. **Can takeover, merger or division, and extinction share one event form?** They can if the evaluator never needs `event_type`. Test 3 in §10 checks this. A failure would support splitting socket ⑰.
 2. **Does decision formation need its own result?** It does if decisions with different statuses all have a valid chain of representation, and if the two evaluations share no records except bindings. The Q group and test 4 in §10 check this. If the results could be expressed by adding fields to socket ①, socket ⑱ would be unnecessary.

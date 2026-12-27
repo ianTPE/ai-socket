@@ -40,7 +40,7 @@ node spec/verify.mjs spec/test-vectors-v0.1-extended.json
 
 [英文主版](spec/ai-socket-governance-and-succession-v0.2.md) · [完整繁體中文版](spec/ai-socket-governance-and-succession-v0.2.zh-TW.md) · [測試向量](spec/test-vectors-v0.2.json)
 
-v0.1 假設本人一直存在，簽署的人也有權決定。v0.2 處理這些假設不成立的情況，例如破產、監護、死亡、合併、更換受託人，以及決定須由多人簽署或涉及利益衝突。它對應插座 ⑰ 與 ⑱，兩者都是待驗證的提案。
+v0.1 假設本人一直存在，簽署的人也有權決定。v0.2 處理這些假設不成立的情況，例如破產、監護、死亡、合併、更換受託人，以及決定須由多人簽署或涉及利益衝突。它對應插座 ⑰ 與 ⑱，兩者都是待驗證的提案。兩者的由來見 47 案的[架構壓力測試報告](docs/architecture-stress-test.zh-TW.md)（[英文版](docs/architecture-stress-test.md)）。
 
 測試向量包含 122 組正向案例與 72 組必須拒絕的錯誤輸入。兩套獨立撰寫的查驗程式會各自執行全部測試，並檢查紀錄順序、重複紀錄與無關欄位都不影響結果。
 
@@ -49,7 +49,7 @@ python3 -B spec/verify_v02.py
 node spec/verify_v02.mjs
 ```
 
-[擴充測試集](spec/test-vectors-v0.2-extended.json)另有 1,081 組正向案例與 214 組錯誤輸入。[覆蓋與減法診斷報告](docs/test-vector-subtraction-analysis.zh-TW.md)說明測試保護了什麼、沒有保護什麼，以及最小核心案例。
+[擴充測試集](spec/test-vectors-v0.2-extended.json)另有 1,081 組正向案例與 214 組錯誤輸入。[覆蓋與減法診斷報告](docs/test-vector-subtraction-analysis.zh-TW.md)（[英文版](docs/test-vector-subtraction-analysis.md)）說明測試保護了什麼、沒有保護什麼，以及最小核心案例。
 
 ```sh
 python3 -B spec/verify_v02.py spec/test-vectors-v0.2-extended.json

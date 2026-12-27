@@ -34,7 +34,7 @@
     return [lists, chronological, full, ordered];
   }
 
-  // 未授權時不呼叫評分函式，也不建立含評分的課程資料。
+  // Without permission, never call the score function or build class data that contains scores.
   function pickThree(allowed, readScore) {
     let reads = 0;
     const ranked = courses.slice();
@@ -106,7 +106,7 @@
 
   function renderRanking() {
     const allowed = element("permit").checked;
-    // 即使介面顯示分數，只有排序器實際索取時才讀取欄位值。
+    // The page may display scores, but a field is read only when the ranker asks for it.
     const result = pickThree(allowed, id => Number(element("score-" + id).value));
     element("top-three").textContent = result.ids;
     element("reads").textContent = result.reads + (zh ? " 次" : "");

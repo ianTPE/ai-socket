@@ -8,6 +8,7 @@
   const zh = document.documentElement.lang === "zh-Hant-TW";
   const element = id => document.getElementById(id);
   const pills = Array.from(picker.querySelectorAll(".case-pill"));
+  const total = pills.length;
   const langSwitch = document.querySelector(".lang-switch");
   const baseLangHref = langSwitch ? langSwitch.getAttribute("href").split("#")[0] : "";
 
@@ -57,8 +58,8 @@
         num,
         tag,
         heroEyebrow: zh
-          ? `AI 插座　／　假想案例 ${num}／10・${tag}`
-          : `AI Socket / Case ${num} of 10 · ${tag}`,
+          ? `AI 插座　／　假想案例 ${num}／${total}・${tag}`
+          : `AI Socket / Case ${num} of ${total} · ${tag}`,
         headline: headlineNode.innerHTML,
         headlineText: cleanText(headlineNode),
         story: drawer.querySelector(".drawer-story").innerHTML,
@@ -133,8 +134,8 @@
 
     if (announce && caseStatus) {
       caseStatus.textContent = zh
-        ? `已切換至案例 ${item.num}（共 10 案）：${item.tag}。${item.headlineText}`
-        : `Showing case ${item.num} of 10: ${item.tag}. ${item.headlineText}`;
+        ? `已切換至案例 ${item.num}（共 ${total} 案）：${item.tag}。${item.headlineText}`
+        : `Showing case ${item.num} of ${total}: ${item.tag}. ${item.headlineText}`;
     }
 
     if (focusHeadline) {

@@ -9,7 +9,7 @@
   const element = id => document.getElementById(id);
   const pills = Array.from(picker.querySelectorAll(".case-pill"));
   const total = pills.length;
-  // 按鈕依情境分組，頁面順序與案例編號不同，因此一律用 href 對應案例。
+  // Buttons are grouped by situation, so page order differs from case numbers. Always match cases by href.
   const pillFor = id => pills.find(pill => pill.getAttribute("href") === "#" + id);
   const langSwitch = document.querySelector(".lang-switch");
   const baseLangHref = langSwitch ? langSwitch.getAttribute("href").split("#")[0] : "";
@@ -162,7 +162,7 @@
       if (event.key !== "ArrowRight" && event.key !== "ArrowLeft") return;
       event.preventDefault();
       const step = event.key === "ArrowRight" ? 1 : -1;
-      // 方向鍵依畫面上的順序移動，下一個案例按鈕則依編號前進。
+      // Arrow keys follow the on-screen order. The next-case button follows the case numbers.
       const target = pills[(position + step + total) % total];
       target.focus();
       selectCase(indexFromHash(target.getAttribute("href")), { historyMode: "replace", announce: true });

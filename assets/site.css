@@ -74,7 +74,7 @@ nav a[aria-current]::after {
 :lang(en) main :is(h1, h2, h3, h4) { line-height: 1.22; text-wrap: balance; }
 :lang(en) .lead, :lang(en) .prose { line-height: 1.7; }
 
-/* 首頁 */
+/* Home page */
 .hero { display: grid; grid-template-columns: 52% 48%; align-items: center; padding-block: 32px 32px; }
 .case-picker {
   grid-column: 1 / -1; margin-bottom: 30px; padding: 15px 18px 17px;
@@ -171,7 +171,7 @@ nav a[aria-current]::after {
 .drawer-title { font-size: 1.2rem; margin: 8px 0 14px; }
 .project p { max-width: 46em; }
 
-/* 首頁基線與五層邏輯架構圖 */
+/* Home page: baseline and five-layer logical architecture diagram */
 .baseline-band {
   background: linear-gradient(180deg, #e9edf3 0%, var(--page) 100%);
   border-top: 1px solid var(--line);
@@ -235,7 +235,7 @@ nav a[aria-current]::after {
 .arch-card, .baseline-card, .bp-col, .bp-box, .bp-chips li { min-width: 0; }
 .arch-caption { margin-top: 18px; padding-top: 14px; border-top: 1px solid var(--line); font-size: .9rem; color: var(--muted); line-height: 1.7; }
 
-/* 研究架構頁：兩岸雙底座整體藍圖 */
+/* Architecture page: two-sided blueprint of both parties */
 .blueprint-card {
   margin-block: 24px 28px; background: linear-gradient(180deg, #f3f5f8 0%, var(--paper) 100%);
   border: 1px solid var(--line); border-radius: 14px; padding: clamp(18px, 2.3vw, 26px);
@@ -328,7 +328,7 @@ nav a[aria-current]::after {
 }
 .bp-net-grid b { display: block; color: #9ec0ff; font-size: .82rem; margin-bottom: 2px; }
 
-/* 共用資料表與狀態標籤 */
+/* Shared data tables and status tags */
 .table-wrap { overflow-x: auto; margin-block: 18px 22px; border: 1px solid var(--line); border-radius: 10px; background: var(--paper); }
 .data-table { width: 100%; border-collapse: collapse; font-size: .96rem; line-height: 1.6; text-align: left; overflow-wrap: break-word; }
 .data-table th, .data-table td { padding: 11px 15px; border-bottom: 1px solid var(--line); vertical-align: top; }
@@ -370,7 +370,7 @@ nav a[aria-current]::after {
 .status dl div + div { border-top: 1px solid var(--line); margin-top: 20px; padding-top: 20px; }
 .status dt { flex: none; color: var(--blue); font-weight: 650; }
 
-/* 共用內頁與長文 */
+/* Shared inner pages and long-form text */
 .inside { padding-block: 60px 78px; }
 .intro { margin-bottom: 42px; }
 .intro h1 { font-size: clamp(2.05rem, 3.6vw, 3.1rem); letter-spacing: -.035em; margin-block: 12px 16px; }
@@ -460,7 +460,7 @@ details > p { margin-bottom: 12px; }
 .checks { display: flex; flex-wrap: wrap; gap: 8px; padding: 0; list-style: none; margin-bottom: 22px; }
 .checks li { font-size: .95rem; color: #1b428b; background: var(--pale); border-radius: 5px; padding: 1px 10px; }
 
-/* 隨筆目錄與篇章 */
+/* Essay contents and articles */
 .book-page .reading { grid-template-columns: 280px minmax(0, 710px); }
 .essay-toc summary { font-size: .88rem; color: var(--blue); }
 .essay-toc summary b { display: block; font-size: 1.06rem; color: var(--ink); }
@@ -478,7 +478,7 @@ details > p { margin-bottom: 12px; }
 .series .icon, .essay-toc a .icon { width: 1em; height: 1em; vertical-align: middle; }
 .series h3 { margin: 12px 0 14px; font-size: clamp(1.27rem, 2vw, 1.51rem); }
 
-/* 排序實驗 */
+/* Ranking lab */
 .lab-layout { grid-template-columns: 220px minmax(0, 800px); }
 .lab-layout h2 .num { font-size: .8em; }
 .lab-layout h3 { margin-top: 32px; }
@@ -704,7 +704,7 @@ select { width: 100%; margin-top: 5px; padding: 5px 10px; min-height: 44px; font
   h2, h3 { break-after: avoid; }
 }
 
-/* 首頁研究架構摺疊入口 */
+/* Home page: collapsible research architecture */
 .research-notes { border-top: 1px solid var(--line); border-bottom: none; }
 .explore + .research-notes { border-top: 0; }
 .research-notes summary { padding-block: 24px; }

@@ -5,6 +5,9 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>AI Socket Governance and Succession v0.2 | AI Socket</title>
   <meta name="description" content="An independent specification for checking who may decide for a principal, who takes over after a change, and whether a decision was validly formed.">
+  <link rel="alternate" hreflang="en" href="./spec-v02.html">
+  <link rel="alternate" hreflang="zh-Hant-TW" href="./zh-tw/spec-v02.html">
+  <link rel="alternate" hreflang="x-default" href="./spec-v02.html">
   <link rel="icon" href="./assets/mark.svg" type="image/svg+xml">
   <link rel="stylesheet" href="./assets/site.css">
 </head>
@@ -535,7 +538,7 @@
         </section>
         <section id="section-12">
           <h2><span class="num">12.</span> What this draft tests in the architecture</h2>
-          <p>The <a href="https://github.com/ianTPE/ai-socket/blob/main/docs/architecture-stress-test.zh-TW.md">stress-test report</a> (Traditional Chinese) left two questions to executable tests.</p>
+          <p>The <a href="https://github.com/ianTPE/ai-socket/blob/main/docs/architecture-stress-test.md">stress-test report</a> left two questions to executable tests.</p>
           <ol>
             <li><strong>Can takeover, merger or division, and extinction share one event form?</strong> They can if the evaluator never needs <code>event_type</code>. Test 3 in §10 checks this. A failure would support splitting socket ⑰.</li>
             <li><strong>Does decision formation need its own result?</strong> It does if decisions with different statuses all have a valid chain of representation, and if the two evaluations share no records except bindings. The Q group and test 4 in §10 check this. If the results could be expressed by adding fields to socket ①, socket ⑱ would be unnecessary.</li>

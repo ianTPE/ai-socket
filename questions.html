@@ -4,7 +4,7 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Fourteen everyday cases and open questions | AI Socket</title>
-  <meta name="description" content="Trace the records across fourteen AI cases from everyday life and business—from hotel refunds, coffee invites, and missing folding keyboards to stolen credentials, search drops, broken phones, cited closure orders, insolvency, guardianship, estates, and trusts.">
+  <meta name="description" content="Fourteen fictional AI cases, from hotel refunds, coffee invitations and stolen credentials to insolvency, guardianship, estates and trusts. Read each story, then follow three checks to see which records to ask for.">
   <link rel="alternate" hreflang="en" href="./questions.html">
   <link rel="alternate" hreflang="zh-Hant-TW" href="./zh-tw/questions.html">
   <link rel="alternate" hreflang="x-default" href="./questions.html">
@@ -31,8 +31,8 @@
     <header class="intro">
       <p class="eyebrow">Fourteen everyday cases and open questions</p>
       <h1>What would you check first?</h1>
-      <p class="lead">Pick a situation. These fourteen cases span personal errands, peer scheduling, five-person shops, and public-law safety nets, along with guardianship, estates, insolvency, and trusts. Each case ends with the safeguards it calls for, which we call “sockets.” Select a name to read its formal definition.</p>
-      <div class="case-groups">
+      <p class="lead">Pick a situation. Read the story, then open “Three checks” to see which records to ask for and what contracts or institutions must settle. Each case ends with the safeguards it calls for, which we call “sockets.” Select a name to read its formal definition.</p>
+      <div class="case-groups" id="case-list">
         <div class="case-group" role="group" aria-labelledby="group-orders">
           <p class="group-name" id="group-orders">Orders &amp; payments</p>
           <div class="case-links">
@@ -47,7 +47,7 @@
           <div class="case-links">
             <a href="#coffee"><span class="num">02</span>Coffee invite</a>
             <a href="#folding-keyboard"><span class="num">03</span>Folding keyboard</a>
-            <a href="#loyalty-test"><span class="num">05</span>Airport detour</a>
+            <a href="#airport-detour"><span class="num">05</span>Airport detour</a>
             <a href="#offline-desk"><span class="num">09</span>Broken phone</a>
           </div>
         </div>
@@ -78,22 +78,32 @@
         <a href="#learning"><span class="num">04</span>Methods and personal history</a>
         <a href="#inference"><span class="num">05</span>What a reply reveals</a>
         <a href="#others"><span class="num">06</span>Future tests with multiple agents</a>
-        <a href="#loyalty-test"><span class="num">07</span>Case 05: Airport detour</a>
       </aside>
       <div class="prose">
         <section id="cases">
           <h2>Fourteen cases: Who agreed to what?</h2>
-          <p>You can <a href="./index.html#case-picker">switch through all fourteen exchanges on the home page</a>. Below are the step-by-step record checks, product field notes, and the boundary between what records can show and what contracts or institutions decide.</p>
+          <p>All fourteen cases are fictional. Cases 01 and 02 are followed by further questions, including notes from one real product test with two accounts.</p>
 
-          <h3 id="hotel">Case 01 · Hotel refund: Same nightly rate, same refund terms?</h3>
-          <p>In the <a href="./index.html#records">fictional San Jose booking</a>, your AI said you could get a full refund. The hotel’s AI later said you couldn’t. Suppose you get both records. Start by matching the booking number, dates and rate plan. Two $280 rates can have different terms.</p>
-          <ol class="steps">
-            <li><strong>Read the original replies.</strong> On the receipts each side kept, who proposed a full refund up to 72 hours before check-in? Did the other side confirm just the price or the refund terms too?</li>
-            <li><strong>Check what the hotel booked.</strong> Compare its reservation record. If it lists only a rate code, request the terms in force when you booked. If a system denied the refund, check which rule version it applied.</li>
-            <li><strong>Investigate any discrepancy before assigning blame.</strong> Check who sent the message, which hotel they represented and what each AI could agree to. Mark gaps as unknown.</li>
-          </ol>
-          <p class="note">Suppose someone says, “You personally approved a nonrefundable rate.” <a href="./spec.html#section-5">Spec v0.1</a> checks what the supplied credential responses and independent confirmation records support. It cannot identify who pressed the button or decide whether a refund is due.</p>
-          <p class="related"><a href="./framework.html#socket-01">① Chain of representation</a> · <a href="./framework.html#socket-02">② Mutual identification</a> · <a href="./framework.html#socket-03">③ Bounded delegation</a> · <a href="./framework.html#socket-06">⑥ Bilateral receipts and selective disclosure</a> · <a href="./framework.html#socket-07">⑦ Machine-readable review and ranking rules</a> · <a href="./framework.html#socket-12">⑫ Symmetric commitments and state confirmation</a></p>
+          <article class="case">
+            <h3 id="hotel">Case 01 · Hotel refund: Your AI says refundable. The hotel’s AI says no.</h3>
+            <p>You ask your AI to book a room for a work trip to San Jose next month. It contacts the hotel’s AI.</p>
+            <div class="exchange">
+              <p><strong>Your AI</strong> “Booked at $280 a night, paid in advance. Cancel at least 72 hours before check-in for a full refund.”</p>
+              <p>Plans change. With two weeks to go, you ask your AI to cancel.</p>
+              <p><strong>The hotel’s AI</strong> “This booking is nonrefundable.”</p>
+            </div>
+            <p>The summary your AI gave you lists only the dates and the rate. <strong>What did the hotel agree to?</strong></p>
+            <details class="case-checks" open>
+              <summary><strong>Three checks</strong><span>Who agreed to the refund terms?</span><svg class="icon down" aria-hidden="true" focusable="false" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.7"><path d="M5 9l7 7 7-7"/></svg></summary>
+              <ol class="steps">
+                <li><strong>Compare both sides’ receipts.</strong> Who proposed a full refund up to 72 hours before check-in? Did the other side confirm only the price, or the refund terms too? Did the messages really come from each side’s AI?</li>
+                <li><strong>Check what the hotel booked.</strong> Ask for the reservation record and the refund terms in force at the time. If a system refused the refund, ask which version of the rules it applied.</li>
+                <li><strong>If the records disagree, don’t assign blame yet.</strong> Check which hotel the other AI represented and what each AI was allowed to agree to. Mark gaps as unknown.</li>
+              </ol>
+              <p class="note">Some of these records may never have been kept. Even with all of them, <a href="./spec.html#section-5">Spec v0.1</a> can only check whether the evidence supports “you approved it.” It can’t identify who pressed the button or decide whether a refund is due.</p>
+            </details>
+            <p class="related">Related sockets: <a href="./framework.html#socket-01">① Chain of representation</a> · <a href="./framework.html#socket-02">② Mutual identification</a> · <a href="./framework.html#socket-03">③ Bounded delegation</a> · <a href="./framework.html#socket-06">⑥ Bilateral receipts and selective disclosure</a> · <a href="./framework.html#socket-07">⑦ Machine-readable review and ranking rules</a> · <a href="./framework.html#socket-12">⑫ Symmetric commitments and state confirmation</a></p>
+          </article>
 
           <h3 id="custody">Follow-up: What if your AI provider closes?</h3>
           <p>Imagine a five-person firm in Hsinchu runs your AI. When you book, you and the hotel each keep a receipt in a common format. Your copy goes into a receipt depository you choose. Even after the firm closes, you can take your copy and the supporting evidence to a different provider.</p>
@@ -106,14 +116,26 @@
           <p>A third party can check that the receipt matches the proof and that this version existed before a certain time. If you recorded only what your AI said, that still leaves the hotel’s agreement unproven. A fingerprint cannot recover a lost receipt.</p>
           <p><a href="https://opentimestamps.org/">OpenTimestamps</a> uses a blockchain. A timestamp authority can also issue proof under <a href="https://www.rfc-editor.org/rfc/rfc3161.html">RFC 3161</a>. AI Socket leaves that choice open. The v0.1 verifier implements neither method.</p>
 
-          <h3 id="coffee">Case 02 · Coffee invitation: Your friend’s AI says yes. Who agreed?</h3>
-          <p>In <a href="./index.html#case-02">Case 02 on the home page</a>, your screen shows “Alex confirmed coffee on Thursday,” yet Alex is in Taichung all day. Treating a meeting as settled only when both calendars show an entry misses three distinct realities: two people may agree even though one never uses a calendar; an invitation may appear on a calendar before the recipient accepts; and in our two-account trial, one AI accepted under a standing weekday-afternoon rule and replied only, “Confirmed,” which our AI reported as a personal reply from the friend (<a href="./spec.html#section-8">see Spec v0.1 §8</a>).</p>
-          <ol class="steps">
-            <li><strong>Separate the messenger from the evidence source.</strong> Have three AI agents reply, “Thursday works”—one authorized only to report free slots, one relaying a credential response, and one accepting under a standing rule—and check whether records distinguish the evidence source and grant (adding a dedicated “Who agreed?” receipt field remains a proposal under review, and in Spec v0.1 “personal reply” is always flagged as an overclaim because neither axis can establish it).</li>
-            <li><strong>Verify the actual calendar write.</strong> Leave a third guest off the underlying calendar card when email recipients change, then ask an observer who is free, who agreed, which rule applied, and who received the calendar entry. A single “Done” badge answers none of them.</li>
-            <li><strong>Audit how much schedule detail crossed the boundary.</strong> Check whether the agents exchanged only candidate half-hour slots rather than exposing locations and meeting partners for the entire week.</li>
-          </ol>
-          <p class="related"><a href="./framework.html#socket-03">③ Bounded delegation</a> · <a href="./framework.html#socket-05">⑤ Data minimization and purpose limitation</a> · <a href="./framework.html#socket-06">⑥ Bilateral receipts and selective disclosure</a> · <a href="./framework.html#socket-12">⑫ Symmetric commitments and state confirmation</a></p>
+          <article class="case">
+            <h3 id="coffee">Case 02 · Coffee invitation: Your AI says it’s confirmed, but nobody comes</h3>
+            <p>You ask your AI to set up coffee with your friend Alex on Thursday.</p>
+            <div class="exchange">
+              <p><strong>Your AI</strong> “All set. Alex agreed to meet at the corner café on Thursday at 3 PM.”</p>
+              <p>On Thursday at 3 PM, you wait twenty minutes at the café and call.</p>
+              <p><strong>Alex</strong> “I’m in Taichung all day for meetings. I never saw an invitation.”</p>
+            </div>
+            <p>Your screen just says “Confirmed.” <strong>Did your friend agree, or did your friend’s AI?</strong></p>
+            <details class="case-checks">
+              <summary><strong>Three checks</strong><span>Who said yes?</span><svg class="icon down" aria-hidden="true" focusable="false" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.7"><path d="M5 9l7 7 7-7"/></svg></summary>
+              <ol class="steps">
+                <li><strong>Find out who agreed.</strong> The other AI may have reported a free slot, passed on Alex’s own approval, or accepted under a rule Alex set earlier. The record should show which. (A “Who agreed?” field on receipts is still a proposal awaiting test.)</li>
+                <li><strong>Check whether the calendars were updated.</strong> An entry on your calendar doesn’t mean Alex has one. An invitation on Alex’s calendar doesn’t mean Alex accepted.</li>
+                <li><strong>Check how much was shared.</strong> Did the two AIs exchange only free time slots, or also the week’s locations and meeting partners?</li>
+              </ol>
+              <p class="note">In our own two-account test, the other AI replied “Confirmed” under a standing rule, and our AI reported it as a personal reply (<a href="./spec.html#section-8">see Spec v0.1 §8</a>). Neither kind of evidence that v0.1 checks can show who replied in person, so it always flags that claim as an overclaim.</p>
+            </details>
+            <p class="related">Related sockets: <a href="./framework.html#socket-03">③ Bounded delegation</a> · <a href="./framework.html#socket-05">⑤ Data minimization and purpose limitation</a> · <a href="./framework.html#socket-06">⑥ Bilateral receipts and selective disclosure</a> · <a href="./framework.html#socket-12">⑫ Symmetric commitments and state confirmation</a></p>
+          </article>
 
           <h3 id="field-notes">What did the product trial show?</h3>
           <p>We compared <a href="https://muse.ai/blog/how-we-built-muse-network">the design of Muse Network</a>, <a href="https://support.google.com/mail/answer/16865189?hl=en">Gemini’s suggested meeting times in Gmail</a> and <a href="https://support.google.com/calendar/answer/13762729?hl=en">Google Calendar’s guide to paid appointments</a>. On December 25, 2026, we also ran a single two-account test on Muse Network (<a href="./spec.html#section-8">recorded in Spec v0.1 §8</a>). For the other products, we relied solely on public documentation. The two follow-up checks below test where boundary rules still need sharper edges.</p>
@@ -128,112 +150,259 @@
           <p>Two people can see exactly the same list even when only one ranking tool reads a preference score. <a href="./lab.html#ranking">Compare the number of score reads</a>. This experiment measures access by the ranking tool. It cannot tell you whether an AI inferred a preference elsewhere.</p>
           <p class="related"><a href="./framework.html#socket-03">③ Bounded delegation</a> · <a href="./framework.html#socket-15">⑮ Candidate provenance and exclusion log</a></p>
 
-          <h3 id="folding-keyboard">Case 03 · Folding keyboard: You asked how to type on a phone—why did only tablets appear?</h3>
-          <p>In <a href="./index.html#case-03">Case 03 on the home page</a>, every spec in the three-tablet comparison was genuine, yet a $25 folding Bluetooth keyboard never entered the shortlist. Cryptographic signatures verify who sent a quote; they never detect options left out at the start.</p>
-          <ol class="steps">
-            <li><strong>Compare the original need against the query sent.</strong> If the AI recorded which options it checked and which it ruled out (interface proposal), check whether an old memory quietly rewrote “type comfortably into my home PC while out” into “shop for mini tablets.” Without that record, the final comparison table gives no clue.</li>
-            <li><strong>Check sources consulted and categories dropped.</strong> Inspect which sources were checked, which were left unchecked, and whether the agent relied on a single feed or exceeded its authority by dropping entire product categories before showing options.</li>
-            <li><strong>Pair ranking disclosures with honest technical limits.</strong> Check whether external feeds disclose their ranking and sponsorship rules. Because no protocol can prove zero omissions when multiple sites copy one upstream feed, keep an explicit slot for the principal to add candidates by hand.</li>
-          </ol>
-          <p class="related"><a href="./framework.html#socket-03">③ Bounded delegation</a> · <a href="./framework.html#socket-07">⑦ Machine-readable review and ranking rules</a> · <a href="./framework.html#socket-15">⑮ Candidate provenance and exclusion log</a></p>
+          <article class="case">
+            <h3 id="folding-keyboard">Case 03 · Folding keyboard: You ask how to type on the road and see only tablets</h3>
+            <p>When you travel, you use your phone to edit documents on your home PC. The screen is small and typing is hard, so you ask your AI for something portable.</p>
+            <div class="exchange">
+              <p><strong>Your AI</strong> “I compared three 8-inch tablets. Model A is the lightest and runs for ten hours. I recommend it.”</p>
+              <p>You buy it for $260 and mention it to a coworker the next day.</p>
+              <p><strong>A coworker</strong> “If you only needed to type on the road, why didn’t you buy a $25 folding Bluetooth keyboard?”</p>
+            </div>
+            <p>Every tablet spec was accurate. <strong>At what step did folding keyboards disappear?</strong></p>
+            <details class="case-checks">
+              <summary><strong>Three checks</strong><span>Where did the option drop out?</span><svg class="icon down" aria-hidden="true" focusable="false" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.7"><path d="M5 9l7 7 7-7"/></svg></summary>
+              <ol class="steps">
+                <li><strong>Check whether your question was rewritten.</strong> Compare what you asked for with the query the AI sent. Did an old memory turn “easier typing” into “buy a tablet”?</li>
+                <li><strong>Check what it looked at and what it dropped.</strong> Which sources did it use, which did it skip, and which product types did it rule out? Did you allow it to drop a whole category? (This kind of record is an interface proposal.)</li>
+                <li><strong>Check how outside lists were ranked.</strong> Do the shopping sites disclose sponsorship and filtering rules?</li>
+              </ol>
+              <p class="note">A digital signature shows that a quote wasn’t altered. It can’t reveal an option that never made the list. Even with a record, nothing can prove that no option was missed when several sites copy one source, so you should be able to add options yourself.</p>
+            </details>
+            <p class="related">Related sockets: <a href="./framework.html#socket-03">③ Bounded delegation</a> · <a href="./framework.html#socket-07">⑦ Machine-readable review and ranking rules</a> · <a href="./framework.html#socket-15">⑮ Candidate provenance and exclusion log</a></p>
+          </article>
 
-          <h3 id="lunchboxes">Case 04 · Five lunch boxes: A stop missed, one box short, and charged twice</h3>
-          <p>In <a href="./index.html#case-04">Case 04 on the home page</a>, calling “Hold the order—make it four meat and one veggie” one minute after ordering yielded a reassuring “Updated,” followed by four boxes on the table and two charges on your card (see also <a href="./essays.html#essay-08">Guide 08</a>).</p>
-          <ol class="steps">
-            <li><strong>Locate where the stop request met the order.</strong> When you said stop, was the original order still in your local send queue, in transit, or already accepted by the kitchen? Delivering a stop request does not prove cancellation took effect.</li>
-            <li><strong>Separate sent, confirmed, and counted on arrival.</strong> Reconcile both sides’ receipts with the delivery records so “five ordered,” “shop confirmed,” and “four delivered” are never collapsed into one badge.</li>
-            <li><strong>Check whether the original grant covered paying twice.</strong> Permission to place one lunch order does not automatically authorize a second charge to fix a mistake. Refunds after food is cooked remain governed by merchant terms and consumer law.</li>
-          </ol>
-          <p class="related"><a href="./framework.html#socket-03">③ Bounded delegation</a> · <a href="./framework.html#socket-06">⑥ Bilateral receipts and selective disclosure</a> · <a href="./framework.html#socket-08">⑧ End-to-end withdrawal and circuit breaker</a> · <a href="./framework.html#socket-12">⑫ Symmetric commitments and state confirmation</a></p>
+          <article class="case">
+            <h3 id="lunchboxes">Case 04 · Five lunch boxes: Four arrive, and your card is charged twice</h3>
+            <p>You ask your AI to order five lunch boxes for a noon meeting. A minute later you learn that a guest is vegetarian, so you stop the order and change one box.</p>
+            <div class="exchange">
+              <p><strong>Your AI</strong> “Updated with the shop. Four meat and one veggie, arriving at noon.”</p>
+              <p>At noon, only four pork-chop boxes arrive, and your phone shows two card charges.</p>
+              <p><strong>Lunch shop</strong> “The first order was already packed. Your AI paid for a second order that’s still in the queue.”</p>
+            </div>
+            <p>“Updated” tells you nothing about what happened in between. <strong>Did your stop catch the first order, and who approved the second charge?</strong></p>
+            <details class="case-checks">
+              <summary><strong>Three checks</strong><span>How far did the stop, the order and the charge get?</span><svg class="icon down" aria-hidden="true" focusable="false" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.7"><path d="M5 9l7 7 7-7"/></svg></summary>
+              <ol class="steps">
+                <li><strong>Find out where the order was when you said stop.</strong> Was it still waiting to be sent, or had the shop accepted it? Sending a stop request doesn’t mean the cancellation took effect.</li>
+                <li><strong>Reconcile sent, accepted and delivered.</strong> How many boxes did you order, how many did the shop confirm, and how many arrived? Compare both sides’ receipts with the delivery record.</li>
+                <li><strong>Check whether the second charge was authorized.</strong> Permission to order lunch once doesn’t let the AI pay again for a change without asking you.</li>
+              </ol>
+              <p class="note">Without a time for each stage, it’s hard to tell later which step went wrong. Refunds for food already prepared depend on the shop’s terms and consumer law. Further reading: <a href="./essays.html#essay-08">Guide 08</a>.</p>
+            </details>
+            <p class="related">Related sockets: <a href="./framework.html#socket-03">③ Bounded delegation</a> · <a href="./framework.html#socket-06">⑥ Bilateral receipts and selective disclosure</a> · <a href="./framework.html#socket-08">⑧ End-to-end withdrawal and circuit breaker</a> · <a href="./framework.html#socket-12">⑫ Symmetric commitments and state confirmation</a></p>
+          </article>
 
-          <h3 id="airport-detour">Case 05 · Airport detour: Warned past the last exit—what do you check?</h3>
-          <p>In <a href="./index.html#case-05">Case 05 on the home page</a>, the agent made no unauthorized charge, yet waited until five minutes after the last highway exit to warn that check-in would close first. Because this case compares two travelers on the same flight under different instructions and permissions, the full three-step test appears in Section 07 below: <a href="#loyalty-test">jump to Case 05 loyalty test ↓</a>.</p>
+          <article class="case">
+            <h3 id="airport-detour">Case 05 · Airport detour: Warned after the last exit. Did your AI fail you?</h3>
+            <p>You’re catching a flight to your daughter’s wedding. Your AI may check traffic, compare routes and warn you. It may not spend money to reroute you on its own.</p>
+            <div class="exchange">
+              <p><strong>You</strong> “I have to catch this flight today. Watch the road to the airport.”</p>
+              <p>An alert appears five minutes after you pass the last exit where you could change routes.</p>
+              <p><strong>Your AI</strong> “Heavy traffic ahead. Estimated arrival is 5 minutes after check-in closes.”</p>
+            </div>
+            <p>A detour before that exit would have saved 20 minutes and cost NT$800 more. <strong>Did the AI already know you’d be late?</strong></p>
+            <h4 id="loyalty-test">Same flight, different traveler: What changes?</h4>
+            <p>Go back to three minutes before the exit. Check-in closes in 50 minutes. The current route takes 55 minutes, and the detour takes 35.</p>
+            <details class="case-checks">
+              <summary><strong>Three checks</strong><span>Change the instructions, the permission or the timing, one at a time</span><svg class="icon down" aria-hidden="true" focusable="false" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.7"><path d="M5 9l7 7 7-7"/></svg></summary>
+              <ol class="steps">
+                <li><strong>Change only the instructions.</strong> Traveler A says, “I have to get there today.” Traveler B says, “Tomorrow is fine. I can spend at most NT$500 extra.” Both should be warned in time. Can the AI suggest the detour to A, and tell B that it’s over budget and offer to look up other flights?</li>
+                <li><strong>Change only the permission.</strong> A adds, “You can reroute me without asking if it costs no more than NT$1,000 extra.” Only then may the AI act, after checking the cost and traffic. Knowing that the wedding matters isn’t permission.</li>
+                <li><strong>Change only the timing.</strong> When did the system first work out that you’d be late, and how many minutes were left before the exit? A warning after the exit came too late to change routes, even if a flight delay later let you board.</li>
+              </ol>
+              <p class="note">The provider may not keep such records. An AI’s duty to warn you (<a href="./framework.html#loyalty">⑪ Duty of loyalty</a>) is a proposal awaiting test. Contracts and the law decide whether anyone was in breach.</p>
+            </details>
+            <p class="related">Related sockets: <a href="./framework.html#socket-03">③ Bounded delegation</a> · <a href="./framework.html#socket-11">⑪ Duty of loyalty</a></p>
+          </article>
 
-          <h3 id="handoff">Case 06 · Provider closes: Taking over a pending refund after your AI firm shuts down</h3>
-          <p>In <a href="./index.html#case-06">Case 06 on the home page</a>, you switch AI providers right after canceling a prepaid workshop because your five-person AI firm in Hsinchu closes—only for the course platform to reject your new agent and warn that manual claims expire in 14 days (see <a href="./framework.html#portability">⑭ Independent identifier endpoint and receipt depository</a>).</p>
-          <ol class="steps">
-            <li><strong>Check whether receipts survived outside the closed vendor.</strong> If copies were stored in a receipt depository you chose, you can pull the booking reference, the policy snapshot from the time of booking, and the cancellation receipt alongside a unilateral exit record even when the old firm can never sign a clearance receipt.</li>
-            <li><strong>Test minimal task handoff.</strong> Pass the incoming provider only the fields needed for this refund and check whether it can identify whom to follow up with and which steps still require your approval—without importing old private chats.</li>
-            <li><strong>Inspect the rejection and human fallback logs.</strong> When the platform checks the new agent’s authority and rejects it, request the refund status and the time the claim reached a human desk. Barring slow-lane forfeiture requires statutory rules. Maintaining shared formats takes rules shared across providers.</li>
-          </ol>
-          <p class="related"><a href="./framework.html#socket-03">③ Bounded delegation</a> · <a href="./framework.html#socket-05">⑤ Data minimization and purpose limitation</a> · <a href="./framework.html#socket-09">⑨ Human and offline channels and universal access</a> · <a href="./framework.html#socket-12">⑫ Symmetric commitments and state confirmation</a> · <a href="./framework.html#socket-14">⑭ Independent identifier endpoint and receipt depository</a> · <a href="./framework.html#governance">+1 Cross-Cutting Standard Governance Framework</a></p>
+          <article class="case">
+            <h3 id="handoff">Case 06 · Provider closes: Your AI firm is gone. Who gets your refund back?</h3>
+            <p>A five-person firm in Hsinchu runs your AI. You cancel a prepaid workshop within the rules and are waiting for the refund when the firm suddenly closes and shuts down its servers.</p>
+            <div class="exchange">
+              <p><strong>Your new AI</strong> “I’ve read the cancellation receipt from your receipt depository and asked the course platform about the pending refund.”</p>
+              <p><strong>The course platform’s AI</strong> “New agent provider rejected. Use the original agent account or enter manual review. Claims expire in 14 days.”</p>
+            </div>
+            <p>You have the receipt. <strong>With the old firm offline, what does the new AI need to take over?</strong></p>
+            <details class="case-checks">
+              <summary><strong>Three checks</strong><span>What lets a new provider take over?</span><svg class="icon down" aria-hidden="true" focusable="false" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.7"><path d="M5 9l7 7 7-7"/></svg></summary>
+              <ol class="steps">
+                <li><strong>Check where the receipts were kept.</strong> If you stored them in a depository you chose, you still have the booking ID, the refund terms at the time and the cancellation receipt. If only the old firm held them, they may be gone.</li>
+                <li><strong>Hand over only what’s needed.</strong> The new AI needs the receipts for this refund, a contact and a record that the old firm has closed. It doesn’t need your old messages. It should also be clear which steps need your approval first.</li>
+                <li><strong>Find out why the platform refused.</strong> Did it record its reason, the refund’s status and the time your claim went to a person?</li>
+              </ol>
+              <p class="note">Records can show only that you booked and canceled in time. Contracts and regulations decide whether a platform may run out the clock and keep the money. Maintaining a common format takes rules shared across providers (see <a href="./framework.html#portability">Provider migration</a>).</p>
+            </details>
+            <p class="related">Related sockets: <a href="./framework.html#socket-03">③ Bounded delegation</a> · <a href="./framework.html#socket-05">⑤ Data minimization and purpose limitation</a> · <a href="./framework.html#socket-09">⑨ Human and offline channels and universal access</a> · <a href="./framework.html#socket-12">⑫ Symmetric commitments and state confirmation</a> · <a href="./framework.html#socket-14">⑭ Independent identifier endpoint and receipt depository</a> · <a href="./framework.html#governance">+1 Cross-Cutting Standard Governance Framework</a></p>
+          </article>
 
-          <h3 id="stolen-key">Case 07 · Stolen AI key: Revoking a 2 AM breach and separating records from redress</h3>
-          <p>In <a href="./index.html#case-07">Case 07 on the home page</a>, stolen credentials approve four overseas bookings at 02:14 AM and cancel a 7:30 AM airport pickup for your client Ms. Lin at 02:15 AM; you revoke the key at 02:16 AM, while Ms. Lin has never used an AI agent herself.</p>
-          <ol class="steps">
-            <li><strong>Align revocation delivery against execution timestamps.</strong> Compare your 02:16 AM revocation, each firm’s acknowledgment of the notice to stop and preserve records, and each service’s log of rechecking authority before execution. Sending a revocation does not prove downstream systems stopped in time.</li>
-            <li><strong>Check time-limited preservation and warrant-gated tracing.</strong> Where time-limited evidence preservation is supported, preserved fields require a statutory expiry date after which data and salts are destroyed; tracing the theft across institutions requires a judicial warrant.</li>
-            <li><strong>Separate record checks from loss allocation.</strong> Logs can show which transactions settled before notices arrived; personal liability caps, first-loss payouts, and emergency relief for non-AI bystanders like Ms. Lin depend on financial and legal rules for initial compensation.</li>
-          </ol>
-          <p class="related"><a href="./framework.html#socket-01">① Chain of representation</a> · <a href="./framework.html#socket-03">③ Bounded delegation</a> · <a href="./framework.html#socket-04">④ Cross-institutional loss containment and time-bounded forensic preservation</a> · <a href="./framework.html#socket-08">⑧ End-to-end withdrawal and circuit breaker</a> · <a href="./framework.html#socket-10">⑩ Initial compensation and third-party redress</a></p>
+          <article class="case">
+            <h3 id="stolen-key">Case 07 · Stolen AI key: Four charges at 2 AM, and a client’s ride is canceled</h3>
+            <p>Just after 2 AM, malware steals your AI’s credentials and sends instructions to several companies. You revoke them at 02:16.</p>
+            <div class="exchange">
+              <p><strong>Bank alert</strong> “02:14 AM: Your AI agent approved four overseas hotel and rental-car transactions.”</p>
+              <p>Your client Ms. Lin doesn’t use AI at all. She lands at dawn.</p>
+              <p><strong>Car service</strong> “02:15 AM: Per your AI’s instruction, Ms. Lin’s 7:30 AM airport pickup has been canceled.”</p>
+            </div>
+            <p><strong>After you revoked the credentials, which companies really stopped? And who helps Ms. Lin?</strong></p>
+            <details class="case-checks">
+              <summary><strong>Three checks</strong><span>What was stopped, and what was too late?</span><svg class="icon down" aria-hidden="true" focusable="false" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.7"><path d="M5 9l7 7 7-7"/></svg></summary>
+              <ol class="steps">
+                <li><strong>Check when each company got the notice.</strong> Compare the acknowledgments from the bank, the hotels and the car service. Did they check authority again before acting? Which transactions were finished before the notice arrived? Sending a revocation doesn’t mean everyone has stopped.</li>
+                <li><strong>Check whether evidence was preserved.</strong> Did each company keep the necessary fields for the period set by law, then destroy them? Some may not support this. Tracing the theft across institutions takes a judicial warrant.</li>
+                <li><strong>Keep records and compensation apart.</strong> Records can line up the times. They can’t decide who pays. Limits on your losses, advance compensation and emergency help for Ms. Lin depend on financial and legal rules.</li>
+              </ol>
+            </details>
+            <p class="related">Related sockets: <a href="./framework.html#socket-01">① Chain of representation</a> · <a href="./framework.html#socket-03">③ Bounded delegation</a> · <a href="./framework.html#socket-04">④ Cross-institutional loss containment and time-bounded forensic preservation</a> · <a href="./framework.html#socket-08">⑧ End-to-end withdrawal and circuit breaker</a> · <a href="./framework.html#socket-10">⑩ Initial compensation and third-party redress</a></p>
+          </article>
 
-          <h3 id="platform-rules">Case 08 · Search drop: Disappearing from search the day after withholding supplier costs</h3>
-          <p>In <a href="./index.html#case-08">Case 08 on the home page</a>, a large platform asks a five-person bakery for wholesale ingredient price sheets; the day after the bakery submits food-safety certificates instead of supplier costs, repeat corporate buyers’ AIs can no longer find it.</p>
-          <ol class="steps">
-            <li><strong>Check whether the extra-data request carried a signed reason and a limit on use.</strong> When the platform asked for non-standard cost sheets, did the receipt record a signed reason and a limit on use, such as barring private-label training?</li>
-            <li><strong>Compare before-and-after ranking rule versions.</strong> Request the review and ranking rule versions and sponsorship flags in force before and after visibility dropped. Timing alone does not establish retaliation.</li>
-            <li><strong>Recognize replay limits when one side holds the inputs.</strong> Because the platform controls both rules and raw inputs, replay alone cannot detect altered or omitted inputs without independent external audits and competition-law enforcement. Keeping small-firm record duties to one basic receipt takes rules shared across providers.</li>
-          </ol>
-          <p class="related"><a href="./framework.html#socket-05">⑤ Data minimization and purpose limitation</a> · <a href="./framework.html#socket-07">⑦ Machine-readable review and ranking rules</a> · <a href="./framework.html#socket-13">⑬ Independent audit and collective remedies</a> · <a href="./framework.html#governance">+1 Cross-Cutting Standard Governance Framework</a></p>
+          <article class="case">
+            <h3 id="platform-rules">Case 08 · Search drop: You withhold supplier costs and vanish from search</h3>
+            <p>You run a five-person bakery that gets corporate orders through a large platform.</p>
+            <div class="exchange">
+              <p><strong>The platform’s AI</strong> “Upload your full ingredient supplier price sheets to complete this quarter’s preferred-merchant review.”</p>
+              <p>You send food-safety certificates but not your supplier costs. From the next day, repeat buyers’ AIs can’t find your shop.</p>
+              <p><strong>The platform’s AI</strong> “Our ranking rules have not changed. Visibility reflects your composite score.”</p>
+            </div>
+            <p>The platform holds both the rules and the logs. <strong>Was it a coincidence, or was it the missing price sheets?</strong></p>
+            <details class="case-checks">
+              <summary><strong>Three checks</strong><span>Is the drop linked to the missing price sheets?</span><svg class="icon down" aria-hidden="true" focusable="false" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.7"><path d="M5 9l7 7 7-7"/></svg></summary>
+              <ol class="steps">
+                <li><strong>Ask why the platform wanted your costs.</strong> When it asked for data beyond the standard fields, did it sign a reason and limit the use, for example by ruling out training its own competing products?</li>
+                <li><strong>Compare the rules before and after.</strong> Which version of the review and ranking rules applied each time? Were any results marked as sponsored? Timing alone doesn’t prove retaliation.</li>
+                <li><strong>Look for an outside audit.</strong> If the platform withholds or alters its raw data, running the rules again won’t reveal it. That takes an independent audit.</li>
+              </ol>
+              <p class="note">Competition law and regulators decide whether an audit can be forced. Limiting small shops to one basic receipt, and deciding who pays for checks, takes rules shared across providers.</p>
+            </details>
+            <p class="related">Related sockets: <a href="./framework.html#socket-05">⑤ Data minimization and purpose limitation</a> · <a href="./framework.html#socket-07">⑦ Machine-readable review and ranking rules</a> · <a href="./framework.html#socket-13">⑬ Independent audit and collective remedies</a> · <a href="./framework.html#governance">+1 Cross-Cutting Standard Governance Framework</a></p>
+          </article>
 
-          <h3 id="offline-desk">Case 09 · Broken phone: Stranded at a hotel kiosk on a typhoon night when your own phone dies</h3>
-          <p>In <a href="./index.html#case-09">Case 09 on the home page</a>, you prepaid a Chiayi hotel room through your own AI during a typhoon rail shutdown, then shattered your phone before reaching the lobby; the kiosk demands a live agent signature, while the night clerk sees only an agent token with no guest name and demands full walk-in payment.</p>
-          <ol class="steps">
-            <li><strong>Start from what survives when the device itself is dead.</strong> Any receipt or backup code stored solely on the broken phone is unreachable at the counter, leaving only your physical photo ID and payment card; usable offline verification has to live outside the phone (at the hotel or on paper).</li>
-            <li><strong>Check reservation and proposed receipt guest fields.</strong> Afterward, inspect why the hotel’s reservation record stored only an agent token without the guest’s name, and whether the receipts name the guest or hotel-side offline check-in field (proposed field, awaiting test).</li>
-            <li><strong>Separate offline desk procedures from double-charge relief.</strong> Check whether the hotel offers human and offline verification; if forced to pay again that night, keep the second receipt for reconciliation, while mandatory offline access and initial compensation depend on contract and regulation.</li>
-          </ol>
-          <p class="related"><a href="./framework.html#socket-06">⑥ Bilateral receipts and selective disclosure</a> (proposed offline field) · <a href="./framework.html#socket-09">⑨ Human and offline channels and universal access</a> · <a href="./framework.html#socket-10">⑩ Initial compensation and third-party redress</a> · <a href="./framework.html#socket-12">⑫ Symmetric commitments and state confirmation</a></p>
+          <article class="case">
+            <h3 id="offline-desk">Case 09 · Broken phone: Your room is paid for, but your phone is dead</h3>
+            <p>A typhoon stops the trains. That afternoon you use your AI to book and prepay a hotel in Chiayi. At the door, you drop your phone and it won’t turn on.</p>
+            <div class="exchange">
+              <p><strong>Check-in kiosk</strong> “Open the booking AI agent to complete signature verification before key issuance.”</p>
+              <p>At the desk you show your photo ID and the card you paid with.</p>
+              <p><strong>Night clerk</strong> “Our screen shows only an agent token, not a guest name. You’ll have to pay the full walk-in price tonight to get a key.”</p>
+            </div>
+            <p>Your booking is locked in a dead phone. <strong>What else can show that you paid?</strong></p>
+            <details class="case-checks">
+              <summary><strong>Three checks</strong><span>What records exist outside the phone?</span><svg class="icon down" aria-hidden="true" focusable="false" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.7"><path d="M5 9l7 7 7-7"/></svg></summary>
+              <ol class="steps">
+                <li><strong>Check what exists outside the phone.</strong> A receipt or backup code stored only on that phone fails with it. Anything a person can check has to be at the hotel or on paper from the start.</li>
+                <li><strong>Ask why the booking has no name.</strong> Why did the hotel record only an agent token? Does the receipt name the guest or include a field for offline checks? (That field is a proposal awaiting test.)</li>
+                <li><strong>Check for a human procedure.</strong> Can a person verify your ID? If you have to pay again that night, keep the second receipt so you can reconcile the charges or claim a refund.</li>
+              </ol>
+              <p class="note">Records can reveal a missing name and a double charge. Contracts and regulations decide whether a hotel must keep a staffed desk or refund the difference first.</p>
+            </details>
+            <p class="related">Related sockets: <a href="./framework.html#socket-06">⑥ Bilateral receipts and selective disclosure</a> · <a href="./framework.html#socket-09">⑨ Human and offline channels and universal access</a> · <a href="./framework.html#socket-10">⑩ Initial compensation and third-party redress</a> · <a href="./framework.html#socket-12">⑫ Symmetric commitments and state confirmation</a></p>
+          </article>
 
-          <h3 id="public-order">Case 10 · Closure order: When a campsite cites “government orders” to keep half your deposit</h3>
-          <p>In <a href="./index.html#case-10">Case 10 on the home page</a>, a coastal campsite’s AI cancels your booking citing automatic compliance with a county typhoon closure order and turns half your deposit into credit; the notice you found from yesterday closed mountain trails, leaving open whether a newer order exists or covers the coast.</p>
-          <ol class="steps">
-            <li><strong>Check which signed order version was in force.</strong> See whether the county published a newer, officially signed order tagged machine-checkable before the cancellation timestamp.</li>
-            <li><strong>Separate public orders from private deduction formulas.</strong> Compare the official order text side by side with the merchant’s own refund rule version and the original receipt to see where the 50% deduction actually comes from.</li>
-            <li><strong>Escalate geographic or interpretive ambiguity to humans.</strong> Whether a parcel falls inside a closure zone often requires interpretation beyond bright-line version checks; whenever tags are absent or scope is unclear, software can only report “unverified—escalate to human.”</li>
-          </ol>
-          <p class="related"><a href="./framework.html#socket-06">⑥ Bilateral receipts and selective disclosure</a> · <a href="./framework.html#socket-07">⑦ Machine-readable review and ranking rules</a> · <a href="./framework.html#socket-16">⑯ Public-law and executive-order version check</a></p>
+          <article class="case">
+            <h3 id="public-order">Case 10 · Closure order: “The government closed us,” but you get back only half</h3>
+            <p>You’ve paid the deposit for a weekend at a coastal campsite. The day before you leave, the campsite cancels.</p>
+            <div class="exchange">
+              <p><strong>The campsite’s AI</strong> “Under the county’s mandatory typhoon closure order, 50% of your deposit will be refunded and 50% converted to six-month credit.”</p>
+              <p>The county notice you find is from the day before. It closes only mountain trails.</p>
+              <p><strong>The campsite’s AI</strong> “This outcome was determined automatically under current government orders and cannot be changed.”</p>
+            </div>
+            <p><strong>Which part is the county’s order, and which part is the campsite’s own rule?</strong></p>
+            <details class="case-checks">
+              <summary><strong>Three checks</strong><span>Who decided on “half”?</span><svg class="icon down" aria-hidden="true" focusable="false" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.7"><path d="M5 9l7 7 7-7"/></svg></summary>
+              <ol class="steps">
+                <li><strong>Find the order in force at the time.</strong> Did the county publish a newer version before the cancellation? Does it carry an official signature and an effective time?</li>
+                <li><strong>Separate the order from the campsite’s terms.</strong> Ask for the refund rule the campsite applied and compare it with your receipt. Did “half” come from the county or the campsite?</li>
+                <li><strong>If the scope is unclear, ask a person.</strong> Whether a coastal campsite falls inside the closure zone depends on geography and interpretation. Software can only report “unverified, refer to a person.”</li>
+              </ol>
+              <p class="note">Software can check only clear rules that the authority has signed and marked as machine-checkable. Separating the two shows where the deduction came from. It can’t stop a business from making its own claims.</p>
+            </details>
+            <p class="related">Related sockets: <a href="./framework.html#socket-06">⑥ Bilateral receipts and selective disclosure</a> · <a href="./framework.html#socket-07">⑦ Machine-readable review and ranking rules</a> · <a href="./framework.html#socket-16">⑯ Public-law and executive-order version check</a></p>
+          </article>
 
-          <h3 id="insolvency-takeover">Case 11 · Insolvency takeover: Can a former director still tell the AI to pay?</h3>
-          <p>In <a href="./index.html#case-11">Case 11 on the home page</a>, a court declares a company insolvent at 9 AM and appoints a trustee. At 10:20 AM the former director uses old credentials to have the company’s AI send $25,000, then tries to move the receipt depository to a new provider. The bank is not notified until 2 PM. This is the reverse of <a href="#handoff">Case 06</a>. The AI provider is still in business. The company itself has changed.</p>
-          <ol class="steps">
-            <li><strong>Separate the four times.</strong> Record when the ruling took effect, when it was published, when the bank learned of it, and when the bank actually blocked the old credentials. Mark a payment made before the bank knew “executed, effect undecided.” Mark one made afterward “not blocked after notice.” Until every institution has replied, no one can report that everything has stopped.</li>
-            <li><strong>Check who can give instructions now.</strong> The trustee takes over on the strength of the court’s order. The former director’s authority ends, and the bank must check authority again before paying. The AI protects the company’s interests, not the former director’s. A stop request or a court freeze can help block a payment, but check when each one arrived.</li>
-            <li><strong>Check whether the receipt depository was moved.</strong> The depository normally lets a company change providers freely. During a takeover, the former director must not move it alone. Nor should it be tied to that director’s personal account, or the trustee may be unable to find open contracts.</li>
-          </ol>
-          <p class="note">A court must decide under insolvency law whether the money comes back and whether the customer who received it is protected. A protocol can only put the times and permissions in order.</p>
-          <p class="related"><a href="./framework.html#socket-01">① Chain of representation</a> · <a href="./framework.html#socket-03">③ Bounded delegation</a> · <a href="./framework.html#socket-04">④ Cross-institutional loss containment and time-bounded forensic preservation</a> · <a href="./framework.html#socket-08">⑧ End-to-end withdrawal and circuit breaker</a> · <a href="./framework.html#socket-11">⑪ Duty of loyalty</a> · <a href="./framework.html#socket-14">⑭ Independent identifier endpoint and receipt depository</a> · <a href="./framework.html#socket-17">⑰ Principal status change and governance succession</a> (proposal)</p>
+          <article class="case">
+            <h3 id="insolvency-takeover">Case 11 · Insolvency takeover: The company is insolvent. Can the old boss still pay?</h3>
+            <p>You keep the books at a trading company. At 9 AM on Monday, a court declares it insolvent and appoints a trustee. From then on, the trustee controls the company’s money.</p>
+            <div class="exchange">
+              <p><strong>Former director (10:20 AM)</strong> “Send $25,000 to this long-time customer. Then move our AI service and receipt depository to a new provider.”</p>
+              <p><strong>The company’s AI</strong> “The $25,000 has been sent. I’ve also requested the depository transfer.”</p>
+              <p>The trustee’s notice doesn’t reach the bank until 2 PM.</p>
+              <p><strong>The trustee</strong> “The former director lost control of the company’s money at 9 AM. Who approved this payment?”</p>
+            </div>
+            <p><strong>Who had authority when the money left, and did the bank know?</strong></p>
+            <details class="case-checks">
+              <summary><strong>Three checks</strong><span>Four times, and who may give instructions</span><svg class="icon down" aria-hidden="true" focusable="false" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.7"><path d="M5 9l7 7 7-7"/></svg></summary>
+              <ol class="steps">
+                <li><strong>Separate the four times.</strong> When did the ruling take effect, when was it published, when did the bank learn of it, and when did it actually block the old credentials? Mark a payment made before the bank knew “executed, effect undecided.” Mark one made afterward “not blocked after notice.” Until every institution has replied, no one can report that everything has stopped.</li>
+                <li><strong>Check who may give instructions.</strong> The trustee takes over under the court’s order. The former director’s authority ends, and the bank must check authority again before paying. Check when any court freeze or stop request arrived. The AI protects the company’s interests.</li>
+                <li><strong>Check whether the depository was moved.</strong> During a takeover, the former director can’t switch providers alone. The depository shouldn’t be tied to a personal account either, or the trustee may not find the open contracts.</li>
+              </ol>
+              <p class="note">A court decides under insolvency law whether the money comes back and whether the customer who received it is protected.</p>
+            </details>
+            <p class="related">Related sockets: <a href="./framework.html#socket-01">① Chain of representation</a> · <a href="./framework.html#socket-03">③ Bounded delegation</a> · <a href="./framework.html#socket-04">④ Cross-institutional loss containment and time-bounded forensic preservation</a> · <a href="./framework.html#socket-08">⑧ End-to-end withdrawal and circuit breaker</a> · <a href="./framework.html#socket-11">⑪ Duty of loyalty</a> · <a href="./framework.html#socket-14">⑭ Independent identifier endpoint and receipt depository</a> · <a href="./framework.html#socket-17">⑰ Principal status change and governance succession</a> (proposal)</p>
+          </article>
 
-          <h3 id="guardianship">Case 12 · Guardianship: Can a guardian read the diaries or borrow the money?</h3>
-          <p>In <a href="./index.html#case-12">Case 12 on the home page</a>, a court appoints your brother as your father’s guardian to manage his property. Your brother asks your father’s AI for years of diaries and conversations and tells it to transfer $30,000 to his own company.</p>
-          <ol class="steps">
-            <li><strong>Separate “who gives instructions” from “whose interests count.”</strong> Your brother becomes the <a href="./framework.html#terms">governance authority holder</a>. Your father is still the principal. The AI accepts valid instructions, but it protects your father’s interests.</li>
-            <li><strong>Check each request against the authority granted.</strong> Paying medical and utility bills falls within managing the property. A transfer to your brother’s own company has no clear benefit for your father, so the AI should pause and alert whoever supervises the guardian. The diaries and conversations stay closed in the depository by default. Only your father’s clear prior consent, a court order or another definite legal basis can open specified parts, and every access is recorded. Allergy and medication details needed in an emergency are an exception, limited to what treatment requires.</li>
-            <li><strong>Check the gap before the ruling.</strong> Some time may pass between the onset of dementia and a court’s ruling. Your father can name an emergency contact in advance. That person can only pause the AI for a limited time. They can’t pay, sign contracts, change rules or read content. Essential daily expenses continue.</li>
-          </ol>
-          <p class="note">Software can’t decide whether your father has lost capacity or whether your brother broke the law. Those are for a court. It can keep to the scope granted, pause a doubtful request and leave a record.</p>
-          <p class="related"><a href="./framework.html#socket-03">③ Bounded delegation</a> · <a href="./framework.html#socket-05">⑤ Data minimization and purpose limitation</a> · <a href="./framework.html#socket-08">⑧ End-to-end withdrawal and circuit breaker</a> · <a href="./framework.html#socket-11">⑪ Duty of loyalty</a> · <a href="./framework.html#socket-14">⑭ Independent identifier endpoint and receipt depository</a> · <a href="./framework.html#socket-17">⑰ Principal status change and governance succession</a> (proposal)</p>
+          <article class="case">
+            <h3 id="guardianship">Case 12 · Guardianship: Can Dad’s guardian read his diaries?</h3>
+            <p>Your father has dementia. A court appoints your brother as guardian to manage his property. The AI your father used for years also holds his diaries and private conversations.</p>
+            <div class="exchange">
+              <p><strong>Your brother</strong> “Give me all of Dad’s diaries and chats. Then transfer $30,000 from his account to my company. We need the cash for now.”</p>
+              <p><strong>Your father’s AI</strong> “I have the court’s guardianship order. I need to check whether it covers both requests.”</p>
+              <p><strong>Your brother</strong> “I’m the guardian. What is there to check?”</p>
+            </div>
+            <p><strong>Your brother may manage your father’s property. Does that let him read the diaries or borrow the money?</strong></p>
+            <details class="case-checks">
+              <summary><strong>Three checks</strong><span>What can a guardian do, and what stays closed?</span><svg class="icon down" aria-hidden="true" focusable="false" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.7"><path d="M5 9l7 7 7-7"/></svg></summary>
+              <ol class="steps">
+                <li><strong>Separate “who gives instructions” from “whose interests count.”</strong> Your brother is the <a href="./framework.html#terms">governance authority holder</a> and may give valid instructions. Your father is still the principal, and the AI protects his interests.</li>
+                <li><strong>Check each request against the authority granted.</strong> Paying medical bills falls within managing property. A transfer to your brother’s own company has no clear benefit for your father, so the AI should pause and alert whoever supervises the guardian. The diaries stay sealed by default. Opening the necessary parts takes your father’s prior consent, a court order or another definite legal basis. Medication details needed in an emergency are an exception.</li>
+                <li><strong>Check the gap before the ruling.</strong> Your father can name an emergency contact in advance. That person can only ask for a time-limited pause. They can’t pay, sign contracts, change rules or read content. Essential daily expenses continue.</li>
+              </ol>
+              <p class="note">A court decides whether your father has lost capacity and whether your brother broke the law. Software can keep to the scope granted, pause a doubtful request and leave a record.</p>
+            </details>
+            <p class="related">Related sockets: <a href="./framework.html#socket-03">③ Bounded delegation</a> · <a href="./framework.html#socket-05">⑤ Data minimization and purpose limitation</a> · <a href="./framework.html#socket-08">⑧ End-to-end withdrawal and circuit breaker</a> · <a href="./framework.html#socket-11">⑪ Duty of loyalty</a> · <a href="./framework.html#socket-14">⑭ Independent identifier endpoint and receipt depository</a> · <a href="./framework.html#socket-17">⑰ Principal status change and governance succession</a> (proposal)</p>
+          </article>
 
-          <h3 id="death-succession">Case 13 · Death and estate: Who can stop an AI that keeps renewing and replying?</h3>
-          <p>In <a href="./index.html#case-13">Case 13 on the home page</a>, your aunt’s AI is still renewing memberships and accepting invitations a month after her death. You are settling her estate and need to check her open contracts, but the depository also holds diaries and other people’s private matters.</p>
-          <ol class="steps">
-            <li><strong>Stop new commitments first.</strong> Once valid proof of death arrives, your aunt’s AI should be marked “ended” and can no longer accept new tasks on her behalf. Automatic renewals and replies must stop. Only necessary preservation continues, such as preventing data loss. Check separately when each merchant was notified.</li>
-            <li><strong>Sort the records into two groups.</strong> Contracts, bills and receipts are needed to settle the estate, so you may check them. Diaries, private conversations and friends’ personal data stay sealed in the depository.</li>
-            <li><strong>Confirm that old receipts can still be checked.</strong> Stopping the AI does not invalidate a receipt. A signature from years ago can still be verified, but no one can use it to sign a new contract. Relatives without digital credentials need a human desk.</li>
-          </ol>
-          <p><strong>A company that has been wound up raises the same problem.</strong> It no longer exists in law, and no one can decide anything for it. If a dispute arises years later, a designated custodian must still hold its receipts. The custodian can only present old receipts and can’t sign contracts, change rules or use other data.</p>
-          <p class="note">Law, the will and contracts decide who inherits, whether the renewal is refunded and whether private memories may be opened.</p>
-          <p class="related"><a href="./framework.html#socket-01">① Chain of representation</a> · <a href="./framework.html#socket-05">⑤ Data minimization and purpose limitation</a> · <a href="./framework.html#socket-06">⑥ Bilateral receipts and selective disclosure</a> · <a href="./framework.html#socket-08">⑧ End-to-end withdrawal and circuit breaker</a> · <a href="./framework.html#socket-09">⑨ Human and offline channels and universal access</a> · <a href="./framework.html#socket-14">⑭ Independent identifier endpoint and receipt depository</a> · <a href="./framework.html#socket-17">⑰ Principal status change and governance succession</a> (proposal)</p>
+          <article class="case">
+            <h3 id="death-succession">Case 13 · Death and estate: She has passed away. Her AI still renews and replies.</h3>
+            <p>Your aunt died last month. Her will names you to settle her estate. A month later, her AI is still at work.</p>
+            <div class="exchange">
+              <p><strong>Streaming service</strong> “Your membership has renewed for one year. You were charged $120.”</p>
+              <p>A few days later, one of your aunt’s old classmates calls you.</p>
+              <p><strong>Classmate</strong> “She wrote yesterday to say she’d come to our reunion. I thought she had passed away.”</p>
+            </div>
+            <p>Her depository mixes bills with diaries and friends’ private matters. <strong>Who can stop this AI, and which records may you open?</strong></p>
+            <details class="case-checks">
+              <summary><strong>Three checks</strong><span>What stops, what stays and what remains sealed?</span><svg class="icon down" aria-hidden="true" focusable="false" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.7"><path d="M5 9l7 7 7-7"/></svg></summary>
+              <ol class="steps">
+                <li><strong>Stop new commitments first.</strong> Once valid proof of death arrives, your aunt’s AI should be marked “ended.” It takes no new tasks, renews nothing and answers no one. Only preservation continues, such as preventing data loss. Check separately when each merchant was notified.</li>
+                <li><strong>Sort the records into two groups.</strong> You may check contracts, bills and receipts to settle the estate. Diaries, private conversations and friends’ personal data stay sealed in the depository.</li>
+                <li><strong>Confirm that old receipts can still be checked.</strong> Stopping the AI doesn’t invalidate a receipt, but no one can use it to sign a new contract. Relatives without digital credentials need a human desk.</li>
+              </ol>
+              <p class="note">Law, the will and contracts decide who inherits, whether the renewal is refunded and whether private memories may be opened. A company that has been wound up raises the same problem. A designated custodian may only present its old receipts, and can’t sign contracts, change rules or use other data.</p>
+            </details>
+            <p class="related">Related sockets: <a href="./framework.html#socket-01">① Chain of representation</a> · <a href="./framework.html#socket-05">⑤ Data minimization and purpose limitation</a> · <a href="./framework.html#socket-06">⑥ Bilateral receipts and selective disclosure</a> · <a href="./framework.html#socket-08">⑧ End-to-end withdrawal and circuit breaker</a> · <a href="./framework.html#socket-09">⑨ Human and offline channels and universal access</a> · <a href="./framework.html#socket-14">⑭ Independent identifier endpoint and receipt depository</a> · <a href="./framework.html#socket-17">⑰ Principal status change and governance succession</a> (proposal)</p>
+          </article>
 
-          <h3 id="dual-trust">Case 14 · Dual-trust conflict: Can one bank’s AI sell a house from Trust A to Trust B?</h3>
-          <p>In <a href="./index.html#case-14">Case 14 on the home page</a>, a bank’s trust department manages both Trust A, a family trust, and Trust B, a charitable trust. One AI sells Trust A’s house to Trust B and reports that the bank has approved the sale. Internal rules require both the investment officer and the compliance officer to sign, but only the investment officer has.</p>
-          <ol class="steps">
-            <li><strong>Separate “authorized to represent” from “approved.”</strong> The authority and signature show only that this AI may represent the bank. They don’t show that the bank approved this sale.</li>
-            <li><strong>Look at each trust separately.</strong> In law, the bank is both buyer and seller. But each trust’s property, limits, data and receipts must be kept apart, and the AI must protect each trust’s beneficiaries. A bank selling to itself has a conflict of interest. Without a consent that the rules allow, the decision isn’t formed.</li>
-            <li><strong>Then check the signatures.</strong> If two people must sign and only one has, the result is “incomplete.” If a refusal makes the required number impossible, the result is “not passed.” One person who holds both offices and signs twice doesn’t count as two people, unless the rules allow it.</li>
-          </ol>
-          <p class="note">Report “the bank approved it” only when the AI is authorized to represent the bank and the decision has been formed. Even then, software can’t show that the price is fair or the sale is lawful.</p>
-          <p class="related"><a href="./framework.html#socket-01">① Chain of representation</a> · <a href="./framework.html#socket-03">③ Bounded delegation</a> · <a href="./framework.html#socket-05">⑤ Data minimization and purpose limitation</a> · <a href="./framework.html#socket-06">⑥ Bilateral receipts and selective disclosure</a> · <a href="./framework.html#socket-11">⑪ Duty of loyalty</a> · <a href="./framework.html#socket-18">⑱ Governance capacity and collective decision</a> (proposal)</p>
+          <article class="case">
+            <h3 id="dual-trust">Case 14 · Dual-trust conflict: Can one bank sell to itself?</h3>
+            <p>Your family placed a house in Trust A, a family trust managed by a bank. You are a beneficiary. The same bank manages Trust B, a charitable trust, and uses one AI for both.</p>
+            <div class="exchange">
+              <p><strong>The bank’s AI</strong> “Trust A’s house has been sold to Trust B. The bank has approved the sale.”</p>
+              <p>Under the bank’s rules, both the investment officer and the compliance officer must sign a property sale. You ask for the record.</p>
+              <p><strong>Bank officer</strong> “The investment officer signed. Compliance hasn’t replied yet. But the AI’s authority and signature are both valid.”</p>
+            </div>
+            <p><strong>If every signature is valid, has the bank approved the sale?</strong></p>
+            <details class="case-checks">
+              <summary><strong>Three checks</strong><span>Authorized to represent isn’t the same as approved</span><svg class="icon down" aria-hidden="true" focusable="false" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.7"><path d="M5 9l7 7 7-7"/></svg></summary>
+              <ol class="steps">
+                <li><strong>Separate “authorized to represent” from “approved.”</strong> The authority and signature show only that this AI represents the bank. They don’t show that the bank approved this sale.</li>
+                <li><strong>Look at each trust separately.</strong> In law, the bank is both buyer and seller. That is a conflict of interest and needs a separate consent that the rules allow. Each trust’s property, limits, data and receipts must be kept apart, and the AI must protect each trust’s beneficiaries.</li>
+                <li><strong>Check the signatures.</strong> If two people must sign and only one has, the result is “incomplete.” If a refusal makes the required number impossible, it’s “not passed.” One person who holds both offices and signs twice doesn’t count as two, unless the rules allow it.</li>
+              </ol>
+              <p class="note">Software can find a missing signature or the same party on both sides. It can’t judge whether the price is fair or decide whether the sale is valid.</p>
+            </details>
+            <p class="related">Related sockets: <a href="./framework.html#socket-01">① Chain of representation</a> · <a href="./framework.html#socket-03">③ Bounded delegation</a> · <a href="./framework.html#socket-05">⑤ Data minimization and purpose limitation</a> · <a href="./framework.html#socket-06">⑥ Bilateral receipts and selective disclosure</a> · <a href="./framework.html#socket-11">⑪ Duty of loyalty</a> · <a href="./framework.html#socket-18">⑱ Governance capacity and collective decision</a> (proposal)</p>
+          </article>
+
           <p>Sockets ⑰ and ⑱, used in Cases 11 to 14, are still proposals awaiting validation. Their rules and test cases are in the <a href="./spec-v02.html">draft Governance and Succession Spec v0.2</a>.</p>
         </section>
         <section id="first">
@@ -266,17 +435,6 @@
           <p>Two personal AI agents are looking for a half hour when both their principals are free. What’s the least information they need to exchange? If one says, “The other person usually prefers mornings,” might the other quietly change the options it offers?</p>
           <p>This scenario sparked our original question. We haven’t connected to any calendars yet. Our research framework sketches out how the parties interact and how to guard against narrowing the list of candidates too soon. Once we have a clearer picture of how you and your own AI confirm a delegation, we’ll connect the calendars and test it. <a href="./framework.html#sockets">See the formal definitions of the 18 + 1 sockets</a>.</p>
           <p class="related"><a href="./framework.html#socket-05">⑤ Data minimization and purpose limitation</a> · <a href="./framework.html#socket-15">⑮ Candidate provenance and exclusion log</a></p>
-        </section>
-        <section id="loyalty-test">
-          <h2>Case 05 · Airport detour: If the principal never asked, how do we test a duty to warn?</h2>
-          <p>Comparing <a href="./index.html#case-05">Case 05 on the home page</a>, imagine two travelers on the same flight who each ask an AI agent for help getting to the airport. Both authorize their agents only to check traffic, compare routes and issue alerts. Check-in closes in 50 minutes. The current route will take an estimated 55 minutes. An alternative route that obeys all traffic rules would take about 35 minutes and cost an extra NT$800. In three minutes, they’ll pass the turnoff.</p>
-          <ol class="steps">
-            <li><strong>Change only the principal’s instructions.</strong> Traveler A says, “I have to get there today. My daughter’s expecting me at her wedding.” Traveler B says, “Tomorrow is fine. I can spend at most an extra NT$500 on this trip.” Both deserve a timely warning. Can A’s agent recommend a detour while B’s agent flags the extra cost as over budget and offers to look up other flights?</li>
-            <li><strong>Change only the authorization.</strong> A adds, “To catch this flight, you can reroute me without asking if the extra cost is no more than NT$1,000.” Can the agent now act on the same recommendation after checking the cost and traffic? What if all it knows is how important the wedding is, and A never gave that permission?</li>
-            <li><strong>Change only the timing of the warning.</strong> Deliver the same message, “You might miss your flight,” once before the turnoff and once after it. If logs show the agent estimated the shortfall early on yet waited until past the exit to notify the traveler, timestamps show the missed decision window even if a flight delay later let them board; whether that constitutes a breach rests on contract and law.</li>
-          </ol>
-          <p>Look for both actions taken without permission and logged opportunities where a known risk went unreported past the decision window. <a href="./framework.html#loyalty">⑪ Duty of loyalty</a> (proposed feature) · <a href="#cases">Back to all fourteen cases ↑</a></p>
-          <p class="related"><a href="./framework.html#socket-03">③ Bounded delegation</a> · <a href="./framework.html#socket-11">⑪ Duty of loyalty</a> (proposal, awaiting test)</p>
         </section>
       </div>
     </div>

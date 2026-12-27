@@ -25,11 +25,19 @@ SPECS = {
 }
 # Extra full URLs allowed on individual pages.
 PAGE_REFERENCES = {"questions.html": TIMESTAMP_REFERENCES}
-# The four case groups shared by the home page and the case page.
+# The four case groups on the case page.
 CASE_GROUPS = (
     ("orders", (1, 4, 6, 7)), ("daily", (2, 3, 5, 9)), ("rules", (8, 10)), ("decides", (11, 12, 13, 14)),
 )
+# Case anchors on the case page, in case order from 01 to 14.
+CASE_ANCHORS = (
+    "hotel", "coffee", "folding-keyboard", "lunchboxes", "airport-detour", "handoff", "stolen-key",
+    "platform-rules", "offline-desk", "public-order", "insolvency-takeover", "guardianship",
+    "death-succession", "dual-trust",
+)
 CASE_COUNT = 14
+# The home page text must link to each of these pages. The main menu alone does not count.
+HOME_TARGETS = {"./questions.html", "./framework.html", "./lab.html", "./spec.html", "./spec-v02.html", "./essays.html"}
 SOCKET_COUNT = 18
 # Verifiers and test vectors. The README states the size of the extended sets, so the counts are checked too.
 VECTOR_SUITES = (
@@ -74,6 +82,7 @@ class Page(HTMLParser):
         super().__init__()
         self.ids = set()
         self.links = []
+        self.main_links = []
         self.sources = []
         self.inputs = {}
         self.labels = []
@@ -131,6 +140,8 @@ class Page(HTMLParser):
             self.sources.append(attrs["href"])
         elif tag in ("a", "link"):
             self.links.append(attrs["href"])
+            if "main" in self.stack:
+                self.main_links.append(attrs["href"])
         if tag in ("img", "script"):
             self.links.append(attrs["src"])
         if tag == "img":
@@ -192,6 +203,7 @@ def check_site():
             assert page.nav == ["./" + item for item in NAV_PAGES], page.path
             assert page.current == ["./spec.html" if name in SPECS else "./" + name], page.path
         check_edition(localized, lang)
+    check_moved_cases()
     print(f"{len(pages)} pages passed, with {links:,} internal links and asset references, including {anchors} anchor links.")
     print(f"{sum(len(page.sources) for page in pages.values())} external references checked by URL only, without connecting.")
 
@@ -207,46 +219,55 @@ def check_case_groups(html, path, item):
 
 
 def check_socket_names(folder):
-    """Text linking to a socket definition must match the formal name on the architecture page. The home page diagram is exempt."""
+    """Text linking to a socket definition must match the formal name on the architecture page."""
     text = (ROOT / (folder + "framework.html")).read_text(encoding="utf-8")
-    names = dict(re.findall(r'<div id="(socket-\d\d)"><dt>([^<]+)', text))
-    assert len(names) == SOCKET_COUNT, folder
+    names = dict(re.findall(r'<div id="(socket-\d\d|governance)"><dt>([^<]+)', text))
+    assert len(names) == SOCKET_COUNT + 1, folder
     for name in ("index.html", "questions.html", "lab.html", "essays.html"):
-        html = (ROOT / (folder + name)).read_text(encoding="utf-8").split('<details class="research-notes">')[0]
-        for socket, label in re.findall(r'<a href="\./framework\.html#(socket-\d\d)">(.*?)</a>', html):
-            assert label == names[socket], (folder + name, socket, label)
+        html = (ROOT / (folder + name)).read_text(encoding="utf-8")
+        for socket, label in re.findall(r'<a href="\./framework\.html#(socket-\d\d|governance)">(.*?)</a>', html):
+            # Essays may describe the shared governance framework in their own words.
+            if socket != "governance" or name == "questions.html":
+                assert label == names[socket], (folder + name, socket, label)
 
 
-def check_home_cases(folder):
-    path = ROOT / (folder + "index.html")
+def check_home(page, folder):
+    """The home page introduces the project, links to every part of the site and states the test totals correctly."""
+    assert HOME_TARGETS <= {link.split("#")[0] for link in page.main_links}, page.path
+    assert {"./questions.html#hotel", "./questions.html#custody", "./framework.html#responsibilities",
+            "./framework.html#sockets"} <= set(page.main_links), page.path
+    text = (ROOT / (folder + "index.html")).read_text(encoding="utf-8")
+    for total in (sum(suite[2] for suite in VECTOR_SUITES), sum(suite[3] for suite in VECTOR_SUITES)):
+        assert f" {total:,} " in text, (page.path, total)
+
+
+def check_cases(page, folder):
+    """Every case is told once, in order, with a story, three checks and its sockets."""
+    path = ROOT / (folder + "questions.html")
     html = path.read_text(encoding="utf-8")
-    required_ids = (
-        "case-picker", "case-status", "case-archive", "hero-eyebrow", "headline",
-        "hero-story", "records-btn", "next-hero", "next-hero-label", "records",
-        "records-eyebrow", "check-title", "record-pair", "record-finding",
-        "record-sockets", "record-next", "next-records", "next-records-label",
-    )
-    for item in required_ids:
-        assert f'id="{item}"' in html, (path, item)
-    check_case_groups(html, path, r'href="#case-(\d\d)"')
-    pills = re.findall(r'<a class="case-pill" href="#case-(\d\d)" data-tag="([^"]+)"><span class="num">(\d\d)</span>([^<]+)</a>', html)
-    assert len(pills) == CASE_COUNT and all(cid == num and tag == text for cid, tag, num, text in pills), path
-    tags = {int(cid): tag for cid, tag, _, _ in pills}
-    drawers = html.split('<details class="case-drawer">')[1:]
-    assert len(drawers) == CASE_COUNT - 1, (path, len(drawers))
-    drawer_classes = (
-        "drawer-tag", "drawer-headline", "drawer-story", "drawer-eyebrow",
-        "drawer-title", "drawer-pair", "drawer-finding", "drawer-sockets", "drawer-next",
-    )
-    for index, drawer in enumerate(drawers, start=2):
-        expected_id = f"case-{index:02}"
-        assert f'<div class="drawer-body" id="{expected_id}">' in drawer, (path, expected_id)
-        num_match = re.search(r'<span class="num">(\d\d)</span>', drawer)
-        tag_match = re.search(r'<span class="drawer-tag">([^<]+)</span>', drawer)
-        assert num_match and num_match.group(1) == f"{index:02}", (path, expected_id)
-        assert tag_match and tag_match.group(1) == tags[index], (path, expected_id)
-        for cls in drawer_classes:
-            assert cls in drawer, (path, expected_id, cls)
+    check_case_groups(html, path, r'<span class="num">(\d\d)</span>')
+    listed = re.findall(r'<a href="#([\w-]+)"><span class="num">(\d\d)</span>', html.split('<div class="reading">')[0])
+    assert sorted(listed, key=lambda item: item[1]) == [(a, f"{n:02}") for n, a in enumerate(CASE_ANCHORS, 1)], path
+    cases = re.findall(r'<article class="case">(.*?)</article>', html, re.S)
+    assert len(cases) == CASE_COUNT, (path, len(cases))
+    for number, (anchor, case) in enumerate(zip(CASE_ANCHORS, cases), 1):
+        heading = re.search(r'<h3 id="([\w-]+)">\D+(\d\d)', case)
+        assert heading and heading.groups() == (anchor, f"{number:02}"), (path, number)
+        for part in ('<div class="exchange">', '<details class="case-checks"', '<ol class="steps">', '<p class="related">'):
+            assert case.count(part) == 1, (path, anchor, part)
+        assert case.count("<li>") == 3, (path, anchor)
+    # The two-traveler test belongs to Case 05, and the stories never point back to the home page.
+    assert 'id="loyalty-test"' in cases[4], path
+    assert not any(link.startswith("./index.html") for link in page.main_links), path
+
+
+def check_moved_cases():
+    """Old bookmarks to cases on the home page must lead to the same cases on the case page."""
+    script = (ROOT / "assets/cases.js").read_text(encoding="utf-8")
+    listed = re.search(r"const CASES = \[(.*?)\];", script, re.S).group(1)
+    assert tuple(re.findall(r'"([^"]+)"', listed)) == CASE_ANCHORS
+    others = dict(re.findall(r'"(#[\w-]+)": "([\w-]+)"', script))
+    assert others == {"#case-picker": "case-list", "#records": "hotel"}
 
 
 def check_edition(pages, lang):
@@ -254,31 +275,16 @@ def check_edition(pages, lang):
     cases = pages["questions.html"]
     architecture = pages["framework.html"]
     folder = "" if lang == "en" else "zh-tw/"
-    check_home_cases(folder)
-    path = ROOT / (folder + "questions.html")
-    check_case_groups(path.read_text(encoding="utf-8"), path, r'<span class="num">(\d\d)</span>')
+    check_home(home, folder)
+    check_cases(cases, folder)
     check_socket_names(folder)
-    home_cases = {f"case-{i:02}" for i in range(1, CASE_COUNT + 1)}
-    case_anchors = {
-        "hotel", "coffee", "folding-keyboard", "lunchboxes", "loyalty-test",
-        "handoff", "stolen-key", "platform-rules", "offline-desk", "public-order",
-        "insolvency-takeover", "guardianship", "death-succession", "dual-trust",
-    }
-    assert len(case_anchors) == CASE_COUNT
-    assert home_cases <= home.ids
-    assert {f"#{item}" for item in home_cases} <= set(home.links)
-    assert {"#records", "./questions.html#cases", "./questions.html#custody",
-            "./framework.html#blueprint", "./spec.html", "./spec-v02.html", "./lab.html"} <= set(home.links)
-    assert {f"./questions.html#{anchor}" for anchor in case_anchors} <= set(home.links)
-    assert case_anchors | {"airport-detour", "custody", "timestamp"} <= cases.ids
+    assert {"case-list", "custody", "timestamp"} <= cases.ids
     assert TIMESTAMP_REFERENCES <= set(cases.sources)
     sockets = {f"socket-{i:02}" for i in range(1, SOCKET_COUNT + 1)}
     assert {x for x in architecture.ids if x.startswith("socket-")} == sockets
-    assert {f"./framework.html#{s}" for s in sockets} | {"./framework.html#governance"} <= set(home.links)
     assert {f"./framework.html#{s}" for s in sockets} | {"./framework.html#governance"} <= set(cases.links)
     assert "governance" in architecture.ids
     assert "./spec-v02.html" in architecture.links
-    assert "./index.html#records" in cases.links
     essays = pages["essays.html"]
     assert essays.sections == ["part-1", "part-2", "part-3"] and "contents" in essays.ids
     assert essays.tags.count("article") == 22
@@ -288,7 +294,7 @@ def check_edition(pages, lang):
     assert pages["framework.html"].sections == [
         "blueprint", "sockets", "adoption", "architecture", "loyalty", "portability", "rating", "dimensions", "lifecycle", "limits"]
     assert pages["questions.html"].sections == [
-        "cases", "first", "derived", "learning", "inference", "others", "loyalty-test"]
+        "cases", "first", "derived", "learning", "inference", "others"]
     lab = pages["lab.html"]
     assert lab.sections == ["lists", "ranking", "verify", "evidence"]
     assert {"score-A", "score-B", "score-C", "score-D", "permit", "calculate"} <= lab.ids
@@ -296,7 +302,7 @@ def check_edition(pages, lang):
         check_spec(pages[name], lang)
         assert {"./spec.html", "./spec-v02.html"} <= set(pages[name].links), (lang, name)
     print(f"{lang} passed: {len(pages)} pages, {CASE_COUNT} cases, {SOCKET_COUNT} + 1 index, 22 essay guides, 13/12/9/14 checklist items, "
-          "7 sections of cases and questions, 11 sections in Spec v0.1 and 12 in v0.2.")
+          "6 sections of cases and questions, 11 sections in Spec v0.1 and 12 in v0.2.")
 
 
 def check_spec(page, lang):

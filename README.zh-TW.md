@@ -4,19 +4,21 @@
 
 [生活案例](https://iantpe.github.io/ai-socket/zh-tw/questions.html) · [研究架構](https://iantpe.github.io/ai-socket/zh-tw/framework.html) · [互動實驗](https://iantpe.github.io/ai-socket/zh-tw/lab.html) · [證據查驗規格 v0.1](https://iantpe.github.io/ai-socket/zh-tw/spec.html) · [治理與接續規格 v0.2](https://iantpe.github.io/ai-socket/zh-tw/spec-v02.html) · [隨筆導讀](https://iantpe.github.io/ai-socket/zh-tw/essays.html)
 
+AI Socket 是 Ian 的獨立研究，探討 AI 代理人之間的共同規則。往後個人和公司都可能有自己的 AI，替自己溝通、訂約、辦事。這項研究要回答：誰有權替本人作主、哪些紀錄應該讓雙方和第三方都能查驗、更換服務商或原公司歇業時怎麼帶走收據，並劃清哪些事能由軟體查驗、哪些事須交給契約和法律。[首頁](zh-tw/index.html)用一頁介紹整個專案。
+
 ## 飯店當初答應了什麼？
 
 想像你請自己的 AI 聯絡飯店的 AI，訂一間去 San Jose 出差要住的房間。你的 AI 說每晚 280 美元，房費已預付，最晚在入住前 72 小時取消可以全額退款。離入住還有兩週，你請它取消，飯店的 AI 卻說不能退。
 
 你手上有兩個說法，以及一份只有日期和房價的摘要。**你能取回當時的紀錄，交給自己信任的人查證嗎？**
 
-[這個假想案例](zh-tw/index.html#records)從兩份紀錄開始，首頁另可切換共**十四個日常與商業案例**，依「訂單與付款」「日常幫忙」「誰訂規則」「誰能作主」分成四組（訂房退費、咖啡邀約、折疊鍵盤、五個便當、機場改道、換商追款、盜刷止血、排序驟降、手機摔壞、停業命令、破產接管、失智監護、身故繼承、雙信託交易），完整涵蓋 18＋1 個插座。雙方的收據可以用來核對各自確認過哪些條件，飯店的訂單則記下系統實際訂了哪種方案。兩者都可能缺漏。只憑 AI 的轉述，無法判斷該不該退款。
+[這個假想案例](zh-tw/questions.html#hotel)是**十四個日常與商業案例**的第一案。全部案例集中在同一頁，依「訂單與付款」「日常幫忙」「誰訂規則」「誰能作主」分成四組（訂房退費、咖啡邀約、折疊鍵盤、五個便當、機場改道、換商追款、盜刷止血、排序驟降、手機摔壞、停業命令、破產接管、失智監護、身故繼承、雙信託交易），完整涵蓋 18＋1 個插座。雙方的收據可以用來核對各自確認過哪些條件，飯店的訂單則記下系統實際訂了哪種方案。兩者都可能缺漏。只憑 AI 的轉述，無法判斷該不該退款。
 
-AI Socket 是 Ian 的獨立研究。假設替你管理個人 AI 的是新竹一家五人公司，你可以另選機構保管收據，也可以找別人查驗。即使原來的公司歇業，仍希望你能只帶走與這筆爭議有關的資料。這是研究目標。
+假設替你管理個人 AI 的是新竹一家五人公司，你可以另選機構保管收據，也可以找別人查驗。即使原來的公司歇業，仍希望你能只帶走與這筆爭議有關的資料。這是研究目標。
 
 ## 從哪裡開始閱讀
 
-- [十四個生活案例與未解問題](zh-tw/questions.html#cases)逐案拆解訂房退費、誰答應了咖啡邀約、消失的折疊鍵盤、五個便當喊停、機場改道提醒、換商追未結退款、半夜盜刷止血與第三人救濟、五人小店排序驟降、颱風夜手機摔壞離線入住、政府停業令版本查證、公司破產接管、失智後的監護範圍、身故後的收據與私人記憶，以及兩個信託互相買賣。另有 [Muse 雙帳號單次實測紀要](zh-tw/spec.html#section-8)。
+- [十四個生活案例與未解問題](zh-tw/questions.html#cases)每個故事只寫一次，後面接三步查證：該向誰要哪些紀錄，哪些事須由契約和制度處理。另有 [Muse 雙帳號單次實測紀要](zh-tw/spec.html#section-8)。
 - [18＋1 插座正式定義](zh-tw/framework.html#sockets)說明每個插座的適用範圍，並各附一個案例。⑰「主體變動與治理權接續」與 ⑱「治理資格與集體決議」是待驗證的提案。[整體架構](zh-tw/framework.html#blueprint)定義主體與角色，自然人與法人適用同一套對稱模型，並區分哪些事項可由軟體檢查、哪些須由法律與制度配合。跨層標準治理架構（＋1）涵蓋標準版本、公開測試與查驗成本。
 - [攝影課排序實驗](zh-tw/lab.html#ranking)讓你親手改變排序器能用的資料。[三輯 22 篇導讀](zh-tw/essays.html#contents)保留問題的研究脈絡。
 - [收據保管與時間存證](zh-tw/questions.html#custody)討論鏈下保管原文、區塊鏈或時間戳記機構提供存證等選項。數位指紋無法還原遺失的收據，存證也無法單獨證明飯店同意過。v0.1 尚未實作這些存證方式。
@@ -70,12 +72,13 @@ python3 tools/preview.py
 
 | 檔案 | 用途 |
 | --- | --- |
-| `index.html`、`assets/cases.js` | 十四個假想案例切換（分成四組，預設 San Jose 訂房，關閉 JS 亦可展開閱讀）、可取回的紀錄、研究入口與 18＋1 架構筆記 |
+| `index.html` | 一頁介紹：AI Socket 是什麼、為什麼需要、目前的成果與界線，以及各類讀者從哪裡開始 |
+| `assets/cases.js` | 把首頁的舊書籤（`index.html#case-01` 至 `#case-14`、`#case-picker`、`#records`）轉到 `questions.html` 的對應案例 |
 | `framework.html` | 主體與角色的正式定義、五個治理作用域、18 個插座與跨層標準治理架構（＋1）、多家 AI 兩輪挑錯後的六項爭端取捨、四種授權與 48 個檢查項 |
 | `spec.html` | v0.1 證據查驗規格全文（共 11 節，含雙軸判讀、防超譯檢查與 2026-12-25 Muse 實測紀要） |
 | `spec-v02.html` | v0.2 治理與接續規格全文（共 12 節）。主選單的「規格」連到 v0.1，兩份規格在頁首互相切換 |
 | `lab.html`、`assets/lab.js` | 清單篩選、推論採用權切換與 81 組評分組合的窮舉驗算 |
-| `questions.html` | 十四個生活案例查證步驟、收據保管與存證、產品實測對照、私密資訊、衍生記憶、反推風險與忠實義務測試 |
+| `questions.html` | 十四個案例分成四組，每案包含故事、可展開的三步查證與相關插座。另有收據保管與存證、產品實測對照、私密資訊、衍生記憶與反推風險 |
 | `essays.html` | 分輯目錄與 22 篇導讀，可用 `#essay-01` 到 `#essay-22` 定位 |
 | `zh-tw/` | 上述七個 HTML 頁面的繁體中文版，共用根目錄的 `assets/` |
 | `assets/site.css`、`assets/mark.svg`、`assets/hero.webp` | 全站版面、手機與列印樣式、站台識別與首頁插圖 |
@@ -88,11 +91,11 @@ python3 tools/preview.py
 python3 -B tools/check.py
 ```
 
-這個離線檢查涵蓋中英文共 14 頁與雙向語言切換，也會逐字比對 v0.1 與 v0.2 兩份規格的中英文網頁與各自的 Markdown 正文，確認案例分組完整、連往插座定義的文字與架構頁的正式名稱一致，並以 `spec/verify.py` 與 `spec/verify_v02.py` 執行全部四份測試向量（1,431 組正向案例與 337 組錯誤輸入，約需七秒）。Node.js 版本須另外執行 `node spec/verify.mjs` 與 `node spec/verify_v02.mjs`。程式會在記憶體中向預覽程式送出 HTTP 請求，檢查子路徑、檔案回應、站內連結、錨點、18＋1 索引、導讀與檢查項數量，並用 Python 獨立枚舉課表和評分。外部資料來源只核對 HTTPS 網址與網域，不連線、不啟動瀏覽器。新增頁面或資產時，請同步更新 `tools/preview.py` 中的 `SITE_PAGES` 或 `FILES`。主選單項目則列在 `NAV_PAGES`。
+這個離線檢查涵蓋中英文共 14 頁與雙向語言切換，也會逐字比對 v0.1 與 v0.2 兩份規格的中英文網頁與各自的 Markdown 正文，確認案例分組與十四案的結構完整、舊案例書籤轉到正確位置、連往插座定義的文字與架構頁的正式名稱一致，並以 `spec/verify.py` 與 `spec/verify_v02.py` 執行全部四份測試向量（1,431 組正向案例與 337 組錯誤輸入，約需七秒）。Node.js 版本須另外執行 `node spec/verify.mjs` 與 `node spec/verify_v02.mjs`。程式會在記憶體中向預覽程式送出 HTTP 請求，檢查子路徑、檔案回應、站內連結、錨點、18＋1 索引、導讀與檢查項數量，並用 Python 獨立枚舉課表和評分。外部資料來源只核對 HTTPS 網址與網域，不連線、不啟動瀏覽器。新增頁面或資產時，請同步更新 `tools/preview.py` 中的 `SITE_PAGES` 或 `FILES`。主選單項目則列在 `NAV_PAGES`。
 
 ### 操作驗收
 
-1. 用手機和桌面寬度開啟中英文各頁，檢查導覽、語言切換與標題沒有被截斷。在首頁點選各組案例，用左右方向鍵切換，並確認語言切換後停在同一個案例。在規格頁切換 v0.1 與 v0.2。從第二輯目錄跳到第 17 篇，再用「回篇目」返回。關閉 JavaScript 後確認各頁仍可閱讀。
+1. 用手機和桌面寬度開啟中英文各頁，檢查導覽、語言切換與標題沒有被截斷。在案例頁從各組各跳到一個案例，打開三步查證。開啟 `index.html#case-11`，確認會跳到 `questions.html#insolvency-takeover`。在規格頁切換 v0.1 與 v0.2。從第二輯目錄跳到第 17 篇，再用「回篇目」返回。關閉 JavaScript 後確認各頁仍可閱讀。
 2. 在「互動實驗」逐步套用條件，清單數量依序為 64、19、2、1（ABCD）。未授權採用推論時兩組範例皆維持 ABC（讀取評分 0 次）；勾選授權後依序為 BDC 與 BDA（各讀取 4 次）；同分時皆為 ABC 但讀取次數不同。
 3. 按「逐組驗算並看分布」，81 組中應有 66 組改變、15 組相同、共 23 種排法，未授權與授權累計分別讀取 0 次與 324 次。
 
@@ -102,6 +105,6 @@ python3 -B tools/check.py
 
 1. 先在 `main` 完成驗證並提交變更。將根目錄的七個英文 HTML、`zh-tw/` 下的七個繁中 HTML、`assets/` 與 `.nojekyll` 同步到 `gh-pages` 的根目錄，確認差異後提交並推送該分支。
 2. 首次設定時，在專案的 Settings → Pages 選擇 Deploy from a branch，指定 `gh-pages` 與 `/ (root)`，再儲存。
-3. 部署完成後，從上方的網站連結開啟首頁，重測 `framework.html#adoption`、`essays.html#essay-22`、`lab.html#ranking`、`spec.html#section-11`、`spec-v02.html#section-12` 與圖片載入，並檢查繁中對應頁面與語言切換。保留相對路徑和既有錨點，讓分享過的連結持續有效。
+3. 部署完成後，從上方的網站連結開啟首頁，重測 `questions.html#dual-trust`、`framework.html#adoption`、`essays.html#essay-22`、`lab.html#ranking`、`spec.html#section-11`、`spec-v02.html#section-12` 與圖片載入，並檢查繁中對應頁面與語言切換。保留相對路徑和既有錨點，讓分享過的連結持續有效。
 
 Copyright (c) 2026 Ian (ianTPE). AI Socket Original Research. All rights reserved.

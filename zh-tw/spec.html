@@ -18,7 +18,7 @@
         <a href="./questions.html"><span>生活</span>案例</a>
         <a href="./framework.html"><span>研究</span>架構</a>
         <a href="./lab.html"><span>互動</span>實驗</a>
-        <a href="./spec.html" aria-current="page">規格<span> v0.1</span></a>
+        <a href="./spec.html" aria-current="page">規格</a>
         <a href="./essays.html">隨筆<span>導讀</span></a>
       </nav>
       <a class="lang-switch" href="../spec.html" lang="en" hreflang="en">English</a>
@@ -30,6 +30,11 @@
       <h1>AI Socket（AI 插座）證據查驗規格 v0.1</h1>
       <p><strong>作者</strong> Ian (ianTPE) · <strong>繁體中文完整對照版</strong> · <a href="../spec.html">英文主版</a></p>
       <p class="rights">Copyright (c) 2026 Ian (ianTPE). AI Socket Original Research. All rights reserved.</p>
+      <div class="spec-switch" role="group" aria-labelledby="spec-switch-label">
+        <p id="spec-switch-label">兩份規格互補，不互相取代。</p>
+        <a href="./spec.html" aria-current="page"><strong>v0.1 證據查驗</strong> <span>有什麼證據支持「本人已核准」？</span></a>
+        <a href="./spec-v02.html"><strong>v0.2 治理與接續</strong> <span>誰有權決定、變動後誰接手？</span></a>
+      </div>
       <p class="note">以<a href="./questions.html#hotel">訂房案例</a>為例，有人說「你核准了不可退款的方案」，手上有什麼證據？本草案分開檢查同一次決定的憑證答覆和獨立確認紀錄。程式無法驗證原始簽章、找回遺失的紀錄或裁決退款。</p>
     </header>
     <div class="reading">
@@ -52,7 +57,7 @@
           <h2><span class="num">1.</span> AI 插座的原創架構與本規格的由來</h2>
           <p>當 AI 代理人或交易平台宣稱「本人已經核准最後這筆訂單」時，回報當下手上究竟有哪些證據支持這句話？AI 插座關心誰把工作交給誰、證據對應哪一次決定，以及誰有能力證實結果。</p>
           <p>這是從 <a href="./framework.html#blueprint">AI 插座獨立原創研究架構</a>抽出的第一份可機械查驗規格。判讀規則源自這項研究。第 11 節引用外部提案，僅供比較。本規格獨立成立，未從任何外部商業規格衍生，也不以採用這些規格為前提。</p>
-          <p>母體架構採用對稱主體模型。每一位本人（Principal），不論是自然人（Natural Person）或法人（Legal Entity），都有自己的內部治理機制與代理人。互動雙方適用同一套結構，不預設固定的角色位置。架構劃分五個治理作用域，另設一層跨層標準治理架構。<a href="./framework.html#sockets">18 個插座</a>標示各責任邊界的協定介面與制度分工，同一插座可以適用於多個作用域。其中 ⑰ 與 ⑱ 是待驗證的提案，規則另見<a href="https://github.com/ianTPE/ai-socket/blob/main/spec/ai-socket-governance-and-succession-v0.2.zh-TW.md">治理與接續規格 v0.2</a>。</p>
+          <p>母體架構採用對稱主體模型。每一位本人（Principal），不論是自然人（Natural Person）或法人（Legal Entity），都有自己的內部治理機制與代理人。互動雙方適用同一套結構，不預設固定的角色位置。架構劃分五個治理作用域，另設一層跨層標準治理架構。<a href="./framework.html#sockets">18 個插座</a>標示各責任邊界的協定介面與制度分工，同一插座可以適用於多個作用域。其中 ⑰ 與 ⑱ 是待驗證的提案，規則另見<a href="./spec-v02.html">治理與接續規格 v0.2</a>。</p>
           <div class="table-wrap">
             <table class="data-table stacked" role="table">
               <thead role="rowgroup"><tr role="row"><th scope="col" role="columnheader">治理作用域</th><th scope="col" role="columnheader">責任</th></tr></thead>

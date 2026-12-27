@@ -18,7 +18,7 @@
         <a href="./questions.html">Cases<span> &amp; questions</span></a>
         <a href="./framework.html">Architecture</a>
         <a href="./lab.html"><span>Interactive </span>Lab</a>
-        <a href="./spec.html" aria-current="page">Spec<span> v0.1</span></a>
+        <a href="./spec.html" aria-current="page">Specs</a>
         <a href="./essays.html">Essays</a>
       </nav>
       <a class="lang-switch" href="./zh-tw/spec.html" lang="zh-Hant-TW" hreflang="zh-Hant-TW">繁體中文</a>
@@ -30,6 +30,11 @@
       <h1>AI Socket Evidence Verification v0.1</h1>
       <p><strong>Author</strong> Ian (ianTPE) · <strong>Primary text</strong> English · <a href="./zh-tw/spec.html">繁體中文</a></p>
       <p class="rights">Copyright (c) 2026 Ian (ianTPE). AI Socket Original Research. All rights reserved.</p>
+      <div class="spec-switch" role="group" aria-labelledby="spec-switch-label">
+        <p id="spec-switch-label">The two specifications complement each other. Neither replaces the other.</p>
+        <a href="./spec.html" aria-current="page"><strong>v0.1 Evidence Verification</strong> <span>What evidence supports approval?</span></a>
+        <a href="./spec-v02.html"><strong>v0.2 Governance &amp; Succession</strong> <span>Who may decide, and who succeeds?</span></a>
+      </div>
       <p class="note">In the <a href="./questions.html#hotel">hotel case</a>, what would support a claim that you approved the nonrefundable rate? This draft checks a credential response and independent confirmation for the same decision. It cannot verify raw signatures, recover records or award a refund.</p>
     </header>
     <div class="reading">
@@ -52,7 +57,7 @@
           <h2><span class="num">1.</span> Origin in the AI Socket architecture</h2>
           <p>When an AI agent or a platform claims “the principal approved this final order,” what evidence actually supports that statement at the time of the report? AI Socket asks who delegated the work, which decision the evidence covers, and who can speak for the result.</p>
           <p>This is the first mechanically checkable specification extracted from the independent <a href="./framework.html#blueprint">AI Socket architecture</a>. Its rules originate in that research. External proposals appear solely as comparisons in §11. No external commercial specification is a prerequisite or parent of this work.</p>
-          <p>The architecture uses a symmetric party model. Every principal, whether a natural person or a legal entity, has its own internal governance and its own agent. The same structure applies to both sides of an interaction, and neither side has a fixed position. The model defines five governance domains and a cross-cutting standard governance framework. The <a href="./framework.html#sockets">18 sockets</a> identify the protocol interface and institutional counterpart at each boundary of responsibility. A socket can apply in several domains. ⑰ and ⑱ are proposals awaiting validation, with rules set out separately in <a href="https://github.com/ianTPE/ai-socket/blob/main/spec/ai-socket-governance-and-succession-v0.2.md">Governance and Succession v0.2</a>.</p>
+          <p>The architecture uses a symmetric party model. Every principal, whether a natural person or a legal entity, has its own internal governance and its own agent. The same structure applies to both sides of an interaction, and neither side has a fixed position. The model defines five governance domains and a cross-cutting standard governance framework. The <a href="./framework.html#sockets">18 sockets</a> identify the protocol interface and institutional counterpart at each boundary of responsibility. A socket can apply in several domains. ⑰ and ⑱ are proposals awaiting validation, with rules set out separately in <a href="./spec-v02.html">Governance and Succession v0.2</a>.</p>
           <div class="table-wrap">
             <table class="data-table stacked" role="table">
               <thead role="rowgroup"><tr role="row"><th scope="col" role="columnheader">Governance domain</th><th scope="col" role="columnheader">Responsibilities</th></tr></thead>

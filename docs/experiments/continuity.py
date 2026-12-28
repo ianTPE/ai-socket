@@ -43,24 +43,35 @@ def result(at, step, reason, progress="unknown", retry_id=None):
     return {"as_of": at, "progress": progress, "step": step, "reason": reason, "retry_id": retry_id}
 
 
-def unique_replacement(gate):
-    """Walk a service's complete issue history from its proposed token back to the first."""
+def issued_replacements(gate, op):
+    """Walk the service's issue history from its proposed token back to the first.
+
+    Return every token issued for this operation, or None without a single chain.
+    """
     token = gate.get("replacement_id")
     history = {}
     for item in gate.get("replacements") or []:
+        ref = item["operation"]
+        if not same_scope(ref, op):
+            continue
+        if ref != op:
+            return None
         key = item["id"]
-        if not isinstance(key, str) or not key.strip() or history.setdefault(key, item) != item:
-            return False
+        # A token equal to the original request ID could not tell the two apart.
+        if (not isinstance(key, str) or not key.strip() or key == op["intent"]
+                or history.setdefault(key, item) != item):
+            return None
     if not history:
-        return False
+        return None
+    issued = set(history)
     while token is not None:
         item = history.pop(token, None)
         if item is None:
-            return False
+            return None
         token = item["replaces"]
         if token is not None and item.get("disabled_unused") is not True:
-            return False
-    return not history
+            return None
+    return None if history else issued
 
 
 def retry(case, sends, lookups):
@@ -70,7 +81,7 @@ def retry(case, sends, lookups):
         return result(now, "lookup", "unknown")
     if not lookups:
         return result(now, "lookup", "sent_only")
-    last = max(sends.values())
+    last = max(t for t, _ in sends.values())
     if max(lookups) <= last:
         return result(now, "lookup", "refresh")
     if case["authority"]["submit"] is not True:
@@ -91,8 +102,15 @@ def retry(case, sends, lookups):
         key = gate.get("replacement_id")
         if (gate["prior_fenced_unused"] is True and fence_at is not None and last < fence_at <= now
                 and None not in covered and sends.keys() <= covered
-                and gate.get("single_use") is True and unique_replacement(gate)):
-            return result(now, "retry_same", "fenced", retry_id=key)
+                and gate.get("single_use") is True):
+            issued = issued_replacements(gate, op)
+            carried = {reference for _, reference in sends.values()}
+            # A send under an unlisted reference shows that the issue history is incomplete.
+            if issued and carried <= issued | {op["intent"]}:
+                if key in carried:
+                    # Blocking that send may have disabled the token it carried.
+                    return result(now, "hold", "replacement_sent")
+                return result(now, "retry_same", "fenced", retry_id=key)
     return result(now, "hold", "unresolved_prior")
 
 
@@ -153,7 +171,7 @@ def suggested_step(case):
 def assess_events(case):
     op, now = case["operation"], case["at"]
     workflow = WORKFLOWS[op["kind"]]
-    times, sends, flags = {}, {}, set()
+    times, sends, flags, claims = {}, {}, set(), set()
     sources = dict(workflow, absent="service", declined="service",
                    handoff_refused="service", sent="sender", not_found="service",
                    cancel_requested="service", cancelled="service")
@@ -180,8 +198,13 @@ def assess_events(case):
             # A sender can report a stop request without proving service acceptance.
             flags.add(state if source == "service" else "cancel_reported")
             continue
+        if state == "declined" and source != "service":
+            # A bank can return a payment that the processor already released.
+            flags.add("refusal_reported")
+            continue
         if not venue and source != sources[state]:
             flags.add("source_mismatch")
+            claims.add((state, source))
             continue
         if state == "handoff_refused":
             flags.add("handoff_refused" if row.get("actor") else "handoff_unclear")
@@ -196,7 +219,8 @@ def assess_events(case):
                 continue
         if state == "sent":
             key = attempt_key(row)
-            if key is None or sends.setdefault(key, t) != t:
+            entry = (t, row.get("reference"))
+            if key is None or sends.setdefault(key, entry) != entry:
                 flags.add("unresolved_prior")
         times.setdefault(state, set()).add(t)
 
@@ -216,6 +240,11 @@ def assess_events(case):
     decision = recommend(case, sends, times, flags, progress, workflow[-1][0])
     if inverted:
         decision["sequence_warning"] = True
+    # Report what a party said about someone else's step until its owner confirms it.
+    unconfirmed = [{"state": state, "source": source}
+                   for state, source in sorted(claims) if state not in times]
+    if unconfirmed:
+        decision["unconfirmed"] = unconfirmed
     return decision
 
 
@@ -223,7 +252,8 @@ def recommend(case, sends, times, flags, progress, last_stage):
     # A restriction on action cannot erase authorized observations.
     now = case["at"]
     stops = [flag for flag in ("handoff_refused", "handoff_unclear", "time_uncertain",
-                               "cancelled", "cancel_requested", "cancel_reported", "unsupported")
+                               "cancelled", "cancel_requested", "cancel_reported",
+                               "refusal_reported", "unsupported")
              if flag in flags]
     if stops:
         answer = result(now, "hold", stops[0], progress)
@@ -266,7 +296,7 @@ def cases(kind):
         row = dict(state=state, source=source, occurred_at=at, known_at=at,
                    attempt=attempt, operation={**op, **changes})
         if state == "sent":
-            row["actor"] = "predecessor"
+            row.update(actor="predecessor", reference="E")
         return row
 
     sent = event("sent", "sender", 12)
@@ -279,7 +309,7 @@ def cases(kind):
     wrong = {**op, "target": "other"}
 
     def sample(label, step, evidence, events=(sent, absent), auth=None, gate=None,
-               no_gate=False, progress="unknown", mandate=None):
+               no_gate=False, progress="unknown", mandate=None, unconfirmed=()):
         data = dict(base, events=list(events), authority={**base["authority"], **(auth or {})},
                     gate=None if no_gate else {**base["gate"], **(gate or {})})
         if mandate:
@@ -289,9 +319,17 @@ def cases(kind):
         if evidence in ("no_query_authority", "intent_collision"):
             progress = None
         key = {"protected": "E", "fenced": "R"}.get(evidence)
-        return {"id": kind + "/" + label, "input": data,
-                "expected": {"as_of": 20, "progress": progress, "step": step,
-                             "reason": evidence, "retry_id": key}}
+        expected = {"as_of": 20, "progress": progress, "step": step,
+                    "reason": evidence, "retry_id": key}
+        if unconfirmed:
+            expected["unconfirmed"] = [dict(state=s, source=p) for s, p in unconfirmed]
+        return {"id": kind + "/" + label, "input": data, "expected": expected}
+
+    def issue(token, replaces=None, disabled=None, ref=op):
+        row = {"id": token, "replaces": replaces, "operation": ref}
+        if disabled is not None:
+            row["disabled_unused"] = disabled
+        return row
 
     yield sample("no_records", "lookup", "unknown", [])
     yield sample("sender_only", "lookup", "sent_only", [sent])
@@ -299,7 +337,8 @@ def cases(kind):
                  [sent, event("sent", "sender", 17, 2), accepted, absent])
     yield sample("progress", "track", mid, [event(mid, mid_source)])
     yield sample("last_receipt", "closed", final, [complete, absent])
-    yield sample("wrong_last_issuer", "track", mid, [event(mid, mid_source), event(final)])
+    yield sample("wrong_last_issuer", "track", mid, [event(mid, mid_source), event(final)],
+                 unconfirmed=[(final, "service")])
     refusal = dict(event("handoff_refused", at=20), actor="successor")
     yield sample("rejected_successor", "hold", "handoff_refused", [sent, absent, refusal])
     yield sample("rejected_other_agent", "lookup", "sent_only",
@@ -341,13 +380,14 @@ def cases(kind):
     second_id = {"actor": "predecessor", "attempt": 2}
     fenced = dict(replacement, prior_fenced_unused=True, fence_at=15,
                   fenced_attempts=[first_id], replacement_id="R", single_use=True,
-                  replacements=[{"id": "R", "replaces": None}])
+                  replacements=[issue("R")])
     yield sample("old_fenced_unused", "retry_same", "fenced", gate=fenced)
     yield sample("id_only", "hold", "unresolved_prior", gate={"mode": "id_only"})
     if kind == "refund":
         yield sample("money_sent", "track", "released", [accepted, event("released", "processor")])
         yield sample("service_says_credited", "track", "approved",
-                     [event("approved"), event("credited", "service")])
+                     [event("approved"), event("credited", "service")],
+                     unconfirmed=[("credited", "service")])
 
     # The arrival order can differ from the service's order of events.
     yield sample("declined_before_intake", "hold", "conflict",
@@ -453,7 +493,7 @@ def cases(kind):
     yield sample("late_sender_cancel", "retry_same", "protected",
                  [sent, dict(reported, known_at=21), absent])
     yield sample("unconfirmed_completion", "hold", "source_mismatch",
-                 [sent, event(final, "service"), absent])
+                 [sent, event(final, "service"), absent], unconfirmed=[(final, "service")])
     stopped = sample("refused_and_cancelled", "hold", "handoff_refused",
                      [sent, absent, refusal, event("cancelled", at=20)])
     stopped["expected"]["stop_reasons"] = ["handoff_refused", "cancelled"]
@@ -462,9 +502,41 @@ def cases(kind):
                  [sent, absent, event("cancelled", intent="F")])
     yield sample("late_cancel", "retry_same", "protected",
                  [sent, absent, dict(event("cancelled"), known_at=21)])
+    # A later party can turn the effect away after an earlier stage succeeded.
+    penultimate, party = WORKFLOWS[kind][-2]
+    moved = event(penultimate, party, 17)
+    turned_away = event("declined", final_source, 18)
+    yield sample("last_party_refuses", "hold", "refusal_reported",
+                 [accepted, moved, turned_away], progress=penultimate)
+    yield sample("refused_after_last_receipt", "hold", "refusal_reported",
+                 [moved, complete, dict(turned_away, occurred_at=20, known_at=20)], progress=final)
+    yield sample("refused_before_last_receipt", "hold", "refusal_reported",
+                 [moved, turned_away, complete], progress=final)
+    yield sample("sender_reports_refusal", "hold", "refusal_reported",
+                 [sent, event("declined", "sender", 17), absent])
+    yield sample("refusal_for_other_order", "track", penultimate,
+                 [moved, event("declined", final_source, 18, intent="F")])
+    yield sample("refusal_known_later", "track", penultimate, [moved, dict(turned_away, known_at=21)])
+    yield sample("refusal_from_stranger", "track", penultimate,
+                 [moved, event("declined", "venue" if kind == "refund" else "bank", 18)])
+    both_stops = sample("refused_and_cancel_requested", "hold", "cancel_requested",
+                        [moved, turned_away, event("cancel_requested", at=19)], progress=penultimate)
+    both_stops["expected"]["stop_reasons"] = ["cancel_requested", "refusal_reported"]
+    yield both_stops
+
+    # Repeating another party's result is a claim, even when the rest of the record is sound.
+    yield sample("claim_beside_progress", "track", mid,
+                 [event(mid, mid_source, 17), event(final, "service"), event("accepted", "sender", 13)],
+                 unconfirmed=[("accepted", "sender"), (final, "service")])
+    yield sample("claim_later_confirmed", "closed", final, [event(final, "service"), complete])
+    yield sample("claim_beside_stop", "hold", "cancel_requested",
+                 [event(final, "service"), event("cancel_requested", at=19)],
+                 unconfirmed=[(final, "service")])
+    yield sample("claim_not_counted", "track", mid,
+                 [event(mid, mid_source, 17), event(final, "service", intent="F"),
+                  dict(event(final, "service"), known_at=21)])
     yield sample("unknown_after_last", "hold", "unsupported",
                  [complete, event("reversal", final_source, 20)], progress=final)
-    penultimate, party = WORKFLOWS[kind][-2]
     yield sample("out_of_order_delivery", "closed", final,
                  [complete, dict(event(penultimate, party, 16), known_at=20)])
     yield sample("tied_stages", "closed", final, [complete, event(penultimate, party, 19)])
@@ -492,19 +564,41 @@ def cases(kind):
     yield second_order
     yield sample("per_number_only", "hold", "incomplete_guard", gate={"intent_once": False})
     yield sample("per_replacement_only", "hold", "incomplete_guard", gate=dict(fenced, intent_once=False))
-    old = {"id": "R0", "replaces": None}
-    new = {"id": "R", "replaces": "R0", "disabled_unused": True}
+    old, new = issue("R0"), issue("R", "R0", True)
     yield sample("reissued", "retry_same", "fenced", gate=dict(fenced, replacements=[old, new]))
     for label, tokens in [
-            ("two_live", [old, {"id": "R", "replaces": None}]),
+            ("two_live", [old, issue("R")]),
             ("fork", [old, new, dict(new, id="other")]),
             ("missing_parent", [new]),
             ("not_disabled", [old, dict(new, disabled_unused=False)]),
             ("stale_replacement", [old, new, dict(new, id="R2", replaces="R")]),
             ("cycle", [new, dict(new, id="R0", replaces="R")]),
             ("contradictory_issue", [old, new, dict(new, replaces=None)]),
-            ("no_history", [])]:
+            ("no_history", []),
+            ("reserved_token", [issue("E"), issue("R", "E", True)]),
+            ("token_for_other_order", [issue("R", ref=other)]),
+            ("token_for_other_terms", [issue("R", ref=dict(op, terms="other"))])]:
         yield sample(label, "hold", "unresolved_prior", gate=dict(fenced, replacements=tokens))
+    yield sample("other_order_listed", "retry_same", "fenced",
+                 gate=dict(fenced, replacements=[issue("R"), issue("R3", ref=other)]))
+
+    # The second send already carried a replacement. Blocking it may have disabled that token.
+    def carrying(reference):
+        return [sent, dict(second, reference=reference), absent]
+
+    renewed = dict(both, replacements=[old, new])
+    yield sample("token_already_sent", "hold", "replacement_sent", carrying("R"), gate=both)
+    yield sample("sent_token_renewed", "retry_same", "fenced", carrying("R0"), gate=renewed)
+    yield sample("renewed_token_sent", "hold", "replacement_sent", carrying("R"), gate=renewed)
+    yield sample("sent_token_unlisted", "hold", "unresolved_prior", carrying("R9"), gate=renewed)
+    yield sample("sent_token_missing", "hold", "unresolved_prior", carrying(None), gate=both)
+    yield sample("sent_token_not_blocked", "hold", "unresolved_prior", carrying("R0"),
+                 gate=dict(renewed, fenced_attempts=[first_id]))
+    yield sample("sent_token_shared_guard", "retry_same", "protected", carrying("R"))
+    yield sample("one_send_two_references", "hold", "unresolved_prior",
+                 [sent, dict(sent, reference="R0"), absent], gate=renewed)
+    yield sample("token_send_learned_later", "retry_same", "fenced",
+                 [sent, dict(second, reference="R", known_at=21), absent], gate=both)
 
     # No amount of file delivery or query authority implies acceptance of a checkpoint.
     def commitment(agent, state, at):
@@ -649,6 +743,18 @@ def schedules():
             raise AssertionError("replacement scope")
         print(f"once per {scope}: {duplicates}/6 schedules duplicated E")
 
+    # Token R was sent once and that send was blocked. How the service blocked it matters.
+    for token, expected in [("R", {"disable token": 0, "drop delivery": 1}),
+                            ("R2", {"disable token": 1, "drop delivery": 1})]:
+        effects = {}
+        for method in expected:
+            live = {"R2"} if method == "disable token" else {"R", "R2"}
+            effects[method] = int(token in live)
+        if effects != expected:
+            raise AssertionError("token already sent")
+        print(f"resend under {token}: {effects['disable token']} effect(s) if blocking disabled R, "
+              f"{effects['drop delivery']} if only that delivery was dropped")
+
 
 def replay(data):
     variant = deepcopy(data)
@@ -684,7 +790,7 @@ class RestrictedInput(dict):
 def guarded_rows(data, plan_id=None):
     """Only routing fields are readable for other scopes; later rows hide their payload."""
     op = data["operation"]
-    payload = {"source", "state", "actor", "agent", "occurred_at", "attempt", "commitment"}
+    payload = {"source", "state", "actor", "agent", "occurred_at", "attempt", "reference", "commitment"}
     for key in ("principal", "epoch", "service", "intent"):
         other = {**op, key: op[key] + 1 if key == "epoch" else op[key] + "-other"}
         header = RestrictedInput(other, {"kind", "target", "terms"})
@@ -694,6 +800,12 @@ def guarded_rows(data, plan_id=None):
     yield RestrictedInput({"operation": op, "plan_id": plan_id, "known_at": data["at"] + 1}, payload)
 
 
+def guarded_issues(data):
+    """Tokens issued for other operations expose only their routing fields."""
+    for row in list(guarded_rows(data))[:4]:
+        yield RestrictedInput({"operation": row["operation"]}, {"id", "replaces", "disabled_unused"})
+
+
 def restricted_input(test):
     data, expected = test["input"], test["expected"]
     restricted = RestrictedInput(data)
@@ -701,6 +813,9 @@ def restricted_input(test):
         restricted.hidden.update(("events", "gate"))
     else:
         restricted["events"] = [*guarded_rows(data), *data["events"]]
+        if isinstance((data["gate"] or {}).get("replacements"), list):
+            issues = [*guarded_issues(data), *data["gate"]["replacements"]]
+            restricted["gate"] = dict(data["gate"], replacements=issues)
     if "follow_up" not in expected:
         restricted.hidden.add("plan")
     elif data.get("plan"):

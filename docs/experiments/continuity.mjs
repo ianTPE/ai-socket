@@ -29,25 +29,25 @@ function attemptKey(item) {
 }
 
 // Each issue must extend a single chain. A fork or an unrelated cycle fails the check.
-function uniqueReplacement(gate) {
+// Returns the tokens from first to last, or null.
+function issueChain(issues, op) {
   const issued = new Map(), next = new Map()
-  for (const item of gate.replacements ?? []) {
+  for (const item of issues ?? []) {
+    if (!inScope(item.operation, op)) continue
+    if (!same(item.operation, op)) return null
     const { id, replaces } = item
-    if (typeof id !== "string" || !id.trim()) return false
+    if (typeof id !== "string" || !id.trim() || id === op.intent) return null
     if (issued.has(id)) {
-      if (!same(issued.get(id), item)) return false
+      if (!same(issued.get(id), item)) return null
       continue
     }
-    if (next.has(replaces) || (replaces !== null && item.disabled_unused !== true)) return false
+    if (next.has(replaces) || (replaces !== null && item.disabled_unused !== true)) return null
     issued.set(id, item)
     next.set(replaces, id)
   }
-  let current = null
-  for (let count = 0; count < issued.size; count++) {
-    if (!next.has(current)) return false
-    current = next.get(current)
-  }
-  return current !== null && current === gate.replacement_id
+  const chain = []
+  for (let id = next.get(null); id !== undefined && chain.length < issued.size; id = next.get(id)) chain.push(id)
+  return chain.length > 0 && chain.length === issued.size ? chain : null
 }
 
 function retry(input, records) {
@@ -57,9 +57,10 @@ function retry(input, records) {
   const attempts = new Map()
   for (const send of sends) {
     const key = attemptKey(send)
-    if (key === null || (attempts.has(key) && attempts.get(key) !== send.occurred_at))
+    const known = attempts.get(key) ?? send
+    if (key === null || known.occurred_at !== send.occurred_at || known.reference !== send.reference)
       return hold("unresolved_prior")
-    attempts.set(key, send.occurred_at)
+    attempts.set(key, send)
   }
   const empty = records.filter(r => r.state === "absent")
   if (!sends.length) return report(input, "lookup", "unknown")
@@ -75,11 +76,17 @@ function retry(input, records) {
     return hold("incomplete_guard")
 
   if (gate.mode === "replacement" && gate.prior_fenced_unused === true &&
-      gate.fence_at > last && gate.fence_at <= at && gate.single_use === true &&
-      uniqueReplacement(gate)) {
+      gate.fence_at > last && gate.fence_at <= at && gate.single_use === true) {
     const covered = new Set((gate.fenced_attempts ?? []).map(attemptKey))
-    if (!covered.has(null) && [...attempts.keys()].every(key => covered.has(key)))
-      return report(input, "retry_same", "fenced", "unknown", gate.replacement_id)
+    const chain = issueChain(gate.replacements, op)
+    const latest = chain?.at(-1)
+    if (latest === undefined || latest !== gate.replacement_id || covered.has(null) ||
+        [...attempts.keys()].some(key => !covered.has(key)) ||
+        sends.some(r => r.reference !== op.intent && !chain.includes(r.reference)))
+      return hold("unresolved_prior")
+    // A blocked send may have taken its token out of service.
+    if (sends.some(r => r.reference === latest)) return hold("replacement_sent")
+    return report(input, "retry_same", "fenced", "unknown", latest)
   }
   if (gate.mode === "same_intent" && gate.covers_history === true)
     return report(input, "retry_same", "protected", "unknown", op.intent)
@@ -151,7 +158,7 @@ function evaluate(input) {
 
 function assessEvents(input) {
   const { operation: op, at, agent } = input
-  const records = [], warnings = new Set()
+  const records = [], warnings = new Set(), claims = []
   const allowed = ["sent", "declined", "absent", "handoff_refused", "not_found",
                    "cancel_requested", "cancelled", ...progress[op.kind]]
   const sources = new Set(allowed.map(state => roles[state]))
@@ -166,7 +173,11 @@ function assessEvents(input) {
     else if (row.occurred_at == null || row.occurred_at > row.known_at) warnings.add("time_uncertain")
     else if (state === "cancel_requested" || state === "cancelled")
       warnings.add(source === "service" ? state : "cancel_reported")
-    else if (!venue && roles[state] !== source) warnings.add("source_mismatch")
+    else if (state === "declined" && source !== "service") warnings.add("refusal_reported")
+    else if (!venue && roles[state] !== source) {
+      warnings.add("source_mismatch")
+      claims.push({ state, source })
+    }
     else if (state === "handoff_refused") warnings.add(row.actor ? "handoff_refused" : "handoff_unclear")
     else if (venue && !venueCanConfirm(input, row)) warnings.add("venue_check")
     else records.push(row)
@@ -186,12 +197,18 @@ function assessEvents(input) {
     }
     earliestLater = earliest
   }
+  // One party's word about another party's step, unless the responsible party has confirmed it.
+  const open = claims.filter(({ state }) => !records.some(r => r.state === state))
+  const text = ({ state, source }) => state + " " + source
+  const unconfirmed = [...new Map(open.map(claim => [text(claim), claim])).values()]
+    .sort((a, b) => text(a) < text(b) ? -1 : 1)
+  if (unconfirmed.length) answer.unconfirmed = unconfirmed
   return answer
 }
 
 function recommend(input, records, warnings, best, lastStage) {
   const stops = ["handoff_refused", "handoff_unclear", "time_uncertain", "cancelled",
-                 "cancel_requested", "cancel_reported", "unsupported"].filter(r => warnings.has(r))
+                 "cancel_requested", "cancel_reported", "refusal_reported", "unsupported"].filter(r => warnings.has(r))
   if (stops.length) {
     const answer = report(input, "hold", stops[0], best)
     if (stops.length > 1) answer.stop_reasons = stops
@@ -239,7 +256,14 @@ for (const { id, input, expected } of cases) {
   for (const key of hidden) {
     Object.defineProperty(restricted, key, { get() { throw new Error(id + " accessed " + key) } })
   }
-  if (!hidden.includes("events")) restricted.events = [...guardedRows(input), ...input.events]
+  if (!hidden.includes("events")) {
+    restricted.events = [...guardedRows(input), ...input.events]
+    // Tokens issued for the four neighboring operations must stay unread.
+    if (Array.isArray(input.gate?.replacements)) {
+      const replacements = [...guardedRows(input).slice(0, 4), ...input.gate.replacements]
+      restricted.gate = { ...input.gate, replacements }
+    }
+  }
   if (!hidden.includes("plan") && input.plan) {
     const records = [...guardedRows(input, input.plan.id), ...input.plan.records]
     restricted.plan = { ...input.plan, records }

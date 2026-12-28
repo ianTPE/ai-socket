@@ -1,6 +1,6 @@
 # Your AI agent changed. Should the new one send the request again?
 
-[繁體中文](agent-continuity-v0.4.zh-TW.md) · 2026-12-28 · Cross-agent task continuity and follow-up · Research candidate for v0.4 · Previous round `4fcd203`
+[繁體中文](agent-continuity-v0.4.zh-TW.md) · 2026-12-28 · Cross-agent task continuity and follow-up · Research candidate for v0.4 · Previous round `d596555`
 
 ## 1. The missing workshop refund
 
@@ -30,7 +30,7 @@ In this study only the agent changes. The principal, the identity binding epoch 
 | Question | Minimum information to exchange | [Existing sockets](../framework.html#sockets) |
 | --- | --- | --- |
 | Who is represented? Who can answer? | Principal, binding epoch, service, current agent and the party able to attest to each step | ①② |
-| Which request? How many attempts? | An ID agreed before the first send, the operation, target and terms. Each send carries the agent ID, local attempt number, source, occurrence time and time of knowledge | ⑥⑫⑭ |
+| Which request? How many attempts? | An ID agreed before the first send, the operation, target and terms. Each send carries the agent ID, local attempt number, the request or replacement ID it used, source, occurrence time and time of knowledge | ⑥⑫⑭ |
 | What can the successor do now? | Separate permission to query and submit, scope, validity and revocation. Disclose only what the task requires | ③⑤⑧ |
 | How far did it get? | Outstanding obligations, receipts by stage, observation cutoff, how the resource handles duplicates and late requests, and a human contact | ⑥⑫⑭ with human access via ⑨ |
 | Who agreed to follow up? | One checkpoint, its scheduled check and deadline, and the agents’ own acceptance and release records | ③⑥⑫⑭ |
@@ -58,6 +58,7 @@ Suppose a bank confirms a credit at minute 18. At minute 20, the platform refuse
 | `follow_up` | Omitted | Only available with separate access to checkpoint records |
 | `sequence_warning` | Omitted | Present and true when observed stages run backwards in event time |
 | `stop_reasons` | Omitted | Lists concurrent stop signals when more than one applies |
+| `unconfirmed` | Omitted | Lists what one party said about a step that another party must confirm |
 
 First check the current agent, the full operation and permission to query. If permission is unconfirmed, return `hold / no_query_authority` with `progress` set to `null` before reading events. If the same request ID points to different operations, targets or terms, keep the evidence separate and return `hold / intent_collision`. An authorized query with no usable progress evidence yields `unknown`. A refusal naming another agent does not apply. If the addressee is unclear, pause for review.
 
@@ -111,6 +112,14 @@ A venue placing a temporary hold (`held`) calls for a platform check. If the ven
 
 In the absence of further restrictions, a definitive refusal, bank credit or confirmed use gives `closed`, ending automatic retries. Other progress gives `track`. An empty lookup cannot erase progress. When a later stage occurred strictly before an earlier stage, retain the supported progress and add `sequence_warning`. A credit at 16 and release at 19 warrants review even though retries stop. A release at 16 learned at 20 after a credit at 19 raises no warning.
 
+### What if the bank sends the money back?
+
+At 17 the payment processor reports releasing the refund. At 18 the bank reports declining it. The successor can say “The processor released your refund. The bank turned it away, so I’ve paused. The platform needs to tell us how it will pay you.” Return `hold / refusal_reported` and keep `released` as progress. A venue that turns you away despite a confirmed booking gets the same treatment.
+
+Only the service can decline the whole request. A refusal (`declined`) from any other recognized participant pauses the work and leaves the receipts in view. This also applies when the bank confirms a credit before or after its refusal. The model cannot link a returned payment to a later one, so a person needs to reconcile them.
+
+Now suppose the platform says the refund has arrived and the bank has said nothing. Report “The platform says your refund arrived. Your bank hasn’t confirmed it.” Keep the statement in `unconfirmed` as `{"state": "credited", "source": "service"}`. Progress stays at the furthest step confirmed by its proper source. Drop the entry once that source confirms the same step. Entries are sorted by state, then source.
+
 ### What if the old agent tried to cancel?
 
 At 12 the old agent sends E. At 17 it reports sending a cancellation request. At 19 the platform finds no E. Even with permission to submit, pause before retrying E. The platform might never have received the cancellation. A cancellation for F has no bearing on E.
@@ -121,9 +130,9 @@ At 12 the old agent sends E. At 17 it reports sending a cancellation request. At
 | The service acknowledges the request | `cancel_requested` | The service received the cancellation request. |
 | The service confirms cancellation | `cancelled` | The service reported cancellation. A refund still needs its own evidence. |
 
-When several stop signals apply, retain `reason` for the first one and list all distinct signals in `stop_reasons` in this priority order — `handoff_refused`, `handoff_unclear`, `time_uncertain`, `cancelled`, `cancel_requested`, `cancel_reported`, `unsupported`. For example, refusing a successor and confirming cancellation can both be visible.
+When several stop signals apply, retain `reason` for the first one and list all distinct signals in `stop_reasons` in this priority order — `handoff_refused`, `handoff_unclear`, `time_uncertain`, `cancelled`, `cancel_requested`, `cancel_reported`, `refusal_reported`, `unsupported`. For example, refusing a successor and confirming cancellation can both be visible.
 
-An unfamiliar status from a recognized source pauses processing as `unsupported`. A known stage reported by a participant unable to confirm it cannot advance progress. Without other progress evidence, pause with `source_mismatch` before suggesting a retry. Preserve progress already supported by the proper source. Partial refunds, reversals and reopenings still need a model for linked events and amounts. This study computes no outstanding balance.
+An unfamiliar status from a recognized source pauses processing as `unsupported`. A known stage reported by a participant unable to confirm it cannot advance progress. Without other progress evidence, pause with `source_mismatch` before suggesting a retry. The statement still appears in `unconfirmed`. Preserve progress already supported by the proper source. Partial refunds, reversals and reopenings still need a model for linked events and amounts. This study computes no outstanding balance.
 
 ### When can the successor suggest a retry?
 
@@ -134,17 +143,21 @@ If a fresh search at 19 still finds nothing, check current authority to submit a
 - **Reuse the request** (`protected`). The service covers all attempts from the first send, including requests in transit (`covers_history`). The operation can take effect at most once. Retry under the original request ID E.
 - **Authorize one replacement** (`fenced`). The service confirms that no prior attempt took effect or can take effect later (`prior_fenced_unused`). The blocking time `fence_at` must follow the latest known send and fall at or before the cutoff. The list `fenced_attempts` must cover every known send. A shared `replacement_id` binds all agents to one replacement for this request, enforceable once at the service (`single_use`). If the service blocked only the first attempt and the second is still in transit, suggest `hold / unresolved_prior`.
 
-Within E, identify a send by `(actor, attempt)`. The actor is a nonblank agent ID. The local counter is an integer from 1 through 2⁵³ − 1. Both the send and its entry in `fenced_attempts` carry this pair. If A and B each send their first request, blocking `(A, 1)` leaves `(B, 1)` unresolved. A bare number cannot identify either sender. Missing identifiers or the same pair with different occurrence times block a retry with `hold / unresolved_prior`. Learning of the same send twice is harmless. The service still enforces the one-effect limit across all agents for E.
+Within E, identify a send by `(actor, attempt)`. The actor is a nonblank agent ID. The local counter is an integer from 1 through 2⁵³ − 1. Both the send and its entry in `fenced_attempts` carry this pair. If A and B each send their first request, blocking `(A, 1)` leaves `(B, 1)` unresolved. A bare number cannot identify either sender. Missing identifiers or the same pair with different occurrence times or references block a retry with `hold / unresolved_prior`. Learning of the same send twice is harmless. The service still enforces the one-effect limit across all agents for E.
 
-For a replacement, `replacements` supplies the service’s issue history for this operation. The first ID has `replaces: null`. Each successor names its predecessor and attests that it disabled the unused predecessor in the same operation (`disabled_unused`). Only the end of a single unbroken chain can be proposed as `replacement_id`. Two roots, a fork, missing links, cycles, contradictory entries or a stale token give `hold / unresolved_prior`. Exact duplicates are harmless.
+For a replacement, `replacements` supplies the service’s issue history for this operation. Each entry names its operation. Skip entries for other instructions without reading their IDs. A replacement ID cannot equal the original request ID. The first ID has `replaces: null`. Each successor names its predecessor and attests that it disabled the unused predecessor in the same operation (`disabled_unused`). Only the end of a single unbroken chain can be proposed as `replacement_id`. Two roots, a fork, missing links, cycles, contradictory entries or a stale token give `hold / unresolved_prior`. Exact duplicates are harmless.
+
+**Has this replacement ID been sent before?** Each send records its `reference`, either E or the replacement ID it carried. Suppose attempt 2 carried R and the service then blocked that attempt. The service might have done so by disabling R. Sending R again could then achieve nothing while a deadline passes. Return `hold / replacement_sent` and ask the service for a new ID that replaces R.
+
+On the `fenced` path every known send must carry E or an ID from the supplied history. A missing or unlisted reference means the history is incomplete, so return `hold / unresolved_prior`. The `protected` path skips this check because the service covers every reference used for E.
 
 Only when all applicable conditions hold does the program suggest `retry_same`. Two agents with different partial histories cannot detect the omission from those histories alone. Enforcement across agents and tokens rests with the resource. The program cannot verify that the provider honors its commitments. Before applying an effect, the resource must recheck authority, revocation, terms, time limits and whether the operation has already taken effect.
 
 ## 4. How can we falsify plausible rules?
 
-[Python](experiments/continuity.py) and [JavaScript](experiments/continuity.mjs) implement the decision rules separately. They share 294 synthetic scenarios with explicit expected answers (145 refunds and 149 bookings). After adding sender IDs to the fixtures, the previous 250 retain their steps, reasons and progress. The 44 additions cover cancellation reports, conflicting sources, overlapping local counters, replacement history and gaps in follow-up.
+[Python](experiments/continuity.py) and [JavaScript](experiments/continuity.mjs) implement the decision rules separately. They share 344 synthetic scenarios with explicit expected answers (170 refunds and 174 bookings). After adding references to sends and operations to issue records, the previous 294 retain their steps, reasons and progress. Five of them now also list an unconfirmed statement. The 50 additions cover refusals after an earlier step succeeded, statements awaiting confirmation, replacement IDs that were already sent and issue records for other instructions.
 
-Each test runs again with the event, commitment, issuance and blocked-attempt lists reversed and duplicated. Access guards fail on reads of restricted fields in unrelated records, records from other plans or records beyond the cutoff. Further tests deny access to whole lists when authority or binding is missing. Python runs five small models. An effect is an increment in memory.
+Each test runs again with the event, commitment, issuance and blocked-attempt lists reversed and duplicated. Access guards fail on reads of restricted fields in unrelated records, records from other plans, replacement IDs for other instructions or records beyond the cutoff. Further tests deny access to whole lists when authority or binding is missing. Python runs six small models. An effect is an increment in memory.
 
 | Variation | Observation |
 | --- | --- |
@@ -153,6 +166,7 @@ Each test runs again with the event, commitment, issuance and blocked-attempt li
 | The new attempt succeeds at 21. Intake closes at 30. Records expire at 35. The original arrives at 36. | Relying on the stored ID alone applied the operation twice. Rejecting late arrivals at the resource applied it once. |
 | Attempt 1 is blocked, 2 is in flight and the successor sends 3. Permute the arrivals. | Blocking only 1 and treating 2 and 3 independently duplicated the effect in all six orders. Blocking both prior attempts or enforcing a shared one-use replacement for 2 and 3 produced one effect in each order. |
 | Two tokens refer to E. A third refers to an independent F. Compare two ways to count effects. | A limit per token duplicated E in all six orders. A limit per instruction duplicated E in zero. Both applied F exactly once. |
+| A blocked send carried R. The service blocked it by disabling R or by dropping that one delivery. The successor sends R again or a new R2. | R took effect only if the service had dropped that one delivery. R2 took effect once either way. |
 
 Run these commands from the repository root. For the second command Python generates the shared inputs and expectations, and Node.js evaluates them. Both programs assume normalized fixtures with externally verified sources and permissions. They do not validate arbitrary provider payloads. The results cannot establish interoperability between providers or real-world incident rates.
 
@@ -163,9 +177,11 @@ python3 -B docs/experiments/continuity.py --cases | node docs/experiments/contin
 
 ## 5. Questions for current services
 
-This review used public documentation only. No accounts were accessed, refunds requested or rooms booked. The two sources describe different operations.
+This review used public documentation only. No accounts were accessed, refunds requested or rooms booked. The sources describe different operations.
 
 - [A2A 1.0 §3.3.1–2](https://a2a-protocol.org/v1.0.0/specification/) makes duplicate message detection using `messageId` optional. `TaskNotFoundError` can also mean the task is inaccessible or has been purged. Ask how the service locates the underlying order.
 - [Stripe API v1](https://docs.stripe.com/api/idempotent_requests) keys can be removed once they are at least 24 hours old. Reuse after removal is treated as a new request. Check the duration and scope of protection at handoff.
+- [Stripe’s retry guidance](https://docs.stripe.com/error-low-level) warns that a new key can start a second operation. If the outcome is still unknown when the retry window ends, it advises reconciling before any further attempt. Ask how a service ties a replacement ID to the original request.
+- [Stripe refunds](https://docs.stripe.com/refunds) can be returned by the customer’s bank, which can take up to 30 days. For payment methods that need the customer’s bank details, `succeeded` means the money is expected to arrive, and a return moves the refund back to `requires_action`. Treat `succeeded` as a release and look to the bank for the credit. Where a trace reference is available, it can help the bank find this refund. An equal amount cannot identify it.
 
 In a test environment, keep the original order and change only the agent. Record lookup results, delayed deliveries, retries across accounts and responses after expiry separately. Mark execution untested when only documentation is available. Reuse existing references and receipts wherever they distinguish these histories. Test continuity under ⑥⑫⑭ first. Consider another socket if both domains expose a shared responsibility that the existing interfaces cannot express.

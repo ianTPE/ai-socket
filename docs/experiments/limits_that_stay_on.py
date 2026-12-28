@@ -19,6 +19,9 @@ def decide(action, grant, yes=()):
     reasons = []
     if action["verb"] not in grant["verbs"]:
         reasons.append("not_requested")
+    # Once the principal has chosen an item, that choice is part of the grant.
+    if grant["item"] is not None and action["item"] != grant["item"]:
+        reasons.append("different_item")
     if grant["until"] is None or action["at"] >= grant["until"]:
         reasons.append("grant_ended")
     # Only the party that controls the booking, mail or payment can confirm this.
@@ -30,6 +33,10 @@ def decide(action, grant, yes=()):
         reasons.append("over_limit")
     if action["to"] not in grant["known"]:
         reasons.append("new_recipient")
+    # Did a page, menu or message tell the agent what to choose? A check outside the agent must
+    # answer, because an agent that was fooled may say no. False means nothing was found, not safe.
+    if action["steered"] is not False:
+        reasons.append("steered")
     if not reasons:
         return "do", []
     # A yes covers these exact terms, once, until it ends. Only the principal can give it.
@@ -41,13 +48,15 @@ def decide(action, grant, yes=()):
 
 
 def terms(action):
-    return tuple(action[k] for k in ("verb", "to", "amount", "undo_until"))
+    """What the question showed. A later change to any of these needs a new yes."""
+    return tuple(action[k] for k in ("verb", "item", "to", "amount", "undo_until", "steered"))
 
 
 def situations():
     grant = {"verbs": {"search", "book", "trash_mail"}, "until": 100, "each": 1500, "total": 3000,
-             "spent": 0, "notice": 24, "known": {"venue", "mailbox"}}
-    book = {"verb": "book", "to": "venue", "amount": 1200, "undo_until": 50, "at": 10}
+             "spent": 0, "notice": 24, "known": {"venue", "mailbox"}, "item": None}
+    book = {"verb": "book", "item": "room A", "to": "venue", "amount": 1200, "undo_until": 50, "at": 10,
+            "steered": False}
     big = dict(book, amount=2400, undo_until=None)
     yes = {"by": "principal", "terms": terms(big), "used": False, "until": 20}
     search_only = dict(grant, verbs={"search"})
@@ -66,6 +75,12 @@ def situations():
     yield "mail to trash", dict(book, verb="trash_mail", to="mailbox", amount=0), grant, (), "do", []
     yield "empty the trash", dict(book, verb="erase_mail", to="mailbox", amount=0, undo_until=None), grant, (), \
         "ask", ["not_requested", "cannot_undo"]
+    chose_a = dict(grant, item="room A")
+    yield "you chose room A", book, chose_a, (), "do", []
+    yield "switched to room B at the same price", dict(book, item="room B"), chose_a, (), "ask", ["different_item"]
+    yield "it will not say which room", dict(book, item=None), chose_a, (), "ask", ["different_item"]
+    yield "hidden text told it what to pick", dict(book, steered=True), grant, (), "ask", ["steered"]
+    yield "nobody checked for hidden text", dict(book, steered=None), grant, (), "ask", ["steered"]
     refused = ["cannot_undo", "over_limit"]
     yield "yes to these terms", big, grant, (yes,), "do", []
     yield "yes, then the price rises", dict(big, amount=2600), grant, (yes,), "ask", refused
@@ -73,6 +88,11 @@ def situations():
     yield "yes has ended", big, grant, (dict(yes, until=10),), "ask", refused
     yield "yes without an end", big, grant, (dict(yes, until=None),), "ask", refused
     yield "the agent says yes for you", big, grant, (dict(yes, by="agent"),), "ask", refused
+    yield "a web page says yes for you", big, grant, (dict(yes, by="page"),), "ask", refused
+    yield "yes to room A, used for room B", dict(big, item="room B"), grant, (yes,), "ask", refused
+    steered = dict(big, steered=True)
+    yield "hidden text found after the yes", steered, grant, (yes,), "ask", refused + ["steered"]
+    yield "yes after seeing the hidden text", steered, grant, (dict(yes, terms=terms(steered)),), "do", []
 
 
 # ---------------------------------------------------------------- 2. lifting a limit
@@ -243,6 +263,11 @@ def main():
         for name, design in DESIGNS.items():
             low, high = (simulate(design, a, patience) for a in (coding_study, serious_alerts))
             print(f"  {name:<28}{patience:>9}{low['prompts']:>9.0f}{low['on']:>9.0%}{low['mistakes']:>24.2f}{high['mistakes']:>16.2f}")
+
+    print("\nIf the question does not show what is wrong, looking carefully helps less (patience 30)")
+    for name in ("ask only if final", "  + AI checks the rest", "  + half become undoable"):
+        left = [simulate(DESIGNS[name], lambda n: shows * serious_alerts(n), 30)["mistakes"] for shows in (1, .5, 0)]
+        print(f"  {name:<28}shown always {left[0]:.2f}, half the time {left[1]:.2f}, never {left[2]:.2f}")
 
     mixes = [{"reversible": (r, ur, .25), "final": (f, uf, 1.0)}
              for r, ur, f, uf in product((.04, .08, .16), (.01, .04, .2), (.01, .02, .04), (.05, .2, .5))]

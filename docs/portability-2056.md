@@ -38,7 +38,7 @@ This hypothetical history follows one club. The dates give the changes an order.
 | 2056, a new reader | The bytes stay the same. Recurrence handling changes. | Is the cancelled meeting still blocking the room? |
 | Any year, a provider closes | The former provider cannot issue a final receipt. | Can a user restore an independent copy while leaving historical delivery unknown? |
 
-This connects proposed cases 16, 17, 18, 19 and 22. The numbers are provisional. The site currently lists fourteen cases. Changes of account holder or shared authority also require checks of the binding epoch, governance unit and effective consent. Old records cannot automatically become current instructions.
+This connects proposed cases 16, 17, 18, 19 and 22. The numbers are provisional. The site currently lists fifteen cases. Changes of account holder or shared authority also require checks of the binding epoch, governance unit and effective consent. Old records cannot automatically become current instructions.
 
 ## 4. Reproducible counterexamples
 

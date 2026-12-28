@@ -18,6 +18,8 @@ LANGUAGES = {"": "en", "zh-tw/": "zh-Hant-TW"}
 PRODUCT_SOURCES = {"about.fb.com", "muse.ai", "support.google.com"}
 SPEC_SOURCES = {"datatracker.ietf.org", "agentliaisonprotocol.org", "github.com"}
 TIMESTAMP_REFERENCES = {"https://opentimestamps.org/", "https://www.rfc-editor.org/rfc/rfc3161.html"}
+# The news report behind Case 15.
+CASE_REFERENCES = {"https://ec.ltn.com.tw/article/breakingnews/5685898"}
 # For each specification page: its Markdown source, number of sections and allowed external domains.
 SPECS = {
     "spec.html": ("ai-socket-evidence-verification-v0.1", 11, SPEC_SOURCES),
@@ -31,19 +33,21 @@ PAGE_REFERENCES = {
         "https://openai.com/index/introducing-dots/",
         "https://docs.grok.com/grok-bot/overview",
     },
-    "questions.html": TIMESTAMP_REFERENCES,
+    "questions.html": TIMESTAMP_REFERENCES | CASE_REFERENCES,
 }
 # The four case groups on the case page.
 CASE_GROUPS = (
-    ("orders", (1, 4, 6, 7)), ("daily", (2, 3, 5, 9)), ("rules", (8, 10)), ("decides", (11, 12, 13, 14)),
+    ("orders", (1, 4, 6, 7, 15)), ("daily", (2, 3, 5, 9)), ("rules", (8, 10)), ("decides", (11, 12, 13, 14)),
 )
-# Case anchors on the case page, in case order from 01 to 14.
+# Case anchors on the case page, in case order from 01 to 15.
 CASE_ANCHORS = (
     "hotel", "coffee", "folding-keyboard", "lunchboxes", "airport-detour", "handoff", "stolen-key",
     "platform-rules", "offline-desk", "public-order", "insolvency-takeover", "guardianship",
-    "death-succession", "dual-trust",
+    "death-succession", "dual-trust", "meeting-room",
 )
-CASE_COUNT = 14
+CASE_COUNT = 15
+# Only the first fourteen cases were ever on the home page, so only they need redirects.
+MOVED_CASES = 14
 # The home page text must link to each of these pages. The main menu alone does not count.
 SPEC_LINKS = {"./" + name for name in SPECS}
 HOME_TARGETS = {"./questions.html", "./framework.html", "./lab.html", "./essays.html"} | SPEC_LINKS
@@ -277,7 +281,7 @@ def check_moved_cases():
     """Old bookmarks to cases on the home page must lead to the same cases on the case page."""
     script = (ROOT / "assets/cases.js").read_text(encoding="utf-8")
     listed = re.search(r"const CASES = \[(.*?)\];", script, re.S).group(1)
-    assert tuple(re.findall(r'"([^"]+)"', listed)) == CASE_ANCHORS
+    assert tuple(re.findall(r'"([^"]+)"', listed)) == CASE_ANCHORS[:MOVED_CASES]
     others = dict(re.findall(r'"(#[\w-]+)": "([\w-]+)"', script))
     assert others == {"#case-picker": "case-list", "#records": "hotel"}
 
@@ -291,7 +295,7 @@ def check_edition(pages, lang):
     check_cases(cases, folder)
     check_socket_names(folder)
     assert {"case-list", "custody", "timestamp"} <= cases.ids
-    assert TIMESTAMP_REFERENCES <= set(cases.sources)
+    assert TIMESTAMP_REFERENCES | CASE_REFERENCES <= set(cases.sources)
     sockets = {f"socket-{i:02}" for i in range(1, SOCKET_COUNT + 1)}
     assert {x for x in architecture.ids if x.startswith("socket-")} == sockets
     assert {f"./framework.html#{s}" for s in sockets} | {"./framework.html#governance"} <= set(cases.links)

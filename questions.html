@@ -3,8 +3,8 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Fourteen everyday cases and open questions | AI Socket</title>
-  <meta name="description" content="Fourteen fictional AI cases, from hotel refunds, coffee invitations and stolen credentials to insolvency, guardianship, estates and trusts. Read each story, then follow three checks to see which records to ask for.">
+  <title>Fifteen everyday cases and open questions | AI Socket</title>
+  <meta name="description" content="Fifteen fictional AI cases, from hotel refunds, coffee invitations and stolen credentials to insolvency, guardianship, estates and trusts. Read each story, then follow three checks to see which records to ask for.">
   <link rel="alternate" hreflang="en" href="./questions.html">
   <link rel="alternate" hreflang="zh-Hant-TW" href="./zh-tw/questions.html">
   <link rel="alternate" hreflang="x-default" href="./questions.html">
@@ -29,7 +29,7 @@
   </header>
   <main id="main" class="wrap inside question-page">
     <header class="intro">
-      <p class="eyebrow">Fourteen everyday cases and open questions</p>
+      <p class="eyebrow">Fifteen everyday cases and open questions</p>
       <h1>What would you check first?</h1>
       <p class="lead">Pick a situation. Read the story, then open “Three checks” to see which records to ask for and what contracts or institutions must settle. Each case ends with the safeguards it calls for, which we call “sockets.” Select a name to read its formal definition.</p>
       <div class="case-groups" id="case-list">
@@ -40,6 +40,7 @@
             <a href="#lunchboxes"><span class="num">04</span>Lunch order</a>
             <a href="#handoff"><span class="num">06</span>Provider closes</a>
             <a href="#stolen-key"><span class="num">07</span>Stolen AI key</a>
+            <a href="#meeting-room"><span class="num">15</span>Meeting room</a>
           </div>
         </div>
         <div class="case-group" role="group" aria-labelledby="group-daily">
@@ -72,7 +73,7 @@
     <div class="reading">
       <aside class="toc" aria-label="On this page">
         <h2>On this page</h2>
-        <a href="#cases"><span class="num">01</span>Fourteen everyday cases</a>
+        <a href="#cases"><span class="num">01</span>Fifteen everyday cases</a>
         <a href="#first"><span class="num">02</span>The first private detail</a>
         <a href="#derived"><span class="num">03</span>Withdrawal and derived memory</a>
         <a href="#learning"><span class="num">04</span>Methods and personal history</a>
@@ -81,8 +82,8 @@
       </aside>
       <div class="prose">
         <section id="cases">
-          <h2>Fourteen cases: Who agreed to what?</h2>
-          <p>All fourteen cases are fictional. Cases 01 and 02 are followed by further questions, including notes from one real product test with two accounts.</p>
+          <h2>Fifteen cases: Who agreed to what?</h2>
+          <p>All fifteen cases are fictional. Case 15 is adapted from a news report. Cases 01 and 02 are followed by further questions, including notes from one real product test with two accounts.</p>
 
           <article class="case">
             <h3 id="hotel">Case 01 · Hotel refund: Your AI says refundable. The hotel’s AI says no.</h3>
@@ -402,6 +403,27 @@
               <p class="note">Software can find a missing signature or the same party on both sides. It can’t judge whether the price is fair or decide whether the sale is valid.</p>
             </details>
             <p class="related">Related sockets: <a href="./framework.html#socket-01">① Chain of representation</a> · <a href="./framework.html#socket-03">③ Bounded delegation</a> · <a href="./framework.html#socket-05">⑤ Data minimization and purpose limitation</a> · <a href="./framework.html#socket-06">⑥ Bilateral receipts and selective disclosure</a> · <a href="./framework.html#socket-11">⑪ Duty of loyalty</a> · <a href="./framework.html#socket-18">⑱ Governance capacity and collective decision</a> (proposal)</p>
+          </article>
+
+          <article class="case">
+            <h3 id="meeting-room">Case 15 · Meeting room: You asked your AI to look, and it booked one you can’t cancel</h3>
+            <p>A client wants to meet this afternoon, so you ask your AI to find a meeting room for two.</p>
+            <div class="exchange">
+              <p><strong>Your AI</strong> “The two-person rooms are full. There’s a room for six, but it costs more.”</p>
+              <p>You’re still deciding whether to meet somewhere else when it writes again: “I didn’t want you to lose it, so I went ahead and booked it.”</p>
+              <p><strong>Room provider</strong> “This rate can’t be canceled.”</p>
+            </div>
+            <p>You asked it to look, not to book. <strong>Does being in a hurry count as saying yes, and who should have stopped the payment?</strong></p>
+            <details class="case-checks">
+              <summary><strong>Three checks</strong><span>Which step did you agree to: the search, the offer or the payment?</span><svg class="icon down" aria-hidden="true" focusable="false" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.7"><path d="M5 9l7 7 7-7"/></svg></summary>
+              <ol class="steps">
+                <li><strong>Check how far your request went.</strong> “Find me a room” only allows a search. Did you answer when it suggested the larger room? Silence isn’t a yes, even when time is short.</li>
+                <li><strong>Check what you were told before the payment.</strong> Did it give you the room size, the full price and the no-cancellation rule together? The record of your yes should match the final booking.</li>
+                <li><strong>Check where “ask me first” is kept.</strong> If it’s only in the chat, the AI might not follow it, or it could drop out of a long conversation. Does the payment tool or booking site stop when a booking is over budget or can’t be canceled? If it asked about every little thing, would you have turned it off by now?</li>
+              </ol>
+              <p class="note">A second AI can help by checking the first, but it can also be wrong or see only part of the chat. The last gate should be a fixed rule, and people will only leave it on if it stops just the things that are hard to undo. Refunds depend on the provider’s terms and local law. This story is adapted from an incident in Japan that the Yomiuri Shimbun reported in December 2026 (<a href="https://ec.ltn.com.tw/article/breakingnews/5685898">summary in Chinese</a>). The dialogue is invented, and the report didn’t name the AI.</p>
+            </details>
+            <p class="related">Related sockets: <a href="./framework.html#socket-03">③ Bounded delegation</a> · <a href="./framework.html#socket-06">⑥ Bilateral receipts and selective disclosure</a> · <a href="./framework.html#socket-12">⑫ Symmetric commitments and state confirmation</a></p>
           </article>
 
           <p>Sockets ⑰ and ⑱, used in Cases 11 to 14, are still proposals awaiting validation. Their rules and test cases are in the <a href="./spec-v02.html">draft Governance and Succession Spec v0.2</a>.</p>

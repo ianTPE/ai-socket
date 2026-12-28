@@ -114,7 +114,7 @@ nav a[aria-current]::after {
 .project .wrap { display: grid; grid-template-columns: 1fr 2.2fr; gap: 16px 5%; }
 .project p, .project blockquote { font-size: 1.08rem; }
 .project p + p { margin-top: 12px; }
-.project blockquote { margin: 16px 0 0; padding-left: 16px; border-left: 3px solid var(--blue); font-weight: 600; }
+.project blockquote { margin: 16px 0; padding-left: 16px; border-left: 3px solid var(--blue); font-weight: 600; }
 .project .also { margin-top: 18px; font-weight: 600; }
 .project .also a, .card-links a { display: inline-block; }
 .explore .lead { max-width: 48em; margin-top: 12px; }

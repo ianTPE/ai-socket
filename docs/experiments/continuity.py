@@ -6,6 +6,7 @@ Run with --cases to stream the shared test cases to continuity.mjs.
 
 import argparse
 from collections import Counter
+from copy import deepcopy
 from itertools import permutations
 import json
 
@@ -19,8 +20,47 @@ WORKFLOWS = {
 }
 
 
+def same_scope(ref, op):
+    return all(ref[k] == op[k] for k in ("principal", "epoch", "service", "intent"))
+
+
+def matches(ref, op):
+    return same_scope(ref, op) and ref == op
+
+
+def attempt_key(item):
+    """Local counters can coincide across agents. Bare counters identify no sender."""
+    if not isinstance(item, dict):
+        return None
+    actor, number = item.get("actor"), item.get("attempt")
+    if (isinstance(actor, str) and actor.strip() and type(number) is int
+            and 0 < number < 2**53):
+        return actor, number
+    return None
+
+
 def result(at, step, reason, progress="unknown", retry_id=None):
     return {"as_of": at, "progress": progress, "step": step, "reason": reason, "retry_id": retry_id}
+
+
+def unique_replacement(gate):
+    """Walk a service's complete issue history from its proposed token back to the first."""
+    token = gate.get("replacement_id")
+    history = {}
+    for item in gate.get("replacements") or []:
+        key = item["id"]
+        if not isinstance(key, str) or not key.strip() or history.setdefault(key, item) != item:
+            return False
+    if not history:
+        return False
+    while token is not None:
+        item = history.pop(token, None)
+        if item is None:
+            return False
+        token = item["replaces"]
+        if token is not None and item.get("disabled_unused") is not True:
+            return False
+    return not history
 
 
 def retry(case, sends, lookups):
@@ -30,63 +70,118 @@ def retry(case, sends, lookups):
         return result(now, "lookup", "unknown")
     if not lookups:
         return result(now, "lookup", "sent_only")
-    last = max(t for _, t in sends)
+    last = max(sends.values())
     if max(lookups) <= last:
         return result(now, "lookup", "refresh")
     if case["authority"]["submit"] is not True:
         return result(now, "hold", "no_submit_authority")
-    if not gate or gate["issuer"] != op["service"] or gate["operation"] != op:
+    if not gate or not matches(gate["operation"], op) or gate["issuer"] != op["service"]:
         return result(now, "hold", "no_matching_gate")
     if not (gate["start"] <= now < gate["accept_until"] <= gate["retain_until"]):
         return result(now, "hold", "window")
-    if any(gate[k] is not True for k in ("across_agents", "atomic", "downstream", "reject_late")):
+    if any(gate.get(k) is not True for k in
+           ("across_agents", "atomic", "downstream", "reject_late", "intent_once")):
         return result(now, "hold", "incomplete_guard")
     if gate["mode"] == "same_intent" and gate["covers_history"] is True:
         return result(now, "retry_same", "protected", retry_id=op["intent"])
     if gate["mode"] == "replacement":
         # The service must also cover unobserved sends. An explicit list only checks known ones.
-        covered = set(gate.get("fenced_attempts") or [])
+        covered = {attempt_key(item) for item in gate.get("fenced_attempts") or []}
         fence_at = gate.get("fence_at")
         key = gate.get("replacement_id")
         if (gate["prior_fenced_unused"] is True and fence_at is not None and last < fence_at <= now
-                and all(n in covered for n, _ in sends)
-                and gate.get("single_use") is True and isinstance(key, str) and key.strip()):
+                and None not in covered and sends.keys() <= covered
+                and gate.get("single_use") is True and unique_replacement(gate)):
             return result(now, "retry_same", "fenced", retry_id=key)
     return result(now, "hold", "unresolved_prior")
+
+
+def follow_up(plan, op, now):
+    """Only assess commitments to one supplied checkpoint. No timer or notification runs."""
+    uncertain = {"coverage": "uncertain"}
+    if not plan or not matches(plan["operation"], op) or plan["check_at"] > plan["deadline"]:
+        return uncertain
+    accepted, released, received = {}, {}, set()
+    for row in plan["records"]:
+        ref = row["operation"]
+        if (not same_scope(ref, op) or row["plan_id"] != plan["id"] or row["known_at"] > now
+                or ref != op or row["source"] != row["agent"]):
+            continue
+        when = row["occurred_at"]
+        if when is None or when > row["known_at"]:
+            return uncertain
+        if row["state"] == "received":
+            received.add((row["commitment"], row["agent"]))
+            continue
+        if row["state"] not in ("accepted", "released"):
+            return uncertain
+        table = accepted if row["state"] == "accepted" else released
+        entry = (row["agent"], when)
+        if table.setdefault(row["commitment"], entry) != entry:
+            return uncertain
+    for key, (agent, end) in released.items():
+        if key not in accepted or accepted[key][0] != agent or accepted[key][1] >= end:
+            return uncertain
+    leads = {agent for key, (agent, _) in accepted.items() if key not in released}
+    coverage = "unconfirmed" if not leads else "single" if len(leads) == 1 else "overlap"
+    clock = ("deadline_reached" if now >= plan["deadline"] else
+             "check_due" if now >= plan["check_at"] else "pending")
+    answer = {"coverage": coverage, "lead": next(iter(leads)) if len(leads) == 1 else None,
+              "check_at": plan["check_at"], "deadline": plan["deadline"], "clock": clock}
+    if not leads:
+        evidence = ["all_released"] if released else []
+        if received - {(key, agent) for key, (agent, _) in accepted.items()}:
+            evidence.append("receipt_only")
+        answer["evidence"] = evidence or ["no_record"]
+    return answer
 
 
 def suggested_step(case):
     """Summarize authorized evidence separately from what the successor may do."""
     op, now, auth = case["operation"], case["at"], case["authority"]
-    if not (auth["actor"] == case["agent"] and auth["operation"] == op
+    if not (auth["actor"] == case["agent"] and matches(auth["operation"], op)
             and auth["start"] <= now < auth["until"] and auth["query"] is True):
         return result(now, "hold", "no_query_authority", None)
+    if case.get("binding") != "confirmed":
+        return result(now, "hold", "unresolved_intent", None)
+    decision = assess_events(case)
+    if decision["progress"] is not None and auth.get("follow_up") is True:
+        decision["follow_up"] = follow_up(case.get("plan"), op, now)
+    return decision
 
+
+def assess_events(case):
+    op, now = case["operation"], case["at"]
     workflow = WORKFLOWS[op["kind"]]
-    times, sends, flags = {}, set(), set()
+    times, sends, flags = {}, {}, set()
+    sources = dict(workflow, absent="service", declined="service",
+                   handoff_refused="service", sent="sender", not_found="service",
+                   cancel_requested="service", cancelled="service")
     for row in case["events"]:
-        ref, state, source = row["operation"], row["state"], row["source"]
-        if row["known_at"] > now:
-            continue
-        if any(ref[k] != op[k] for k in ("principal", "epoch", "service", "intent")):
-            continue
-        venue = ref["kind"] == "booking" and source == "venue" and state in ("held", "booked")
-        sources = dict(WORKFLOWS[ref["kind"]], absent="service", declined="service",
-                       handoff_refused="service", sent="sender")
-        # A recognized party can report an event outside this linear workflow.
-        unsupported = state == "unsupported" and source in sources.values()
-        if not venue and not unsupported and sources.get(state) != source:
-            continue
-        if state == "handoff_refused" and row.get("actor") not in (None, case["agent"]):
+        ref = row["operation"]
+        if not same_scope(ref, op) or row["known_at"] > now:
             continue
         if ref != op:
             return result(now, "hold", "intent_collision", None)
-        if unsupported:
+        state, source = row["state"], row["source"]
+        if source not in sources.values():
+            continue
+        venue = source == "venue" and state in ("held", "booked")
+        if not venue and state not in sources:
             flags.add("unsupported")
+            continue
+        if state == "handoff_refused" and row.get("actor") not in (None, case["agent"]):
             continue
         t = row["occurred_at"]
         if t is None or t > row["known_at"]:
             flags.add("time_uncertain")
+            continue
+        if state in ("cancel_requested", "cancelled"):
+            # A sender can report a stop request without proving service acceptance.
+            flags.add(state if source == "service" else "cancel_reported")
+            continue
+        if not venue and source != sources[state]:
+            flags.add("source_mismatch")
             continue
         if state == "handoff_refused":
             flags.add("handoff_refused" if row.get("actor") else "handoff_unclear")
@@ -94,13 +189,15 @@ def suggested_step(case):
         if venue:
             # External verification, scoped to this venue and this booking.
             mandate = case.get("venue_mandate")
-            if not (state == "booked" and mandate and mandate["operation"] == op
+            if not (state == "booked" and mandate and matches(mandate["operation"], op)
                     and mandate["issuer"] == op["service"] and mandate["actor"] == source
                     and mandate["stage"] == "booked" and mandate["start"] <= t < mandate["until"]):
                 flags.add("venue_check")
                 continue
         if state == "sent":
-            sends.add((row["attempt"], t))
+            key = attempt_key(row)
+            if key is None or sends.setdefault(key, t) != t:
+                flags.add("unresolved_prior")
         times.setdefault(state, set()).add(t)
 
     positives = [s for s, _ in workflow if s in times]
@@ -114,17 +211,35 @@ def suggested_step(case):
         else:
             progress = "declined"
 
+    inverted = any(max(times[earlier]) > min(times[later])
+                   for i, earlier in enumerate(positives) for later in positives[i + 1:])
+    decision = recommend(case, sends, times, flags, progress, workflow[-1][0])
+    if inverted:
+        decision["sequence_warning"] = True
+    return decision
+
+
+def recommend(case, sends, times, flags, progress, last_stage):
     # A restriction on action cannot erase authorized observations.
-    for flag in ("handoff_refused", "handoff_unclear", "time_uncertain", "unsupported"):
-        if flag in flags:
-            return result(now, "hold", flag, progress)
+    now = case["at"]
+    stops = [flag for flag in ("handoff_refused", "handoff_unclear", "time_uncertain",
+                               "cancelled", "cancel_requested", "cancel_reported", "unsupported")
+             if flag in flags]
+    if stops:
+        answer = result(now, "hold", stops[0], progress)
+        if len(stops) > 1:
+            answer["stop_reasons"] = stops
+        return answer
     if progress == "conflict":
         return result(now, "hold", "conflict", progress)
     if "venue_check" in flags and progress not in ("booked", "used"):
         return result(now, "hold", "venue_check", progress)
     if progress != "unknown":
-        closed = progress in ("declined", workflow[-1][0])
+        closed = progress in ("declined", last_stage)
         return result(now, "closed" if closed else "track", progress, progress)
+    for flag in ("source_mismatch", "unresolved_prior"):
+        if flag in flags:
+            return result(now, "hold", flag)
     return retry(case, sends, times.get("absent"))
 
 
@@ -133,13 +248,13 @@ def fixture(kind):
           "intent": "E", "kind": kind, "target": "order-9" if kind == "refund" else "slot-9",
           "terms": "TWD-100" if kind == "refund" else "one-room"}
     return {
-        "operation": op, "agent": "successor", "at": 20,
+        "operation": op, "agent": "successor", "at": 20, "binding": "confirmed",
         "authority": {"actor": "successor", "operation": op, "start": 15, "until": 30,
                       "query": True, "submit": True},
         "gate": {"issuer": op["service"], "operation": op, "start": 10, "accept_until": 30,
                  "retain_until": 35, "mode": "same_intent", "covers_history": True,
                  "prior_fenced_unused": False, "across_agents": True, "atomic": True,
-                 "downstream": True, "reject_late": True},
+                 "downstream": True, "reject_late": True, "intent_once": True},
     }
 
 
@@ -148,8 +263,11 @@ def cases(kind):
     op = base["operation"]
 
     def event(state, source="service", at=18, attempt=1, **changes):
-        return dict(state=state, source=source, occurred_at=at, known_at=at,
-                    attempt=attempt, operation={**op, **changes})
+        row = dict(state=state, source=source, occurred_at=at, known_at=at,
+                   attempt=attempt, operation={**op, **changes})
+        if state == "sent":
+            row["actor"] = "predecessor"
+        return row
 
     sent = event("sent", "sender", 12)
     absent = event("absent", at=19)
@@ -219,8 +337,11 @@ def cases(kind):
     yield sample("prior_unprotected", "hold", "unresolved_prior", gate={"covers_history": False})
     replacement = {"mode": "replacement", "covers_history": False}
     yield sample("old_still_live", "hold", "unresolved_prior", gate=replacement)
+    first_id = {"actor": "predecessor", "attempt": 1}
+    second_id = {"actor": "predecessor", "attempt": 2}
     fenced = dict(replacement, prior_fenced_unused=True, fence_at=15,
-                  fenced_attempts=[1], replacement_id="R", single_use=True)
+                  fenced_attempts=[first_id], replacement_id="R", single_use=True,
+                  replacements=[{"id": "R", "replaces": None}])
     yield sample("old_fenced_unused", "retry_same", "fenced", gate=fenced)
     yield sample("id_only", "hold", "unresolved_prior", gate={"mode": "id_only"})
     if kind == "refund":
@@ -265,9 +386,9 @@ def cases(kind):
                  [sent, dict(earlier, known_at=20), second])
     yield sample("fresh_search", "retry_same", "protected", refreshed)
     yield sample("stale_fence", "hold", "unresolved_prior", refreshed, gate=fenced)
-    both = dict(fenced, fenced_attempts=[1, 2], fence_at=18)
+    both = dict(fenced, fenced_attempts=[first_id, second_id], fence_at=18)
     yield sample("refenced", "retry_same", "fenced", refreshed, gate=both)
-    for label, field, value in [("missing_first", "fenced_attempts", [2]),
+    for label, field, value in [("missing_first", "fenced_attempts", [second_id]),
                                 ("simultaneous_fence", "fence_at", 17),
                                 ("future_fence", "fence_at", 21),
                                 ("empty_replacement_id", "replacement_id", ""),
@@ -276,6 +397,27 @@ def cases(kind):
                      gate={**both, field: value})
     yield sample("boolean_only", "hold", "unresolved_prior",
                  gate=dict(replacement, prior_fenced_unused=True))
+
+    # Each agent starts at 1. One fence entry cannot stand in for both sends.
+    peer_id = {"actor": "peer", "attempt": 1}
+    peer = dict(sent, **peer_id, occurred_at=14, known_at=14)
+    parallel = [sent, peer, absent]
+    covered = dict(fenced, fenced_attempts=[first_id, peer_id])
+    yield sample("same_number_partial", "hold", "unresolved_prior", parallel, gate=fenced)
+    yield sample("same_number_covered", "retry_same", "fenced", parallel, gate=covered)
+    yield sample("same_number_untagged", "hold", "unresolved_prior", parallel,
+                 gate=dict(fenced, fenced_attempts=[1]))
+    yield sample("same_time_two_actors", "hold", "unresolved_prior",
+                 [sent, dict(sent, **peer_id), absent], gate=fenced)
+    yield sample("same_actor_reuses_number", "hold", "unresolved_prior",
+                 [sent, dict(peer, actor="predecessor"), absent], gate=fenced)
+    yield sample("redelivered_send", "retry_same", "fenced",
+                 [sent, dict(sent, known_at=18), absent], gate=fenced)
+    yield sample("missing_sender", "hold", "unresolved_prior",
+                 [dict(sent, actor=None), absent], gate=fenced)
+    yield sample("number_is_boolean", "hold", "unresolved_prior",
+                 [dict(sent, attempt=True), absent], gate=fenced)
+    yield sample("missing_issues", "hold", "unresolved_prior", gate=dict(fenced, replacements=None))
     if kind == "booking":
         venue = event("booked", "venue")
         mandate = dict(issuer=op["service"], operation=op, actor="venue", stage="booked", start=10, until=19)
@@ -290,9 +432,144 @@ def cases(kind):
         yield sample("platform_confirmed", "track", "booked",
                      [event("held", "venue"), event("booked")])
 
+    # An absent lookup cannot override a stop signal or a status outside the model.
+    for state in ("cancel_requested", "cancelled", "partial_refund" if kind == "refund" else "reopened",
+                  "new_service_status"):
+        reason = state if state in ("cancel_requested", "cancelled") else "unsupported"
+        yield sample(state, "hold", reason, [sent, absent, event(state, at=20)])
+    confirmed = sample("cancel_confirmed", "hold", "cancelled",
+                       [accepted, event("cancel_requested"), event("cancelled", at=20)], progress="accepted")
+    confirmed["expected"]["stop_reasons"] = ["cancelled", "cancel_requested"]
+    yield confirmed
+    reported = event("cancel_requested", "sender", 17)
+    yield sample("sender_cancel", "hold", "cancel_reported", [sent, reported, absent])
+    yield sample("sender_cancel_fenced", "hold", "cancel_reported", [sent, reported, absent], gate=fenced)
+    yield sample("third_party_cancel", "hold", "cancel_reported",
+                 [sent, event("cancelled", final_source, 17), absent])
+    yield sample("sender_cancel_after_progress", "hold", "cancel_reported",
+                 [complete, reported], progress=final)
+    yield sample("other_sender_cancel", "retry_same", "protected",
+                 [sent, event("cancel_requested", "sender", 17, intent="F"), absent])
+    yield sample("late_sender_cancel", "retry_same", "protected",
+                 [sent, dict(reported, known_at=21), absent])
+    yield sample("unconfirmed_completion", "hold", "source_mismatch",
+                 [sent, event(final, "service"), absent])
+    stopped = sample("refused_and_cancelled", "hold", "handoff_refused",
+                     [sent, absent, refusal, event("cancelled", at=20)])
+    stopped["expected"]["stop_reasons"] = ["handoff_refused", "cancelled"]
+    yield stopped
+    yield sample("other_cancelled", "retry_same", "protected",
+                 [sent, absent, event("cancelled", intent="F")])
+    yield sample("late_cancel", "retry_same", "protected",
+                 [sent, absent, dict(event("cancelled"), known_at=21)])
+    yield sample("unknown_after_last", "hold", "unsupported",
+                 [complete, event("reversal", final_source, 20)], progress=final)
+    penultimate, party = WORKFLOWS[kind][-2]
+    yield sample("out_of_order_delivery", "closed", final,
+                 [complete, dict(event(penultimate, party, 16), known_at=20)])
+    yield sample("tied_stages", "closed", final, [complete, event(penultimate, party, 19)])
+    for label, events in [
+            ("inverted", [complete, event(penultimate, party, 20)]),
+            ("earlier_anomaly", [complete, event(penultimate, party, 16), event("accepted", at=17)])]:
+        test = sample(label, "closed", final, events)
+        test["expected"]["sequence_warning"] = True
+        yield test
+
+    # One intent can have several wire IDs. Each independent instruction has its own intent.
+    for label, binding in [("unknown_link", "unresolved"), ("no_link", None)]:
+        test = sample(label, "hold", "unresolved_intent", progress=None)
+        if binding is None:
+            del test["input"]["binding"]
+        else:
+            test["input"]["binding"] = binding
+        yield test
+    other = dict(op, intent="F")
+    second_order = sample("independent_second_order", "retry_same", "protected",
+                          [accepted, dict(sent, operation=other), dict(absent, operation=other)],
+                          auth={"operation": other}, gate={"operation": other})
+    second_order["input"]["operation"] = other
+    second_order["expected"]["retry_id"] = "F"
+    yield second_order
+    yield sample("per_number_only", "hold", "incomplete_guard", gate={"intent_once": False})
+    yield sample("per_replacement_only", "hold", "incomplete_guard", gate=dict(fenced, intent_once=False))
+    old = {"id": "R0", "replaces": None}
+    new = {"id": "R", "replaces": "R0", "disabled_unused": True}
+    yield sample("reissued", "retry_same", "fenced", gate=dict(fenced, replacements=[old, new]))
+    for label, tokens in [
+            ("two_live", [old, {"id": "R", "replaces": None}]),
+            ("fork", [old, new, dict(new, id="other")]),
+            ("missing_parent", [new]),
+            ("not_disabled", [old, dict(new, disabled_unused=False)]),
+            ("stale_replacement", [old, new, dict(new, id="R2", replaces="R")]),
+            ("cycle", [new, dict(new, id="R0", replaces="R")]),
+            ("contradictory_issue", [old, new, dict(new, replaces=None)]),
+            ("no_history", [])]:
+        yield sample(label, "hold", "unresolved_prior", gate=dict(fenced, replacements=tokens))
+
+    # No amount of file delivery or query authority implies acceptance of a checkpoint.
+    def commitment(agent, state, at):
+        return {"commitment": "lead-" + agent, "operation": op, "plan_id": "P",
+                "agent": agent, "source": agent, "state": state, "occurred_at": at, "known_at": at}
+
+    a = commitment("A", "accepted", 10)
+    end_a = commitment("A", "released", 12)
+    b = commitment("B", "accepted", 12)
+    end_b = commitment("B", "released", 17)
+    delivered = commitment("C", "received", 17)
+    c = commitment("C", "accepted", 18)
+    handoff = [a, end_a, b, end_b, delivered]
+
+    def checkpoint(label, records, coverage, lead=None, check=21, deadline=24, clock="pending",
+                   events=(accepted,), decision=("track", "accepted"), evidence=("no_record",)):
+        test = sample("plan_" + label, *decision, events, auth={"follow_up": True})
+        test["input"]["plan"] = {"id": "P", "operation": op, "records": records,
+                                 "check_at": check, "deadline": deadline}
+        answer = {"coverage": coverage}
+        if coverage != "uncertain":
+            answer.update(lead=lead, check_at=check, deadline=deadline, clock=clock)
+        if coverage == "unconfirmed":
+            answer["evidence"] = list(evidence)
+        test["expected"]["follow_up"] = answer
+        return test
+
+    yield checkpoint("empty", [], "unconfirmed")
+    gap = ("all_released", "receipt_only")
+    yield checkpoint("received_only", handoff, "unconfirmed", evidence=gap)
+    yield checkpoint("file_only", [delivered], "unconfirmed", evidence=("receipt_only",))
+    yield checkpoint("all_released", [a, end_a, b, end_b], "unconfirmed", evidence=("all_released",))
+    yield checkpoint("receipt_then_released", [delivered, c, commitment("C", "released", 19)],
+                     "unconfirmed", evidence=("all_released",))
+    yield checkpoint("future_receipt", [dict(delivered, known_at=21)], "unconfirmed")
+    yield checkpoint("bad_receipt_time", [dict(delivered, known_at=16)], "uncertain")
+    yield checkpoint("abc", handoff + [c], "single", "C")
+    yield checkpoint("overlap", [a, end_a, b, delivered, c], "overlap")
+    yield checkpoint("late_release", [b, dict(end_b, known_at=21), c], "overlap")
+    yield checkpoint("late_acceptance", handoff + [dict(c, known_at=21)], "unconfirmed", evidence=gap)
+    yield checkpoint("wrong_source", [dict(c, source="B")], "unconfirmed")
+    yield checkpoint("wrong_plan", [dict(c, plan_id="other")], "unconfirmed")
+    yield checkpoint("wrong_order", [dict(c, operation=other)], "unconfirmed")
+    yield checkpoint("wrong_terms", [dict(c, operation=dict(op, terms="other"))], "unconfirmed")
+    yield checkpoint("orphan_release", [end_b], "uncertain")
+    yield checkpoint("bad_release_time", [b, dict(end_b, occurred_at=12)], "uncertain")
+    yield checkpoint("conflicting_actor", [c, dict(b, commitment=c["commitment"])], "uncertain")
+    yield checkpoint("unknown_time", [dict(c, occurred_at=None)], "uncertain")
+    yield checkpoint("invalid_clock", [c], "uncertain", check=25)
+    yield checkpoint("due", [c], "single", "C", check=20, clock="check_due")
+    yield checkpoint("deadline", handoff, "unconfirmed", check=18, deadline=20,
+                     clock="deadline_reached", evidence=gap)
+    yield checkpoint("after_deadline", [c], "single", "C", check=18, deadline=19, clock="deadline_reached")
+    yield checkpoint("no_events", [c], "single", "C", events=[], decision=("lookup", "unknown"))
+    yield checkpoint("tracking_after_close", [c], "single", "C", events=[complete], decision=("closed", final))
+    for field, step, reason in [("query", "hold", "no_query_authority"),
+                                ("follow_up", "track", "accepted")]:
+        test = sample("plan_no_" + field, step, reason, [accepted], auth={"follow_up": field != "follow_up",
+                                                                        "query": field != "query"})
+        test["input"]["plan"] = {"id": "P", "operation": op, "records": [c], "check_at": 21, "deadline": 24}
+        yield test
+
 
 def schedules():
-    """Four small counterexamples. All effects are increments in memory."""
+    """Small counterexamples. All effects are increments in memory."""
     # Two independent intents for the same amount, with one retry of E.
     messages = [("old", "E", 1), ("new", "E", 2), ("new", "F", 1)]
     for name, key, good in [
@@ -358,6 +635,80 @@ def schedules():
             raise AssertionError(mode)
         print(f"{mode}: {duplicates}/6 schedules duplicated an effect")
 
+    # A replacement races an earlier token. A separate instruction F must still go through.
+    for scope, expected in [("token", 6), ("intent", 0)]:
+        duplicates = 0
+        for order in permutations([("E", "R1"), ("E", "R2"), ("F", "R3")]):
+            applied = {}
+            for intent, token in order:
+                applied.setdefault(token if scope == "token" else intent, intent)
+            if list(applied.values()).count("F") != 1:
+                raise AssertionError("independent instruction")
+            duplicates += list(applied.values()).count("E") > 1
+        if duplicates != expected:
+            raise AssertionError("replacement scope")
+        print(f"once per {scope}: {duplicates}/6 schedules duplicated E")
+
+
+def replay(data):
+    variant = deepcopy(data)
+    lists = [variant["events"]]
+    if "plan" in variant:
+        lists.append(variant["plan"]["records"])
+    for key in ("replacements", "fenced_attempts"):
+        if isinstance((variant["gate"] or {}).get(key), list):
+            lists.append(variant["gate"][key])
+    for records in lists:
+        records[:] = records[::-1] + records
+    return variant
+
+
+class RestrictedInput(dict):
+    """Fail if a decision even consults inaccessible evidence."""
+
+    def __init__(self, data, hidden=()):
+        super().__init__(data)
+        self.hidden = set(hidden)
+
+    def __getitem__(self, key):
+        if key in self.hidden:
+            raise AssertionError("unexpected access to " + key)
+        return super().__getitem__(key)
+
+    def get(self, key, default=None):
+        if key in self.hidden:
+            raise AssertionError("unexpected access to " + key)
+        return super().get(key, default)
+
+
+def guarded_rows(data, plan_id=None):
+    """Only routing fields are readable for other scopes; later rows hide their payload."""
+    op = data["operation"]
+    payload = {"source", "state", "actor", "agent", "occurred_at", "attempt", "commitment"}
+    for key in ("principal", "epoch", "service", "intent"):
+        other = {**op, key: op[key] + 1 if key == "epoch" else op[key] + "-other"}
+        header = RestrictedInput(other, {"kind", "target", "terms"})
+        yield RestrictedInput({"operation": header}, payload | {"known_at", "plan_id"})
+    if plan_id is not None:
+        yield RestrictedInput({"operation": op, "plan_id": plan_id + "-other"}, payload | {"known_at"})
+    yield RestrictedInput({"operation": op, "plan_id": plan_id, "known_at": data["at"] + 1}, payload)
+
+
+def restricted_input(test):
+    data, expected = test["input"], test["expected"]
+    restricted = RestrictedInput(data)
+    if expected["reason"] in ("no_query_authority", "unresolved_intent"):
+        restricted.hidden.update(("events", "gate"))
+    else:
+        restricted["events"] = [*guarded_rows(data), *data["events"]]
+    if "follow_up" not in expected:
+        restricted.hidden.add("plan")
+    elif data.get("plan"):
+        plan = data["plan"]
+        records = [*guarded_rows(data, plan["id"]), *plan["records"]]
+        restricted["plan"] = dict(plan, records=records)
+    return restricted
+
 
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
@@ -368,20 +719,14 @@ def main():
         raise AssertionError("duplicate ID")
     for test in tests:
         data = test["input"]
-        if test["expected"]["reason"] == "no_query_authority":
-            # No event access is permitted, even to decide if there are any.
-            restricted = {k: v for k, v in data.items() if k != "events"}
-            if suggested_step(restricted) != test["expected"]:
-                raise AssertionError(test["id"])
-        events = data["events"]
-        for rows in [events, events[::-1] + events]:
-            actual = suggested_step(dict(data, events=rows))
+        for variant in (data, replay(data), restricted_input(test)):
+            actual = suggested_step(variant)
             if actual != test["expected"]:
                 raise AssertionError((test["id"], actual, test["expected"]))
     if args.cases:
         print(json.dumps(tests))
         return
-    print(f"Python PASS | {len(tests)} scenarios | reversed and duplicated events checked")
+    print(f"Python PASS | {len(tests)} scenarios | replay and access guards checked")
     schedules()
 
 

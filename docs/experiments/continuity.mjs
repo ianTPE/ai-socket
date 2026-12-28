@@ -109,6 +109,77 @@ function summarize(records, stages) {
     ? "conflict" : "declined"
 }
 
+const amountOk = n => Number.isSafeInteger(n) && n > 0
+const parties = { refund: ["processor", "bank"], booking: ["service", "venue"] }
+
+// Fold receipts into one entry per payment. An unlinked or contradictory receipt voids the totals.
+function balance({ due, operation }, receipts, lastStage) {
+  const uncertain = { status: "uncertain" }
+  if (!matches(due.operation, operation) || !amountOk(due.amount)) return uncertain
+  if (receipts.some(r => !amountOk(r.amount) || r.unit !== due.unit)) return uncertain
+  const approvals = new Map(), payments = new Map()
+  for (const { state, source, amount, occurred_at, payment } of receipts) {
+    if (state === "approved") {
+      if ((approvals.get(occurred_at) ?? amount) !== amount) return uncertain
+      approvals.set(occurred_at, amount)
+      continue
+    }
+    if (typeof payment !== "string" || !payment.trim()) return uncertain
+    if (!payments.has(payment)) payments.set(payment, { released: null, arrived: null, returned: null, seen: [] })
+    const entry = payments.get(payment)
+    const column = state === "returned" ? "returned" : state === lastStage ? "arrived" : "released"
+    if (entry[column] !== null && entry[column] !== amount) return uncertain
+    if (entry.seen.some(x => x.column === column && x.source === source && x.occurred_at !== occurred_at))
+      return uncertain
+    entry[column] = amount
+    entry.seen.push({ column, source, occurred_at })
+  }
+  let arrived = 0, in_transit = 0
+  const listed = []
+  for (const [payment, { released, arrived: credit, returned, seen }] of payments) {
+    if (released !== null && credit > released) return uncertain
+    if (returned !== null) {
+      const cameBack = Math.min(...seen.filter(x => x.column === "returned").map(x => x.occurred_at))
+      if (seen.some(x => x.column !== "returned" && x.occurred_at >= cameBack)) return uncertain
+      if (credit === null ? released !== null && returned !== released : returned > credit) return uncertain
+    }
+    if (credit === null && returned === null) in_transit += released
+    if (credit !== null) arrived += credit - returned
+    listed.push({ payment, released, arrived: credit, returned })
+  }
+  listed.sort((a, b) => a.payment < b.payment ? -1 : 1)
+  const approved = approvals.size ? approvals.get(Math.max(...approvals.keys())) : null
+  const gap = due.amount - arrived - in_transit
+  let status = "short"
+  if (gap < 0) status = "excess"
+  else if (gap === 0) status = in_transit > 0 ? "in_transit" : "settled"
+  else if (listed.length && in_transit === 0 && arrived === approved) status = "partial_approval"
+  return { status, unit: due.unit, due: due.amount, approved, arrived, in_transit, payments: listed }
+}
+
+// Stages are in reverse workflow order. Only a strict inversion is diagnostic.
+function inverted(records, stages) {
+  let earliestLater = Infinity
+  for (const stage of stages) {
+    const times = records.filter(r => r.state === stage).map(r => r.occurred_at)
+    if (times.some(t => t > earliestLater)) return true
+    earliestLater = Math.min(earliestLater, ...times)
+  }
+  return false
+}
+
+// First occurrences for the stages. Release and arrival are compared within a payment.
+function outOfOrder(records, stages) {
+  const first = stages.map(stage =>
+    Math.min(...records.filter(r => r.state === stage).map(r => r.occurred_at)))
+  for (let later = 0; later < stages.length; later++)
+    for (let earlier = Math.max(later + 1, 2); earlier < stages.length; earlier++)
+      if (Number.isFinite(first[earlier]) && first[earlier] > first[later]) return true
+  const [last, before] = stages
+  return records.some(r => r.state === before && r.payment && records.some(x =>
+    x.state === last && x.payment === r.payment && x.occurred_at < r.occurred_at))
+}
+
 function followUp(plan, operation, at) {
   const uncertain = { coverage: "uncertain" }
   if (!plan || !matches(plan.operation, operation) || plan.deadline < plan.check_at) return uncertain
@@ -162,6 +233,8 @@ function assessEvents(input) {
   const allowed = ["sent", "declined", "absent", "handoff_refused", "not_found",
                    "cancel_requested", "cancelled", ...progress[op.kind]]
   const sources = new Set(allowed.map(state => roles[state]))
+  const { due } = input
+  const priced = due == null ? [] : [progress[op.kind][0], progress[op.kind][1], "approved", "returned"]
   for (const row of input.events) {
     if (!inScope(row.operation, op) || row.known_at > at) continue
     if (!same(row.operation, op)) return report(input, "hold", "intent_collision", null)
@@ -169,14 +242,17 @@ function assessEvents(input) {
     if (!sources.has(source)) continue
     const venue = source === "venue" && ["booked", "held"].includes(state)
     if (state === "handoff_refused" && row.actor != null && row.actor !== agent) continue
-    if (!venue && !allowed.includes(state)) warnings.add("unsupported")
+    const returned = state === "returned" && priced.includes(state)
+    if (!venue && !returned && !allowed.includes(state)) warnings.add("unsupported")
     else if (row.occurred_at == null || row.occurred_at > row.known_at) warnings.add("time_uncertain")
     else if (state === "cancel_requested" || state === "cancelled")
       warnings.add(source === "service" ? state : "cancel_reported")
     else if (state === "declined" && source !== "service") warnings.add("refusal_reported")
-    else if (!venue && roles[state] !== source) {
+    else if (returned ? !parties[op.kind].includes(source) : !venue && roles[state] !== source) {
       warnings.add("source_mismatch")
-      claims.push({ state, source })
+      const claim = { state, source }
+      if (priced.includes(state) && row.payment != null) claim.payment = row.payment
+      claims.push(claim)
     }
     else if (state === "handoff_refused") warnings.add(row.actor ? "handoff_refused" : "handoff_unclear")
     else if (venue && !venueCanConfirm(input, row)) warnings.add("venue_check")
@@ -185,28 +261,29 @@ function assessEvents(input) {
 
   const stages = progress[op.kind]
   const best = summarize(records, stages)
-  const answer = recommend(input, records, warnings, best, stages[0])
-  // Stages are in reverse workflow order. Only a strict inversion is diagnostic.
-  let earliestLater = Infinity
-  for (const stage of stages) {
-    let earliest = earliestLater
-    for (const row of records) {
-      if (row.state !== stage) continue
-      if (row.occurred_at > earliestLater) answer.sequence_warning = true
-      earliest = Math.min(earliest, row.occurred_at)
-    }
-    earliestLater = earliest
+  let amounts
+  if (due != null) {
+    const receipts = records.filter(r => priced.includes(r.state))
+    if (["time_uncertain", "unsupported", "refusal_reported"].some(w => warnings.has(w)))
+      amounts = { status: "uncertain" }
+    else if (receipts.length) amounts = balance(input, receipts, stages[0])
   }
+  const answer = recommend(input, records, warnings, best, stages[0], amounts)
+  if (amounts) answer.balance = amounts
+  if (due != null) {
+    if (outOfOrder(records, stages)) answer.sequence_warning = true
+  } else if (inverted(records, stages)) answer.sequence_warning = true
   // One party's word about another party's step, unless the responsible party has confirmed it.
-  const open = claims.filter(({ state }) => !records.some(r => r.state === state))
-  const text = ({ state, source }) => state + " " + source
+  const open = claims.filter(({ state, payment }) => !records.some(r =>
+    r.state === state && (payment === undefined || r.payment === payment)))
+  const text = ({ state, source, payment = "" }) => [state, source, payment].join(" ")
   const unconfirmed = [...new Map(open.map(claim => [text(claim), claim])).values()]
     .sort((a, b) => text(a) < text(b) ? -1 : 1)
   if (unconfirmed.length) answer.unconfirmed = unconfirmed
   return answer
 }
 
-function recommend(input, records, warnings, best, lastStage) {
+function recommend(input, records, warnings, best, lastStage, amounts) {
   const stops = ["handoff_refused", "handoff_unclear", "time_uncertain", "cancelled",
                  "cancel_requested", "cancel_reported", "refusal_reported", "unsupported"].filter(r => warnings.has(r))
   if (stops.length) {
@@ -217,6 +294,12 @@ function recommend(input, records, warnings, best, lastStage) {
   if (best === "conflict") return report(input, "hold", best, best)
   if (warnings.has("venue_check") && !["booked", "used"].includes(best))
     return report(input, "hold", "venue_check", best)
+  if (amounts?.status === "uncertain") return report(input, "hold", "amount_uncertain", best)
+  if (amounts?.payments.length) {
+    const { status } = amounts
+    const step = status === "settled" ? "closed" : ["short", "in_transit"].includes(status) ? "track" : "hold"
+    return report(input, step, status, best)
+  }
   if (best === "unknown") {
     if (warnings.has("source_mismatch")) return report(input, "hold", "source_mismatch")
     return retry(input, records)

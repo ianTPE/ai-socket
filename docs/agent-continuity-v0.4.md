@@ -1,6 +1,6 @@
 # Your AI agent changed. Should the new one send the request again?
 
-[繁體中文](agent-continuity-v0.4.zh-TW.md) · 2026-12-28 · Cross-agent task continuity and follow-up · Research candidate for v0.4 · Previous round `d596555`
+[繁體中文](agent-continuity-v0.4.zh-TW.md) · 2026-12-28 · Cross-agent task continuity and follow-up · Research candidate for v0.4 · Previous round `4a829ce`
 
 ## 1. The missing workshop refund
 
@@ -33,6 +33,7 @@ In this study only the agent changes. The principal, the identity binding epoch 
 | Which request? How many attempts? | An ID agreed before the first send, the operation, target and terms. Each send carries the agent ID, local attempt number, the request or replacement ID it used, source, occurrence time and time of knowledge | ⑥⑫⑭ |
 | What can the successor do now? | Separate permission to query and submit, scope, validity and revocation. Disclose only what the task requires | ③⑤⑧ |
 | How far did it get? | Outstanding obligations, receipts by stage, observation cutoff, how the resource handles duplicates and late requests, and a human contact | ⑥⑫⑭ with human access via ⑨ |
+| How much arrived? | The amount due, the amount approved, and the ID, amount and receipts for each payment | ⑥⑫ |
 | Who agreed to follow up? | One checkpoint, its scheduled check and deadline, and the agents’ own acceptance and release records | ③⑥⑫⑭ |
 
 The lab identifies **one requested effect** by `(principal, epoch, service, intent)`. E remains E across agents. An external check must bind the service references to that instruction before evaluation (`binding: "confirmed"`). If that check is missing or inconclusive, return `hold / unresolved_intent` without consulting events. If the same key points to different operations, targets or terms, stop and reconcile them. Reuse an existing business reference where it meets these conditions.
@@ -59,6 +60,7 @@ Suppose a bank confirms a credit at minute 18. At minute 20, the platform refuse
 | `sequence_warning` | Omitted | Present and true when observed stages run backwards in event time |
 | `stop_reasons` | Omitted | Lists concurrent stop signals when more than one applies |
 | `unconfirmed` | Omitted | Lists what one party said about a step that another party must confirm |
+| `balance` | Omitted | With an amount due, gives the totals and receipts by payment |
 
 First check the current agent, the full operation and permission to query. If permission is unconfirmed, return `hold / no_query_authority` with `progress` set to `null` before reading events. If the same request ID points to different operations, targets or terms, keep the evidence separate and return `hold / intent_collision`. An authorized query with no usable progress evidence yields `unknown`. A refusal naming another agent does not apply. If the addressee is unclear, pause for review.
 
@@ -116,9 +118,36 @@ In the absence of further restrictions, a definitive refusal, bank credit or con
 
 At 17 the payment processor reports releasing the refund. At 18 the bank reports declining it. The successor can say “The processor released your refund. The bank turned it away, so I’ve paused. The platform needs to tell us how it will pay you.” Return `hold / refusal_reported` and keep `released` as progress. A venue that turns you away despite a confirmed booking gets the same treatment.
 
-Only the service can decline the whole request. A refusal (`declined`) from any other recognized participant pauses the work and leaves the receipts in view. This also applies when the bank confirms a credit before or after its refusal. The model cannot link a returned payment to a later one, so a person needs to reconcile them.
+Only the service can decline the whole request. A refusal (`declined`) from any other recognized participant pauses the work and leaves the receipts in view. This also applies when the bank confirms a credit before or after its refusal. Without a payment ID the refusal cannot be matched to a later payment, so a person needs to reconcile them.
 
-Now suppose the platform says the refund has arrived and the bank has said nothing. Report “The platform says your refund arrived. Your bank hasn’t confirmed it.” Keep the statement in `unconfirmed` as `{"state": "credited", "source": "service"}`. Progress stays at the furthest step confirmed by its proper source. Drop the entry once that source confirms the same step. Entries are sorted by state, then source.
+Now suppose the platform says the refund has arrived and the bank has said nothing. Report “The platform says your refund arrived. Your bank hasn’t confirmed it.” Keep the statement in `unconfirmed` as `{"state": "credited", "source": "service"}`. Progress stays at the furthest step confirmed by its proper source. Drop the entry once that source confirms the same step. Entries are sorted by state, then source. When amounts are tracked, an entry also names its payment.
+
+### Did the full refund arrive?
+
+You are due TWD 100. The processor sends payment P1 and the bank returns it. The platform pays again with P2, and the bank credits P2. The successor can say “The first payment came back. The second arrived. You have the full TWD 100.” That sentence needs an ID and an amount for each payment.
+
+Supply `due` with the operation, amount and unit agreed for E. The evaluator takes this figure as given and does not decide what anyone owes. Each approval, release, credit or return (`returned`) then carries an `amount` and a `unit`. All except approvals also carry a `payment` ID. Amounts are integers from 1 through 2⁵³ − 1 in one agreed unit. For a room booking, count the rooms confirmed, used and withdrawn.
+
+The `balance` covers receipts known by the cutoff. `arrived` subtracts returns. `in_transit` counts releases with neither a credit nor a return. `payments` lists the evidence for each payment.
+
+| Receipts known for TWD 100 | `status` | `step` | What the successor can say |
+| --- | --- | --- | --- |
+| P1 came back. P2 credited 100. | `settled` | `closed` | The full amount arrived. |
+| P1 credited 60. P2 released 40. | `in_transit` | `track` | 60 arrived. 40 is on its way. |
+| The platform approved 100. P1 credited 60. | `short` | `track` | 60 arrived. I’ll ask about the other 40. |
+| The platform approved 60. P1 credited 60. | `partial_approval` | `hold` | You received all that was approved. Do you accept 60? |
+| P1 and P2 each released 100. Neither came back. | `excess` | `hold` | Two payments of 100 are on their way. Check P1 first. |
+| A receipt has no payment ID, or the receipts conflict. | `uncertain` | `hold` | The records need checking. No totals are reported. |
+
+The `reason` matches the status, except that `uncertain` gives `amount_uncertain`. Refusals, cancellations and other stop signals still take priority. Ask about any shortfall under E. Sending E again would request the whole amount.
+
+**Must we record which payment replaced which?** We expected to need that link. The totals work without it. Suppose the platform says P2 replaces P1 and nobody confirms that P1 came back. Both payments can still arrive. What settles the question is a return receipt for P1. The approved amount cannot be left out. A credit of 60 looks the same whether the platform approved 60 or 100, and the next step differs.
+
+The bank and the processor can each report a return. Two reports about the same payment count once. If less arrives than was released, perhaps after a fee, the difference is part of the shortfall. When approvals change, use the latest approved total by event time.
+
+A payment ID covers one attempt. The result is `uncertain` if an ID is used for a second release, more arrives or comes back than the earlier receipt allows, a return is not strictly later than the release and credit, a payment comes back only in part before any credit, or the units differ. The same applies if `due` names another operation. An unknown event time, an unfamiliar status or a refusal without a payment ID has the same effect on the totals. With amounts, `sequence_warning` compares when each stage first occurred, and the release and credit of each payment. Without `due`, `returned` remains `unsupported`.
+
+One bank transfer can cover both E and F. Record the share for each request. From E alone, nobody can tell whether the same money was also counted toward F. The study does not convert currencies or judge fees.
 
 ### What if the old agent tried to cancel?
 
@@ -132,7 +161,7 @@ At 12 the old agent sends E. At 17 it reports sending a cancellation request. At
 
 When several stop signals apply, retain `reason` for the first one and list all distinct signals in `stop_reasons` in this priority order — `handoff_refused`, `handoff_unclear`, `time_uncertain`, `cancelled`, `cancel_requested`, `cancel_reported`, `refusal_reported`, `unsupported`. For example, refusing a successor and confirming cancellation can both be visible.
 
-An unfamiliar status from a recognized source pauses processing as `unsupported`. A known stage reported by a participant unable to confirm it cannot advance progress. Without other progress evidence, pause with `source_mismatch` before suggesting a retry. The statement still appears in `unconfirmed`. Preserve progress already supported by the proper source. Partial refunds, reversals and reopenings still need a model for linked events and amounts. This study computes no outstanding balance.
+An unfamiliar status from a recognized source pauses processing as `unsupported`. A known stage reported by a participant unable to confirm it cannot advance progress. Without other progress evidence, pause with `source_mismatch` before suggesting a retry. The statement still appears in `unconfirmed`. Preserve progress already supported by the proper source. A reopened request still needs its own model.
 
 ### When can the successor suggest a retry?
 
@@ -155,9 +184,9 @@ Only when all applicable conditions hold does the program suggest `retry_same`. 
 
 ## 4. How can we falsify plausible rules?
 
-[Python](experiments/continuity.py) and [JavaScript](experiments/continuity.mjs) implement the decision rules separately. They share 344 synthetic scenarios with explicit expected answers (170 refunds and 174 bookings). After adding references to sends and operations to issue records, the previous 294 retain their steps, reasons and progress. Five of them now also list an unconfirmed statement. The 50 additions cover refusals after an earlier step succeeded, statements awaiting confirmation, replacement IDs that were already sent and issue records for other instructions.
+[Python](experiments/continuity.py) and [JavaScript](experiments/continuity.mjs) implement the decision rules separately. They share 453 synthetic scenarios with explicit expected answers (228 refunds and 225 bookings). The previous 344 are unchanged. The 109 additions cover partial amounts, returned and repeated payments, approved amounts and receipts that cannot be matched to a payment.
 
-Each test runs again with the event, commitment, issuance and blocked-attempt lists reversed and duplicated. Access guards fail on reads of restricted fields in unrelated records, records from other plans, replacement IDs for other instructions or records beyond the cutoff. Further tests deny access to whole lists when authority or binding is missing. Python runs six small models. An effect is an increment in memory.
+Each test runs again with the event, commitment, issuance and blocked-attempt lists reversed and duplicated. Access guards fail on reads of restricted fields in unrelated records, records from other plans, replacement IDs for other instructions or records beyond the cutoff. Further tests deny access to whole lists when authority or binding is missing. Python runs seven small models. An effect is an increment in memory.
 
 | Variation | Observation |
 | --- | --- |
@@ -167,6 +196,7 @@ Each test runs again with the event, commitment, issuance and blocked-attempt li
 | Attempt 1 is blocked, 2 is in flight and the successor sends 3. Permute the arrivals. | Blocking only 1 and treating 2 and 3 independently duplicated the effect in all six orders. Blocking both prior attempts or enforcing a shared one-use replacement for 2 and 3 produced one effect in each order. |
 | Two tokens refer to E. A third refers to an independent F. Compare two ways to count effects. | A limit per token duplicated E in all six orders. A limit per instruction duplicated E in zero. Both applied F exactly once. |
 | A blocked send carried R. The service blocked it by disabling R or by dropping that one delivery. The successor sends R again or a new R2. | R took effect only if the service had dropped that one delivery. R2 took effect once either way. |
+| TWD 100 is due. List all 60 histories with one or two payments of set amounts, each in transit, credited or returned. | Treating any credit as completion was wrong in 25. Treating releases of 100 as completion was wrong in 50. Requesting 100 again after any return risked overpayment in 24. Totals by payment matched all 60. |
 
 Run these commands from the repository root. For the second command Python generates the shared inputs and expectations, and Node.js evaluates them. Both programs assume normalized fixtures with externally verified sources and permissions. They do not validate arbitrary provider payloads. The results cannot establish interoperability between providers or real-world incident rates.
 
@@ -183,5 +213,6 @@ This review used public documentation only. No accounts were accessed, refunds r
 - [Stripe API v1](https://docs.stripe.com/api/idempotent_requests) keys can be removed once they are at least 24 hours old. Reuse after removal is treated as a new request. Check the duration and scope of protection at handoff.
 - [Stripe’s retry guidance](https://docs.stripe.com/error-low-level) warns that a new key can start a second operation. If the outcome is still unknown when the retry window ends, it advises reconciling before any further attempt. Ask how a service ties a replacement ID to the original request.
 - [Stripe refunds](https://docs.stripe.com/refunds) can be returned by the customer’s bank, which can take up to 30 days. For payment methods that need the customer’s bank details, `succeeded` means the money is expected to arrive, and a return moves the refund back to `requires_action`. Treat `succeeded` as a release and look to the bank for the credit. Where a trace reference is available, it can help the bank find this refund. An equal amount cannot identify it.
+- A [Stripe refund object](https://docs.stripe.com/api/refunds/object) already has an ID, an amount, a currency and a status, and one charge can have several refunds. A refund that comes back can return to `requires_action` under the same ID, so that ID can span more than one payout attempt. Ask how the provider tells the attempts apart.
 
 In a test environment, keep the original order and change only the agent. Record lookup results, delayed deliveries, retries across accounts and responses after expiry separately. Mark execution untested when only documentation is available. Reuse existing references and receipts wherever they distinguish these histories. Test continuity under ⑥⑫⑭ first. Consider another socket if both domains expose a shared responsibility that the existing interfaces cannot express.

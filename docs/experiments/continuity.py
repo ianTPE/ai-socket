@@ -7,7 +7,7 @@ Run with --cases to stream the shared test cases to continuity.mjs.
 import argparse
 from collections import Counter
 from copy import deepcopy
-from itertools import permutations
+from itertools import permutations, product
 import json
 
 
@@ -154,6 +154,65 @@ def follow_up(plan, op, now):
     return answer
 
 
+def positive(value):
+    return type(value) is int and 0 < value < 2**53
+
+
+def balance(due, op, rows):
+    """Add up amounts by payment. Never guess which payment a receipt belongs to."""
+    uncertain = {"status": "uncertain"}
+    if not matches(due["operation"], op) or not positive(due["amount"]):
+        return uncertain
+    approvals, payments = {}, {}
+    for role, row in rows:
+        amount, when = row.get("amount"), row["occurred_at"]
+        if not positive(amount) or row.get("unit") != due["unit"]:
+            return uncertain
+        if role == "approved":
+            if approvals.setdefault(when, amount) != amount:
+                return uncertain
+            continue
+        key = row.get("payment")
+        if not isinstance(key, str) or not key.strip():
+            return uncertain
+        receipts = payments.setdefault(key, {}).setdefault(role, {})
+        # One payment ID covers one attempt. A second release needs an ID of its own.
+        if receipts.setdefault(row["source"], (amount, when)) != (amount, when):
+            return uncertain
+    arrived = in_transit = 0
+    listed = []
+    for key, roles in sorted(payments.items()):
+        amounts = {role: {a for a, _ in receipts.values()} for role, receipts in roles.items()}
+        if any(len(values) > 1 for values in amounts.values()):
+            return uncertain
+        sent, got, back = (min(amounts.get(role, {None})) for role in ("released", "arrived", "returned"))
+        if got is not None and sent is not None and got > sent:
+            return uncertain
+        if back is not None:
+            before = [t for role in ("released", "arrived") for _, t in roles.get(role, {}).values()]
+            if before and min(t for _, t in roles["returned"].values()) <= max(before):
+                return uncertain
+            if back > got if got is not None else sent not in (None, back):
+                return uncertain
+        if got is not None:
+            arrived += got - (back or 0)
+        elif back is None:
+            in_transit += sent
+        listed.append({"payment": key, "released": sent, "arrived": got, "returned": back})
+    total, goal = arrived + in_transit, due["amount"]
+    approved = approvals[max(approvals)] if approvals else None
+    if total > goal:
+        status = "excess"
+    elif total == goal:
+        status = "in_transit" if in_transit else "settled"
+    elif listed and arrived == approved and not in_transit:
+        status = "partial_approval"
+    else:
+        status = "short"
+    return {"status": status, "unit": due["unit"], "due": goal, "approved": approved,
+            "arrived": arrived, "in_transit": in_transit, "payments": listed}
+
+
 def suggested_step(case):
     """Summarize authorized evidence separately from what the successor may do."""
     op, now, auth = case["operation"], case["at"], case["authority"]
@@ -169,8 +228,13 @@ def suggested_step(case):
 
 
 def assess_events(case):
-    op, now = case["operation"], case["at"]
+    op, now, due = case["operation"], case["at"], case.get("due")
     workflow = WORKFLOWS[op["kind"]]
+    (penultimate, payer), (final, payee) = workflow[-2:]
+    # With an amount due, the last two stages and any return are tracked by payment.
+    roles = {} if due is None else {"approved": "approved", penultimate: "released",
+                                    final: "arrived", "returned": "returned"}
+    ledger = []
     times, sends, flags, claims = {}, {}, set(), set()
     sources = dict(workflow, absent="service", declined="service",
                    handoff_refused="service", sent="sender", not_found="service",
@@ -185,7 +249,8 @@ def assess_events(case):
         if source not in sources.values():
             continue
         venue = source == "venue" and state in ("held", "booked")
-        if not venue and state not in sources:
+        returned = due is not None and state == "returned"
+        if not venue and not returned and state not in sources:
             flags.add("unsupported")
             continue
         if state == "handoff_refused" and row.get("actor") not in (None, case["agent"]):
@@ -202,9 +267,9 @@ def assess_events(case):
             # A bank can return a payment that the processor already released.
             flags.add("refusal_reported")
             continue
-        if not venue and source != sources[state]:
+        if source not in (payer, payee) if returned else not venue and source != sources[state]:
             flags.add("source_mismatch")
-            claims.add((state, source))
+            claims.add((state, source, row.get("payment") if state in roles else None))
             continue
         if state == "handoff_refused":
             flags.add("handoff_refused" if row.get("actor") else "handoff_unclear")
@@ -217,12 +282,15 @@ def assess_events(case):
                     and mandate["stage"] == "booked" and mandate["start"] <= t < mandate["until"]):
                 flags.add("venue_check")
                 continue
+        if state in roles:
+            ledger.append((roles[state], row))
         if state == "sent":
             key = attempt_key(row)
             entry = (t, row.get("reference"))
             if key is None or sends.setdefault(key, entry) != entry:
                 flags.add("unresolved_prior")
-        times.setdefault(state, set()).add(t)
+        if not returned:
+            times.setdefault(state, set()).add(t)
 
     positives = [s for s, _ in workflow if s in times]
     progress = positives[-1] if positives else "unknown"
@@ -235,20 +303,42 @@ def assess_events(case):
         else:
             progress = "declined"
 
-    inverted = any(max(times[earlier]) > min(times[later])
-                   for i, earlier in enumerate(positives) for later in positives[i + 1:])
-    decision = recommend(case, sends, times, flags, progress, workflow[-1][0])
+    if due is None:
+        inverted = any(max(times[earlier]) > min(times[later])
+                       for i, earlier in enumerate(positives) for later in positives[i + 1:])
+    else:
+        # Several payments can overlap. Compare first occurrences, then each payment's own receipts.
+        inverted = (any(min(times[earlier]) > min(times[later])
+                        for i, earlier in enumerate(positives) for later in positives[i + 1:]
+                        if (earlier, later) != (penultimate, final))
+                    or any(a == "released" and b == "arrived" and x["payment"] == y["payment"]
+                           and x["occurred_at"] > y["occurred_at"]
+                           for a, x in ledger for b, y in ledger if x.get("payment") and y.get("payment")))
+    amounts = None
+    if due is not None:
+        # A receipt we could not place in time or meaning might change any total.
+        if flags & {"time_uncertain", "unsupported", "refusal_reported"}:
+            amounts = {"status": "uncertain"}
+        elif ledger:
+            amounts = balance(due, op, ledger)
+    decision = recommend(case, sends, times, flags, progress, final, amounts)
+    if amounts:
+        decision["balance"] = amounts
     if inverted:
         decision["sequence_warning"] = True
     # Report what a party said about someone else's step until its owner confirms it.
-    unconfirmed = [{"state": state, "source": source}
-                   for state, source in sorted(claims) if state not in times]
+    confirmed = {(state, None) for state in times}
+    for role, row in ledger:
+        confirmed |= {(row["state"], None), (row["state"], row.get("payment"))}
+    unconfirmed = [dict({"state": state, "source": source}, **({} if payment is None else {"payment": payment}))
+                   for state, source, payment in sorted(claims, key=lambda c: (c[0], c[1], c[2] or ""))
+                   if (state, payment) not in confirmed]
     if unconfirmed:
         decision["unconfirmed"] = unconfirmed
     return decision
 
 
-def recommend(case, sends, times, flags, progress, last_stage):
+def recommend(case, sends, times, flags, progress, last_stage, amounts):
     # A restriction on action cannot erase authorized observations.
     now = case["at"]
     stops = [flag for flag in ("handoff_refused", "handoff_unclear", "time_uncertain",
@@ -264,6 +354,12 @@ def recommend(case, sends, times, flags, progress, last_stage):
         return result(now, "hold", "conflict", progress)
     if "venue_check" in flags and progress not in ("booked", "used"):
         return result(now, "hold", "venue_check", progress)
+    if amounts and amounts["status"] == "uncertain":
+        return result(now, "hold", "amount_uncertain", progress)
+    if amounts and amounts["payments"]:
+        status = amounts["status"]
+        step = {"settled": "closed", "in_transit": "track", "short": "track"}.get(status, "hold")
+        return result(now, step, status, progress)
     if progress != "unknown":
         closed = progress in ("declined", last_stage)
         return result(now, "closed" if closed else "track", progress, progress)
@@ -600,6 +696,163 @@ def cases(kind):
     yield sample("token_send_learned_later", "retry_same", "fenced",
                  [sent, dict(second, reference="R", known_at=21), absent], gate=both)
 
+    # Amounts. TWD 100, or two rooms. Part and rest add up to the whole.
+    whole, part, unit = (100, 60, "TWD") if kind == "refund" else (2, 1, "room")
+    rest = whole - part
+    due = {"operation": op, "amount": whole, "unit": unit}
+
+    def money(state, payment, amount, at, source=None, **changes):
+        source = source or {penultimate: party, "approved": "service"}.get(state, final_source)
+        return dict(event(state, source, at), payment=payment, amount=amount, unit=unit, **changes)
+
+    def out(payment, amount, at, **changes):
+        return money(penultimate, payment, amount, at, **changes)
+
+    def got(payment, amount, at, **changes):
+        return money(final, payment, amount, at, **changes)
+
+    def back(payment, amount, at, **changes):
+        return money("returned", payment, amount, at, **changes)
+
+    def amounts(label, events, status, arrived=0, in_transit=0, payments=(), approved=None,
+                progress=final, reason=None, step=None, terms=due, unconfirmed=(), listed=True):
+        step = step or {"settled": "closed", "in_transit": "track", "short": "track"}.get(status, "hold")
+        reason = reason or ("amount_uncertain" if status == "uncertain" else status)
+        test = sample("amount_" + label, step, reason, events, unconfirmed=unconfirmed)
+        test["input"]["due"] = terms
+        test["expected"]["progress"] = progress
+        if status == "uncertain":
+            test["expected"]["balance"] = {"status": status}
+        elif listed:
+            test["expected"]["balance"] = {
+                "status": status, "unit": unit, "due": whole, "approved": approved, "arrived": arrived,
+                "in_transit": in_transit,
+                "payments": [dict(zip(("payment", "released", "arrived", "returned"), p)) for p in payments]}
+        return test
+
+    yield amounts("whole", [out("P1", whole, 16), got("P1", whole, 18)], "settled", whole,
+                  payments=[("P1", whole, whole, None)])
+    yield amounts("part_only", [out("P1", part, 16), got("P1", part, 18)], "short", part,
+                  payments=[("P1", part, part, None)])
+    yield amounts("two_parts", [out("P1", part, 14), got("P1", part, 15), out("P2", rest, 16), got("P2", rest, 18)],
+                  "settled", whole, payments=[("P1", part, part, None), ("P2", rest, rest, None)])
+    yield amounts("rest_in_transit", [out("P1", part, 14), got("P1", part, 15), out("P2", rest, 18)],
+                  "in_transit", part, rest, [("P1", part, part, None), ("P2", rest, None, None)])
+    returned = [out("P1", whole, 14), back("P1", whole, 15)]
+    gone = ("P1", whole, None, whole)
+    yield amounts("returned", returned, "short", payments=[gone], progress=penultimate)
+    yield amounts("repaid", returned + [out("P2", whole, 16), got("P2", whole, 18)], "settled", whole,
+                  payments=[gone, ("P2", whole, whole, None)])
+    yield amounts("repayment_in_transit", returned + [out("P2", whole, 16)], "in_transit", 0, whole,
+                  [gone, ("P2", whole, None, None)], progress=penultimate)
+    yield amounts("repaid_in_parts", returned + [out("P2", part, 16), got("P2", part, 17),
+                                                 out("P3", rest, 17), got("P3", rest, 18)], "settled", whole,
+                  payments=[gone, ("P2", part, part, None), ("P3", rest, rest, None)])
+    yield amounts("second_without_return", [out("P1", whole, 14), out("P2", whole, 16)], "excess", 0, 2 * whole,
+                  [("P1", whole, None, None), ("P2", whole, None, None)], progress=penultimate)
+    yield amounts("return_known_later", [returned[0], dict(returned[1], known_at=21), out("P2", whole, 16)],
+                  "excess", 0, 2 * whole, [("P1", whole, None, None), ("P2", whole, None, None)],
+                  progress=penultimate)
+    yield amounts("both_arrived", [got("P1", whole, 16), got("P2", whole, 18)], "excess", 2 * whole,
+                  payments=[("P1", None, whole, None), ("P2", None, whole, None)])
+    yield amounts("taken_back", [out("P1", whole, 14), got("P1", whole, 16), back("P1", whole, 18)], "short",
+                  payments=[("P1", whole, whole, whole)])
+    yield amounts("partly_taken_back", [out("P1", whole, 14), got("P1", whole, 16), back("P1", rest, 18)],
+                  "short", part, payments=[("P1", whole, whole, rest)])
+    yield amounts("less_arrived", [out("P1", whole, 14), got("P1", part, 16)], "short", part,
+                  payments=[("P1", whole, part, None)])
+    yield amounts("arrival_alone", [got("P1", whole, 18)], "settled", whole, payments=[("P1", None, whole, None)])
+    yield amounts("return_alone", [sent, back("P1", whole, 17), absent], "short",
+                  payments=[("P1", None, None, whole)], progress="unknown")
+    yield amounts("payer_confirms_return", [out("P1", whole, 14), back("P1", whole, 17, source=party)], "short",
+                  payments=[gone], progress=penultimate)
+    yield amounts("both_confirm_return", returned + [back("P1", whole, 17, source=party)], "short",
+                  payments=[gone], progress=penultimate)
+    for label, events, stage in [
+            ("more_arrived", [out("P1", part, 14), got("P1", whole, 16)], final),
+            ("no_payment_id", [out("P1", whole, 14), got(None, whole, 16)], final),
+            ("other_unit", [dict(got("P1", whole, 16), unit="other")], final),
+            ("no_amount", [got("P1", None, 16)], final),
+            ("zero_amount", [got("P1", 0, 16)], final),
+            ("boolean_amount", [got("P1", True, 16)], final),
+            ("id_reused", returned + [out("P1", whole, 16), got("P1", whole, 18)], final),
+            ("released_twice", [out("P1", whole, 14), out("P1", whole, 16)], penultimate),
+            ("two_versions", [got("P1", whole, 16), got("P1", part, 16)], final),
+            ("returned_first", [back("P1", whole, 15), got("P1", whole, 16)], final),
+            ("returned_same_time", [out("P1", whole, 15), back("P1", whole, 15)], penultimate),
+            ("part_returned_unseen", [out("P1", whole, 14), back("P1", rest, 16)], penultimate),
+            ("returned_more", [got("P1", part, 14), back("P1", whole, 16)], final),
+            ("return_disputed", returned + [back("P1", part, 17, source=party)], penultimate)]:
+        yield amounts(label, events, "uncertain", progress=stage)
+    for label, terms in [("due_for_other_terms", dict(due, operation=dict(op, terms="other"))),
+                         ("due_for_other_order", dict(due, operation=other)),
+                         ("due_zero", dict(due, amount=0))]:
+        yield amounts(label, [got("P1", whole, 18)], "uncertain", terms=terms)
+    yield amounts("refusal_not_linked", [out("P1", whole, 16), turned_away], "uncertain",
+                  reason="refusal_reported", progress=penultimate)
+    yield amounts("unknown_status", [got("P1", whole, 16), event("reversal", final_source, 18)], "uncertain",
+                  reason="unsupported")
+    yield amounts("unknown_time", [got("P1", whole, 16), dict(back("P1", whole, 18), occurred_at=None)],
+                  "uncertain", reason="time_uncertain")
+    yield amounts("with_cancel", [out("P1", part, 14), got("P1", part, 15), event("cancel_requested")], "short",
+                  part, payments=[("P1", part, part, None)], step="hold", reason="cancel_requested")
+    yield amounts("with_decline", [got("P1", part, 15), event("declined")], "short", part,
+                  payments=[("P1", None, part, None)], step="hold", reason="conflict", progress="conflict")
+    claimed = amounts("claim_for_second", [out("P1", part, 14), got("P1", part, 15), out("P2", rest, 16),
+                                           got("P2", rest, 18, source="service")],
+                      "in_transit", part, rest, [("P1", part, part, None), ("P2", rest, None, None)])
+    claimed["expected"]["unconfirmed"] = [{"state": final, "source": "service", "payment": "P2"}]
+    yield claimed
+    told = amounts("return_reported_by_sender", [out("P1", whole, 14), back("P1", whole, 16, source="sender")],
+                   "in_transit", 0, whole, [("P1", whole, None, None)], progress=penultimate)
+    told["expected"]["unconfirmed"] = [{"state": "returned", "source": "sender", "payment": "P1"}]
+    yield told
+    yield amounts("unnumbered_claim_confirmed", returned + [back(None, whole, 16, source="sender")], "short",
+                  payments=[gone], progress=penultimate)
+    yield amounts("claim_confirmed", [got("P1", whole, 16, source="service"), got("P1", whole, 18)], "settled",
+                  whole, payments=[("P1", None, whole, None)])
+    yield amounts("other_order", [got("P1", part, 16), dict(got("P2", rest, 17), operation=other)], "short", part,
+                  payments=[("P1", None, part, None)])
+    yield amounts("overlapping", [got("P1", part, 14), out("P2", rest, 16), got("P2", rest, 18)], "settled", whole,
+                  payments=[("P1", None, part, None), ("P2", rest, rest, None)])
+    reverse = amounts("arrival_before_release", [out("P1", whole, 18), got("P1", whole, 16)], "settled", whole,
+                      payments=[("P1", whole, whole, None)])
+    reverse["expected"]["sequence_warning"] = True
+    yield reverse
+    yield amounts("no_payment_yet", [accepted], "accepted", step="track", progress="accepted", listed=False)
+    resend = amounts("retry_unchanged", [sent, absent], "protected", step="retry_same", progress="unknown", listed=False)
+    yield resend
+    yield sample("returned_without_due", "hold", "unsupported",
+                 [complete, dict(back("P1", whole, 20))], progress=final)
+    if kind == "refund":
+        def approve(amount, at):
+            return money("approved", None, amount, at)
+
+        paid = [out("P1", part, 16), got("P1", part, 18)]
+        one = [("P1", part, part, None)]
+        yield amounts("approved_in_part", [approve(part, 14)] + paid, "partial_approval", part, payments=one,
+                      approved=part)
+        yield amounts("approved_in_full", [approve(whole, 14)] + paid, "short", part, payments=one, approved=whole)
+        yield amounts("approval_raised", [approve(part, 14)] + paid + [approve(whole, 19)], "short", part,
+                      payments=one, approved=whole)
+        yield amounts("approval_lowered", [approve(whole, 14)] + paid + [approve(part, 19)], "partial_approval",
+                      part, payments=one, approved=part)
+        yield amounts("part_approved_in_transit", [approve(part, 14), out("P1", part, 16)], "short", 0, part,
+                      [("P1", part, None, None)], part, progress="released")
+        yield amounts("approvals_disagree", [approve(part, 14), approve(whole, 14)] + paid, "uncertain")
+        yield amounts("approval_only", [approve(part, 14)], "short", approved=part, progress="approved",
+                      step="track", reason="approved")
+        late = amounts("released_before_approval", paid + [approve(part, 17)], "partial_approval", part,
+                       payments=one, approved=part)
+        late["expected"]["sequence_warning"] = True
+        yield late
+    else:
+        seat = dict(issuer=op["service"], operation=op, actor="venue", stage="booked", start=10, until=19)
+        twice = amounts("two_confirmations", [out("P1", whole, 14), out("P1", whole, 16, source="venue")],
+                        "in_transit", 0, whole, [("P1", whole, None, None)], progress="booked")
+        twice["input"]["venue_mandate"] = seat
+        yield twice
+
     # No amount of file delivery or query authority implies acceptance of a checkpoint.
     def commitment(agent, state, at):
         return {"commitment": "lead-" + agent, "operation": op, "plan_id": "P",
@@ -755,6 +1008,37 @@ def schedules():
         print(f"resend under {token}: {effects['disable token']} effect(s) if blocking disabled R, "
               f"{effects['drop delivery']} if only that delivery was dropped")
 
+    # TWD 100 is due. List every history of one or two payments and compare simple rules.
+    fates = ("in_transit", "arrived", "returned")
+    first = list(product((60, 100), fates))
+    histories = [[p] for p in first] + [[p, q] for p in first for q in product((40, 60, 100), fates)]
+    op = fixture("refund")["operation"]
+    wrong = Counter()
+    for history in histories:
+        kept = sum(amount for amount, fate in history if fate == "arrived")
+        pending = sum(amount for amount, fate in history if fate == "in_transit")
+        finished = kept == 100 and pending == 0
+        came_back = any(fate == "returned" for _, fate in history)
+        wrong["any credit means finished"] += (kept > 0) != finished
+        wrong["released 100 means finished"] += (sum(a for a, _ in history) >= 100) != finished
+        # Asking for the full amount again whenever a payment comes back.
+        wrong["request 100 again after a return"] += came_back and kept + pending > 0
+        rows = []
+        for n, (amount, fate) in enumerate(history):
+            row = {"payment": f"P{n}", "amount": amount, "unit": "TWD", "source": "processor", "occurred_at": 1}
+            rows.append(("released", row))
+            if fate != "in_transit":
+                rows.append((fate, dict(row, source="bank", occurred_at=2)))
+        answer = balance({"operation": op, "amount": 100, "unit": "TWD"}, op, rows)
+        wrong["totals by payment"] += ((answer["status"] == "settled") != finished
+                                       or (answer["arrived"], answer["in_transit"]) != (kept, pending))
+    expected = {"any credit means finished": 25, "released 100 means finished": 50,
+                "request 100 again after a return": 24, "totals by payment": 0}
+    if len(histories) != 60 or dict(wrong) != expected:
+        raise AssertionError((len(histories), dict(wrong)))
+    for rule, count in wrong.items():
+        print(f"{rule}: wrong in {count}/60 payment histories")
+
 
 def replay(data):
     variant = deepcopy(data)
@@ -790,7 +1074,8 @@ class RestrictedInput(dict):
 def guarded_rows(data, plan_id=None):
     """Only routing fields are readable for other scopes; later rows hide their payload."""
     op = data["operation"]
-    payload = {"source", "state", "actor", "agent", "occurred_at", "attempt", "reference", "commitment"}
+    payload = {"source", "state", "actor", "agent", "occurred_at", "attempt", "reference", "payment", "amount",
+               "unit", "commitment"}
     for key in ("principal", "epoch", "service", "intent"):
         other = {**op, key: op[key] + 1 if key == "epoch" else op[key] + "-other"}
         header = RestrictedInput(other, {"kind", "target", "terms"})

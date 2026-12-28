@@ -1,0 +1,175 @@
+<!doctype html>
+<html lang="zh-Hant-TW">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>AI Socket（AI 插座）資料自主保管與遷移規格 v0.3 | AI Socket</title>
+  <meta name="description" content="保管、閱讀、使用、出示四項權限如何分別查驗？換保管人後，如何核對資料版本和現行授權？">
+  <link rel="alternate" hreflang="en" href="../spec-v03.html">
+  <link rel="alternate" hreflang="zh-Hant-TW" href="./spec-v03.html">
+  <link rel="alternate" hreflang="x-default" href="../spec-v03.html">
+  <link rel="icon" href="../assets/mark.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="../assets/site.css">
+</head>
+<body id="top">
+  <a class="skip" href="#main">跳到主要內容</a>
+  <header class="mast">
+    <div class="wrap bar">
+      <a class="brand" href="./index.html" aria-label="AI Socket 首頁"><img src="../assets/mark.svg" width="34" height="36" alt="">AI Socket</a>
+      <nav aria-label="主選單">
+        <a href="./index.html">首頁</a>
+        <a href="./questions.html"><span>生活</span>案例</a>
+        <a href="./framework.html"><span>研究</span>架構</a>
+        <a href="./lab.html"><span>互動</span>實驗</a>
+        <a href="./spec.html" aria-current="page">規格</a>
+        <a href="./essays.html">隨筆<span>導讀</span></a>
+      </nav>
+      <a class="lang-switch" href="../spec-v03.html" lang="en" hreflang="en">English</a>
+    </div>
+  </header>
+  <main id="main" class="wrap inside spec-page">
+    <header class="intro">
+      <p class="eyebrow"><strong>獨立研究技術規格 · 工作草案 · 2026-12-28</strong></p>
+      <h1>AI Socket（AI 插座）資料自主保管與遷移規格 v0.3</h1>
+      <p><strong>作者</strong> Ian (ianTPE) · <strong>繁體中文完整對照版</strong> · <a href="../spec-v03.html">英文主版</a></p>
+      <p class="rights">Copyright (c) 2026 Ian (ianTPE). AI Socket Original Research. All rights reserved.</p>
+      <div class="spec-switch" role="group" aria-labelledby="spec-switch-label">
+        <p id="spec-switch-label">三份規格各自回答不同的問題。</p>
+        <a href="./spec.html"><strong>v0.1 證據查驗</strong> <span>有什麼證據支持「本人已核准」？</span></a>
+        <a href="./spec-v02.html"><strong>v0.2 治理與接續</strong> <span>誰有權決定、變動後誰接手？</span></a>
+        <a href="./spec-v03.html" aria-current="page"><strong>v0.3 保管與遷移</strong> <span>誰能取用資料？換保管人後能復原哪一版？</span></a>
+      </div>
+      <p class="note">你只委託保管人向調解人出示訂房收據，它也能自己讀嗎？<a href="#section-7">看這筆授權怎麼判讀</a>。</p>
+      <p class="spec-files">GitHub 原始檔：<a href="https://github.com/ianTPE/ai-socket/blob/main/spec/ai-socket-data-custody-and-portability-v0.3.zh-TW.md">規格 Markdown</a> · <a href="https://github.com/ianTPE/ai-socket/blob/main/spec/test-vectors-v0.3.json">測試向量</a> · <a href="https://github.com/ianTPE/ai-socket/blob/main/spec/verify_v03.py">Python 查驗器</a> · <a href="https://github.com/ianTPE/ai-socket/blob/main/spec/verify_v03.mjs">Node.js 查驗器</a></p>
+    </header>
+    <div class="reading">
+      <aside class="toc spec-toc" aria-label="本頁目錄">
+        <h2>本頁目錄</h2>
+        <a href="#section-1"><span class="num">01</span>保管人可以做什麼？</a>
+        <a href="#section-2"><span class="num">02</span>證據與識別碼</a>
+        <a href="#section-3"><span class="num">03</span>輸入規則</a>
+        <a href="#section-4"><span class="num">04</span>指定資料的存取權</a>
+        <a href="#section-5"><span class="num">05</span>指定保管人的復原結果</a>
+        <a href="#section-6"><span class="num">06</span>共同控制關係</a>
+        <a href="#section-7"><span class="num">07</span>完整範例</a>
+        <a href="#section-8"><span class="num">08</span>符合性測試</a>
+        <a href="#section-9"><span class="num">09</span>仍無法判定的事</a>
+      </aside>
+      <div class="prose">
+        <section id="section-1">
+          <h2><span class="num">1.</span> 保管人可以做什麼？</h2>
+          <p>你想換一家機構保管家庭行事曆，繼續用原來的小幫手。新保管人復原了第 11 版，你手上卻有舊保管人確認已存入第 12 版的回執。昨天你還撤回了小幫手閱讀行程內容的權限。哪些紀錄能說明交接是否成功？小幫手現在還能看什麼？</p>
+          <p>本草案處理<a href="./framework.html#portability">第 ⑭ 個插座</a>的部分問題，分開做三項查驗。<code>access</code> 檢查一項操作的授權。<code>recovery</code> 將指定保管人實際復原成功的最高版本與已確認的版本比對。<code>review</code> 核對揭露資料中有無共同控制關係。查驗器本身不儲存資料、不授予權限，也不執行遷移。</p>
+          <p><a href="./spec.html">證據查驗規格 v0.1</a> 與<a href="./spec-v02.html">治理權與主體接續規格 v0.2</a> 保留原有規則。v0.2 持有 <code>present_receipt</code> 也符合 <code>read_receipt</code> 的權限要求，兩項行為都不能指定收據。不得單憑 v0.2 的判讀結果建立 v0.3 授權。每筆授權都要另行指明操作與資料標的。</p>
+          <p>第 2 至 6 節及第 8 節定義符合性。兩種語言的文字如有歧異，以英文版為準。</p>
+        </section>
+        <section id="section-2">
+          <h2><span class="num">2.</span> 證據與識別碼</h2>
+          <p>每次查驗使用一個治理單位在同一截止時點的紀錄。整理證據的人須先核實本人的身分綁定、決定者的權限、共管所需的同意，以及紀錄來源和時間。使用穩定、不透露內容的識別碼，限定於正確的本人與綁定世代。只更換服務提供者時，維持原識別碼。</p>
+          <p>一個標的代表一筆紀錄或一組界定清楚的欄位。空檔、行程內容、完整收據與挑出的退費欄位，須分別使用不同的識別碼。授權其中一項不涵蓋其他項目。查詢中不放入私密內容，識別碼指涉的範圍須先確認。</p>
+          <p>查驗存取權時，須從待復原副本以外的來源取得現行授權版本。撤權或決定者變動後，須採用新版本，包括失能或身故使權限改變的情況。只有經確認繼續有效的授權才可列入新版本。現行權限、必要同意或相關授權紀錄的完整性未確定時，<code>current_revision</code> 必須填 <code>null</code>。不能用資料版本推定授權版本。</p>
+        </section>
+        <section id="section-3">
+          <h2><span class="num">3.</span> 輸入規則</h2>
+          <p>輸入為 JSON 物件，恰有 <code>query</code> 與 <code>context</code> 兩個物件。查詢的 <code>type</code> 為 <code>access</code>、<code>recovery</code> 或 <code>review</code>，另含下文指定的欄位。所有列出的欄位均為必填。多餘欄位、重複的 JSON 鍵名、不合規定的型別或值都須拒絕。先檢查所有紀錄，包括與本次查詢無關的紀錄。拒絕輸入時不產生判讀結果。</p>
+          <p>識別碼是只含 U+0021 至 U+007E 的非空 ASCII 字串。逐字比對，區分大小寫，不展開萬用字元或前綴。時間使用同一時間基準，為 0 至 9007199254740991 的整數。授權版本與資料版本從 1 起算，上限相同。數字欄位拒絕小數、指數記法與布林值。</p>
+          <p>只有明列可填 <code>null</code> 的欄位才接受空值。陣列可以為空。紀錄順序與完全相同的重複紀錄不影響結果。輸出恰有各查詢指定的欄位。</p>
+        </section>
+        <section id="section-4">
+          <h2><span class="num">4.</span> 指定資料的存取權</h2>
+          <p>查詢另含 <code>at</code>（時間）與五個操作欄位。<code>actor</code>、<code>object</code>、<code>purpose</code> 是執行者、資料標的與用途的識別碼。<code>action</code> 取下列四個值之一。<code>recipient</code> 在 <code>present</code> 時填接收者識別碼，其他操作一律填 <code>null</code>。</p>
+          <div class="table-wrap">
+            <table class="data-table stacked" role="table">
+              <thead role="rowgroup"><tr role="row"><th scope="col" role="columnheader">操作</th><th scope="col" role="columnheader">單筆授權範圍</th></tr></thead>
+              <tbody role="rowgroup">
+                <tr role="row"><td role="cell" data-label="操作"><code>store</code></td><td role="cell" data-label="單筆授權範圍">保管指定資料，可以是密封的資料包。</td></tr>
+                <tr role="row"><td role="cell" data-label="操作"><code>read</code></td><td role="cell" data-label="單筆授權範圍">閱讀該項資料的內容。</td></tr>
+                <tr role="row"><td role="cell" data-label="操作"><code>use</code></td><td role="cell" data-label="單筆授權範圍">為指定目的處理選定的資料，例如用空檔安排會議。</td></tr>
+                <tr role="row"><td role="cell" data-label="操作"><code>present</code></td><td role="cell" data-label="單筆授權範圍">將指定資料出示給指定接收者。</td></tr>
+              </tbody>
+            </table>
+          </div>
+          <p>任何一項操作都不自動取得其他權限。服務可以轉交預先備好的資料包而不查看內容。若準備資料包時需要閱讀原文，須另查 <code>read</code>。保存處理結果須另有 <code>store</code> 授權。移交時，交付方須獲准向新保管人出示，新保管人也須獲准保管該項資料。</p>
+          <p>背景紀錄含 <code>current_revision</code>（授權版本或 <code>null</code>）與 <code>grants</code>（陣列）。每筆授權含五個操作欄位、<code>id</code>（識別碼）、<code>revision</code>（授權版本）、<code>from</code> 與 <code>until</code>（時間，前者須早於後者），以及 <code>revoked_at</code>（時間或 <code>null</code>）。識別碼相同而內容相異的授權須拒絕。授權可以在生效前撤回。</p>
+          <p>若 <code>current_revision</code> 為 <code>null</code>，回傳 <code>outcome</code> 為 <code>suspended</code>，<code>basis</code> 為空陣列，暫停該項操作待查。否則選取現行版本中，同一筆紀錄內五個操作欄位與查詢都相符的授權。還須符合 <code>from &lt;= at &lt; until</code>，且 <code>revoked_at</code> 為空值或 <code>at &lt; revoked_at</code>。</p>
+          <p><code>basis</code> 列出符合的授權識別碼，去除重複後依 ASCII 升冪排序。陣列非空時，<code>outcome</code> 為 <code>permitted</code>，否則為 <code>refused</code>。只有 <code>permitted</code> 表示輸入前提支持這次操作。仍須通過其他適用的檢查，包括 ⑤ 的用途限制與 ⑱ 所需的集體決議。</p>
+        </section>
+        <section id="section-5">
+          <h2><span class="num">5.</span> 指定保管人的復原結果</h2>
+          <p>查詢另含 <code>object</code> 與 <code>holder</code>，分別是資料標的與保管人的識別碼。保管人可以是本人。背景紀錄含 <code>confirmed_version</code>（資料版本或 <code>null</code>）與 <code>copies</code>（陣列）。每筆副本紀錄含 <code>object</code>、<code>holder</code>、<code>version</code>（資料版本）與 <code>restored</code>（布林值）。</p>
+          <p>同一標的使用單一遞增的版本序列。已確認版本取自截止時點前可獨立核對的最後一份存入回執。只有實際復原成功，並對照該版本通過完整性檢查，才能將 <code>restored</code> 記為真。僅有回執並不足夠。採用同一次復原測試的結果。</p>
+          <p><code>version</code> 回傳兩個識別碼均相符且復原成功的最高版本，沒有時為 <code>null</code>。<code>outcome</code> 依第一個符合的條件決定。</p>
+          <div class="table-wrap">
+            <table class="data-table stacked" role="table">
+              <thead role="rowgroup"><tr role="row"><th scope="col" role="columnheader">條件</th><th scope="col" role="columnheader">結果</th></tr></thead>
+              <tbody role="rowgroup">
+                <tr role="row"><td role="cell" data-label="條件">沒有復原成功的證據</td><td role="cell" data-label="結果"><code>unproven</code></td></tr>
+                <tr role="row"><td role="cell" data-label="條件">缺少已確認版本，或復原版本更高</td><td role="cell" data-label="結果"><code>unconfirmed</code></td></tr>
+                <tr role="row"><td role="cell" data-label="條件">復原版本較低</td><td role="cell" data-label="結果"><code>behind</code></td></tr>
+                <tr role="row"><td role="cell" data-label="條件">版本相符</td><td role="cell" data-label="結果"><code>matched</code></td></tr>
+              </tbody>
+            </table>
+          </div>
+          <p>相符只表示這次測試的結果。不得據此恢復舊授權或宣稱日後一定能取回資料。</p>
+        </section>
+        <section id="section-6">
+          <h2><span class="num">6.</span> 共同控制關係</h2>
+          <p>查詢另含 <code>agent</code> 與 <code>custodian</code>，分別是代理服務商與保管機構的識別碼。背景紀錄含 <code>controllers</code> 陣列，每筆有 <code>provider</code> 與 <code>controller</code> 兩個識別碼，使用同一命名範圍。須提供已知的控制者，包括已知的最終控制者。查驗器不自行追溯間接關係。</p>
+          <p>只回傳 <code>outcome</code>。若兩家是同一機構、其中一家列為另一家的控制者，或列出的控制者有交集，回傳 <code>shared_control</code>。否則，任一方沒有列出控制者時，回傳 <code>undisclosed</code>。其餘回傳 <code>no_match</code>。</p>
+          <p>這些結果都不能證明公正。兩家公司可能同時隱瞞一段關係，仍需獨立調查與救濟機制。</p>
+        </section>
+        <section id="section-7">
+          <h2><span class="num">7.</span> 完整範例</h2>
+          <p>保管人可以向調解人出示選定的退費條件。它自己也能閱讀這些條件嗎？以下對同一標的查詢另一項操作。</p>
+          <pre><code>{
+  "query": {
+    "type": "access", "at": 20, "actor": "vault",
+    "object": "P.hotel.R1.refund", "action": "read",
+    "purpose": "dispute", "recipient": null
+  },
+  "context": {
+    "current_revision": 4,
+    "grants": [{
+      "id": "p", "revision": 4, "actor": "vault",
+      "object": "P.hotel.R1.refund", "action": "present",
+      "purpose": "dispute", "recipient": "mediator",
+      "from": 10, "until": 30, "revoked_at": null
+    }]
+  }
+}</code></pre>
+          <p>結果為 <code>{"outcome":"refused","basis":[]}</code>。只將查詢中的操作改為 <code>present</code>、接收者改為 <code>mediator</code>，結果就變成 <code>{"outcome":"permitted","basis":["p"]}</code>。</p>
+        </section>
+        <section id="section-8">
+          <h2><span class="num">8.</span> 符合性測試</h2>
+          <p>在專案根目錄執行 <code>python3 -B spec/verify_v03.py</code> 與 <code>node spec/verify_v03.mjs</code>。<a href="https://github.com/ianTPE/ai-socket/blob/main/spec/test-vectors-v0.3.json">測試向量</a>包含 53 組格式正確的輸入與 30 組錯誤輸入。每套程式都須對每組正確輸入產生指定結果，反轉及重複加入證據紀錄後也須一致，並拒絕每組錯誤輸入。</p>
+          <div class="table-wrap">
+            <table class="data-table stacked" role="table">
+              <thead role="rowgroup"><tr role="row"><th scope="col" role="columnheader">組別</th><th scope="col" role="columnheader">測試情境</th></tr></thead>
+              <tbody role="rowgroup">
+                <tr role="row"><td role="cell" data-label="組別">C</td><td role="cell" data-label="測試情境">保管人歇業，剩餘副本可能過期或缺漏。</td></tr>
+                <tr role="row"><td role="cell" data-label="組別">P</td><td role="cell" data-label="測試情境">保管人試圖超出授權範圍閱讀、使用或出示資料。</td></tr>
+                <tr role="row"><td role="cell" data-label="組別">M</td><td role="cell" data-label="測試情境">只更換保管人，或復原時出現舊授權。</td></tr>
+                <tr role="row"><td role="cell" data-label="組別">S</td><td role="cell" data-label="測試情境">從失能到身故，共管權限發生變動。</td></tr>
+                <tr role="row"><td role="cell" data-label="組別">I</td><td role="cell" data-label="測試情境">業者揭露共同控制者或隱瞞關係。</td></tr>
+                <tr role="row"><td role="cell" data-label="組別">L</td><td role="cell" data-label="測試情境">本人自行保管，可能遺失唯一的設備。</td></tr>
+              </tbody>
+            </table>
+          </div>
+        </section>
+        <section id="section-9">
+          <h2><span class="num">9.</span> 仍無法判定的事</h2>
+          <p>第 1 節的行事曆只復原了第 11 版，已確認的卻是第 12 版，結果為 <code>behind</code>。若授權紀錄只剩舊副本，存取結果為 <code>suspended</code>。一旦經獨立核對的現行版本排除了舊授權，即使找回第 12 版，舊授權也不能再用。</p>
+          <p>查驗器以輸入紀錄可靠為前提。它無法證明保管人從未私讀、小幫手已忘記某項細節、業者已刪除所有副本，或紀錄已揭露全部利益衝突。備援義務、交付期限、外部查核與損失責任都需要另行約定或由制度處理。</p>
+        </section>
+      </div>
+    </div>
+    <div class="continue"><a href="./essays.html"><span>接著讀</span> 隨筆導讀<svg class="icon right" aria-hidden="true" focusable="false" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.7"><path d="M4 12h16m-7-7 7 7-7 7"/></svg></a></div>
+  </main>
+  <footer class="foot">
+    <div class="wrap">
+      <a class="brand" href="./index.html" aria-label="AI Socket 首頁"><img src="../assets/mark.svg" width="34" height="36" alt="">AI Socket</a>
+      <a href="#top">回到頁首 <svg class="icon up" aria-hidden="true" focusable="false" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.7"><path d="M12 20V4m-7 7 7-7 7 7"/></svg></a>
+    </div>
+  </footer>
+</body>
+</html>

@@ -4,7 +4,7 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>當每個人都有自己的 AI 小幫手｜AI Socket・AI 插座</title>
-  <meta name="description" content="AI 小幫手替你訂房，飯店需要知道你為什麼可能取消嗎？AI Socket 研究如何保護隱私，讓雙方各自留存收據，日後能核對當初同意的條件。">
+  <meta name="description" content="你應該能分別選擇 AI 小幫手和資料保管人。從家庭行事曆到 San Jose 訂房退費，看誰能讀取資料、誰可以出示收據。">
   <link rel="alternate" hreflang="en" href="../index.html">
   <link rel="alternate" hreflang="zh-Hant-TW" href="./index.html">
   <link rel="alternate" hreflang="x-default" href="../index.html">
@@ -39,9 +39,9 @@
           <li>買的電視降價了，經你同意後向店家申請退差價（例如 OpenAI 的 <a href="https://openai.com/index/introducing-dots/">ChatGPT dot</a>）。</li>
           <li>幫你訂餐廳、更新行事曆（例如 <a href="https://docs.grok.com/grok-bot/overview">Grok Bot</a>）。</li>
         </ul>
-        <p class="lead">手機截圖只能留下小幫手說「辦好了」，可是店家或朋友真的這樣答應了嗎？<strong>AI Socket</strong> 研究怎麼讓你自己留一份雙方都能核對的紀錄。</p>
+        <p class="lead">手機截圖只能留下小幫手說「辦好了」，可是店家或朋友真的這樣答應了嗎？<strong>AI Socket</strong> 研究怎麼讓你選擇誰保管資料，並讓雙方都能核對當初的約定。</p>
         <div class="actions">
-          <a class="button primary" href="#why">看訂房糾紛 <svg class="icon" aria-hidden="true" focusable="false" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.7"><path d="M12 4v16m-7-7 7 7 7-7"/></svg></a>
+          <a class="button primary" href="#provider">誰保管我的資料？ <svg class="icon" aria-hidden="true" focusable="false" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.7"><path d="M12 4v16m-7-7 7 7 7-7"/></svg></a>
           <a class="button" href="#results">看研究成果 <svg class="icon" aria-hidden="true" focusable="false" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.7"><path d="M12 4v16m-7-7 7 7 7-7"/></svg></a>
         </div>
       </div>
@@ -54,9 +54,11 @@
         <div>
           <p>我們相信，未來每個人、每家公司，甚至每個政府機關，都會有自己的 <span class="agent-name">AI 小幫手</span>。</p>
           <p>你可以使用大型科技公司的服務，也可以請新竹一家只有五個人的公司，替你量身打造小幫手。你還可以自己管理它，讓它在家裡的電腦、手機或穿戴裝置上運作。</p>
-          <p>小幫手可能知道你的工作安排、財務狀況，甚至家人的回診時間。假設你請它安排下個月去 San Jose 出差的行程。</p>
-          <blockquote>「那幾天我可能得陪家人回診。幫我訂一間可以免費取消的房間。」</blockquote>
-          <p>小幫手只要告訴飯店你想訂能免費取消的房間，不必提家人回診的事。<strong>那麼，飯店真的答應了嗎？</strong></p>
+          <p>小幫手用得愈久，它可能愈了解你的工作、財務狀況，甚至家人的回診時間。<strong>這些資料存在哪裡？由誰保管？誰有權查看？</strong></p>
+          <p>我們主張，你可以自己保管，也應該能選擇一家公正、獨立的第三方機構。你把家庭行事曆交給它保管，並沒有因此同意讓它閱讀內容或拿去做其他用途。</p>
+          <p>想換小幫手，你可以繼續把行事曆放在原來的地方。想換保管機構，你也可以繼續用原來的小幫手。</p>
+          <p><strong>誰替你辦事、誰替你保管資料、誰可以在什麼情況下使用資料，都應該由你分別決定。</strong></p>
+          <p class="also"><a href="#why">看訂房時需要告訴飯店什麼</a> · <a href="./framework.html#portability">如果保管機構歇業了呢？</a></p>
         </div>
       </div>
     </section>
@@ -65,7 +67,9 @@
       <div class="wrap">
         <h2 id="dispute">發生糾紛時，<br>紀錄在誰手上？</h2>
         <div>
-          <p>你的小幫手直接跟 San Jose 一家飯店的 <span class="agent-name">AI 小幫手</span>訂了房。</p>
+          <p>下個月你要去 San Jose 出差，那幾天可能得陪家人回診。你請自己的 AI 小幫手訂房。</p>
+          <blockquote>「幫我訂一間可以免費取消的房間。」</blockquote>
+          <p>你可以只准小幫手查那幾天有沒有空，不讓它看行程內容。它向飯店提出免費取消的要求，也不必提家人回診的事。<strong>那麼，飯店真的答應了嗎？</strong></p>
           <div class="exchange">
             <p><strong>你的小幫手</strong>「訂好了。最晚在入住前 72 小時取消，可以全額退款。」</p>
             <p>離入住還有兩週，家人的回診日期確定了，剛好和出差撞期。你請小幫手取消訂房。</p>
@@ -94,9 +98,9 @@
           </div>
           <div class="card">
             <svg class="icon" aria-hidden="true" focusable="false" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.7"><path fill="#e3eeff" d="M12 6Q8.5 3 2 4v15q6.5-1 10 2m0-15q3.5-3 10-2v15q-6.5-1-10 2z"/><path d="M12 6v15M5.5 8.5l3 .6M5.5 12l3 .6m7-3.5 3-.6m-3 4.1 3-.6"/></svg>
-            <h3>兩份規格草案</h3>
-            <p>v0.1 檢查紀錄能否支持小幫手的說法。v0.2 檢查誰有權決定。Python 與 Node.js 兩套程式都通過 1,431 組正向測試，並擋下 337 組錯誤輸入。</p>
-            <p class="card-links"><a href="./spec.html">證據查驗 v0.1</a> · <a href="./spec-v02.html">治理與接續 v0.2</a></p>
+            <h3>三份規格草案</h3>
+            <p>v0.1 查核准的證據，v0.2 查決定權，v0.3 查資料存取與復原。Python 與 Node.js 各通過 1,484 組判讀測試，並拒絕 367 組錯誤輸入。</p>
+            <p class="card-links"><a href="./spec.html">證據 v0.1</a> · <a href="./spec-v02.html">治理 v0.2</a> · <a href="./spec-v03.html">保管 v0.3</a></p>
           </div>
           <div class="card">
             <svg class="icon" aria-hidden="true" focusable="false" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.7"><path fill="#e3eeff" d="M12 2a9.5 9.5 0 1 1-4 18.1L2.5 22 4 16.6A9.5 9.5 0 0 1 12 2Z"/><path d="M9.4 9a2.6 2.6 0 1 1 4 2.3c-.9.6-1.4 1-1.4 2M12 16.6h.01" stroke-width="1.9"/></svg>

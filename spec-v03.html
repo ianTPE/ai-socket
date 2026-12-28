@@ -1,0 +1,175 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>AI Socket Data Custody and Portability v0.3 | AI Socket</title>
+  <meta name="description" content="Check separate permissions to store, read, use and present data, compare restored versions and review disclosures of common control.">
+  <link rel="alternate" hreflang="en" href="./spec-v03.html">
+  <link rel="alternate" hreflang="zh-Hant-TW" href="./zh-tw/spec-v03.html">
+  <link rel="alternate" hreflang="x-default" href="./spec-v03.html">
+  <link rel="icon" href="./assets/mark.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="./assets/site.css">
+</head>
+<body id="top">
+  <a class="skip" href="#main">Skip to main content</a>
+  <header class="mast">
+    <div class="wrap bar">
+      <a class="brand" href="./index.html" aria-label="AI Socket home"><img src="./assets/mark.svg" width="34" height="36" alt="">AI Socket</a>
+      <nav aria-label="Main menu">
+        <a href="./index.html">Home</a>
+        <a href="./questions.html">Cases<span> &amp; questions</span></a>
+        <a href="./framework.html">Architecture</a>
+        <a href="./lab.html"><span>Interactive </span>Lab</a>
+        <a href="./spec.html" aria-current="page">Specs</a>
+        <a href="./essays.html">Essays</a>
+      </nav>
+      <a class="lang-switch" href="./zh-tw/spec-v03.html" lang="zh-Hant-TW" hreflang="zh-Hant-TW">繁體中文</a>
+    </div>
+  </header>
+  <main id="main" class="wrap inside spec-page">
+    <header class="intro">
+      <p class="eyebrow"><strong>Independent research specification · Working draft · 2026-12-28</strong></p>
+      <h1>AI Socket Data Custody and Portability v0.3</h1>
+      <p><strong>Author</strong> Ian (ianTPE) · <strong>Primary text</strong> English · <a href="./zh-tw/spec-v03.html">繁體中文</a></p>
+      <p class="rights">Copyright (c) 2026 Ian (ianTPE). AI Socket Original Research. All rights reserved.</p>
+      <div class="spec-switch" role="group" aria-labelledby="spec-switch-label">
+        <p id="spec-switch-label">Each specification answers a different question.</p>
+        <a href="./spec.html"><strong>v0.1 Evidence Verification</strong> <span>What evidence supports approval?</span></a>
+        <a href="./spec-v02.html"><strong>v0.2 Governance &amp; Succession</strong> <span>Who may decide, and who succeeds?</span></a>
+        <a href="./spec-v03.html" aria-current="page"><strong>v0.3 Custody &amp; Portability</strong> <span>Who can use the data? What can a new custodian recover?</span></a>
+      </div>
+      <p class="note">If a custodian can present refund terms to a mediator, can it also read them? <a href="#section-7">Check the example</a>.</p>
+      <p class="spec-files">Source files on GitHub: <a href="https://github.com/ianTPE/ai-socket/blob/main/spec/ai-socket-data-custody-and-portability-v0.3.md">Specification in Markdown</a> · <a href="https://github.com/ianTPE/ai-socket/blob/main/spec/test-vectors-v0.3.json">Test vectors</a> · <a href="https://github.com/ianTPE/ai-socket/blob/main/spec/verify_v03.py">Python verifier</a> · <a href="https://github.com/ianTPE/ai-socket/blob/main/spec/verify_v03.mjs">Node.js verifier</a></p>
+    </header>
+    <div class="reading">
+      <aside class="toc spec-toc" aria-label="Contents">
+        <h2>Contents</h2>
+        <a href="#section-1"><span class="num">01</span>What can a custodian do?</a>
+        <a href="#section-2"><span class="num">02</span>Evidence and identifiers</a>
+        <a href="#section-3"><span class="num">03</span>Input rules</a>
+        <a href="#section-4"><span class="num">04</span>Access to one object</a>
+        <a href="#section-5"><span class="num">05</span>Recovery at a specific holder</a>
+        <a href="#section-6"><span class="num">06</span>Common control</a>
+        <a href="#section-7"><span class="num">07</span>Worked example</a>
+        <a href="#section-8"><span class="num">08</span>Conformance tests</a>
+        <a href="#section-9"><span class="num">09</span>What remains unknown</a>
+      </aside>
+      <div class="prose">
+        <section id="section-1">
+          <h2><span class="num">1.</span> What can a custodian do?</h2>
+          <p>You want to move your family calendar without replacing your agent. The new custodian restores version 11. Your copy of the old custodian’s acknowledgment says version 12. You also withdrew permission to read appointment details yesterday. Which records could establish that the move succeeded? What may the agent still see?</p>
+          <p>This draft covers part of <a href="./framework.html#portability">socket ⑭</a>. It adds three independent checks. An <code>access</code> query checks authority for one operation. A <code>recovery</code> query compares the best demonstrated restore at a given holder with a confirmed version. A <code>review</code> query checks disclosures for common control. The evaluator never stores data, grants permission or carries out a move.</p>
+          <p><a href="./spec.html">Evidence Verification v0.1</a> and <a href="./spec-v02.html">Governance and Succession v0.2</a> keep their existing rules. In v0.2, <code>present_receipt</code> also qualifies for <code>read_receipt</code>. Neither action selects a receipt. A v0.2 finding alone must never create a v0.3 grant. A separate grant must specify the exact operation and object.</p>
+          <p>Sections 2–6 and 8 define conformance. The English text governs if the editions differ.</p>
+        </section>
+        <section id="section-2">
+          <h2><span class="num">2.</span> Evidence and identifiers</h2>
+          <p>Each evaluation uses one snapshot for one governance unit at one cutoff. Before submitting it, the preparer must verify the binding of the principal, the authority of decision makers, any required shared consent, and the provenance and time of the records. Use stable, opaque identifiers scoped to the correct principal and binding epoch. A change of provider alone preserves these identifiers.</p>
+          <p>An object names one record or one precisely defined view. The free/busy view, appointment details, a full receipt and a selection of refund fields must have distinct identifiers. A grant for one view never includes another. Do not include personal content in the query. Scope identifiers must be resolved before evaluation.</p>
+          <p>For access, obtain the current authority revision independently of the copy being restored. Use a new revision after a withdrawal or a change in who can decide, including incapacity or death that changes authority. Carry forward only grants confirmed for the new revision. When current authority, consent or the completeness of the relevant grant record is unsettled, supply <code>null</code> for <code>current_revision</code>. A data version cannot determine an authority revision.</p>
+        </section>
+        <section id="section-3">
+          <h2><span class="num">3.</span> Input rules</h2>
+          <p>The input is a JSON object with exactly <code>query</code> and <code>context</code>. Each is an object. The query has <code>type</code> equal to <code>access</code>, <code>recovery</code> or <code>review</code> and the other fields defined below. All listed fields are required. Reject extra fields, repeated JSON keys, invalid types and invalid values. Validate every row, including unrelated rows, before returning any finding. Rejection produces no finding.</p>
+          <p>An identifier is a nonempty string of ASCII characters U+0021 through U+007E. Compare exactly, including case, with no wildcard or prefix expansion. Times are integers from 0 through 9007199254740991 on a shared clock. Revisions and versions are integers from 1 through that same maximum. Reject fractional and exponent notation and booleans in numeric fields.</p>
+          <p>Only fields explicitly allowing <code>null</code> may contain it. Arrays may be empty. Row order and exact repetitions have no effect. Outputs contain exactly the fields specified for their query.</p>
+        </section>
+        <section id="section-4">
+          <h2><span class="num">4.</span> Access to one object</h2>
+          <p>The query adds <code>at</code> (time) and five operation fields. These are <code>actor</code>, <code>object</code> and <code>purpose</code> (identifiers), <code>action</code> (one of the four values below), and <code>recipient</code> (an identifier for <code>present</code>, otherwise <code>null</code>).</p>
+          <div class="table-wrap">
+            <table class="data-table stacked" role="table">
+              <thead role="rowgroup"><tr role="row"><th scope="col" role="columnheader">Action</th><th scope="col" role="columnheader">Scope of one grant</th></tr></thead>
+              <tbody role="rowgroup">
+                <tr role="row"><td role="cell" data-label="Action"><code>store</code></td><td role="cell" data-label="Scope of one grant">Keep the selected object, including a sealed package.</td></tr>
+                <tr role="row"><td role="cell" data-label="Action"><code>read</code></td><td role="cell" data-label="Scope of one grant">Inspect the contents of that object.</td></tr>
+                <tr role="row"><td role="cell" data-label="Action"><code>use</code></td><td role="cell" data-label="Scope of one grant">Process the specified view for the named purpose, such as scheduling.</td></tr>
+                <tr role="row"><td role="cell" data-label="Action"><code>present</code></td><td role="cell" data-label="Scope of one grant">Deliver the specified object to the named recipient.</td></tr>
+              </tbody>
+            </table>
+          </div>
+          <p>No action implies another. A service can forward a prepared package without inspecting it. If it must read the contents to prepare the package, check <code>read</code> separately. Saving a result requires its own <code>store</code> grant. A transfer requires authority to present to the destination and authority for the destination to store the selected object.</p>
+          <p>The context contains <code>current_revision</code> (revision or <code>null</code>) and <code>grants</code> (array). Each grant contains the five operation fields, <code>id</code> (identifier), <code>revision</code>, <code>from</code> and <code>until</code> (times with <code>from</code> earlier than <code>until</code>), and <code>revoked_at</code> (time or <code>null</code>). Reject different grants sharing an ID. A withdrawal may precede the start of a grant.</p>
+          <p>If <code>current_revision</code> is <code>null</code>, return <code>outcome</code> of <code>suspended</code> and an empty <code>basis</code> array. Pause this operation for review. Otherwise select grants with the current revision and all five fields equal to the query in the same row. Require <code>from &lt;= at &lt; until</code> and either <code>revoked_at</code> null or <code>at &lt; revoked_at</code>.</p>
+          <p>Return <code>basis</code> as the distinct matching grant IDs in ascending ASCII order. Set <code>outcome</code> to <code>permitted</code> if that array is nonempty, otherwise <code>refused</code>. Only <code>permitted</code> supports this operation under the supplied premises. Other checks, including purpose restrictions under ⑤ and any necessary collective decision under ⑱, still apply.</p>
+        </section>
+        <section id="section-5">
+          <h2><span class="num">5.</span> Recovery at a specific holder</h2>
+          <p>The query adds <code>object</code> and <code>holder</code> (identifiers). The holder may be the principal. The context contains <code>confirmed_version</code> (version or <code>null</code>) and <code>copies</code> (array). Each copy contains <code>object</code>, <code>holder</code>, <code>version</code> and <code>restored</code> (boolean).</p>
+          <p>Use a single increasing version sequence per object. The confirmed version is the last independently documented acknowledgment at the cutoff. Only record <code>restored</code> as true after a successful restore and integrity check against the corresponding version. An acknowledgment alone is insufficient. Use results from the same recovery exercise.</p>
+          <p>Return <code>version</code> as the greatest successfully restored version matching both identifiers, or <code>null</code> if none. Set <code>outcome</code> using the first applicable row.</p>
+          <div class="table-wrap">
+            <table class="data-table stacked" role="table">
+              <thead role="rowgroup"><tr role="row"><th scope="col" role="columnheader">Condition</th><th scope="col" role="columnheader">Outcome</th></tr></thead>
+              <tbody role="rowgroup">
+                <tr role="row"><td role="cell" data-label="Condition">No demonstrated restore</td><td role="cell" data-label="Outcome"><code>unproven</code></td></tr>
+                <tr role="row"><td role="cell" data-label="Condition">No confirmed version, or the recovered version is higher</td><td role="cell" data-label="Outcome"><code>unconfirmed</code></td></tr>
+                <tr role="row"><td role="cell" data-label="Condition">Recovered version is lower</td><td role="cell" data-label="Outcome"><code>behind</code></td></tr>
+                <tr role="row"><td role="cell" data-label="Condition">Versions agree</td><td role="cell" data-label="Outcome"><code>matched</code></td></tr>
+              </tbody>
+            </table>
+          </div>
+          <p>A match concerns one exercise. It gives no authority to replay old grants or proof of future availability.</p>
+        </section>
+        <section id="section-6">
+          <h2><span class="num">6.</span> Common control</h2>
+          <p>The query adds <code>agent</code> and <code>custodian</code>, identifiers of the two providers. The context contains <code>controllers</code>, an array of rows with <code>provider</code> and <code>controller</code> identifiers in one namespace. Supply known controlling parties, including known ultimate controllers. The evaluator does not discover indirect relationships.</p>
+          <p>Return only <code>outcome</code>. Return <code>shared_control</code> if the providers are identical, one is listed as controlling the other, or their listed controllers overlap. Otherwise return <code>undisclosed</code> if either provider has no listed controller. In all other cases return <code>no_match</code>.</p>
+          <p>None of these findings establishes impartiality. Two companies can omit the same relationship from their disclosures. Independent investigation and remedies remain necessary.</p>
+        </section>
+        <section id="section-7">
+          <h2><span class="num">7.</span> Worked example</h2>
+          <p>A custodian may present the selected refund terms to a mediator. Can it read those terms itself? The following request uses a separate operation on the same object.</p>
+          <pre><code>{
+  "query": {
+    "type": "access", "at": 20, "actor": "vault",
+    "object": "P.hotel.R1.refund", "action": "read",
+    "purpose": "dispute", "recipient": null
+  },
+  "context": {
+    "current_revision": 4,
+    "grants": [{
+      "id": "p", "revision": 4, "actor": "vault",
+      "object": "P.hotel.R1.refund", "action": "present",
+      "purpose": "dispute", "recipient": "mediator",
+      "from": 10, "until": 30, "revoked_at": null
+    }]
+  }
+}</code></pre>
+          <p>The result is <code>{"outcome":"refused","basis":[]}</code>. Change just the query operation to <code>present</code> with recipient <code>mediator</code>. The result becomes <code>{"outcome":"permitted","basis":["p"]}</code>.</p>
+        </section>
+        <section id="section-8">
+          <h2><span class="num">8.</span> Conformance tests</h2>
+          <p>Run <code>python3 -B spec/verify_v03.py</code> and <code>node spec/verify_v03.mjs</code> from the repository root. The <a href="https://github.com/ianTPE/ai-socket/blob/main/spec/test-vectors-v0.3.json">vector suite</a> contains 53 valid inputs and 30 malformed inputs. Each evaluator must return the specified answer for every valid input, including after reversing and repeating evidence rows, and reject every malformed input.</p>
+          <div class="table-wrap">
+            <table class="data-table stacked" role="table">
+              <thead role="rowgroup"><tr role="row"><th scope="col" role="columnheader">Group</th><th scope="col" role="columnheader">What changes</th></tr></thead>
+              <tbody role="rowgroup">
+                <tr role="row"><td role="cell" data-label="Group">C</td><td role="cell" data-label="What changes">The custodian closes and the remaining copy may be stale or missing.</td></tr>
+                <tr role="row"><td role="cell" data-label="Group">P</td><td role="cell" data-label="What changes">The holder attempts to read, use or present data outside a grant.</td></tr>
+                <tr role="row"><td role="cell" data-label="Group">M</td><td role="cell" data-label="What changes">Only the custodian changes, or an old grant reappears after restoration.</td></tr>
+                <tr role="row"><td role="cell" data-label="Group">S</td><td role="cell" data-label="What changes">Shared authority changes between incapacity and death.</td></tr>
+                <tr role="row"><td role="cell" data-label="Group">I</td><td role="cell" data-label="What changes">Providers disclose a common controller or omit a hidden affiliation.</td></tr>
+                <tr role="row"><td role="cell" data-label="Group">L</td><td role="cell" data-label="What changes">The principal keeps data locally and may lose the only device.</td></tr>
+              </tbody>
+            </table>
+          </div>
+        </section>
+        <section id="section-9">
+          <h2><span class="num">9.</span> What remains unknown</h2>
+          <p>For the calendar in section 1, a successful restore of 11 against a confirmation of 12 yields <code>behind</code>. If the only authority record comes from that old copy, access is <code>suspended</code>. When an independent current revision excludes the old grant, that grant no longer permits access even after version 12 is recovered.</p>
+          <p>The evaluator assumes the input records are reliable. It cannot prove that a custodian never read a file in secret, an agent forgot a detail, a provider erased all copies or the records disclose every conflict. Backup duties, deadlines, independent review and responsibility for losses must be established outside these checks.</p>
+        </section>
+      </div>
+    </div>
+    <div class="continue"><a href="./essays.html"><span>Next</span> Essay guides<svg class="icon right" aria-hidden="true" focusable="false" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.7"><path d="M4 12h16m-7-7 7 7-7 7"/></svg></a></div>
+  </main>
+  <footer class="foot">
+    <div class="wrap">
+      <a class="brand" href="./index.html" aria-label="AI Socket home"><img src="./assets/mark.svg" width="34" height="36" alt="">AI Socket</a>
+      <a href="#top">Back to top <svg class="icon up" aria-hidden="true" focusable="false" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.7"><path d="M12 20V4m-7 7 7-7 7 7"/></svg></a>
+    </div>
+  </footer>
+</body>
+</html>

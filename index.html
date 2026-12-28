@@ -4,7 +4,7 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>When everyone has their own AI agent | AI Socket</title>
-  <meta name="description" content="Even if your AI agent runs on your phone, what does it need to tell a hotel? AI Socket explores how to keep personal details private while letting both sides check what they agreed to.">
+  <meta name="description" content="Who keeps your calendar when you switch AI agents? Follow a San Jose booking to see how you could choose who stores, reads, uses or shares your records.">
   <link rel="alternate" hreflang="en" href="./index.html">
   <link rel="alternate" hreflang="zh-Hant-TW" href="./zh-tw/index.html">
   <link rel="alternate" hreflang="x-default" href="./index.html">
@@ -39,9 +39,9 @@
           <li>Ask a store to refund the price difference when a TV you bought goes on sale, with your approval (such as OpenAI’s <a href="https://openai.com/index/introducing-dots/">ChatGPT dot</a>).</li>
           <li>Book a table and keep your calendar up to date (such as <a href="https://docs.grok.com/grok-bot/overview">Grok Bot</a>).</li>
         </ul>
-        <p class="lead">A screenshot only shows that your agent said “It’s done”—did the store or your friend actually agree? <strong>AI Socket</strong> explores how you can keep your own copy of a record that both sides can check.</p>
+        <p class="lead">A screenshot only shows that your agent said “It’s done”—did the store or your friend actually agree? <strong>AI Socket</strong> explores how you can choose who keeps your data and how both sides can check what they agreed to.</p>
         <div class="actions">
-          <a class="button primary" href="#why">Hotel dispute <svg class="icon" aria-hidden="true" focusable="false" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.7"><path d="M12 4v16m-7-7 7 7 7-7"/></svg></a>
+          <a class="button primary" href="#provider">Who keeps my data? <svg class="icon" aria-hidden="true" focusable="false" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.7"><path d="M12 4v16m-7-7 7 7 7-7"/></svg></a>
           <a class="button" href="#results">Our research <svg class="icon" aria-hidden="true" focusable="false" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.7"><path d="M12 4v16m-7-7 7 7 7-7"/></svg></a>
         </div>
       </div>
@@ -54,9 +54,11 @@
         <div>
           <p>We think everyone will eventually have an AI agent of their own. So will businesses and government agencies.</p>
           <p>You might use a service from a major tech company or ask a five-person firm in Hsinchu, Taiwan, to build an agent just for you. You could also run it yourself on your home computer, phone or wearable device.</p>
-          <p>Your agent might know your work schedule, your finances and even when a family member has a medical appointment. Imagine asking it to plan next month’s work trip to San Jose.</p>
-          <blockquote>“I may need to take a family member to an appointment that week. Book me a room with free cancellation.”</blockquote>
-          <p>Your agent can ask for free cancellation without mentioning the appointment. <strong>Did the hotel agree?</strong></p>
+          <p>Over time your agent may learn about your work, your finances and even a family member’s medical appointments. <strong>Where does that information live? Who keeps it? Who can see it?</strong></p>
+          <p>We think you should be free to store your own data or to choose an impartial, independent custodian. Asking someone to keep your family calendar gives them no automatic permission to read the entries or use them for other purposes.</p>
+          <p>You should be able to switch agents and leave your calendar where it is. You should also be able to move your calendar and keep your agent.</p>
+          <p><strong>You should get to choose who acts for you, who keeps your data and who can use it under what conditions.</strong></p>
+          <p class="also"><a href="#why">What does the hotel need to know?</a> · <a href="./framework.html#portability">What if the custodian closes?</a></p>
         </div>
       </div>
     </section>
@@ -65,7 +67,9 @@
       <div class="wrap">
         <h2 id="dispute">Who has the records if there’s a dispute?</h2>
         <div>
-          <p>Your agent books a room directly with the AI agent at a hotel in San Jose.</p>
+          <p>You’re going to San Jose for work next month. You may need to take a family member to a medical appointment that week. You ask your agent for a room.</p>
+          <blockquote>“Book me a room with free cancellation.”</blockquote>
+          <p>You could give your agent access to just your availability on those dates. It can ask the hotel for free cancellation without mentioning the appointment. <strong>Did the hotel agree?</strong></p>
           <div class="exchange">
             <p><strong>Your agent</strong> “You’re booked. Cancel at least 72 hours before check-in for a full refund.”</p>
             <p>Two weeks before check-in, you learn that the appointment falls during your trip. You ask your agent to cancel.</p>
@@ -94,9 +98,9 @@
           </div>
           <div class="card">
             <svg class="icon" aria-hidden="true" focusable="false" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.7"><path fill="#e3eeff" d="M12 6Q8.5 3 2 4v15q6.5-1 10 2m0-15q3.5-3 10-2v15q-6.5-1-10 2z"/><path d="M12 6v15M5.5 8.5l3 .6M5.5 12l3 .6m7-3.5 3-.6m-3 4.1 3-.6"/></svg>
-            <h3>Two draft specifications</h3>
-            <p>v0.1 checks whether records support an agent’s claim. v0.2 checks who can decide. The Python and Node.js verifiers each pass 1,431 positive tests and reject 337 malformed inputs.</p>
-            <p class="card-links"><a href="./spec.html">Evidence v0.1</a> · <a href="./spec-v02.html">Governance v0.2</a></p>
+            <h3>Three draft specifications</h3>
+            <p>Check evidence of approval in v0.1, authority to decide in v0.2 and data access and recovery in v0.3. Python and Node.js each pass 1,484 cases and reject 367 malformed inputs.</p>
+            <p class="card-links"><a href="./spec.html">Evidence v0.1</a> · <a href="./spec-v02.html">Governance v0.2</a> · <a href="./spec-v03.html">Custody v0.3</a></p>
           </div>
           <div class="card">
             <svg class="icon" aria-hidden="true" focusable="false" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.7"><path fill="#e3eeff" d="M12 2a9.5 9.5 0 1 1-4 18.1L2.5 22 4 16.6A9.5 9.5 0 0 1 12 2Z"/><path d="M9.4 9a2.6 2.6 0 1 1 4 2.3c-.9.6-1.4 1-1.4 2M12 16.6h.01" stroke-width="1.9"/></svg>

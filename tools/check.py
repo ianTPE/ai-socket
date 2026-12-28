@@ -22,6 +22,7 @@ TIMESTAMP_REFERENCES = {"https://opentimestamps.org/", "https://www.rfc-editor.o
 SPECS = {
     "spec.html": ("ai-socket-evidence-verification-v0.1", 11, SPEC_SOURCES),
     "spec-v02.html": ("ai-socket-governance-and-succession-v0.2", 12, {"github.com"}),
+    "spec-v03.html": ("ai-socket-data-custody-and-portability-v0.3", 9, {"github.com"}),
 }
 # Extra full URLs allowed on individual pages.
 PAGE_REFERENCES = {
@@ -44,7 +45,8 @@ CASE_ANCHORS = (
 )
 CASE_COUNT = 14
 # The home page text must link to each of these pages. The main menu alone does not count.
-HOME_TARGETS = {"./questions.html", "./framework.html", "./lab.html", "./spec.html", "./spec-v02.html", "./essays.html"}
+SPEC_LINKS = {"./" + name for name in SPECS}
+HOME_TARGETS = {"./questions.html", "./framework.html", "./lab.html", "./essays.html"} | SPEC_LINKS
 SOCKET_COUNT = 18
 # Verifiers and test vectors. The README states the size of the extended sets, so the counts are checked too.
 VECTOR_SUITES = (
@@ -52,6 +54,7 @@ VECTOR_SUITES = (
     ("verify.py", "test-vectors-v0.1-extended.json", 209, 51),
     ("verify_v02.py", "test-vectors-v0.2.json", 122, 72),
     ("verify_v02.py", "test-vectors-v0.2-extended.json", 1081, 214),
+    ("verify_v03.py", "test-vectors-v0.3.json", 53, 30),
 )
 
 
@@ -165,7 +168,7 @@ class Page(HTMLParser):
 
 def check_site():
     assert (ROOT / ".nojekyll").is_file()
-    assert len(PAGES) == len(set(PAGES)) == 14
+    assert len(PAGES) == len(set(PAGES)) == 16
     for path in ("/", PREFIX.rstrip("/")):
         assert get(path, 302).getheader("Location") == PREFIX
     assert get(PREFIX + "zh-tw", 302).getheader("Location") == PREFIX + "zh-tw/"
@@ -244,7 +247,7 @@ def check_home(page, folder):
     assert PAGE_REFERENCES["index.html"] <= set(page.sources), page.path
     assert HOME_TARGETS <= {link.split("#")[0] for link in page.main_links}, page.path
     assert {"./questions.html#hotel", "./questions.html#custody", "./framework.html#responsibilities",
-            "./framework.html#sockets"} <= set(page.main_links), page.path
+            "./framework.html#sockets", "./framework.html#portability"} <= set(page.main_links), page.path
     text = (ROOT / (folder + "index.html")).read_text(encoding="utf-8")
     for total in (sum(suite[2] for suite in VECTOR_SUITES), sum(suite[3] for suite in VECTOR_SUITES)):
         assert f" {total:,} " in text, (page.path, total)
@@ -293,7 +296,8 @@ def check_edition(pages, lang):
     assert {x for x in architecture.ids if x.startswith("socket-")} == sockets
     assert {f"./framework.html#{s}" for s in sockets} | {"./framework.html#governance"} <= set(cases.links)
     assert "governance" in architecture.ids
-    assert "./spec-v02.html" in architecture.links
+    assert {"portability", "data-autonomy", "custody-rules"} <= architecture.ids
+    assert SPEC_LINKS <= set(architecture.main_links)
     essays = pages["essays.html"]
     assert essays.sections == ["part-1", "part-2", "part-3"] and "contents" in essays.ids
     assert essays.tags.count("article") == 22
@@ -309,9 +313,9 @@ def check_edition(pages, lang):
     assert {"score-A", "score-B", "score-C", "score-D", "permit", "calculate"} <= lab.ids
     for name in SPECS:
         check_spec(pages[name], lang)
-        assert {"./spec.html", "./spec-v02.html"} <= set(pages[name].links), (lang, name)
+        assert SPEC_LINKS <= set(pages[name].main_links), (lang, name)
     print(f"{lang} passed: {len(pages)} pages, {CASE_COUNT} cases, {SOCKET_COUNT} + 1 index, 22 essay guides, 13/12/9/14 checklist items, "
-          "6 sections of cases and questions, 11 sections in Spec v0.1 and 12 in v0.2.")
+          "6 sections of cases and questions, 11/12/9 sections in v0.1/v0.2/v0.3.")
 
 
 def check_spec(page, lang):
@@ -319,15 +323,35 @@ def check_spec(page, lang):
     assert page.sections == [f"section-{n}" for n in range(1, count + 1)]
     assert all("#" + section in page.links for section in page.sections)
     assert {urlsplit(url).netloc for url in page.sources} == sources
+    switch = (ROOT / page.path.removeprefix(PREFIX)).read_text(encoding="utf-8").split(
+        '<div class="spec-switch"', 1)[1].split('</div>', 1)[0]
+    assert re.findall(r'<a href="\./([^"]+)" aria-current="page">', switch) == [page.name], page.path
+    assert set(re.findall(r'<a href="([^"]+)"', switch)) == SPEC_LINKS, page.path
     # Compare the visible text with the source, ignoring only Markdown syntax, table rules and list numbers.
     suffix = "" if lang == "en" else ".zh-TW"
     path = ROOT / "spec" / f"{source}{suffix}.md"
     text = path.read_text(encoding="utf-8")
+    if page.name == "spec-v03.html":
+        check_custody_example(text)
     text = text[text.index("## 1."):]
     text = re.sub(r"(?m)^(?:#+ |- |\d+\. |`{3}\w*|\| --- .*?$)", "", text)
     text = re.sub(r"\[([^\]]+)\]\([^)]+\)", r"\1", text)
     text = text.replace("**", "").replace("*", "").replace("`", "").replace("|", "")
     assert "".join(text.split()) == "".join("".join(page.spec_text).split()), page.path
+
+
+def check_custody_example(text):
+    """The two decisions in section 7 must match the corresponding public vectors."""
+    suite = json.loads((ROOT / "spec/test-vectors-v0.3.json").read_text(encoding="utf-8"))
+    cases = {row["id"]: row for row in suite["cases"]}
+    assert {key[0] for key in cases} == set("CPMSIL")
+    example = text.split("## 7.", 1)[1].split("## 8.", 1)[0]
+    sample = json.loads(example.split("```json", 1)[1].split("```", 1)[0])
+    assert sample == cases["P06"]["input"]
+    sample["query"].update(action="present", recipient="mediator")
+    assert sample == cases["P05"]["input"]
+    answers = [json.loads(row) for row in re.findall(r"`(\{.*?\})`", example)]
+    assert answers == [cases[key]["expected"] for key in ("P06", "P05")]
 
 
 def check_math():
@@ -350,7 +374,7 @@ def check_math():
 
 
 def start_vectors():
-    """The four vector suites are independent, so they run at the same time, alongside the site checks."""
+    """The vector suites are independent, so they run at the same time, alongside the site checks."""
     spec = ROOT / "spec"
     return [subprocess.Popen([sys.executable, "-B", str(spec / verifier), str(spec / name)],
                              stdout=subprocess.PIPE, stderr=subprocess.STDOUT, text=True)

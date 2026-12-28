@@ -7,9 +7,9 @@ from urllib.parse import urlsplit
 
 ROOT = Path(__file__).resolve().parents[1]
 PREFIX = "/ai-socket/"
-# The main menu lists six pages. Spec v0.2 is reached from the switch at the top of the specification page.
+# The main menu lists six pages. The three specifications share one menu item.
 NAV_PAGES = ("index.html", "questions.html", "framework.html", "lab.html", "spec.html", "essays.html")
-SITE_PAGES = NAV_PAGES + ("spec-v02.html",)
+SITE_PAGES = NAV_PAGES + ("spec-v02.html", "spec-v03.html")
 PAGES = SITE_PAGES + tuple("zh-tw/" + name for name in SITE_PAGES)
 FILES = {
     **{page: "text/html; charset=utf-8" for page in PAGES},

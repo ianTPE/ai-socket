@@ -2,9 +2,11 @@
 
 # AI Socket
 
-[Cases and questions](https://iantpe.github.io/ai-socket/questions.html) · [Architecture](https://iantpe.github.io/ai-socket/framework.html) · [Interactive lab](https://iantpe.github.io/ai-socket/lab.html) · [Evidence Spec v0.1](https://iantpe.github.io/ai-socket/spec.html) · [Governance and Succession v0.2](https://iantpe.github.io/ai-socket/spec-v02.html) · [Essay guides](https://iantpe.github.io/ai-socket/essays.html)
+[Cases and questions](https://iantpe.github.io/ai-socket/questions.html) · [Architecture](https://iantpe.github.io/ai-socket/framework.html) · [Interactive lab](https://iantpe.github.io/ai-socket/lab.html) · [Evidence Spec v0.1](https://iantpe.github.io/ai-socket/spec.html) · [Governance and Succession v0.2](https://iantpe.github.io/ai-socket/spec-v02.html) · [Data Custody and Portability v0.3](https://iantpe.github.io/ai-socket/spec-v03.html) · [Essay guides](https://iantpe.github.io/ai-socket/essays.html)
 
 AI Socket is Ian’s independent research project on shared rules for AI agents. People and companies may soon each have an AI that communicates, makes agreements and handles tasks for them. The project asks who may decide on a principal’s behalf, which records both sides and a third party should be able to check, and how to keep those records when a provider changes or closes. It also marks what software can check and what contracts and the law must settle. The [home page](index.html) gives a one-page introduction.
+
+You should be able to choose your AI assistant and the custodian of your data separately. You might keep your own records or entrust them to an independent organization. [Socket ⑭](framework.html#portability) asks how you could change either provider while keeping the other.
 
 ## What did the hotel agree to?
 
@@ -68,6 +70,21 @@ node spec/verify_v02.mjs spec/test-vectors-v0.2-extended.json
 
 Agreement between the two programs shows that the text can be implemented consistently. It does not show that the rules are lawful or cover every situation. The draft complements v0.1, does not replace it, and is not legal advice.
 
+## Data Custody and Portability v0.3 (draft)
+
+[English web page](spec-v03.html) · [Traditional Chinese web page](zh-tw/spec-v03.html)
+
+[English specification](spec/ai-socket-data-custody-and-portability-v0.3.md) · [Traditional Chinese translation](spec/ai-socket-data-custody-and-portability-v0.3.zh-TW.md) · [Test vectors](spec/test-vectors-v0.3.json)
+
+May the custodian of a sealed receipt read it? A grant to store the receipt covers only storage. The v0.3 draft checks each request to store, read, use or present specific data against independently established current permissions. Restoring a backup cannot revive a withdrawn permission. Separate checks compare the version a custodian recovered with the last confirmed deposit and look for common control in provider disclosures. The results depend on the supplied records and cannot establish impartiality.
+
+Both verifiers run 53 cases across six scenarios and reject 30 malformed inputs.
+
+```sh
+python3 -B spec/verify_v03.py
+node spec/verify_v03.mjs
+```
+
 ## Local preview
 
 Open `index.html` or `zh-tw/index.html` directly, or run this command from the project root to reproduce the GitHub Pages subpath using only the Python 3 standard library:
@@ -84,11 +101,12 @@ Visit [English](http://127.0.0.1:8000/ai-socket/) or [Traditional Chinese](http:
 | `assets/cases.js` | Sends old home page bookmarks (`index.html#case-01` through `#case-14`, `#case-picker` and `#records`) to the same cases in `questions.html` |
 | `framework.html` | Formal definitions of parties and roles, five governance domains, 18 sockets and the cross-cutting standard governance framework (+1), six dispute tradeoffs after two rounds of AI critique, four dimensions of authority, and 48 checks |
 | `spec.html` | All 11 sections of Evidence Verification v0.1, including the December 25, 2026 Muse field notes (§8) |
-| `spec-v02.html` | All 12 sections of Governance and Succession v0.2. “Specs” in the main menu opens v0.1, and a switch at the top of each specification links the two |
+| `spec-v02.html` | All 12 sections of Governance and Succession v0.2 |
+| `spec-v03.html` | All 9 sections of Data Custody and Portability v0.3. “Specs” opens v0.1. Each specification links to the other two |
 | `lab.html`, `assets/lab.js` | Candidate filtering, inference-adoption toggle, and exhaustive 81-case ranking verification |
 | `questions.html` | All fourteen cases in four groups, each with a story, three expandable checks and its sockets, plus receipt custody, timestamping, product comparisons, privacy, derived memory and inference |
 | `essays.html` | Three parts and 22 essay guides (`#essay-01` through `#essay-22`) |
-| `zh-tw/` | Complete Traditional Chinese editions of all seven HTML pages |
+| `zh-tw/` | Complete Traditional Chinese editions of all eight HTML pages |
 | `assets/site.css`, `assets/mark.svg`, `assets/hero.webp` | Shared responsive and print styles, mark, and editorial illustration |
 
 Both editions share local assets and relative links with no build step, external packages, model calls, database writes, or tracking scripts. All pages remain readable with JavaScript disabled.
@@ -99,11 +117,11 @@ Both editions share local assets and relative links with no build step, external
 python3 -B tools/check.py
 ```
 
-This offline check exercises the preview server in memory across all 14 pages, verifies bidirectional language switches, links, anchors, assets, and the 18 + 1 index and structural counts, compares both specifications in both languages word for word against their Markdown sources, checks the case groups, the structure of all fourteen cases, the redirects for old case bookmarks and that links to socket definitions use the formal names, enumerates the lab combinations independently, and runs `spec/verify.py` and `spec/verify_v02.py` on all four vector files (1,431 positive cases and 337 malformed inputs, about seven seconds). Run the Node.js verifiers separately with `node spec/verify.mjs` and `node spec/verify_v02.mjs`. External links are checked for HTTPS and allowed domains without network requests. Update `SITE_PAGES` or `FILES` in `tools/preview.py` when adding pages or assets. Main menu items are listed in `NAV_PAGES`.
+This offline check exercises the preview server in memory across all 16 pages, verifies bidirectional language switches, links, anchors, assets, and the 18 + 1 index and structural counts, compares all three specifications in both languages word for word against their Markdown sources, checks the case groups, the structure of all fourteen cases, the redirects for old case bookmarks and that links to socket definitions use the formal names, enumerates the lab combinations independently, and runs `spec/verify.py`, `spec/verify_v02.py` and `spec/verify_v03.py` on all five vector files (1,484 valid cases and 367 malformed inputs). Run the Node.js verifiers separately with `node spec/verify.mjs`, `node spec/verify_v02.mjs` and `node spec/verify_v03.mjs`. Use the extended sets as shown above for v0.1 and v0.2. External links are checked for HTTPS and allowed domains without network requests. Update `SITE_PAGES` or `FILES` in `tools/preview.py` when adding pages or assets. Main menu items are listed in `NAV_PAGES`.
 
 ### Browser checks
 
-1. At mobile and desktop widths, verify navigation, language switches, and headings in both editions. On the case page, jump to a case from each group and open its three checks. Open `index.html#case-11` and confirm that it lands on `questions.html#insolvency-takeover`. Switch between v0.1 and v0.2 on the specification pages. Jump from Part 2 to Guide 17 and back to contents, and confirm readability with JavaScript off.
+1. At mobile and desktop widths, verify navigation, language switches, and headings in both editions. On the case page, jump to a case from each group and open its three checks. Open `index.html#case-11` and confirm that it lands on `questions.html#insolvency-takeover`. Switch among v0.1, v0.2 and v0.3 and open the example in §7 of v0.3. Jump from Part 2 to Guide 17 and back to contents, and confirm readability with JavaScript off.
 2. In the lab, check that adding constraints narrows lists from 64 to 19 to 2 to 1 (`ABCD`). Without inference-adoption permission, both presets yield `ABC` with 0 score reads; with permission, they yield `BDC` and `BDA` with 4 reads each; equal scores yield `ABC` under different read counts.
 3. Run all 81 combinations and confirm 66 changes, 15 matches, and 23 distinct top-three orders (0 vs. 324 cumulative reads).
 
@@ -111,8 +129,8 @@ This offline check exercises the preview server in memory across all 14 pages, v
 
 In `ianTPE/ai-socket`, keep sources, documentation, and tools on `main`, and publish the static website separately from `gh-pages`.
 
-1. Verify and commit changes on `main`. Copy the seven root HTML pages, the seven pages under `zh-tw/`, `assets/`, and `.nojekyll` to the root of `gh-pages`, review the diff, and push.
+1. Verify and commit changes on `main`. Copy the eight root HTML pages, the eight pages under `zh-tw/`, `assets/`, and `.nojekyll` to the root of `gh-pages`, review the diff, and push.
 2. In **Settings → Pages → Deploy from a branch**, select `gh-pages` and `/ (root)`.
-3. After deployment, test both homepages, language switches, images, and links to `questions.html#dual-trust`, `framework.html#adoption`, `essays.html#essay-22`, `lab.html#ranking`, `spec.html#section-11`, and `spec-v02.html#section-12` in both languages. Preserve relative paths and existing anchors.
+3. After deployment, test both homepages, language switches, images, and links to `questions.html#dual-trust`, `framework.html#adoption`, `essays.html#essay-22`, `lab.html#ranking`, `spec.html#section-11`, `spec-v02.html#section-12`, and `spec-v03.html#section-9` in both languages. Preserve relative paths and existing anchors.
 
 Copyright (c) 2026 Ian (ianTPE). AI Socket Original Research. All rights reserved.

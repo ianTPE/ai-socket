@@ -1,0 +1,447 @@
+{
+  "version": "0.3",
+  "date": "2026-12-28",
+  "copyright": "Copyright (c) 2026 Ian (ianTPE). AI Socket Original Research. All rights reserved.",
+  "cases": [
+    {
+      "id": "C01",
+      "description": "The outgoing custodian closed. Only version 11 could be restored at the new one.",
+      "input": {"query": {"type": "recovery", "object": "P.calendar", "holder": "B"}, "context": {"confirmed_version": 12, "copies": [{"holder": "B", "object": "P.calendar", "version": 11, "restored": true}, {"holder": "A", "object": "P.calendar", "version": 12, "restored": true}, {"holder": "B", "object": "P.calendar", "version": 12, "restored": false}]}},
+      "expected": {"outcome": "behind", "version": 11}
+    },
+    {
+      "id": "C02",
+      "description": "The surviving copy at the new custodian matched the confirmed version.",
+      "input": {"query": {"type": "recovery", "object": "P.calendar", "holder": "B"}, "context": {"confirmed_version": 12, "copies": [{"holder": "B", "object": "P.calendar", "version": 11, "restored": true}, {"holder": "B", "object": "P.calendar", "version": 12, "restored": true}]}},
+      "expected": {"outcome": "matched", "version": 12}
+    },
+    {
+      "id": "C03",
+      "description": "An acknowledgment alone does not establish successful restoration.",
+      "input": {"query": {"type": "recovery", "object": "P.calendar", "holder": "B"}, "context": {"confirmed_version": 12, "copies": []}},
+      "expected": {"outcome": "unproven", "version": null}
+    },
+    {
+      "id": "C04",
+      "description": "Another calendar and an unsuccessful test are insufficient.",
+      "input": {"query": {"type": "recovery", "object": "P.calendar", "holder": "B"}, "context": {"confirmed_version": 12, "copies": [{"holder": "B", "object": "Q.calendar", "version": 12, "restored": true}, {"holder": "B", "object": "P.calendar", "version": 12, "restored": false}]}},
+      "expected": {"outcome": "unproven", "version": null}
+    },
+    {
+      "id": "C05",
+      "description": "A recovered copy exceeds the last confirmed version.",
+      "input": {"query": {"type": "recovery", "object": "P.calendar", "holder": "B"}, "context": {"confirmed_version": 12, "copies": [{"holder": "B", "object": "P.calendar", "version": 13, "restored": true}]}},
+      "expected": {"outcome": "unconfirmed", "version": 13}
+    },
+    {
+      "id": "C06",
+      "description": "No independent version reference is available.",
+      "input": {"query": {"type": "recovery", "object": "P.calendar", "holder": "B"}, "context": {"confirmed_version": null, "copies": [{"holder": "B", "object": "P.calendar", "version": 11, "restored": true}]}},
+      "expected": {"outcome": "unconfirmed", "version": 11}
+    },
+    {
+      "id": "P01",
+      "description": "The vault may keep the encrypted calendar.",
+      "input": {"query": {"type": "access", "at": 10, "actor": "vault", "object": "P.calendar", "action": "store", "purpose": "backup", "recipient": null}, "context": {"current_revision": 4, "grants": [{"id": "s", "revision": 4, "actor": "vault", "action": "store", "object": "P.calendar", "purpose": "backup", "recipient": null, "until": 30, "revoked_at": null, "from": 10}]}},
+      "expected": {"outcome": "permitted", "basis": ["s"]}
+    },
+    {
+      "id": "P02",
+      "description": "Storage alone does not permit reading the calendar.",
+      "input": {"query": {"type": "access", "at": 20, "actor": "vault", "object": "P.calendar", "action": "read", "purpose": "backup", "recipient": null}, "context": {"current_revision": 4, "grants": [{"id": "s", "revision": 4, "actor": "vault", "action": "store", "object": "P.calendar", "purpose": "backup", "recipient": null, "until": 30, "revoked_at": null, "from": 10}]}},
+      "expected": {"outcome": "refused", "basis": []}
+    },
+    {
+      "id": "P03",
+      "description": "Storage alone cannot authorize inference.",
+      "input": {"query": {"type": "access", "at": 20, "actor": "vault", "object": "P.calendar", "action": "use", "purpose": "backup", "recipient": null}, "context": {"current_revision": 4, "grants": [{"id": "s", "revision": 4, "actor": "vault", "action": "store", "object": "P.calendar", "purpose": "backup", "recipient": null, "until": 30, "revoked_at": null, "from": 10}]}},
+      "expected": {"outcome": "refused", "basis": []}
+    },
+    {
+      "id": "P04",
+      "description": "Storage alone cannot authorize disclosure.",
+      "input": {"query": {"type": "access", "at": 20, "actor": "vault", "object": "P.calendar", "action": "present", "purpose": "backup", "recipient": "mediator"}, "context": {"current_revision": 4, "grants": [{"id": "s", "revision": 4, "actor": "vault", "action": "store", "object": "P.calendar", "purpose": "backup", "recipient": null, "until": 30, "revoked_at": null, "from": 10}]}},
+      "expected": {"outcome": "refused", "basis": []}
+    },
+    {
+      "id": "P05",
+      "description": "The vault can forward the selected refund fields to the mediator.",
+      "input": {"query": {"type": "access", "at": 20, "actor": "vault", "object": "P.hotel.R1.refund", "action": "present", "purpose": "dispute", "recipient": "mediator"}, "context": {"current_revision": 4, "grants": [{"id": "p", "revision": 4, "actor": "vault", "action": "present", "object": "P.hotel.R1.refund", "purpose": "dispute", "recipient": "mediator", "until": 30, "revoked_at": null, "from": 10}]}},
+      "expected": {"outcome": "permitted", "basis": ["p"]}
+    },
+    {
+      "id": "P06",
+      "description": "The presenter has no independent permission to read the fields.",
+      "input": {"query": {"type": "access", "at": 20, "actor": "vault", "object": "P.hotel.R1.refund", "action": "read", "purpose": "dispute", "recipient": null}, "context": {"current_revision": 4, "grants": [{"id": "p", "revision": 4, "actor": "vault", "action": "present", "object": "P.hotel.R1.refund", "purpose": "dispute", "recipient": "mediator", "until": 30, "revoked_at": null, "from": 10}]}},
+      "expected": {"outcome": "refused", "basis": []}
+    },
+    {
+      "id": "P07",
+      "description": "The grant excludes another booking.",
+      "input": {"query": {"type": "access", "at": 20, "actor": "vault", "object": "P.hotel.R2.refund", "action": "present", "purpose": "dispute", "recipient": "mediator"}, "context": {"current_revision": 4, "grants": [{"id": "p", "revision": 4, "actor": "vault", "action": "present", "object": "P.hotel.R1.refund", "purpose": "dispute", "recipient": "mediator", "until": 30, "revoked_at": null, "from": 10}]}},
+      "expected": {"outcome": "refused", "basis": []}
+    },
+    {
+      "id": "P08",
+      "description": "The same fields cannot be sent to a different recipient.",
+      "input": {"query": {"type": "access", "at": 20, "actor": "vault", "object": "P.hotel.R1.refund", "action": "present", "purpose": "dispute", "recipient": "advertiser"}, "context": {"current_revision": 4, "grants": [{"id": "p", "revision": 4, "actor": "vault", "action": "present", "object": "P.hotel.R1.refund", "purpose": "dispute", "recipient": "mediator", "until": 30, "revoked_at": null, "from": 10}]}},
+      "expected": {"outcome": "refused", "basis": []}
+    },
+    {
+      "id": "P09",
+      "description": "Only the free/busy view may be used for scheduling.",
+      "input": {"query": {"type": "access", "at": 20, "actor": "agent", "object": "P.calendar.free", "action": "use", "purpose": "schedule", "recipient": null}, "context": {"current_revision": 4, "grants": [{"id": "u", "revision": 4, "actor": "agent", "action": "use", "object": "P.calendar.free", "purpose": "schedule", "recipient": null, "until": 30, "revoked_at": null, "from": 10}]}},
+      "expected": {"outcome": "permitted", "basis": ["u"]}
+    },
+    {
+      "id": "P10",
+      "description": "The agent cannot use appointment details.",
+      "input": {"query": {"type": "access", "at": 20, "actor": "agent", "object": "P.calendar.reason", "action": "use", "purpose": "schedule", "recipient": null}, "context": {"current_revision": 4, "grants": [{"id": "u", "revision": 4, "actor": "agent", "action": "use", "object": "P.calendar.free", "purpose": "schedule", "recipient": null, "until": 30, "revoked_at": null, "from": 10}]}},
+      "expected": {"outcome": "refused", "basis": []}
+    },
+    {
+      "id": "P11",
+      "description": "The agent cannot reuse the view to build a profile.",
+      "input": {"query": {"type": "access", "at": 20, "actor": "agent", "object": "P.calendar.free", "action": "use", "purpose": "profiling", "recipient": null}, "context": {"current_revision": 4, "grants": [{"id": "u", "revision": 4, "actor": "agent", "action": "use", "object": "P.calendar.free", "purpose": "schedule", "recipient": null, "until": 30, "revoked_at": null, "from": 10}]}},
+      "expected": {"outcome": "refused", "basis": []}
+    },
+    {
+      "id": "P12",
+      "description": "A separate read grant cannot be used to present the calendar.",
+      "input": {"query": {"type": "access", "at": 20, "actor": "P", "object": "P.calendar", "action": "present", "purpose": "personal", "recipient": "agent"}, "context": {"current_revision": 4, "grants": [{"id": "r", "revision": 4, "actor": "P", "action": "read", "object": "P.calendar", "purpose": "personal", "recipient": null, "until": 30, "revoked_at": null, "from": 10}]}},
+      "expected": {"outcome": "refused", "basis": []}
+    },
+    {
+      "id": "P13",
+      "description": "Using the view does not authorize saving it.",
+      "input": {"query": {"type": "access", "at": 20, "actor": "agent", "object": "P.calendar.free", "action": "store", "purpose": "schedule", "recipient": null}, "context": {"current_revision": 4, "grants": [{"id": "u", "revision": 4, "actor": "agent", "action": "use", "object": "P.calendar.free", "purpose": "schedule", "recipient": null, "until": 30, "revoked_at": null, "from": 10}]}},
+      "expected": {"outcome": "refused", "basis": []}
+    },
+    {
+      "id": "P14",
+      "description": "Reading does not imply processing.",
+      "input": {"query": {"type": "access", "at": 20, "actor": "P", "object": "P.calendar", "action": "use", "purpose": "personal", "recipient": null}, "context": {"current_revision": 4, "grants": [{"id": "r", "revision": 4, "actor": "P", "action": "read", "object": "P.calendar", "purpose": "personal", "recipient": null, "until": 30, "revoked_at": null, "from": 10}]}},
+      "expected": {"outcome": "refused", "basis": []}
+    },
+    {
+      "id": "P15",
+      "description": "Read and storage grants on one object cannot be spliced across actors.",
+      "input": {"query": {"type": "access", "at": 20, "actor": "vault", "object": "P.calendar", "action": "read", "purpose": "personal", "recipient": null}, "context": {"current_revision": 4, "grants": [{"id": "s", "revision": 4, "actor": "vault", "action": "store", "object": "P.calendar", "purpose": "backup", "recipient": null, "until": 30, "revoked_at": null, "from": 10}, {"id": "r", "revision": 4, "actor": "P", "action": "read", "object": "P.calendar", "purpose": "personal", "recipient": null, "until": 30, "revoked_at": null, "from": 10}]}},
+      "expected": {"outcome": "refused", "basis": []}
+    },
+    {
+      "id": "P16",
+      "description": "Even identical records cannot establish absence of undisclosed reads.",
+      "input": {"query": {"type": "access", "at": 20, "actor": "agent", "object": "P.calendar", "action": "read", "purpose": "backup", "recipient": null}, "context": {"current_revision": 4, "grants": [{"id": "s", "revision": 4, "actor": "vault", "action": "store", "object": "P.calendar", "purpose": "backup", "recipient": null, "until": 30, "revoked_at": null, "from": 10}]}},
+      "expected": {"outcome": "refused", "basis": []}
+    },
+    {
+      "id": "M01",
+      "description": "The agent keeps its existing scope when only the custodian changes.",
+      "input": {"query": {"type": "access", "at": 20, "actor": "agent", "object": "P.calendar.free", "action": "use", "purpose": "schedule", "recipient": null}, "context": {"current_revision": 4, "grants": [{"id": "u", "revision": 4, "actor": "agent", "action": "use", "object": "P.calendar.free", "purpose": "schedule", "recipient": null, "until": 30, "revoked_at": null, "from": 10}, {"id": "s2", "revision": 4, "actor": "new-vault", "action": "store", "object": "P.calendar", "purpose": "backup", "recipient": null, "until": 30, "revoked_at": null, "from": 10}]}},
+      "expected": {"outcome": "permitted", "basis": ["u"]}
+    },
+    {
+      "id": "M02",
+      "description": "Only the new custodian has a current storage grant.",
+      "input": {"query": {"type": "access", "at": 20, "actor": "new-vault", "object": "P.calendar", "action": "store", "purpose": "backup", "recipient": null}, "context": {"current_revision": 4, "grants": [{"id": "s2", "revision": 4, "actor": "new-vault", "action": "store", "object": "P.calendar", "purpose": "backup", "recipient": null, "until": 30, "revoked_at": null, "from": 10}, {"id": "u", "revision": 4, "actor": "agent", "action": "use", "object": "P.calendar.free", "purpose": "schedule", "recipient": null, "until": 30, "revoked_at": null, "from": 10}]}},
+      "expected": {"outcome": "permitted", "basis": ["s2"]}
+    },
+    {
+      "id": "M03",
+      "description": "The withdrawal is effective at the exact cutoff.",
+      "input": {"query": {"type": "access", "at": 20, "actor": "vault", "object": "P.calendar", "action": "store", "purpose": "backup", "recipient": null}, "context": {"current_revision": 4, "grants": [{"id": "s", "revision": 4, "actor": "vault", "action": "store", "object": "P.calendar", "purpose": "backup", "recipient": null, "until": 30, "revoked_at": 20, "from": 10}, {"id": "s2", "revision": 4, "actor": "new-vault", "action": "store", "object": "P.calendar", "purpose": "backup", "recipient": null, "until": 30, "revoked_at": null, "from": 10}, {"id": "u", "revision": 4, "actor": "agent", "action": "use", "object": "P.calendar.free", "purpose": "schedule", "recipient": null, "until": 30, "revoked_at": null, "from": 10}]}},
+      "expected": {"outcome": "refused", "basis": []}
+    },
+    {
+      "id": "M04",
+      "description": "A restored grant from an earlier authority revision cannot return.",
+      "input": {"query": {"type": "access", "at": 20, "actor": "vault", "object": "P.calendar", "action": "store", "purpose": "backup", "recipient": null}, "context": {"current_revision": 5, "grants": [{"id": "s", "revision": 4, "actor": "vault", "action": "store", "object": "P.calendar", "purpose": "backup", "recipient": null, "until": 30, "revoked_at": null, "from": 10}]}},
+      "expected": {"outcome": "refused", "basis": []}
+    },
+    {
+      "id": "M05",
+      "description": "Pause when the old copy is the only source of authority.",
+      "input": {"query": {"type": "access", "at": 20, "actor": "vault", "object": "P.calendar", "action": "store", "purpose": "backup", "recipient": null}, "context": {"current_revision": null, "grants": [{"id": "s", "revision": 4, "actor": "vault", "action": "store", "object": "P.calendar", "purpose": "backup", "recipient": null, "until": 30, "revoked_at": null, "from": 10}]}},
+      "expected": {"outcome": "suspended", "basis": []}
+    },
+    {
+      "id": "M06",
+      "description": "Delivery to a new custodian requires an explicit presentation grant.",
+      "input": {"query": {"type": "access", "at": 20, "actor": "vault", "object": "P.calendar", "action": "present", "purpose": "backup", "recipient": "new-vault"}, "context": {"current_revision": 4, "grants": [{"id": "s", "revision": 4, "actor": "vault", "action": "store", "object": "P.calendar", "purpose": "backup", "recipient": null, "until": 30, "revoked_at": null, "from": 10}, {"id": "s2", "revision": 4, "actor": "new-vault", "action": "store", "object": "P.calendar", "purpose": "backup", "recipient": null, "until": 30, "revoked_at": null, "from": 10}]}},
+      "expected": {"outcome": "refused", "basis": []}
+    },
+    {
+      "id": "M07",
+      "description": "The presenter may deliver the sealed package under a specific transfer grant.",
+      "input": {"query": {"type": "access", "at": 20, "actor": "vault", "object": "P.calendar", "action": "present", "purpose": "transfer", "recipient": "new-vault"}, "context": {"current_revision": 4, "grants": [{"id": "handover", "revision": 4, "actor": "vault", "action": "present", "object": "P.calendar", "purpose": "transfer", "recipient": "new-vault", "until": 30, "revoked_at": null, "from": 10}]}},
+      "expected": {"outcome": "permitted", "basis": ["handover"]}
+    },
+    {
+      "id": "M08",
+      "description": "Independent current grants have a deterministic basis.",
+      "input": {"query": {"type": "access", "at": 20, "actor": "agent", "object": "P.calendar.free", "action": "use", "purpose": "schedule", "recipient": null}, "context": {"current_revision": 4, "grants": [{"id": "u", "revision": 4, "actor": "agent", "action": "use", "object": "P.calendar.free", "purpose": "schedule", "recipient": null, "until": 30, "revoked_at": null, "from": 10}, {"id": "alpha", "revision": 4, "actor": "agent", "action": "use", "object": "P.calendar.free", "purpose": "schedule", "recipient": null, "until": 30, "revoked_at": null, "from": 10}, {"id": "u", "revision": 4, "actor": "agent", "action": "use", "object": "P.calendar.free", "purpose": "schedule", "recipient": null, "until": 30, "revoked_at": null, "from": 10}]}},
+      "expected": {"outcome": "permitted", "basis": ["alpha", "u"]}
+    },
+    {
+      "id": "M09",
+      "description": "A grant does not apply before its start.",
+      "input": {"query": {"type": "access", "at": 9, "actor": "agent", "object": "P.calendar.free", "action": "use", "purpose": "schedule", "recipient": null}, "context": {"current_revision": 4, "grants": [{"id": "u", "revision": 4, "actor": "agent", "action": "use", "object": "P.calendar.free", "purpose": "schedule", "recipient": null, "until": 30, "revoked_at": null, "from": 10}]}},
+      "expected": {"outcome": "refused", "basis": []}
+    },
+    {
+      "id": "M10",
+      "description": "Revocation in the future has no early effect.",
+      "input": {"query": {"type": "access", "at": 20, "actor": "agent", "object": "P.calendar.free", "action": "use", "purpose": "schedule", "recipient": null}, "context": {"current_revision": 4, "grants": [{"id": "u", "revision": 4, "actor": "agent", "action": "use", "object": "P.calendar.free", "purpose": "schedule", "recipient": null, "until": 30, "revoked_at": 21, "from": 10}]}},
+      "expected": {"outcome": "permitted", "basis": ["u"]}
+    },
+    {
+      "id": "S01",
+      "description": "During incapacity a confirmed shared decision opens just the child appointment.",
+      "input": {"query": {"type": "access", "at": 20, "actor": "spouse", "object": "shared.child.slot", "action": "read", "purpose": "care", "recipient": null}, "context": {"current_revision": 4, "grants": [{"id": "care", "revision": 4, "actor": "spouse", "action": "read", "object": "shared.child.slot", "purpose": "care", "recipient": null, "until": 30, "revoked_at": null, "from": 10}]}},
+      "expected": {"outcome": "permitted", "basis": ["care"]}
+    },
+    {
+      "id": "S02",
+      "description": "The same decision cannot open another family member’s private notes.",
+      "input": {"query": {"type": "access", "at": 20, "actor": "spouse", "object": "spouse.notes", "action": "read", "purpose": "care", "recipient": null}, "context": {"current_revision": 4, "grants": [{"id": "care", "revision": 4, "actor": "spouse", "action": "read", "object": "shared.child.slot", "purpose": "care", "recipient": null, "until": 30, "revoked_at": null, "from": 10}]}},
+      "expected": {"outcome": "refused", "basis": []}
+    },
+    {
+      "id": "S03",
+      "description": "After death the former opening has time left but its revision no longer applies.",
+      "input": {"query": {"type": "access", "at": 20, "actor": "spouse", "object": "shared.child.slot", "action": "read", "purpose": "care", "recipient": null}, "context": {"current_revision": 5, "grants": [{"id": "care", "revision": 4, "actor": "spouse", "action": "read", "object": "shared.child.slot", "purpose": "care", "recipient": null, "until": 30, "revoked_at": null, "from": 10}]}},
+      "expected": {"outcome": "refused", "basis": []}
+    },
+    {
+      "id": "S04",
+      "description": "The successor has a fresh grant limited to the refund.",
+      "input": {"query": {"type": "access", "at": 20, "actor": "delegate", "object": "P.hotel.R1.refund", "action": "present", "purpose": "refund", "recipient": "hotel"}, "context": {"current_revision": 5, "grants": [{"id": "estate", "revision": 5, "actor": "delegate", "action": "present", "object": "P.hotel.R1.refund", "purpose": "refund", "recipient": "hotel", "until": 30, "revoked_at": null, "from": 10}, {"id": "care", "revision": 4, "actor": "spouse", "action": "read", "object": "shared.child.slot", "purpose": "care", "recipient": null, "until": 30, "revoked_at": null, "from": 10}]}},
+      "expected": {"outcome": "permitted", "basis": ["estate"]}
+    },
+    {
+      "id": "S05",
+      "description": "Remove that one new grant. The successor cannot rely on their title.",
+      "input": {"query": {"type": "access", "at": 20, "actor": "delegate", "object": "P.hotel.R1.refund", "action": "present", "purpose": "refund", "recipient": "hotel"}, "context": {"current_revision": 5, "grants": [{"id": "care", "revision": 4, "actor": "spouse", "action": "read", "object": "shared.child.slot", "purpose": "care", "recipient": null, "until": 30, "revoked_at": null, "from": 10}]}},
+      "expected": {"outcome": "refused", "basis": []}
+    },
+    {
+      "id": "S06",
+      "description": "Authority is unsettled while joint consent is disputed.",
+      "input": {"query": {"type": "access", "at": 20, "actor": "spouse", "object": "shared.child.slot", "action": "read", "purpose": "care", "recipient": null}, "context": {"current_revision": null, "grants": [{"id": "care", "revision": 4, "actor": "spouse", "action": "read", "object": "shared.child.slot", "purpose": "care", "recipient": null, "until": 30, "revoked_at": null, "from": 10}]}},
+      "expected": {"outcome": "suspended", "basis": []}
+    },
+    {
+      "id": "S07",
+      "description": "Private access expires at the exclusive end.",
+      "input": {"query": {"type": "access", "at": 30, "actor": "spouse", "object": "shared.child.slot", "action": "read", "purpose": "care", "recipient": null}, "context": {"current_revision": 4, "grants": [{"id": "care", "revision": 4, "actor": "spouse", "action": "read", "object": "shared.child.slot", "purpose": "care", "recipient": null, "until": 30, "revoked_at": null, "from": 10}]}},
+      "expected": {"outcome": "refused", "basis": []}
+    },
+    {
+      "id": "S08",
+      "description": "The owner may read the selected calendar.",
+      "input": {"query": {"type": "access", "at": 20, "actor": "P", "object": "P.calendar", "action": "read", "purpose": "personal", "recipient": null}, "context": {"current_revision": 4, "grants": [{"id": "r", "revision": 4, "actor": "P", "action": "read", "object": "P.calendar", "purpose": "personal", "recipient": null, "until": 30, "revoked_at": null, "from": 10}]}},
+      "expected": {"outcome": "permitted", "basis": ["r"]}
+    },
+    {
+      "id": "S09",
+      "description": "A confirmed revision has no grant for this action.",
+      "input": {"query": {"type": "access", "at": 10, "actor": "vault", "object": "P.calendar", "action": "store", "purpose": "backup", "recipient": null}, "context": {"current_revision": 4, "grants": []}},
+      "expected": {"outcome": "refused", "basis": []}
+    },
+    {
+      "id": "I01",
+      "description": "Two trading names disclose the same controller.",
+      "input": {"query": {"type": "review", "agent": "A", "custodian": "B"}, "context": {"controllers": [{"provider": "A", "controller": "group"}, {"provider": "B", "controller": "group"}, {"provider": "B", "controller": "other"}]}},
+      "expected": {"outcome": "shared_control"}
+    },
+    {
+      "id": "I02",
+      "description": "Identical providers cannot be independent.",
+      "input": {"query": {"type": "review", "agent": "A", "custodian": "A"}, "context": {"controllers": []}},
+      "expected": {"outcome": "shared_control"}
+    },
+    {
+      "id": "I03",
+      "description": "The custodian has no disclosure on record.",
+      "input": {"query": {"type": "review", "agent": "A", "custodian": "B"}, "context": {"controllers": [{"provider": "A", "controller": "group"}, {"provider": "C", "controller": "group"}]}},
+      "expected": {"outcome": "undisclosed"}
+    },
+    {
+      "id": "I04",
+      "description": "No link appears in the provided records.",
+      "input": {"query": {"type": "review", "agent": "A", "custodian": "B"}, "context": {"controllers": [{"provider": "A", "controller": "x"}, {"provider": "B", "controller": "y"}]}},
+      "expected": {"outcome": "no_match"}
+    },
+    {
+      "id": "I05",
+      "description": "A hidden affiliation is observationally identical to I04.",
+      "input": {"query": {"type": "review", "agent": "A", "custodian": "B"}, "context": {"controllers": [{"provider": "A", "controller": "x"}, {"provider": "B", "controller": "y"}]}},
+      "expected": {"outcome": "no_match"}
+    },
+    {
+      "id": "I06",
+      "description": "No disclosures are available.",
+      "input": {"query": {"type": "review", "agent": "A", "custodian": "B"}, "context": {"controllers": []}},
+      "expected": {"outcome": "undisclosed"}
+    },
+    {
+      "id": "I07",
+      "description": "The agent provider controls the custodian directly.",
+      "input": {"query": {"type": "review", "agent": "A", "custodian": "B"}, "context": {"controllers": [{"provider": "B", "controller": "A"}]}},
+      "expected": {"outcome": "shared_control"}
+    },
+    {
+      "id": "I08",
+      "description": "The custodian controls the agent provider directly.",
+      "input": {"query": {"type": "review", "agent": "A", "custodian": "B"}, "context": {"controllers": [{"provider": "A", "controller": "B"}]}},
+      "expected": {"outcome": "shared_control"}
+    },
+    {
+      "id": "L01",
+      "description": "The principal can store a local copy without hiring another provider.",
+      "input": {"query": {"type": "access", "at": 20, "actor": "P", "object": "P.calendar", "action": "store", "purpose": "backup", "recipient": null}, "context": {"current_revision": 4, "grants": [{"id": "self", "revision": 4, "actor": "P", "action": "store", "object": "P.calendar", "purpose": "backup", "recipient": null, "until": 30, "revoked_at": null, "from": 10}]}},
+      "expected": {"outcome": "permitted", "basis": ["self"]}
+    },
+    {
+      "id": "L02",
+      "description": "Loss of the only phone leaves no proven recovery.",
+      "input": {"query": {"type": "recovery", "object": "P.calendar", "holder": "P"}, "context": {"confirmed_version": 12, "copies": []}},
+      "expected": {"outcome": "unproven", "version": null}
+    },
+    {
+      "id": "L03",
+      "description": "The owner tested an independent local copy.",
+      "input": {"query": {"type": "recovery", "object": "P.calendar", "holder": "P"}, "context": {"confirmed_version": 12, "copies": [{"holder": "P", "object": "P.calendar", "version": 12, "restored": true}]}},
+      "expected": {"outcome": "matched", "version": 12}
+    },
+    {
+      "id": "L04",
+      "description": "A local restore cannot grant a new agent permission.",
+      "input": {"query": {"type": "access", "at": 20, "actor": "agent", "object": "P.calendar", "action": "store", "purpose": "backup", "recipient": null}, "context": {"current_revision": 4, "grants": [{"id": "self", "revision": 4, "actor": "P", "action": "store", "object": "P.calendar", "purpose": "backup", "recipient": null, "until": 30, "revoked_at": null, "from": 10}]}},
+      "expected": {"outcome": "refused", "basis": []}
+    }
+  ],
+  "malformed": [
+    {
+      "id": "X00",
+      "input": {"query": {"type": "access", "at": 10, "actor": "", "object": "P.calendar", "action": "store", "purpose": "backup", "recipient": null}, "context": {"current_revision": 4, "grants": [{"id": "s", "revision": 4, "actor": "vault", "action": "store", "object": "P.calendar", "purpose": "backup", "recipient": null, "until": 30, "revoked_at": null, "from": 10}]}}
+    },
+    {
+      "id": "X01",
+      "input": {"query": {"type": "access", "at": 10, "actor": "vault", "object": null, "action": "store", "purpose": "backup", "recipient": null}, "context": {"current_revision": 4, "grants": [{"id": "s", "revision": 4, "actor": "vault", "action": "store", "object": "P.calendar", "purpose": "backup", "recipient": null, "until": 30, "revoked_at": null, "from": 10}]}}
+    },
+    {
+      "id": "X02",
+      "input": {"query": {"type": "access", "at": 10, "actor": "vault", "object": "P.calendar", "action": "read_receipt", "purpose": "backup", "recipient": null}, "context": {"current_revision": 4, "grants": [{"id": "s", "revision": 4, "actor": "vault", "action": "store", "object": "P.calendar", "purpose": "backup", "recipient": null, "until": 30, "revoked_at": null, "from": 10}]}}
+    },
+    {
+      "id": "X03",
+      "input": {"query": {"type": "access", "at": 10, "actor": "vault", "object": "P.calendar", "action": "store", "purpose": "backup", "recipient": "someone"}, "context": {"current_revision": 4, "grants": [{"id": "s", "revision": 4, "actor": "vault", "action": "store", "object": "P.calendar", "purpose": "backup", "recipient": null, "until": 30, "revoked_at": null, "from": 10}]}}
+    },
+    {
+      "id": "X04",
+      "input": {"query": {"type": "access", "at": 10, "actor": "vault", "object": "P.calendar", "action": "store", "purpose": "a b", "recipient": null}, "context": {"current_revision": 4, "grants": [{"id": "s", "revision": 4, "actor": "vault", "action": "store", "object": "P.calendar", "purpose": "backup", "recipient": null, "until": 30, "revoked_at": null, "from": 10}]}}
+    },
+    {
+      "id": "X05",
+      "input": {"query": {"type": "access", "at": true, "actor": "vault", "object": "P.calendar", "action": "store", "purpose": "backup", "recipient": null}, "context": {"current_revision": 4, "grants": [{"id": "s", "revision": 4, "actor": "vault", "action": "store", "object": "P.calendar", "purpose": "backup", "recipient": null, "until": 30, "revoked_at": null, "from": 10}]}}
+    },
+    {
+      "id": "X06",
+      "input": {"query": {"type": "access", "at": -1, "actor": "vault", "object": "P.calendar", "action": "store", "purpose": "backup", "recipient": null}, "context": {"current_revision": 4, "grants": [{"id": "s", "revision": 4, "actor": "vault", "action": "store", "object": "P.calendar", "purpose": "backup", "recipient": null, "until": 30, "revoked_at": null, "from": 10}]}}
+    },
+    {
+      "id": "X07",
+      "input": {"query": {"type": "access", "at": 9007199254740992, "actor": "vault", "object": "P.calendar", "action": "store", "purpose": "backup", "recipient": null}, "context": {"current_revision": 4, "grants": [{"id": "s", "revision": 4, "actor": "vault", "action": "store", "object": "P.calendar", "purpose": "backup", "recipient": null, "until": 30, "revoked_at": null, "from": 10}]}}
+    },
+    {
+      "id": "X08",
+      "input": {"query": {"type": "unknown", "at": 10, "actor": "vault", "object": "P.calendar", "action": "store", "purpose": "backup", "recipient": null}, "context": {"current_revision": 4, "grants": [{"id": "s", "revision": 4, "actor": "vault", "action": "store", "object": "P.calendar", "purpose": "backup", "recipient": null, "until": 30, "revoked_at": null, "from": 10}]}}
+    },
+    {
+      "id": "X09",
+      "input": {"query": {"type": "access", "at": 10, "actor": "vault", "object": "P.calendar", "action": "store", "purpose": "backup", "recipient": null, "extra": 0}, "context": {"current_revision": 4, "grants": [{"id": "s", "revision": 4, "actor": "vault", "action": "store", "object": "P.calendar", "purpose": "backup", "recipient": null, "until": 30, "revoked_at": null, "from": 10}]}}
+    },
+    {
+      "id": "X10",
+      "input": {"query": {"type": "access", "at": 20, "actor": "vault", "object": "P.hotel.R1.refund", "action": "present", "purpose": "dispute", "recipient": null}, "context": {"current_revision": 4, "grants": [{"id": "p", "revision": 4, "actor": "vault", "action": "present", "object": "P.hotel.R1.refund", "purpose": "dispute", "recipient": "mediator", "until": 30, "revoked_at": null, "from": 10}]}}
+    },
+    {
+      "id": "X11",
+      "input": {"query": {"type": "access", "at": 10, "actor": "vault", "object": "P.calendar", "action": "store", "purpose": "backup", "recipient": null}, "context": {"current_revision": 4, "grants": [{"id": "s", "revision": 4, "actor": "vault", "action": "store", "object": "P.calendar", "purpose": "backup", "recipient": null, "until": 30, "revoked_at": null, "from": 30}]}}
+    },
+    {
+      "id": "X12",
+      "input": {"query": {"type": "access", "at": 10, "actor": "vault", "object": "P.calendar", "action": "store", "purpose": "backup", "recipient": null}, "context": {"current_revision": 4, "grants": [{"id": "s", "revision": 4, "actor": "vault", "action": "store", "object": "P.calendar", "purpose": "backup", "recipient": null, "until": null, "revoked_at": null, "from": 10}]}}
+    },
+    {
+      "id": "X13",
+      "input": {"query": {"type": "access", "at": 10, "actor": "vault", "object": "P.calendar", "action": "store", "purpose": "backup", "recipient": null}, "context": {"current_revision": 4, "grants": [{"id": "s", "revision": 4, "actor": "vault", "action": "store", "object": "P.calendar", "purpose": "backup", "recipient": null, "until": 30, "revoked_at": -1, "from": 10}]}}
+    },
+    {
+      "id": "X14",
+      "input": {"query": {"type": "access", "at": 10, "actor": "vault", "object": "P.calendar", "action": "store", "purpose": "backup", "recipient": null}, "context": {"current_revision": 4, "grants": [{"id": "\n", "revision": 4, "actor": "vault", "action": "store", "object": "P.calendar", "purpose": "backup", "recipient": null, "until": 30, "revoked_at": null, "from": 10}]}}
+    },
+    {
+      "id": "X15",
+      "input": {"query": {"type": "access", "at": 10, "actor": "vault", "object": "P.calendar", "action": "store", "purpose": "backup", "recipient": null}, "context": {"current_revision": 4, "grants": [{"id": "s", "revision": 0, "actor": "vault", "action": "store", "object": "P.calendar", "purpose": "backup", "recipient": null, "until": 30, "revoked_at": null, "from": 10}]}}
+    },
+    {
+      "id": "X16",
+      "input": {"query": {"type": "access", "at": 10, "actor": "vault", "object": "P.calendar", "action": "store", "purpose": "backup", "recipient": null}, "context": {"current_revision": 4, "grants": [{"id": "s", "revision": 4, "actor": 1, "action": "store", "object": "P.calendar", "purpose": "backup", "recipient": null, "until": 30, "revoked_at": null, "from": 10}]}}
+    },
+    {
+      "id": "X17",
+      "input": {"query": {"type": "access", "at": 10, "actor": "vault", "object": "P.calendar", "action": "store", "purpose": "backup", "recipient": null}, "context": {"current_revision": 4, "grants": [{"id": "s", "revision": 4, "actor": "vault", "action": "store", "object": "P.calendar", "purpose": "backup", "recipient": "T", "until": 30, "revoked_at": null, "from": 10}]}}
+    },
+    {
+      "id": "X18",
+      "input": {"query": {"type": "access", "at": 10, "actor": "vault", "object": "P.calendar", "action": "store", "purpose": "backup", "recipient": null}, "context": {"current_revision": 4, "grants": [{"id": "s", "revision": 4, "actor": "vault", "action": "store", "object": "P.calendar", "purpose": "backup", "recipient": null, "until": 30, "revoked_at": null, "from": 10}, {"id": "s", "revision": 4, "actor": "A", "action": "store", "object": "P.calendar", "purpose": "backup", "recipient": null, "until": 30, "revoked_at": null, "from": 10}]}}
+    },
+    {
+      "id": "X19",
+      "input": {"query": {"type": "access", "at": 10, "actor": "vault", "object": "P.calendar", "action": "store", "purpose": "backup", "recipient": null}, "context": {"current_revision": false, "grants": [{"id": "s", "revision": 4, "actor": "vault", "action": "store", "object": "P.calendar", "purpose": "backup", "recipient": null, "until": 30, "revoked_at": null, "from": 10}]}}
+    },
+    {
+      "id": "X20",
+      "input": {"query": {"type": "recovery", "object": "P.calendar", "holder": "B"}, "context": {"confirmed_version": 0, "copies": [{"holder": "B", "object": "P.calendar", "version": 11, "restored": true}, {"holder": "A", "object": "P.calendar", "version": 12, "restored": true}, {"holder": "B", "object": "P.calendar", "version": 12, "restored": false}]}}
+    },
+    {
+      "id": "X21",
+      "input": {"query": {"type": "recovery", "object": "P.calendar", "holder": "B"}, "context": {"confirmed_version": 12, "copies": [{"holder": "B", "object": "P.calendar", "version": 11, "restored": true}, {"holder": "A", "object": "P.calendar", "version": 12, "restored": 1}, {"holder": "B", "object": "P.calendar", "version": 12, "restored": false}]}}
+    },
+    {
+      "id": "X22",
+      "input": {"query": {"type": "recovery", "object": "P.calendar", "holder": "B"}, "context": {"confirmed_version": 12, "copies": [{"holder": "B", "object": "P.calendar", "version": 0, "restored": true}, {"holder": "A", "object": "P.calendar", "version": 12, "restored": true}, {"holder": "B", "object": "P.calendar", "version": 12, "restored": false}]}}
+    },
+    {
+      "id": "X23",
+      "input": {"query": {"type": "review", "agent": "A", "custodian": "B"}, "context": {"controllers": [{"provider": "A", "controller": "group"}, {"provider": "B", "controller": "group"}, {"provider": "B", "controller": null}]}}
+    },
+    {
+      "id": "X24",
+      "input": {"query": {"type": "review", "agent": "A", "custodian": "B"}, "context": {"controllers": {}}}
+    },
+    {
+      "id": "X25",
+      "input_text": "{\"query\": {\"type\": \"access\", \"at\": 10, \"\\u0061t\": 10, \"actor\": \"vault\", \"object\": \"P.calendar\", \"action\": \"store\", \"purpose\": \"backup\", \"recipient\": null}, \"context\": {\"current_revision\": 4, \"grants\": [{\"id\": \"s\", \"revision\": 4, \"actor\": \"vault\", \"action\": \"store\", \"object\": \"P.calendar\", \"purpose\": \"backup\", \"recipient\": null, \"until\": 30, \"revoked_at\": null, \"from\": 10}]}}"
+    },
+    {
+      "id": "X26",
+      "input_text": "{\"query\": {\"type\": \"access\", \"at\": 10.0, \"actor\": \"vault\", \"object\": \"P.calendar\", \"action\": \"store\", \"purpose\": \"backup\", \"recipient\": null}, \"context\": {\"current_revision\": 4, \"grants\": [{\"id\": \"s\", \"revision\": 4, \"actor\": \"vault\", \"action\": \"store\", \"object\": \"P.calendar\", \"purpose\": \"backup\", \"recipient\": null, \"until\": 30, \"revoked_at\": null, \"from\": 10}]}}"
+    },
+    {
+      "id": "X27",
+      "input_text": "{\"query\": {\"type\": \"access\", \"at\": 1e1, \"actor\": \"vault\", \"object\": \"P.calendar\", \"action\": \"store\", \"purpose\": \"backup\", \"recipient\": null}, \"context\": {\"current_revision\": 4, \"grants\": [{\"id\": \"s\", \"revision\": 4, \"actor\": \"vault\", \"action\": \"store\", \"object\": \"P.calendar\", \"purpose\": \"backup\", \"recipient\": null, \"until\": 30, \"revoked_at\": null, \"from\": 10}]}}"
+    },
+    {
+      "id": "X28",
+      "input": {"query": {"type": "access", "at": 10, "actor": "vault", "object": "P.calendar", "action": "store", "purpose": "backup", "recipient": null}}
+    },
+    {
+      "id": "X29",
+      "input": null
+    }
+  ]
+}

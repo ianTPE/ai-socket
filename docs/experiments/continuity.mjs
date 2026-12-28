@@ -110,6 +110,14 @@ function summarize(records, stages) {
 }
 
 const amountOk = n => Number.isSafeInteger(n) && n > 0
+// An ID is text with something besides spaces, tabs and line breaks.
+const paymentId = ({ payment }) =>
+  typeof payment === "string" && /[^ \t\r\n]/.test(payment) ? payment : undefined
+// The default string order compares UTF-16 units. Buffers would merge unpaired surrogates.
+const byCodePoint = (a, b) => {
+  const x = [...a], y = [...b], i = x.findIndex((c, n) => c !== y[n])
+  return i < 0 ? x.length - y.length : x[i].codePointAt(0) - (y[i]?.codePointAt(0) ?? -1)
+}
 const parties = { refund: ["processor", "bank"], booking: ["service", "venue"] }
 
 // Fold receipts into one entry per payment. An unlinked or contradictory receipt voids the totals.
@@ -118,13 +126,14 @@ function balance({ due, operation }, receipts, lastStage) {
   if (!matches(due.operation, operation) || !amountOk(due.amount)) return uncertain
   if (receipts.some(r => !amountOk(r.amount) || r.unit !== due.unit)) return uncertain
   const approvals = new Map(), payments = new Map()
-  for (const { state, source, amount, occurred_at, payment } of receipts) {
+  for (const receipt of receipts) {
+    const { state, source, amount, occurred_at } = receipt, payment = paymentId(receipt)
     if (state === "approved") {
       if ((approvals.get(occurred_at) ?? amount) !== amount) return uncertain
       approvals.set(occurred_at, amount)
       continue
     }
-    if (typeof payment !== "string" || !payment.trim()) return uncertain
+    if (payment === undefined) return uncertain
     if (!payments.has(payment)) payments.set(payment, { released: null, arrived: null, returned: null, seen: [] })
     const entry = payments.get(payment)
     const column = state === "returned" ? "returned" : state === lastStage ? "arrived" : "released"
@@ -137,23 +146,30 @@ function balance({ due, operation }, receipts, lastStage) {
   let arrived = 0, in_transit = 0
   const listed = []
   for (const [payment, { released, arrived: credit, returned, seen }] of payments) {
-    if (released !== null && credit > released) return uncertain
+    const since = column => Math.min(...seen.filter(x => x.column === column).map(x => x.occurred_at))
+    // More credited than released, or credited before any release, needs a second look.
+    if (released !== null && credit !== null && (credit > released || since("arrived") < since("released")))
+      return uncertain
+    // What stays with the payee. After a return this is known in two cases only.
+    let kept = credit ?? 0
     if (returned !== null) {
-      const cameBack = Math.min(...seen.filter(x => x.column === "returned").map(x => x.occurred_at))
+      const cameBack = since("returned")
       if (seen.some(x => x.column !== "returned" && x.occurred_at >= cameBack)) return uncertain
-      if (credit === null ? released !== null && returned !== released : returned > credit) return uncertain
+      if (released !== null && returned === released) kept = 0
+      else if (credit !== null && credit === released && returned < credit) kept = credit - returned
+      else return uncertain
     }
     if (credit === null && returned === null) in_transit += released
-    if (credit !== null) arrived += credit - returned
+    arrived += kept
     listed.push({ payment, released, arrived: credit, returned })
   }
-  listed.sort((a, b) => a.payment < b.payment ? -1 : 1)
+  listed.sort((a, b) => byCodePoint(a.payment, b.payment))
   const approved = approvals.size ? approvals.get(Math.max(...approvals.keys())) : null
   const gap = due.amount - arrived - in_transit
   let status = "short"
   if (gap < 0) status = "excess"
   else if (gap === 0) status = in_transit > 0 ? "in_transit" : "settled"
-  else if (listed.length && in_transit === 0 && arrived === approved) status = "partial_approval"
+  else if (listed.length && in_transit === 0 && approved !== null && arrived >= approved) status = "partial_approval"
   return { status, unit: due.unit, due: due.amount, approved, arrived, in_transit, payments: listed }
 }
 
@@ -176,8 +192,8 @@ function outOfOrder(records, stages) {
     for (let earlier = Math.max(later + 1, 2); earlier < stages.length; earlier++)
       if (Number.isFinite(first[earlier]) && first[earlier] > first[later]) return true
   const [last, before] = stages
-  return records.some(r => r.state === before && r.payment && records.some(x =>
-    x.state === last && x.payment === r.payment && x.occurred_at < r.occurred_at))
+  return records.some(r => r.state === before && paymentId(r) && records.some(x =>
+    x.state === last && paymentId(x) === paymentId(r) && x.occurred_at < r.occurred_at))
 }
 
 function followUp(plan, operation, at) {
@@ -251,7 +267,7 @@ function assessEvents(input) {
     else if (returned ? !parties[op.kind].includes(source) : !venue && roles[state] !== source) {
       warnings.add("source_mismatch")
       const claim = { state, source }
-      if (priced.includes(state) && row.payment != null) claim.payment = row.payment
+      if (priced.includes(state) && paymentId(row)) claim.payment = row.payment
       claims.push(claim)
     }
     else if (state === "handoff_refused") warnings.add(row.actor ? "handoff_refused" : "handoff_unclear")
@@ -278,7 +294,7 @@ function assessEvents(input) {
     r.state === state && (payment === undefined || r.payment === payment)))
   const text = ({ state, source, payment = "" }) => [state, source, payment].join(" ")
   const unconfirmed = [...new Map(open.map(claim => [text(claim), claim])).values()]
-    .sort((a, b) => text(a) < text(b) ? -1 : 1)
+    .sort((a, b) => byCodePoint(text(a), text(b)))
   if (unconfirmed.length) answer.unconfirmed = unconfirmed
   return answer
 }

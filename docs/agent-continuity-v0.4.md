@@ -1,6 +1,6 @@
 # Your AI agent changed. Should the new one send the request again?
 
-[繁體中文](agent-continuity-v0.4.zh-TW.md) · 2026-12-28 · Cross-agent task continuity and follow-up · Research candidate for v0.4 · Previous round `4a829ce`
+[繁體中文](agent-continuity-v0.4.zh-TW.md) · 2026-12-28 · Cross-agent task continuity and follow-up · Research candidate for v0.4 · Previous round `8eac233`
 
 ## 1. The missing workshop refund
 
@@ -112,7 +112,7 @@ The model covers a single path. A definitive refusal can stand alone. Every know
 
 A venue placing a temporary hold (`held`) calls for a platform check. If the venue explicitly confirms a booking (`booked`), independently check the platform’s delegation (`venue_mandate`) for that venue, booking, stage and event time. If this evidence is missing and no valid booking confirmation or use receipt is available, return `hold / venue_check`.
 
-In the absence of further restrictions, a definitive refusal, bank credit or confirmed use gives `closed`, ending automatic retries. Other progress gives `track`. An empty lookup cannot erase progress. When a later stage occurred strictly before an earlier stage, retain the supported progress and add `sequence_warning`. A credit at 16 and release at 19 warrants review even though retries stop. A release at 16 learned at 20 after a credit at 19 raises no warning.
+In the absence of further restrictions, a definitive refusal, bank credit or confirmed use gives `closed`, ending automatic retries. Other progress gives `track`. An empty lookup cannot erase progress. When a later stage occurred strictly before an earlier stage, retain the supported progress and add `sequence_warning`. A credit at 16 and release at 19 warrants review even though retries stop. When amounts are tracked, the total is then `uncertain`, since the later release might be a second payment. A release at 16 learned at 20 after a credit at 19 raises no warning.
 
 ### What if the bank sends the money back?
 
@@ -133,19 +133,23 @@ The `balance` covers receipts known by the cutoff. `arrived` subtracts returns. 
 | Receipts known for TWD 100 | `status` | `step` | What the successor can say |
 | --- | --- | --- | --- |
 | P1 came back. P2 credited 100. | `settled` | `closed` | The full amount arrived. |
+| P1 came back. P2 released 100. | `in_transit` | `track` | The first payment came back. The second is on its way. There’s no need to apply again. |
 | P1 credited 60. P2 released 40. | `in_transit` | `track` | 60 arrived. 40 is on its way. |
 | The platform approved 100. P1 credited 60. | `short` | `track` | 60 arrived. I’ll ask about the other 40. |
 | The platform approved 60. P1 credited 60. | `partial_approval` | `hold` | You received all that was approved. Do you accept 60? |
+| P1 released 100 and credited 60. Then 40 came back. | `uncertain` | `hold` | I can’t tell whether you kept 60 or 20. I’ll check what came back. |
 | P1 and P2 each released 100. Neither came back. | `excess` | `hold` | Two payments of 100 are on their way. Check P1 first. |
 | A receipt has no payment ID, or the receipts conflict. | `uncertain` | `hold` | The records need checking. No totals are reported. |
 
 The `reason` matches the status, except that `uncertain` gives `amount_uncertain`. Refusals, cancellations and other stop signals still take priority. Ask about any shortfall under E. Sending E again would request the whole amount.
 
-**Must we record which payment replaced which?** We expected to need that link. The totals work without it. Suppose the platform says P2 replaces P1 and nobody confirms that P1 came back. Both payments can still arrive. What settles the question is a return receipt for P1. The approved amount cannot be left out. A credit of 60 looks the same whether the platform approved 60 or 100, and the next step differs.
+**Must we record which payment replaced which?** We expected to need that link. The totals work without it. Suppose the platform says P2 replaces P1 and nobody confirms that P1 came back. Both payments can still arrive. What settles the question is a return receipt for P1, read against the amount released. If the processor confirms that it stopped P1 for good, record that as a full return. The approved amount cannot be left out. A credit of 60 looks the same whether the platform approved 60 or 100, and the next step differs. If more arrives than was approved, but less than was due, the status is also `partial_approval`. Ask before pursuing the rest.
+
+**What came back?** A return of 40 could be money that never reached the account, or money taken back after it did. The amount released tells them apart in two cases. If the whole release came back, nothing was kept. If the whole release was credited, subtract the return. In every other case the total is `uncertain`. A bank statement that shows a credit and a return still needs the release from the processor.
 
 The bank and the processor can each report a return. Two reports about the same payment count once. If less arrives than was released, perhaps after a fee, the difference is part of the shortfall. When approvals change, use the latest approved total by event time.
 
-A payment ID covers one attempt. The result is `uncertain` if an ID is used for a second release, more arrives or comes back than the earlier receipt allows, a return is not strictly later than the release and credit, a payment comes back only in part before any credit, or the units differ. The same applies if `due` names another operation. An unknown event time, an unfamiliar status or a refusal without a payment ID has the same effect on the totals. With amounts, `sequence_warning` compares when each stage first occurred, and the release and credit of each payment. Without `due`, `returned` remains `unsupported`.
+A payment ID covers one attempt. The result is `uncertain` if an ID is used for a second release, more arrives than was released, a credit comes before the first release, a return is not strictly later than the release and credit, or the units differ. A payment ID must be text with something besides spaces, tabs and line breaks. Lists sort IDs by Unicode code point. The same applies if `due` names another operation. An unknown event time, an unfamiliar status or a refusal without a payment ID has the same effect on the totals. With amounts, `sequence_warning` compares when each stage first occurred, and the release and credit of each payment. Without `due`, `returned` remains `unsupported`.
 
 One bank transfer can cover both E and F. Record the share for each request. From E alone, nobody can tell whether the same money was also counted toward F. The study does not convert currencies or judge fees.
 
@@ -184,9 +188,9 @@ Only when all applicable conditions hold does the program suggest `retry_same`. 
 
 ## 4. How can we falsify plausible rules?
 
-[Python](experiments/continuity.py) and [JavaScript](experiments/continuity.mjs) implement the decision rules separately. They share 453 synthetic scenarios with explicit expected answers (228 refunds and 225 bookings). The previous 344 are unchanged. The 109 additions cover partial amounts, returned and repeated payments, approved amounts and receipts that cannot be matched to a payment.
+[Python](experiments/continuity.py) and [JavaScript](experiments/continuity.mjs) implement the decision rules separately. They share 483 synthetic scenarios with explicit expected answers (244 refunds and 239 bookings). Of the previous 453, 449 are unchanged. A review by other AI agents showed that the other four were too confident. They closed or pursued a claim when a return had no known release, or when a credit came before its release. The 30 additions cover those gaps, payments above the approved amount and unusable payment IDs.
 
-Each test runs again with the event, commitment, issuance and blocked-attempt lists reversed and duplicated. Access guards fail on reads of restricted fields in unrelated records, records from other plans, replacement IDs for other instructions or records beyond the cutoff. Further tests deny access to whole lists when authority or binding is missing. Python runs seven small models. An effect is an increment in memory.
+Each test runs again with the event, commitment, issuance and blocked-attempt lists reversed and duplicated. Access guards fail on reads of restricted fields in unrelated records, records from other plans, replacement IDs for other instructions or records beyond the cutoff. Further tests deny access to whole lists when authority or binding is missing. Python runs eight small models. An effect is an increment in memory.
 
 | Variation | Observation |
 | --- | --- |
@@ -197,6 +201,7 @@ Each test runs again with the event, commitment, issuance and blocked-attempt li
 | Two tokens refer to E. A third refers to an independent F. Compare two ways to count effects. | A limit per token duplicated E in all six orders. A limit per instruction duplicated E in zero. Both applied F exactly once. |
 | A blocked send carried R. The service blocked it by disabling R or by dropping that one delivery. The successor sends R again or a new R2. | R took effect only if the service had dropped that one delivery. R2 took effect once either way. |
 | TWD 100 is due. List all 60 histories with one or two payments of set amounts, each in transit, credited or returned. | Treating any credit as completion was wrong in 25. Treating releases of 100 as completion was wrong in 50. Requesting 100 again after any return risked overpayment in 24. Totals by payment matched all 60. |
+| One payment is released, credited and returned in steps of TWD 20, and earlier receipts may be missing. List all 125 combinations of receipts. | The rule from the previous round gave a total in 40 combinations where another total also fits. The revised rule gives a total in 55, each the only one that fits, and holds the other 70. |
 
 Run these commands from the repository root. For the second command Python generates the shared inputs and expectations, and Node.js evaluates them. Both programs assume normalized fixtures with externally verified sources and permissions. They do not validate arbitrary provider payloads. The results cannot establish interoperability between providers or real-world incident rates.
 

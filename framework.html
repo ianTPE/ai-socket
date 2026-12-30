@@ -17,11 +17,9 @@
     <div class="wrap bar">
       <a class="brand" href="./index.html" aria-label="AI Socket home"><img src="./assets/mark.svg" width="34" height="36" alt="">AI Socket</a>
       <nav aria-label="Main menu">
-        <a href="./index.html">Home</a>
-        <a href="./questions.html">Cases<span> &amp; questions</span></a>
-        <a href="./framework.html" aria-current="page">Architecture</a>
-        <a href="./lab.html"><span>Interactive </span>Lab</a>
-        <a href="./spec.html">Specs</a>
+        <a href="./index.html">Overview</a>
+        <a href="./questions.html"><span>Future </span>Cases</a>
+        <a href="./framework.html" aria-current="page">18<span> </span>Boundaries</a>
         <a href="./essays.html">Essays</a>
       </nav>
       <a class="lang-switch" href="./zh-tw/framework.html" lang="zh-Hant-TW" hreflang="zh-Hant-TW">繁體中文</a>
@@ -29,10 +27,10 @@
   </header>
   <main id="main" class="wrap inside layers-page">
     <header class="intro">
-      <p class="eyebrow">Architecture and formal definitions / 18 + 1</p>
+      <p class="eyebrow">Boundaries seen from 2060 / 18 + 1 safeguards</p>
       <h1>Parties, roles and governance domains</h1>
-      <p class="lead">This page defines the parties, roles, five governance domains and <a href="#sockets">18 sockets</a> of AI Socket. Every principal, whether a natural person or a legal entity, has its own internal governance and its own agent. The same model applies to both sides of an interaction.</p>
-      <p class="lead">A <a href="#governance">cross-cutting standard governance framework (+1)</a> covers amendment procedures, conformance testing and the cost of verification. To see a practical situation first, start with the <a href="./questions.html#hotel">hotel dispute</a>.</p>
+      <p class="lead">Looking back from 2060, when every natural person and legal entity acts through AI agents, where will society draw lines of accountability and containment? This page maps the parties, roles, five governance domains and <a href="#sockets">18 safeguard boundaries (sockets)</a> under one symmetric model for both sides of an interaction.</p>
+      <p class="lead">A <a href="#governance">cross-cutting standard governance framework (+1)</a> asks how shared rules are maintained and how verification costs are borne. Rather than a software roadmap, this page is a map for spotting gaps in today’s technical and legal institutions. For concrete stories first, start with the <a href="./questions.html#hotel">hotel dispute</a>.</p>
       <p class="note" id="data-autonomy"><strong>Control over one’s data is a design principle across all 18 sockets.</strong> People and organizations should be able to choose their agent and custodian separately, decide who may use which data for what purpose, and withdraw permission. Shared records also require respect for other people’s rights. <a href="#portability">Socket ⑭ covers custody, recovery and portability</a>.</p>
     </header>
     <div class="reading">
@@ -77,7 +75,7 @@
               </tbody>
             </table>
           </div>
-          <p class="note"><strong>Status of this page.</strong> This is a research proposal offered for drafting specifications and contracts. “Must” and “must not” state design requirements of the proposal. They are not legal advice, and no legislature or standards organization has adopted them.</p>
+          <p class="note"><strong>Scope of this page.</strong> This is public research working backward from 2060 to identify institutional and interface gaps, not a commercial software specification. “Must” and “must not” describe the logical conditions a boundary would need in order to hold. They are not legal advice, and no legislature or standards organization has adopted them.</p>
 
           <h3>Governance domains and socket placement</h3>
           <figure class="blueprint-card" aria-labelledby="bp-title">
@@ -88,7 +86,7 @@
             <div class="bp-top">
               <div class="bp-col">
                 <div class="bp-box bp-shore mine">
-                  <span class="bp-kicker">Domain 1 · Phase 1 scope</span>
+                  <span class="bp-kicker">Domain 1 · Within each principal</span>
                   <h4>Intra-Principal Governance Domain (principal → agent)</h4>
                   <p>Every principal, whether a natural person or a legal entity, has its own. The identifier endpoint stays independent of any single provider. Each principal can keep its own data and receipts or choose a custodian. The domain governs work, information, inference and memory, and records the principal’s approvals and external inputs.</p>
                   <ul class="bp-chips">
@@ -113,7 +111,7 @@
                   <span class="bp-kicker">Domain 2 · Shared by both parties</span>
                   <div class="bp-arrows" aria-hidden="true">⇄ Delegations · Assertions · Salted receipts</div>
                   <h4>Inter-Party Interaction Protocol</h4>
-                  <p>Passing the public test vectors is sufficient to interoperate. External statements are labeled as the counterparty’s assertions. Receipts use salted field commitments, delivery acknowledgments or third-party witnesses, and selective disclosure.</p>
+                  <p>When agents from different providers interact, external statements are labeled as the counterparty’s assertions. Receipts use salted field commitments, delivery acknowledgments or third-party witnesses, and selective disclosure.</p>
                   <ul class="bp-chips">
                     <li>① Chain of representation</li>
                     <li>② Mutual identification</li>
@@ -252,12 +250,12 @@
             </table>
           </div>
 
-          <p class="note"><strong>Why does Phase 1 cover the intra-principal domain, and why is ⑮ a formal socket?</strong><br>Phase 1 addresses authority between one principal and its agent because interaction between parties presupposes each party’s internal governance. All five AI reviewers supported placing <strong>⑮ the candidate provenance and exclusion log</strong> between information and inference permissions. It always records <strong>the principal’s original need, sources checked and known to be unchecked, filters and exclusions, and the origin of each input (the principal, local inference or an external assertion)</strong>. The log cannot prove that outside information is complete. It does make sources traceable and search channels replaceable, and it helps prevent old memories from narrowing the question without disclosure. Between parties, it works with the platform ranking disclosures in ⑦. Privacy limits still apply. A public commercial query may require reasons for an exclusion. Forcing such reasons in private coordination would reveal the counterparty’s schedule and conflict with <strong>⑤ data minimization and purpose limitation</strong>.</p>
+          <p class="note"><strong>Why start within a single principal, and why is ⑮ a formal socket?</strong><br>Interaction between parties presupposes each party’s internal governance, so this analysis starts with authority between one principal and its agent. All five AI reviewers supported placing <strong>⑮ the candidate provenance and exclusion log</strong> between information and inference permissions. It always records <strong>the principal’s original need, sources checked and known to be unchecked, filters and exclusions, and the origin of each input (the principal, local inference or an external assertion)</strong>. The log cannot prove that outside information is complete. It does make sources traceable and search channels replaceable, and it helps prevent old memories from narrowing the question without disclosure. Between parties, it works with the platform ranking disclosures in ⑦. Privacy limits still apply. A public commercial query may require reasons for an exclusion. Forcing such reasons in private coordination would reveal the counterparty’s schedule and conflict with <strong>⑤ data minimization and purpose limitation</strong>.</p>
         </section>
 
         <section id="adoption">
-          <h2>Testing for adoption over 30 years: two rounds of critique and six tradeoffs</h2>
-          <p>In a third phase, five AI systems (Claude, Codex, Kimi, Kilo and agy, with Kimi replacing Pi from the first two rounds) tested a hypothesis. Assume that markets have fully advanced AI capability thirty years from now and that society is to use AI as universally as electricity. Would three conditions be enough: <strong>evidence usable in five venues, cooperation on equal terms between large and small firms, and free migration between providers</strong>? The five venues are the courts, government administration, regulators, law enforcement and public opinion.</p>
+          <h2>Testing for universal use by 2060: two rounds of critique and six tradeoffs</h2>
+          <p>In a stress test, five AI systems (Claude, Codex, Kimi, Kilo and agy, with Kimi replacing Pi from the first two rounds) tested a hypothesis. Assume that by 2060 markets have fully advanced AI capability and society uses AI agents as universally as electricity. Would three conditions be enough: <strong>evidence usable in five venues, cooperation on equal terms between large and small firms, and free migration between providers</strong>? The five venues are the courts, government administration, regulators, law enforcement and public opinion.</p>
           <p>All five found the three conditions insufficient. agy then drafted a first set of amendments and asked the other four to identify claims that concealed a cost. All four replied in the first round, though Codex could not open the files and commented from a summary. Claude, Kimi and Kilo replied in the second. The resulting tradeoffs follow.</p>
 
           <h3>1. Prior limits, emergency containment and initial compensation</h3>
@@ -287,8 +285,8 @@
         </section>
 
         <section id="architecture">
-          <h2>Phase 1: separating authority governance from enforcement within a principal</h2>
-          <p>Phase 1 covers the intra-principal governance domain, where a principal delegates to its own agent. Authority governance determines who can create, modify, subdelegate and revoke rules. Enforcement determines who intercepts and audits an action when it occurs. The two must be designed separately. Giving a language model the rules and relying on it to comply is not sufficient.</p>
+          <h2>Separating authority governance from enforcement within a principal</h2>
+          <p>Within a principal’s own domain, authority over an agent splits into two layers. Authority governance determines who can create, modify, subdelegate and revoke rules. Enforcement determines who intercepts and audits an action when it occurs. The two must be kept distinct; giving a language model the rules and relying on it to comply is not sufficient.</p>
           <p><strong>Natural persons and legal entities use the same structure.</strong> A natural person ordinarily exercises authority governance in person. Where the law requires a statutory representative, a guardian or another authorized person to exercise it, the record identifies who acted, on what basis and within what scope. A legal entity acts through its authorized representatives or persons designated under its internal authorization procedures, and the record identifies who acted and on what authority. When that person changes by operation of law, <a href="#socket-17">⑰</a> applies. When a decision needs several approvals or involves a conflict of interest, <a href="#socket-18">⑱</a> applies. The four permissions and the enforcement mechanism do not change with the type of principal.</p>
           <div class="arch-card" style="margin-block: 24px;">
             <div class="arch-diagram" role="img" aria-label="The five layers of the intra-principal governance domain. At the top, the principal (a natural person or legal entity) connects to authority governance, which covers creation, modification, delegation and revocation. Four parallel dimensions of authority follow, each with multiple checks for work, information, inference or memory. They converge at enforcement and verification, which checks, allows, denies and audits actions. The agent (an AI system) sits at the bottom.">
@@ -491,8 +489,8 @@
         </section>
 
         <section id="limits">
-          <h2>Architecture baseline and open items for Phase 1</h2>
-          <p>The table states the current baseline for the governance domains and the intra-principal domain and identifies what still needs testing. Reviewers used earlier working names. The table uses the formal names.</p>
+          <h2>Current baseline and open hypotheses</h2>
+          <p>The table summarizes which parts of this boundary map held up under cross-examination and which hypotheses remain open. Reviewers used earlier working names; the table uses the formal names.</p>
           <div class="table-wrap">
             <table class="data-table">
               <thead>
@@ -525,12 +523,16 @@
         </section>
       </div>
     </div>
-    <div class="continue"><a href="./lab.html"><span>Next</span> Interactive lab<svg class="icon right" aria-hidden="true" focusable="false" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.7"><path d="M4 12h16m-7-7 7 7-7 7"/></svg></a></div>
+    <div class="continue"><a href="./essays.html"><span>Next</span> 22 working essays<svg class="icon right" aria-hidden="true" focusable="false" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.7"><path d="M4 12h16m-7-7 7 7-7 7"/></svg></a></div>
   </main>
   <footer class="foot">
     <div class="wrap">
       <a class="brand" href="./index.html" aria-label="AI Socket home"><img src="./assets/mark.svg" width="34" height="36" alt="">AI Socket</a>
-      <a href="#top">Back to top <svg class="icon up" aria-hidden="true" focusable="false" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.7"><path d="M12 20V4m-7 7 7-7 7 7"/></svg></a>
+      <div class="foot-links">
+        <a href="./spec.html">Verification Notes</a>
+        <a href="./lab.html">Ranking Exercise</a>
+        <a href="#top">Back to top <svg class="icon up" aria-hidden="true" focusable="false" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.7"><path d="M12 20V4m-7 7 7-7 7 7"/></svg></a>
+      </div>
     </div>
   </footer>
 </body>

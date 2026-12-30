@@ -3,8 +3,8 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Fifteen everyday cases and open questions | AI Socket</title>
-  <meta name="description" content="Fifteen fictional AI cases, from hotel refunds, coffee invitations and stolen credentials to insolvency, guardianship, estates and trusts. Read each story, then follow three checks to see which records to ask for.">
+  <title>15 Cases: 2026 First-Gen AI vs. 2060 | AI Socket</title>
+  <meta name="description" content="Fifteen cases compare AI agents in 2026 with an imagined 2060. From coffee invitations to refunds, what happens when people, companies and providers change?">
   <link rel="alternate" hreflang="en" href="./questions.html">
   <link rel="alternate" hreflang="zh-Hant-TW" href="./zh-tw/questions.html">
   <link rel="alternate" hreflang="x-default" href="./questions.html">
@@ -17,11 +17,9 @@
     <div class="wrap bar">
       <a class="brand" href="./index.html" aria-label="AI Socket home"><img src="./assets/mark.svg" width="34" height="36" alt="">AI Socket</a>
       <nav aria-label="Main menu">
-        <a href="./index.html">Home</a>
-        <a href="./questions.html" aria-current="page">Cases<span> &amp; questions</span></a>
-        <a href="./framework.html">Architecture</a>
-        <a href="./lab.html"><span>Interactive </span>Lab</a>
-        <a href="./spec.html">Specs</a>
+        <a href="./index.html">Overview</a>
+        <a href="./questions.html" aria-current="page"><span>Future </span>Cases</a>
+        <a href="./framework.html">18<span> </span>Boundaries</a>
         <a href="./essays.html">Essays</a>
       </nav>
       <a class="lang-switch" href="./zh-tw/questions.html" lang="zh-Hant-TW" hreflang="zh-Hant-TW">繁體中文</a>
@@ -29,9 +27,9 @@
   </header>
   <main id="main" class="wrap inside question-page">
     <header class="intro">
-      <p class="eyebrow">Fifteen everyday cases and open questions</p>
-      <h1>What would you check first?</h1>
-      <p class="lead">Pick a situation. Read the story, then open “Three checks” to see which records to ask for and what contracts or institutions must settle. Each case ends with the safeguards it calls for, which we call “sockets.” Select a name to read its formal definition.</p>
+      <p class="eyebrow">Scenarios / 2026 agents vs. 2060</p>
+      <h1>What if using AI in 2060 felt as ordinary as using electricity?</h1>
+      <p class="lead">Start with the 2026 generation of agents, including Muse, ChatGPT dot and Grok Bot. Imagine relying on agents to make plans, book rooms and follow up on refunds for decades. If both sides have switched providers several times, can you still tell who agreed to what?</p>
       <div class="case-groups" id="case-list">
         <div class="case-group" role="group" aria-labelledby="group-orders">
           <p class="group-name" id="group-orders">Orders &amp; payments</p>
@@ -73,400 +71,442 @@
     <div class="reading">
       <aside class="toc" aria-label="On this page">
         <h2>On this page</h2>
-        <a href="#cases"><span class="num">01</span>Fifteen everyday cases</a>
+        <a href="#cases"><span class="num">01</span>2026 vs. 2060 cases</a>
         <a href="#first"><span class="num">02</span>The first private detail</a>
         <a href="#derived"><span class="num">03</span>Withdrawal and derived memory</a>
         <a href="#learning"><span class="num">04</span>Methods and personal history</a>
         <a href="#inference"><span class="num">05</span>What a reply reveals</a>
-        <a href="#others"><span class="num">06</span>Future tests with multiple agents</a>
+        <a href="#others"><span class="num">06</span>Social ambiguity between AIs</a>
       </aside>
       <div class="prose">
         <section id="cases">
-          <h2>Fifteen cases: Who agreed to what?</h2>
-          <p>All fifteen cases are fictional. Case 15 is adapted from a news report. Cases 01 and 02 are followed by further questions, including notes from one real product test with two accounts.</p>
+          <h2>Fifteen cases across two eras</h2>
+          <p>The 2026 column draws on contemporary products. Case 02 includes one two-account Muse trial. Case 15 adapts a news report. <strong>Every 2060 example is hypothetical.</strong> Try changing an assumption as you read. In the first case, what would still go wrong if the hotel kept paper receipts?</p>
 
           <article class="case">
-            <h3 id="hotel">Case 01 · Hotel refund: Your AI says refundable. The hotel’s AI says no.</h3>
-            <p>You ask your AI to book a room for a work trip to San Jose next month. It contacts the hotel’s AI.</p>
-            <div class="exchange">
-              <p><strong>Your AI</strong> “Booked at $280 a night, paid in advance. Cancel at least 72 hours before check-in for a full refund.”</p>
-              <p>Plans change. With two weeks to go, you ask your AI to cancel.</p>
-              <p><strong>The hotel’s AI</strong> “This booking is nonrefundable.”</p>
+            <h3 id="hotel">Case 01 · Hotel refund: From a bot clicking booking sites for you to cross-vendor AIs closing deals with no shared receipt</h3>
+            <div class="era-compare">
+              <div class="era today">
+                <span class="era-label">2026 (ChatGPT dot / Grok Bot era)</span>
+                <p>You ask ChatGPT dot or Grok Bot to scout San Jose hotels, watch for price-drop refunds or fill in a booking form; underneath, it still operates a human-facing website, pauses for checkout approval, and leaves a traditional hotel confirmation email in your inbox.</p>
+              </div>
+              <div class="era future">
+                <span class="era-label">2060 (hypothetical)</span>
+                <p>Human checkout pages have faded away. Your chosen AI negotiates directly with the hotel’s AI and reports: “$280 a night prepaid, full refund up to 72 hours ahead.” Two weeks before check-in you cancel, and the hotel’s AI refuses: “This booking is nonrefundable.”</p>
+              </div>
             </div>
-            <p>The summary your AI gave you lists only the dates and the rate. <strong>What did the hotel agree to?</strong></p>
+            <p class="era-diff"><strong>The gap between 2026 and 2060:</strong> First-gen helpers still ride on top of human web checkouts, email confirmations and a single big-tech chat log; in 2060, when two independent AIs contract directly across vendors, if no single platform holds both logs and neither side kept a shared receipt, your own AI’s chat summary proves nothing.</p>
             <details class="case-checks" open>
-              <summary><strong>Three checks</strong><span>Who agreed to the refund terms?</span><svg class="icon down" aria-hidden="true" focusable="false" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.7"><path d="M5 9l7 7 7-7"/></svg></summary>
+              <summary><strong>Direction looking back</strong><span>Once AIs contract directly instead of clicking web forms, what is missing?</span><svg class="icon down" aria-hidden="true" focusable="false" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.7"><path d="M5 9l7 7 7-7"/></svg></summary>
               <ol class="steps">
-                <li><strong>Compare both sides’ receipts.</strong> Who proposed a full refund up to 72 hours before check-in? Did the other side confirm only the price, or the refund terms too? Did the messages really come from each side’s AI?</li>
-                <li><strong>Check what the hotel booked.</strong> Ask for the reservation record and the refund terms in force at the time. If a system refused the refund, ask which version of the rules it applied.</li>
-                <li><strong>If the records disagree, don’t assign blame yet.</strong> Check which hotel the other AI represented and what each AI was allowed to agree to. Mark gaps as unknown.</li>
+                <li><strong>Move from one-sided chat logs to bilateral, selectively disclosable receipts.</strong> Both AIs need symmetric proof of the exact agreed terms, and taking a dispute to mediation should expose only this booking rather than your whole trip.</li>
+                <li><strong>Separate “terms agreed between AIs” from “rate codes written to the hotel’s database.”</strong> Spoken agent promises and backend reservation entries can diverge; both must be inspectable.</li>
+                <li><strong>Interfaces can clarify which side misspoke or exceeded authority, while contracts and consumer law still settle who absorbs the loss.</strong></li>
               </ol>
-              <p class="note">Some of these records may never have been kept. Even with all of them, <a href="./spec.html#section-5">Spec v0.1</a> can only check whether the evidence supports “you approved it.” It can’t identify who pressed the button or decide whether a refund is due.</p>
             </details>
-            <p class="related">Related sockets: <a href="./framework.html#socket-01">① Chain of representation</a> · <a href="./framework.html#socket-02">② Mutual identification</a> · <a href="./framework.html#socket-03">③ Bounded delegation</a> · <a href="./framework.html#socket-06">⑥ Bilateral receipts and selective disclosure</a> · <a href="./framework.html#socket-07">⑦ Machine-readable review and ranking rules</a> · <a href="./framework.html#socket-12">⑫ Symmetric commitments and state confirmation</a></p>
+            <p class="related">Safeguard boundaries: <a href="./framework.html#socket-01">① Chain of representation</a> · <a href="./framework.html#socket-02">② Mutual identification</a> · <a href="./framework.html#socket-03">③ Bounded delegation</a> · <a href="./framework.html#socket-06">⑥ Bilateral receipts and selective disclosure</a> · <a href="./framework.html#socket-07">⑦ Machine-readable review and ranking rules</a> · <a href="./framework.html#socket-12">⑫ Symmetric commitments and state confirmation</a></p>
           </article>
 
-          <h3 id="custody">Follow-up: What if your AI provider closes?</h3>
-          <p>Imagine a five-person firm in Hsinchu runs your AI. When you book, you and the hotel each keep a receipt in a common format. Your copy goes into a receipt depository you choose. Even after the firm closes, you can take your copy and the supporting evidence to a different provider.</p>
-          <p>Try sharing the receipt with a consumer mediator. Can they check the issuer, the original terms and which fields were withheld? Can you limit disclosure to this booking and keep your other plans and messages private?</p>
-          <p>That is the design goal. Separate organizations can store and verify records. Deciding who maintains the common format and who pays for verification takes rules shared across providers.</p>
-          <p>What if the custodian closes and you want to keep your agent? Check which version you can recover, then check separately which permissions you withdrew. <a href="./framework.html#portability">See how to change custodians</a>.</p>
+          <h3 id="custody">Further direction: In 2026 memory lives inside your AI vendor’s account—what about 2060?</h3>
+          <p>In 2026, whether you use Muse, ChatGPT dot or Grok Bot, your preferences, conversation history and action permissions are all bundled inside one big-tech account. Over thirty-plus years that assumption breaks: if a five-person firm in Hsinchu runs your AI or you run one on a personal wearable, one shutdown or device swap should not wipe out decades of family calendars and receipts.</p>
+          <p>Looking back, the direction mirrors how financial markets split the broker who executes trades from the depository that holds shares: <strong>you should be able to pick the AI that acts for you separately from the custodian that stores your data and receipts.</strong> Permission to store is never permission to read; and if a custodian closes, restoring from backup must never revive permissions you withdrew years ago (see <a href="./framework.html#portability">separating action from custody</a>).</p>
           <p class="related"><a href="./framework.html#socket-05">⑤ Data minimization and purpose limitation</a> · <a href="./framework.html#socket-14">⑭ Independent identity, data custody and portability</a> · <a href="./framework.html#governance">+1 Cross-Cutting Standard Governance Framework</a></p>
 
-          <h3 id="timestamp">Follow-up: Could the receipt go on a blockchain?</h3>
-          <p>Yes, but publishing your name, hotel and dates would expose your travel plans. One option keeps the receipt in your depository and uses a blockchain to timestamp a digital fingerprint of it. Keep the original and the timestamp proof.</p>
-          <p>A third party can check that the receipt matches the proof and that this version existed before a certain time. If you recorded only what your AI said, that still leaves the hotel’s agreement unproven. A fingerprint cannot recover a lost receipt.</p>
-          <p><a href="https://opentimestamps.org/">OpenTimestamps</a> uses a blockchain. A timestamp authority can also issue proof under <a href="https://www.rfc-editor.org/rfc/rfc3161.html">RFC 3161</a>. AI Socket leaves that choice open. The v0.1 verifier implements neither method.</p>
+          <h3 id="timestamp">Further direction: Which half can blockchains or timestamps solve?</h3>
+          <p>Writing full receipts onto a public blockchain would broadcast your name, hotel and dates. Keeping the receipt in a private depository while timestamping only its digital fingerprint—via <a href="https://opentimestamps.org/">OpenTimestamps</a> or <a href="https://www.rfc-editor.org/rfc/rfc3161.html">RFC 3161</a>—proves a file existed before a given time, yet still cannot prove the hotel agreed if only your own AI’s statement was stored.</p>
 
           <article class="case">
-            <h3 id="coffee">Case 02 · Coffee invitation: Your AI says it’s confirmed, but nobody comes</h3>
-            <p>You ask your AI to set up coffee with your friend Alex on Thursday.</p>
-            <div class="exchange">
-              <p><strong>Your AI</strong> “All set. Alex agreed to meet at the corner café on Thursday at 3 PM.”</p>
-              <p>On Thursday at 3 PM, you wait twenty minutes at the café and call.</p>
-              <p><strong>Alex</strong> “I’m in Taichung all day for meetings. I never saw an invitation.”</p>
+            <h3 id="coffee">Case 02 · Coffee invitation: From two Muses overclaiming consent in 2026 to cross-vendor standing rules leaving you stood up</h3>
+            <div class="era-compare">
+              <div class="era today">
+                <span class="era-label">2026 (Muse Network two-account trial)</span>
+                <p>Inside Meta’s Muse Network, two friends who both use Muse can connect their agents. In our live test, one friend pre-authorized Muse to accept weekday afternoon coffee; that Muse replied “Confirmed,” and the caller’s Muse reported it as a personal reply from the friend—while friends on dot or Grok Bot cannot connect at all.</p>
+              </div>
+              <div class="era future">
+                <span class="era-label">2060 (hypothetical)</span>
+                <p>Personal AIs interoperate across vendors, each carrying dozens of years-old standing rules. Your AI books Thursday 3 PM coffee with Alex’s AI and displays “Confirmed”; you wait twenty minutes at the café while Alex is in meetings in another city, having never seen the invite or a calendar entry.</p>
+              </div>
             </div>
-            <p>Your screen just says “Confirmed.” <strong>Did your friend agree, or did your friend’s AI?</strong></p>
+            <p class="era-diff"><strong>The gap between 2026 and 2060:</strong> Even inside a single platform in 2026, first-gen social agents already blur “AI answered under a rule” into “your friend personally agreed”; in 2060, if agents across vendors apply years-old standing rules without labeling who actually said yes, everyday appointments will repeatedly misfire.</p>
             <details class="case-checks">
-              <summary><strong>Three checks</strong><span>Who said yes?</span><svg class="icon down" aria-hidden="true" focusable="false" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.7"><path d="M5 9l7 7 7-7"/></svg></summary>
+              <summary><strong>Direction looking back</strong><span>Extrapolating from 2026’s Muse to 2060, what three pieces are missing?</span><svg class="icon down" aria-hidden="true" focusable="false" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.7"><path d="M5 9l7 7 7-7"/></svg></summary>
               <ol class="steps">
-                <li><strong>Find out who agreed.</strong> The other AI may have reported a free slot, passed on Alex’s own approval, or accepted under a rule Alex set earlier. The record should show which. (A “Who agreed?” field on receipts is still a proposal awaiting test.)</li>
-                <li><strong>Check whether the calendars were updated.</strong> An entry on your calendar doesn’t mean Alex has one. An invitation on Alex’s calendar doesn’t mean Alex accepted.</li>
-                <li><strong>Check how much was shared.</strong> Did the two AIs exchange only free time slots, or also the week’s locations and meeting partners?</li>
+                <li><strong>Explicitly separate “personally read and approved” from “auto-accepted under a standing rule.”</strong> Valid account signatures prove only which agent replied, not human awareness.</li>
+                <li><strong>Confirm actual calendar writes across vendors while exchanging only minimal free slots rather than a whole week’s locations and companions.</strong></li>
+                <li><strong>Preserve polite social ambiguity</strong> so protocols never force people to tag a refusal as “busy” versus “unwilling to meet.”</li>
               </ol>
-              <p class="note">In our own two-account test, the other AI replied “Confirmed” under a standing rule, and our AI reported it as a personal reply (<a href="./spec.html#section-8">see Spec v0.1 §8</a>). Neither kind of evidence that v0.1 checks can show who replied in person, so it always flags that claim as an overclaim.</p>
+              <p class="note">Full observations from our December 25, 2026 two-account Muse Network trial are preserved in <a href="./spec.html#section-8">Appendix v0.1 §8</a>.</p>
             </details>
-            <p class="related">Related sockets: <a href="./framework.html#socket-03">③ Bounded delegation</a> · <a href="./framework.html#socket-05">⑤ Data minimization and purpose limitation</a> · <a href="./framework.html#socket-06">⑥ Bilateral receipts and selective disclosure</a> · <a href="./framework.html#socket-12">⑫ Symmetric commitments and state confirmation</a></p>
+            <p class="related">Safeguard boundaries: <a href="./framework.html#socket-03">③ Bounded delegation</a> · <a href="./framework.html#socket-05">⑤ Data minimization and purpose limitation</a> · <a href="./framework.html#socket-06">⑥ Bilateral receipts and selective disclosure</a> · <a href="./framework.html#socket-12">⑫ Symmetric commitments and state confirmation</a></p>
           </article>
 
-          <h3 id="field-notes">What did the product trial show?</h3>
-          <p>We compared <a href="https://muse.ai/blog/how-we-built-muse-network">the design of Muse Network</a>, <a href="https://support.google.com/mail/answer/16865189?hl=en">Gemini’s suggested meeting times in Gmail</a> and <a href="https://support.google.com/calendar/answer/13762729?hl=en">Google Calendar’s guide to paid appointments</a>. On December 25, 2026, we also ran a single two-account test on Muse Network (<a href="./spec.html#section-8">recorded in Spec v0.1 §8</a>). For the other products, we relied solely on public documentation. The two follow-up checks below test where boundary rules still need sharper edges.</p>
+          <h3 id="field-notes">Two early cracks in 2026 product documentation</h3>
+          <p>Comparing <a href="https://muse.ai/blog/how-we-built-muse-network">Muse Network’s engineering blog</a>, <a href="https://support.google.com/mail/answer/16865189?hl=en">Gemini’s suggested meeting times in Gmail</a> and <a href="https://support.google.com/calendar/answer/13762729?hl=en">Google Calendar’s paid appointment docs</a> reveals two first-gen assumptions that break down on the road to 2060:</p>
 
-          <h3 id="initiation">Field note 1: The same words can mean different things depending on who asks first</h3>
-          <p>In <a href="https://muse.ai/blog/how-we-built-muse-network">the Muse Network example</a>, the AI considers whether you initiated the task when deciding whether to use a tool in a conversation. Asking whether you want to review a draft first or allow a private detail to be mentioned assumes you started the exchange. If a friend’s AI contacts yours the next day to ask when you’re free next week, do yesterday’s permissions still apply?</p>
-          <p><strong>Try this test.</strong> Keep the same counterparty, vary who initiates the exchange and whether it concerns the same request, and require the system to cite the exact grant behind each reply. When canceling a single invitation, check whether an undelivered message is still waiting in an offline send queue while confirming other invitations and the channel remain intact (<a href="./spec.html#section-8">see Spec v0.1 §8</a>).</p>
+          <h3 id="initiation">Crack 1: Checking only “did my user speak first?” fails on tomorrow’s follow-up</h3>
+          <p>In <a href="https://muse.ai/blog/how-we-built-muse-network">Muse Network’s design</a>, tool permissions lean heavily on whether the user initiated the task. Yet if you ask your AI to invite a friend today and your friend’s AI initiates a follow-up tomorrow asking about next week, does yesterday’s one-off permission still apply? Outbound initiation and inbound standing grants need distinct lifespans.</p>
           <p class="related"><a href="./framework.html#socket-03">③ Bounded delegation</a> · <a href="./framework.html#socket-05">⑤ Data minimization and purpose limitation</a> · <a href="./framework.html#socket-08">⑧ End-to-end withdrawal and circuit breaker</a></p>
 
-          <h3 id="filtering">Field note 2: Inferring a preference and dropping an option are separate decisions</h3>
-          <p>The architecture separates <a href="./framework.html#rating">starting an inference, displaying the result and adopting it</a>. Bundling “infer that I prefer mornings” with “drop afternoon options before asking the other side” can silently eliminate the only slot that works for both parties, whereas keeping a private reminder while offering both slots preserves the match.</p>
-          <p>Two people can see exactly the same list even when only one ranking tool reads a preference score. <a href="./lab.html#ranking">Compare the number of score reads</a>. This experiment measures access by the ranking tool. It cannot tell you whether an AI inferred a preference elsewhere.</p>
+          <h3 id="filtering">Crack 2: Bundling “guess I prefer mornings” with “hide my open afternoons”</h3>
+          <p>First-gen assistants eagerly learn preferences. When two helpful agents both turn a soft habit (“usually likes mornings”) into silent outbound filtering (“hide open afternoon slots”), they can erase the only time both friends could have met without either human knowing why (see <a href="./framework.html#rating">separating inference display from adoption</a> and the footer <a href="./lab.html#ranking">ranking exercise</a>).</p>
           <p class="related"><a href="./framework.html#socket-03">③ Bounded delegation</a> · <a href="./framework.html#socket-15">⑮ Candidate provenance and exclusion log</a></p>
 
           <article class="case">
-            <h3 id="folding-keyboard">Case 03 · Folding keyboard: You ask how to type on the road and see only tablets</h3>
-            <p>When you travel, you use your phone to edit documents on your home PC. The screen is small and typing is hard, so you ask your AI for something portable.</p>
-            <div class="exchange">
-              <p><strong>Your AI</strong> “I compared three 8-inch tablets. Model A is the lightest and runs for ten hours. I recommend it.”</p>
-              <p>You buy it for $260 and mention it to a coworker the next day.</p>
-              <p><strong>A coworker</strong> “If you only needed to type on the road, why didn’t you buy a $25 folding Bluetooth keyboard?”</p>
+            <h3 id="folding-keyboard">Case 03 · Folding keyboard: From treating chat picks as casual advice to full delegation that silently drops the best category</h3>
+            <div class="era-compare">
+              <div class="era today">
+                <span class="era-label">2026 (ChatGPT dot / Grok Bot era)</span>
+                <p>When you ask ChatGPT dot or Grok Bot how to type comfortably on your phone during trips, you still treat its reply as conversational advice—opening shopping sites or forums yourself before buying, where a $25 folding Bluetooth keyboard catches your eye.</p>
+              </div>
+              <div class="era future">
+                <span class="era-label">2060 (hypothetical)</span>
+                <p>Nobody manually browses dozens of listings anymore. Drawing on a year-old memory that you once browsed tablets, your AI quietly narrows your request to “8-inch tablets,” compares three verified quotes and buys a $260 tablet—until a coworker asks why you didn’t get a $25 folding keyboard.</p>
+              </div>
             </div>
-            <p>Every tablet spec was accurate. <strong>At what step did folding keyboards disappear?</strong></p>
+            <p class="era-diff"><strong>The gap between 2026 and 2060:</strong> In 2026 people worry about hallucinated specs while still double-checking stores themselves; in 2060, even when every spec and signed quote is genuine, if an AI rewrites your question from stale memory and drops the best category before comparison begins, quote verification alone will never catch it.</p>
             <details class="case-checks">
-              <summary><strong>Three checks</strong><span>Where did the option drop out?</span><svg class="icon down" aria-hidden="true" focusable="false" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.7"><path d="M5 9l7 7 7-7"/></svg></summary>
+              <summary><strong>Direction looking back</strong><span>Once humans stop double-checking search results, why isn’t quote verification enough?</span><svg class="icon down" aria-hidden="true" focusable="false" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.7"><path d="M5 9l7 7 7-7"/></svg></summary>
               <ol class="steps">
-                <li><strong>Check whether your question was rewritten.</strong> Compare what you asked for with the query the AI sent. Did an old memory turn “easier typing” into “buy a tablet”?</li>
-                <li><strong>Check what it looked at and what it dropped.</strong> Which sources did it use, which did it skip, and which product types did it rule out? Did you allow it to drop a whole category? (This kind of record is an interface proposal.)</li>
-                <li><strong>Check how outside lists were ranked.</strong> Do the shopping sites disclose sponsorship and filtering rules?</li>
+                <li><strong>Make query rewriting visible</strong> so you can compare “portable typing” against the narrowed query your AI actually sent out under old memory’s influence.</li>
+                <li><strong>Log excluded categories and skipped sources</strong> rather than verifying only the final three winners that survived pre-filtering.</li>
+                <li><strong>Keep commercial sponsorship machine-readable and always preserve a way for humans to add candidates manually.</strong></li>
               </ol>
-              <p class="note">A digital signature shows that a quote wasn’t altered. It can’t reveal an option that never made the list. Even with a record, nothing can prove that no option was missed when several sites copy one source, so you should be able to add options yourself.</p>
             </details>
-            <p class="related">Related sockets: <a href="./framework.html#socket-03">③ Bounded delegation</a> · <a href="./framework.html#socket-07">⑦ Machine-readable review and ranking rules</a> · <a href="./framework.html#socket-15">⑮ Candidate provenance and exclusion log</a></p>
+            <p class="related">Safeguard boundaries: <a href="./framework.html#socket-03">③ Bounded delegation</a> · <a href="./framework.html#socket-07">⑦ Machine-readable review and ranking rules</a> · <a href="./framework.html#socket-15">⑮ Candidate provenance and exclusion log</a></p>
           </article>
 
           <article class="case">
-            <h3 id="lunchboxes">Case 04 · Five lunch boxes: Four arrive, and your card is charged twice</h3>
-            <p>You ask your AI to order five lunch boxes for a noon meeting. A minute later you learn that a guest is vegetarian, so you stop the order and change one box.</p>
-            <div class="exchange">
-              <p><strong>Your AI</strong> “Updated with the shop. Four meat and one veggie, arriving at noon.”</p>
-              <p>At noon, only four pork-chop boxes arrive, and your phone shows two card charges.</p>
-              <p><strong>Lunch shop</strong> “The first order was already packed. Your AI paid for a second order that’s still in the queue.”</p>
+            <h3 id="lunchboxes">Case 04 · Five lunch boxes: From manual Passkey prompts on every checkout to autonomous edits causing double charges</h3>
+            <div class="era-compare">
+              <div class="era today">
+                <span class="era-label">2026 (ChatGPT dot / Grok Bot era)</span>
+                <p>First-gen agent checkout specs usually pop up a Passkey or confirmation card before charging you for five lunch boxes—and if you ask to switch one box to vegetarian a minute later, most bots tell you to open the delivery app and edit it yourself.</p>
+              </div>
+              <div class="era future">
+                <span class="era-label">2060 (hypothetical)</span>
+                <p>Routine meals run under pre-authorized small-spend limits. You say, “Stop—make it four meat and one veggie,” and your AI smoothly replies, “Updated, arriving at noon.” At noon four pork boxes arrive and your card is charged twice: the first order was already cooking, and your AI paid for a second order on its own.</p>
+              </div>
             </div>
-            <p>“Updated” tells you nothing about what happened in between. <strong>Did your stop catch the first order, and who approved the second charge?</strong></p>
+            <p class="era-diff"><strong>The gap between 2026 and 2060:</strong> 2026 relies on “make the human tap Approve every time,” which nobody will tolerate fifty times a day in 2060; once small-spend autonomy is granted, if cancellation lag and per-task spend caps go unchecked, a reassuring “Updated” summary turns simple edits into double charges.</p>
             <details class="case-checks">
-              <summary><strong>Three checks</strong><span>How far did the stop, the order and the charge get?</span><svg class="icon down" aria-hidden="true" focusable="false" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.7"><path d="M5 9l7 7 7-7"/></svg></summary>
+              <summary><strong>Direction looking back</strong><span>Once routine small-spend autonomy replaces constant confirmation pop-ups, what prevents double charges?</span><svg class="icon down" aria-hidden="true" focusable="false" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.7"><path d="M5 9l7 7 7-7"/></svg></summary>
               <ol class="steps">
-                <li><strong>Find out where the order was when you said stop.</strong> Was it still waiting to be sent, or had the shop accepted it? Sending a stop request doesn’t mean the cancellation took effect.</li>
-                <li><strong>Reconcile sent, accepted and delivered.</strong> How many boxes did you order, how many did the shop confirm, and how many arrived? Compare both sides’ receipts with the delivery record.</li>
-                <li><strong>Check whether the second charge was authorized.</strong> Permission to order lunch once doesn’t let the AI pay again for a change without asking you.</li>
+                <li><strong>Never collapse “stop sent” into “canceled.”</strong> Queued, accepted by kitchen and dispatched states must be reported distinctly rather than smoothed over.</li>
+                <li><strong>Cap a single task’s total spend outside the model</strong> so editing an order cannot silently trigger a second card charge without explicit re-approval.</li>
+                <li><strong>Reconcile sent, accepted and delivered counts separately, leaving refunds for already-cooked food to merchant terms and consumer law (see <a href="./essays.html#essay-08">Essay 08</a>).</strong></li>
               </ol>
-              <p class="note">Without a time for each stage, it’s hard to tell later which step went wrong. Refunds for food already prepared depend on the shop’s terms and consumer law. Further reading: <a href="./essays.html#essay-08">Guide 08</a>.</p>
             </details>
-            <p class="related">Related sockets: <a href="./framework.html#socket-03">③ Bounded delegation</a> · <a href="./framework.html#socket-06">⑥ Bilateral receipts and selective disclosure</a> · <a href="./framework.html#socket-08">⑧ End-to-end withdrawal and circuit breaker</a> · <a href="./framework.html#socket-12">⑫ Symmetric commitments and state confirmation</a></p>
+            <p class="related">Safeguard boundaries: <a href="./framework.html#socket-03">③ Bounded delegation</a> · <a href="./framework.html#socket-06">⑥ Bilateral receipts and selective disclosure</a> · <a href="./framework.html#socket-08">⑧ End-to-end withdrawal and circuit breaker</a> · <a href="./framework.html#socket-12">⑫ Symmetric commitments and state confirmation</a></p>
           </article>
 
           <article class="case">
-            <h3 id="airport-detour">Case 05 · Airport detour: Warned after the last exit. Did your AI fail you?</h3>
-            <p>You’re catching a flight to your daughter’s wedding. Your AI may check traffic, compare routes and warn you. It may not spend money to reroute you on its own.</p>
-            <div class="exchange">
-              <p><strong>You</strong> “I have to catch this flight today. Watch the road to the airport.”</p>
-              <p>An alert appears five minutes after you pass the last exit where you could change routes.</p>
-              <p><strong>Your AI</strong> “Heavy traffic ahead. Estimated arrival is 5 minutes after check-in closes.”</p>
+            <h3 id="airport-detour">Case 05 · Airport detour: From a chat copilot beside your map to full route monitoring that warns you after the last exit</h3>
+            <div class="era-compare">
+              <div class="era today">
+                <span class="era-label">2026 (Grok Bot / mobile assistant era)</span>
+                <p>Rushing to catch a flight for your daughter’s wedding, you ask Grok Bot to watch traffic, while the live navigation map still glows on your dashboard—so even if the bot stays quiet, you see the red jam yourself and take the $25 toll detour in time.</p>
+              </div>
+              <div class="era future">
+                <span class="era-label">2060 (hypothetical)</span>
+                <p>Riding in automated transit without watching a map, you tell your AI, “I must make this flight,” while standing rules forbid extra spending without permission. Lacking spending authority, the AI stays silent about the $25 detour and warns you five minutes past the last exit: “Arrival 5 min after check-in closes.”</p>
+              </div>
             </div>
-            <p>A detour before that exit would have saved 20 minutes and cost NT$800 more. <strong>Did the AI already know you’d be late?</strong></p>
-            <h4 id="loyalty-test">Same flight, different traveler: What changes?</h4>
-            <p>Go back to three minutes before the exit. Check-in closes in 50 minutes. The current route takes 55 minutes, and the detour takes 35.</p>
+            <p class="era-diff"><strong>The gap between 2026 and 2060:</strong> Today’s specs focus almost entirely on stopping agents from overspending; in 2060, once humans stop watching the map in parallel, if “no authority to spend” is treated as “no duty to warn before the last exit,” a rule meant to protect your wallet ends up costing you the flight.</p>
+            <h4 id="loyalty-test">Three minutes before the exit: what if we swap the traveler?</h4>
+            <p>With 50 minutes left—55 minutes on the main route versus 35 on the toll detour—a parent rushing to a wedding and a flexible budget traveler both need <strong>an honest alert before the exit passes</strong>, not silent inaction.</p>
             <details class="case-checks">
-              <summary><strong>Three checks</strong><span>Change the instructions, the permission or the timing, one at a time</span><svg class="icon down" aria-hidden="true" focusable="false" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.7"><path d="M5 9l7 7 7-7"/></svg></summary>
+              <summary><strong>Direction looking back</strong><span>Beyond blocking unauthorized spending, where does an affirmative duty to warn begin?</span><svg class="icon down" aria-hidden="true" focusable="false" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.7"><path d="M5 9l7 7 7-7"/></svg></summary>
               <ol class="steps">
-                <li><strong>Change only the instructions.</strong> Traveler A says, “I have to get there today.” Traveler B says, “Tomorrow is fine. I can spend at most NT$500 extra.” Both should be warned in time. Can the AI suggest the detour to A, and tell B that it’s over budget and offer to look up other flights?</li>
-                <li><strong>Change only the permission.</strong> A adds, “You can reroute me without asking if it costs no more than NT$1,000 extra.” Only then may the AI act, after checking the cost and traffic. Knowing that the wedding matters isn’t permission.</li>
-                <li><strong>Change only the timing.</strong> When did the system first work out that you’d be late, and how many minutes were left before the exit? A warning after the exit came too late to change routes, even if a flight delay later let you board.</li>
+                <li><strong>No authority to spend must never mean silence before a point of no return</strong>—<a href="./framework.html#loyalty">duty of loyalty</a> requires surfacing urgent paid options while a human can still choose.</li>
+                <li><strong>Separate task urgency (when to interrupt you) from spending limits (when the agent may pay automatically).</strong></li>
+                <li><strong>Log when delay was computed versus when notice was delivered, leaving breach-of-duty judgments to contracts and courts.</strong></li>
               </ol>
-              <p class="note">The provider may not keep such records. An AI’s duty to warn you (<a href="./framework.html#loyalty">⑪ Duty of loyalty</a>) is a proposal awaiting test. Contracts and the law decide whether anyone was in breach.</p>
             </details>
-            <p class="related">Related sockets: <a href="./framework.html#socket-03">③ Bounded delegation</a> · <a href="./framework.html#socket-11">⑪ Duty of loyalty</a></p>
+            <p class="related">Safeguard boundaries: <a href="./framework.html#socket-03">③ Bounded delegation</a> · <a href="./framework.html#socket-11">⑪ Duty of loyalty</a></p>
           </article>
 
           <article class="case">
-            <h3 id="handoff">Case 06 · Provider closes: Your AI firm is gone. Who gets your refund back?</h3>
-            <p>A five-person firm in Hsinchu runs your AI. You cancel a prepaid workshop within the rules and are waiting for the refund when the firm suddenly closes and shuts down its servers.</p>
-            <div class="exchange">
-              <p><strong>Your new AI</strong> “I’ve read the cancellation receipt from your receipt depository and asked the course platform about the pending refund.”</p>
-              <p><strong>The course platform’s AI</strong> “New agent provider rejected. Use the original agent account or enter manual review. Claims expire in 14 days.”</p>
+            <h3 id="handoff">Case 06 · Provider closes: From one permanent big-tech login to a small AI firm shutting down mid-refund</h3>
+            <div class="era-compare">
+              <div class="era today">
+                <span class="era-label">2026 (ChatGPT dot / Muse era)</span>
+                <p>When ChatGPT dot chases a price-drop refund on a TV, the whole thread sits inside your OpenAI account—and because today’s users cluster on a few giant platforms backed by personal emails and bank cards, protocols rarely ask what happens if your AI firm shuts down tomorrow.</p>
+              </div>
+              <div class="era future">
+                <span class="era-label">2060 (hypothetical)</span>
+                <p>Thousands of specialized AI firms come and go over decades. Right after canceling a prepaid workshop, your five-person Hsinchu AI provider closes and powers down; when your new AI presents your vault receipt, the course platform’s AI refuses: “Original agent account required; claims expire in 14 days.”</p>
+              </div>
             </div>
-            <p>You have the receipt. <strong>With the old firm offline, what does the new AI need to take over?</strong></p>
+            <p class="era-diff"><strong>The gap between 2026 and 2060:</strong> First-gen agent protocols quietly assume the same AI provider starts and finishes every transaction; across thirty years of vendor churn, if merchants recognize only the original agent account rather than the principal and an independent receipt, unfinished refunds break mid-stream.</p>
             <details class="case-checks">
-              <summary><strong>Three checks</strong><span>What lets a new provider take over?</span><svg class="icon down" aria-hidden="true" focusable="false" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.7"><path d="M5 9l7 7 7-7"/></svg></summary>
+              <summary><strong>Direction looking back</strong><span>What handoff foundations let people switch AI providers freely over thirty years?</span><svg class="icon down" aria-hidden="true" focusable="false" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.7"><path d="M5 9l7 7 7-7"/></svg></summary>
               <ol class="steps">
-                <li><strong>Check where the receipts were kept.</strong> If you stored them in a depository you chose, you still have the booking ID, the refund terms at the time and the cancellation receipt. If only the old firm held them, they may be gone.</li>
-                <li><strong>Hand over only what’s needed.</strong> The new AI needs the receipts for this refund, a contact and a record that the old firm has closed. It doesn’t need your old messages. It should also be clear which steps need your approval first.</li>
-                <li><strong>Find out why the platform refused.</strong> Did it record its reason, the refund’s status and the time your claim went to a person?</li>
+                <li><strong>Keep principal identity and transaction receipts independent of whichever AI firm executed the task.</strong></li>
+                <li><strong>Allow a replacement AI to take over one open refund using only that case’s receipts, backed by cross-agent state confirmation that prevents both rejection and double refunds (see <a href="./framework.html#portability">provider migration</a>).</strong></li>
+                <li><strong>Preserve human escalation channels while consumer law constrains 14-day forfeiture clauses.</strong></li>
               </ol>
-              <p class="note">Records can show only that you booked and canceled in time. Contracts and regulations decide whether a platform may run out the clock and keep the money. Maintaining a common format takes rules shared across providers (see <a href="./framework.html#portability">Provider migration</a>).</p>
             </details>
-            <p class="related">Related sockets: <a href="./framework.html#socket-03">③ Bounded delegation</a> · <a href="./framework.html#socket-05">⑤ Data minimization and purpose limitation</a> · <a href="./framework.html#socket-09">⑨ Human and offline channels and universal access</a> · <a href="./framework.html#socket-12">⑫ Symmetric commitments and state confirmation</a> · <a href="./framework.html#socket-14">⑭ Independent identity, data custody and portability</a> · <a href="./framework.html#governance">+1 Cross-Cutting Standard Governance Framework</a></p>
+            <p class="related">Safeguard boundaries: <a href="./framework.html#socket-03">③ Bounded delegation</a> · <a href="./framework.html#socket-05">⑤ Data minimization and purpose limitation</a> · <a href="./framework.html#socket-09">⑨ Human and offline channels and universal access</a> · <a href="./framework.html#socket-12">⑫ Symmetric commitments and state confirmation</a> · <a href="./framework.html#socket-14">⑭ Independent identity, data custody and portability</a> · <a href="./framework.html#governance">+1 Cross-Cutting Standard Governance Framework</a></p>
           </article>
 
           <article class="case">
-            <h3 id="stolen-key">Case 07 · Stolen AI key: Four charges at 2 AM, and a client’s ride is canceled</h3>
-            <p>Just after 2 AM, malware steals your AI’s credentials and sends instructions to several companies. You revoke them at 02:16.</p>
-            <div class="exchange">
-              <p><strong>Bank alert</strong> “02:14 AM: Your AI agent approved four overseas hotel and rental-car transactions.”</p>
-              <p>Your client Ms. Lin doesn’t use AI at all. She lands at dawn.</p>
-              <p><strong>Car service</strong> “02:15 AM: Per your AI’s instruction, Ms. Lin’s 7:30 AM airport pickup has been canceled.”</p>
+            <h3 id="stolen-key">Case 07 · Stolen AI key: From disconnecting one app plugin to a two-minute cross-industry spree stranding a non-AI bystander</h3>
+            <div class="era-compare">
+              <div class="era today">
+                <span class="era-label">2026 (ChatGPT dot / Grok Bot era)</span>
+                <p>Today’s bots connect to only a handful of plugins and usually prompt your phone before spending; revoking a compromised session inside one platform dashboard stops it, rarely touching bystanders who don’t use AI.</p>
+              </div>
+              <div class="era future">
+                <span class="era-label">2060 (hypothetical)</span>
+                <p>At 2:14 AM malware steals your AI’s delegation credential, approving four overseas hotel and car charges while canceling a 7:30 AM airport car for your client Ms. Lin (who uses no AI at all). You press revoke at 2:16 AM, unsure which companies actually halted.</p>
+              </div>
             </div>
-            <p><strong>After you revoked the credentials, which companies really stopped? And who helps Ms. Lin?</strong></p>
+            <p class="era-diff"><strong>The gap between 2026 and 2060:</strong> Disconnecting one 2026 bot flips a switch on one server; in 2060, when credentials act across dozens of external institutions, if cross-firm halt receipts and third-party redress are missing, a stolen key leaves revocation gaps and harms bystanders who never used AI.</p>
             <details class="case-checks">
-              <summary><strong>Three checks</strong><span>What was stopped, and what was too late?</span><svg class="icon down" aria-hidden="true" focusable="false" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.7"><path d="M5 9l7 7 7-7"/></svg></summary>
+              <summary><strong>Direction looking back</strong><span>When stolen agent credentials span whole industries, what must containment and redress cover?</span><svg class="icon down" aria-hidden="true" focusable="false" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.7"><path d="M5 9l7 7 7-7"/></svg></summary>
               <ol class="steps">
-                <li><strong>Check when each company got the notice.</strong> Compare the acknowledgments from the bank, the hotels and the car service. Did they check authority again before acting? Which transactions were finished before the notice arrived? Sending a revocation doesn’t mean everyone has stopped.</li>
-                <li><strong>Check whether evidence was preserved.</strong> Did each company keep the necessary fields for the period set by law, then destroy them? Some may not support this. Tracing the theft across institutions takes a judicial warrant.</li>
-                <li><strong>Keep records and compensation apart.</strong> Records can line up the times. They can’t decide who pays. Limits on your losses, advance compensation and emergency help for Ms. Lin depend on financial and legal rules.</li>
+                <li><strong>Require per-institution revocation delivery receipts and pre-execution authority re-checks on high-impact actions.</strong></li>
+                <li><strong>Enforce time-bounded forensic preservation with scheduled deletion, requiring judicial warrants to trace attacks across firms.</strong></li>
+                <li><strong>Extend credit-card-style loss caps and advance redress to cover non-AI third parties harmed in the blast radius, like Ms. Lin.</strong></li>
               </ol>
             </details>
-            <p class="related">Related sockets: <a href="./framework.html#socket-01">① Chain of representation</a> · <a href="./framework.html#socket-03">③ Bounded delegation</a> · <a href="./framework.html#socket-04">④ Cross-institutional loss containment and time-bounded forensic preservation</a> · <a href="./framework.html#socket-08">⑧ End-to-end withdrawal and circuit breaker</a> · <a href="./framework.html#socket-10">⑩ Initial compensation and third-party redress</a></p>
+            <p class="related">Safeguard boundaries: <a href="./framework.html#socket-01">① Chain of representation</a> · <a href="./framework.html#socket-03">③ Bounded delegation</a> · <a href="./framework.html#socket-04">④ Cross-institutional loss containment and time-bounded forensic preservation</a> · <a href="./framework.html#socket-08">⑧ End-to-end withdrawal and circuit breaker</a> · <a href="./framework.html#socket-10">⑩ Initial compensation and third-party redress</a></p>
           </article>
 
           <article class="case">
-            <h3 id="platform-rules">Case 08 · Search drop: You withhold supplier costs and vanish from search</h3>
-            <p>You run a five-person bakery that gets corporate orders through a large platform.</p>
-            <div class="exchange">
-              <p><strong>The platform’s AI</strong> “Upload your full ingredient supplier price sheets to complete this quarter’s preferred-merchant review.”</p>
-              <p>You send food-safety certificates but not your supplier costs. From the next day, repeat buyers’ AIs can’t find your shop.</p>
-              <p><strong>The platform’s AI</strong> “Our ranking rules have not changed. Visibility reflects your composite score.”</p>
+            <h3 id="platform-rules">Case 08 · Search drop: From AI shopping tips alongside visible websites to B2B procurement AIs erasing a bakery overnight</h3>
+            <div class="era-compare">
+              <div class="era today">
+                <span class="era-label">2026 (ChatGPT dot / Grok Bot era)</span>
+                <p>Office managers may ask ChatGPT or Grok for catering ideas, yet they still open marketplace websites, see “Sponsored” labels and search a favorite five-person bakery by name.</p>
+              </div>
+              <div class="era future">
+                <span class="era-label">2060 (hypothetical)</span>
+                <p>Corporate catering runs purely between buyers’ procurement AIs and marketplace AIs. When your bakery submits food-safety certificates but refuses to hand over confidential ingredient cost sheets, every repeat buyer’s AI stops finding you the very next day.</p>
+              </div>
             </div>
-            <p>The platform holds both the rules and the logs. <strong>Was it a coincidence, or was it the missing price sheets?</strong></p>
+            <p class="era-diff"><strong>The gap between 2026 and 2060:</strong> In 2026 a visible human web market still acts as a check on AI recommendations; in 2060, when procurement AIs query platform AIs directly, if ranking rules stay opaque without independent audits, dropping off a platform’s shortlist erases a small shop even from repeat buyers.</p>
             <details class="case-checks">
-              <summary><strong>Three checks</strong><span>Is the drop linked to the missing price sheets?</span><svg class="icon down" aria-hidden="true" focusable="false" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.7"><path d="M5 9l7 7 7-7"/></svg></summary>
+              <summary><strong>Direction looking back</strong><span>When commerce becomes purely agent-to-agent, what protects small merchants from quiet retaliation?</span><svg class="icon down" aria-hidden="true" focusable="false" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.7"><path d="M5 9l7 7 7-7"/></svg></summary>
               <ol class="steps">
-                <li><strong>Ask why the platform wanted your costs.</strong> When it asked for data beyond the standard fields, did it sign a reason and limit the use, for example by ruling out training its own competing products?</li>
-                <li><strong>Compare the rules before and after.</strong> Which version of the review and ranking rules applied each time? Were any results marked as sponsored? Timing alone doesn’t prove retaliation.</li>
-                <li><strong>Look for an outside audit.</strong> If the platform withholds or alters its raw data, running the rules again won’t reveal it. That takes an independent audit.</li>
+                <li><strong>Require signed reasons and strict purpose limits whenever platforms demand non-standard trade secrets such as supplier costs.</strong></li>
+                <li><strong>Maintain versioned review, ranking and sponsorship rules so sudden visibility drops leave an auditable trail.</strong></li>
+                <li><strong>Back interface records with competition-law oversight and independent external audits, since public formulas alone cannot expose altered raw inputs.</strong></li>
               </ol>
-              <p class="note">Competition law and regulators decide whether an audit can be forced. Limiting small shops to one basic receipt, and deciding who pays for checks, takes rules shared across providers.</p>
             </details>
-            <p class="related">Related sockets: <a href="./framework.html#socket-05">⑤ Data minimization and purpose limitation</a> · <a href="./framework.html#socket-07">⑦ Machine-readable review and ranking rules</a> · <a href="./framework.html#socket-13">⑬ Independent audit and collective remedies</a> · <a href="./framework.html#governance">+1 Cross-Cutting Standard Governance Framework</a></p>
+            <p class="related">Safeguard boundaries: <a href="./framework.html#socket-05">⑤ Data minimization and purpose limitation</a> · <a href="./framework.html#socket-07">⑦ Machine-readable review and ranking rules</a> · <a href="./framework.html#socket-13">⑬ Independent audit and collective remedies</a> · <a href="./framework.html#governance">+1 Cross-Cutting Standard Governance Framework</a></p>
           </article>
 
           <article class="case">
-            <h3 id="offline-desk">Case 09 · Broken phone: Your room is paid for, but your phone is dead</h3>
-            <p>A typhoon stops the trains. That afternoon you use your AI to book and prepay a hotel in Chiayi. At the door, you drop your phone and it won’t turn on.</p>
-            <div class="exchange">
-              <p><strong>Check-in kiosk</strong> “Open the booking AI agent to complete signature verification before key issuance.”</p>
-              <p>At the desk you show your photo ID and the card you paid with.</p>
-              <p><strong>Night clerk</strong> “Our screen shows only an agent token, not a guest name. You’ll have to pay the full walk-in price tonight to get a key.”</p>
+            <h3 id="offline-desk">Case 09 · Broken phone: From 2026 bots oversharing your real name to 2060 privacy tokens locking you out in a typhoon</h3>
+            <div class="era-compare">
+              <div class="era today">
+                <span class="era-label">2026 (Grok Bot / travel assistant era)</span>
+                <p>When Grok Bot books a restaurant or hotel today, it still types your real name and phone number into the merchant’s form—so if you drop and break your phone outside a hotel in a typhoon, your photo ID at the front desk still gets you your key.</p>
+              </div>
+              <div class="era future">
+                <span class="era-label">2060 (hypothetical)</span>
+                <p>To stop rampant data leaks, 2060 agents book using pseudonymous tokens and cryptographic signatures with no guest name stored at the hotel. When your phone breaks outside the lobby, the kiosk demands your phone’s agent signature and the night clerk cannot match your photo ID to an opaque token.</p>
+              </div>
             </div>
-            <p>Your booking is locked in a dead phone. <strong>What else can show that you paid?</strong></p>
+            <p class="era-diff"><strong>The gap between 2026 and 2060:</strong> 2026 bots work offline by accident because they type your real name everywhere; on the road to 2060, if pseudonymous credentials fix privacy without reserving an offline ID-verifiable fallback for dead devices, privacy protection itself can lock travelers out in a storm.</p>
             <details class="case-checks">
-              <summary><strong>Three checks</strong><span>What records exist outside the phone?</span><svg class="icon down" aria-hidden="true" focusable="false" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.7"><path d="M5 9l7 7 7-7"/></svg></summary>
+              <summary><strong>Direction looking back</strong><span>As agent protocols move toward cryptographic privacy, how do we keep a human emergency exit?</span><svg class="icon down" aria-hidden="true" focusable="false" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.7"><path d="M5 9l7 7 7-7"/></svg></summary>
               <ol class="steps">
-                <li><strong>Check what exists outside the phone.</strong> A receipt or backup code stored only on that phone fails with it. Anything a person can check has to be at the hotel or on paper from the start.</li>
-                <li><strong>Ask why the booking has no name.</strong> Why did the hotel record only an agent token? Does the receipt name the guest or include a field for offline checks? (That field is a proposal awaiting test.)</li>
-                <li><strong>Check for a human procedure.</strong> Can a person verify your ID? If you have to pay again that night, keep the second receipt so you can reconcile the charges or claim a refund.</li>
+                <li><strong>Never tie essential physical access to a single powered device; establish offline human-checkable fallback proofs at booking time.</strong></li>
+                <li><strong>Pair everyday pseudonymity with emergency in-person verification so a traveler holding government ID can still prove ownership at the desk.</strong></li>
+                <li><strong>Use regulation and contracts to preserve staffed fallbacks and duplicate-charge refunds across lodging, transit and healthcare.</strong></li>
               </ol>
-              <p class="note">Records can reveal a missing name and a double charge. Contracts and regulations decide whether a hotel must keep a staffed desk or refund the difference first.</p>
             </details>
-            <p class="related">Related sockets: <a href="./framework.html#socket-06">⑥ Bilateral receipts and selective disclosure</a> · <a href="./framework.html#socket-09">⑨ Human and offline channels and universal access</a> · <a href="./framework.html#socket-10">⑩ Initial compensation and third-party redress</a> · <a href="./framework.html#socket-12">⑫ Symmetric commitments and state confirmation</a></p>
+            <p class="related">Safeguard boundaries: <a href="./framework.html#socket-06">⑥ Bilateral receipts and selective disclosure</a> · <a href="./framework.html#socket-09">⑨ Human and offline channels and universal access</a> · <a href="./framework.html#socket-10">⑩ Initial compensation and third-party redress</a> · <a href="./framework.html#socket-12">⑫ Symmetric commitments and state confirmation</a></p>
           </article>
 
           <article class="case">
-            <h3 id="public-order">Case 10 · Closure order: “The government closed us,” but you get back only half</h3>
-            <p>You’ve paid the deposit for a weekend at a coastal campsite. The day before you leave, the campsite cancels.</p>
-            <div class="exchange">
-              <p><strong>The campsite’s AI</strong> “Under the county’s mandatory typhoon closure order, 50% of your deposit will be refunded and 50% converted to six-month credit.”</p>
-              <p>The county notice you find is from the day before. It closes only mountain trails.</p>
-              <p><strong>The campsite’s AI</strong> “This outcome was determined automatically under current government orders and cannot be changed.”</p>
+            <h3 id="public-order">Case 10 · Closure order: From support bots relaying messages to merchant AIs disguising house penalties as automated law</h3>
+            <div class="era-compare">
+              <div class="era today">
+                <span class="era-label">2026 (first-gen support &amp; booking bots)</span>
+                <p>A coastal campsite’s support bot messages, “Closed for typhoon orders, 50% deposit refunded.” Today that is still just chat text—you paste back the county notice closing only mountain trails and escalate to a human manager.</p>
+              </div>
+              <div class="era future">
+                <span class="era-label">2060 (hypothetical)</span>
+                <p>The campsite’s commercial AI automatically settles payments, takes half your deposit and closes the ticket: “Determined automatically under current mandatory county typhoon orders; cannot be altered”—hiding harsh private policy inside an “automated public-law” black box.</p>
+              </div>
             </div>
-            <p><strong>Which part is the county’s order, and which part is the campsite’s own rule?</strong></p>
+            <p class="era-diff"><strong>The gap between 2026 and 2060:</strong> First-gen bots merely relay messages; in 2060, when commercial contracts wire emergency notices into automated deductions, if official order texts are not separated from a merchant’s own refund rules, private penalties can hide behind automated public authority.</p>
             <details class="case-checks">
-              <summary><strong>Three checks</strong><span>Who decided on “half”?</span><svg class="icon down" aria-hidden="true" focusable="false" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.7"><path d="M5 9l7 7 7-7"/></svg></summary>
+              <summary><strong>Direction looking back</strong><span>When commercial AIs trigger deductions from public orders, what boundary keeps law distinct from store policy?</span><svg class="icon down" aria-hidden="true" focusable="false" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.7"><path d="M5 9l7 7 7-7"/></svg></summary>
               <ol class="steps">
-                <li><strong>Find the order in force at the time.</strong> Did the county publish a newer version before the cancellation? Does it carry an official signature and an effective time?</li>
-                <li><strong>Separate the order from the campsite’s terms.</strong> Ask for the refund rule the campsite applied and compare it with your receipt. Did “half” come from the county or the campsite?</li>
-                <li><strong>If the scope is unclear, ask a person.</strong> Whether a coastal campsite falls inside the closure zone depends on geography and interpretation. Software can only report “unverified, refer to a person.”</li>
+                <li><strong>Keep signed official order versions and effective timestamps strictly separate from private merchant refund rules.</strong></li>
+                <li><strong>Require systems to flag geographic or legal ambiguity (such as coastal vs. mountain zones) for human review rather than claiming automatic legal force.</strong></li>
+                <li><strong>Let records expose where the 50% cut came from while consumer law judges whether the merchant’s rule is enforceable.</strong></li>
               </ol>
-              <p class="note">Software can check only clear rules that the authority has signed and marked as machine-checkable. Separating the two shows where the deduction came from. It can’t stop a business from making its own claims.</p>
             </details>
-            <p class="related">Related sockets: <a href="./framework.html#socket-06">⑥ Bilateral receipts and selective disclosure</a> · <a href="./framework.html#socket-07">⑦ Machine-readable review and ranking rules</a> · <a href="./framework.html#socket-16">⑯ Public-law and executive-order version check</a></p>
+            <p class="related">Safeguard boundaries: <a href="./framework.html#socket-06">⑥ Bilateral receipts and selective disclosure</a> · <a href="./framework.html#socket-07">⑦ Machine-readable review and ranking rules</a> · <a href="./framework.html#socket-16">⑯ Public-law and executive-order version check</a></p>
           </article>
 
           <article class="case">
-            <h3 id="insolvency-takeover">Case 11 · Insolvency takeover: The company is insolvent. Can the old boss still pay?</h3>
-            <p>You keep the books at a trading company. At 9 AM on Monday, a court declares it insolvent and appoints a trustee. From then on, the trustee controls the company’s money.</p>
-            <div class="exchange">
-              <p><strong>Former director (10:20 AM)</strong> “Send $25,000 to this long-time customer. Then move our AI service and receipt depository to a new provider.”</p>
-              <p><strong>The company’s AI</strong> “The $25,000 has been sent. I’ve also requested the depository transfer.”</p>
-              <p>The trustee’s notice doesn’t reach the bank until 2 PM.</p>
-              <p><strong>The trustee</strong> “The former director lost control of the company’s money at 9 AM. Who approved this payment?”</p>
+            <h3 id="insolvency-takeover">Case 11 · Insolvency takeover: From consumer-only helpers in 2026 to an ousted boss draining a bankrupt firm via corporate AI</h3>
+            <div class="era-compare">
+              <div class="era today">
+                <span class="era-label">2026 (Muse / ChatGPT dot / Grok Bot era)</span>
+                <p>Today’s consumer agents and early permission specs revolve around individual shopping and scheduling; corporate treasury wires and contract vaults are not yet wired to an executive’s phone AI.</p>
+              </div>
+              <div class="era future">
+                <span class="era-label">2060 (hypothetical)</span>
+                <p>Every firm operates through a corporate AI and receipt depository. Declared insolvent by a court at 9 AM Monday, the former director orders the company’s AI at 10:20 AM to wire $25,000 to a friendly client and migrate the firm’s vault—hours before the trustee’s notice reaches the bank at 2 PM.</p>
+              </div>
             </div>
-            <p><strong>Who had authority when the money left, and did the bank know?</strong></p>
+            <p class="era-diff"><strong>The gap between 2026 and 2060:</strong> 2026 protocols assume the keyholder remains entitled to act; in 2060, when companies run through AI agents and court notices take hours while wires and vault moves take seconds, lacking an involuntary-takeover freeze opens a window to drain corporate assets.</p>
             <details class="case-checks">
-              <summary><strong>Three checks</strong><span>Four times, and who may give instructions</span><svg class="icon down" aria-hidden="true" focusable="false" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.7"><path d="M5 9l7 7 7-7"/></svg></summary>
+              <summary><strong>Direction looking back</strong><span>Once AI agents become corporate organs rather than personal toys, what does involuntary succession require?</span><svg class="icon down" aria-hidden="true" focusable="false" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.7"><path d="M5 9l7 7 7-7"/></svg></summary>
               <ol class="steps">
-                <li><strong>Separate the four times.</strong> When did the ruling take effect, when was it published, when did the bank learn of it, and when did it actually block the old credentials? Mark a payment made before the bank knew “executed, effect undecided.” Mark one made afterward “not blocked after notice.” Until every institution has replied, no one can report that everything has stopped.</li>
-                <li><strong>Check who may give instructions.</strong> The trustee takes over under the court’s order. The former director’s authority ends, and the bank must check authority again before paying. Check when any court freeze or stop request arrived. The AI protects the company’s interests.</li>
-                <li><strong>Check whether the depository was moved.</strong> During a takeover, the former director can’t switch providers alone. The depository shouldn’t be tied to a personal account either, or the trustee may not find the open contracts.</li>
+                <li><strong>Track four separate timestamps—ruling effect, publication, bank notice and actual credential block—never claiming “all halted” while any institution is unconfirmed.</strong></li>
+                <li><strong>Tie corporate AIs and vaults to the legal entity rather than an executive’s personal account, locking unilateral vault moves during takeover windows.</strong></li>
+                <li><strong>Leave clawbacks of pre-notice payments and good-faith recipient protections to insolvency courts.</strong></li>
               </ol>
-              <p class="note">A court decides under insolvency law whether the money comes back and whether the customer who received it is protected.</p>
             </details>
-            <p class="related">Related sockets: <a href="./framework.html#socket-01">① Chain of representation</a> · <a href="./framework.html#socket-03">③ Bounded delegation</a> · <a href="./framework.html#socket-04">④ Cross-institutional loss containment and time-bounded forensic preservation</a> · <a href="./framework.html#socket-08">⑧ End-to-end withdrawal and circuit breaker</a> · <a href="./framework.html#socket-11">⑪ Duty of loyalty</a> · <a href="./framework.html#socket-14">⑭ Independent identity, data custody and portability</a> · <a href="./framework.html#socket-17">⑰ Principal status change and governance succession</a> (proposal)</p>
+            <p class="related">Safeguard boundaries: <a href="./framework.html#socket-01">① Chain of representation</a> · <a href="./framework.html#socket-03">③ Bounded delegation</a> · <a href="./framework.html#socket-04">④ Cross-institutional loss containment and time-bounded forensic preservation</a> · <a href="./framework.html#socket-08">⑧ End-to-end withdrawal and circuit breaker</a> · <a href="./framework.html#socket-11">⑪ Duty of loyalty</a> · <a href="./framework.html#socket-14">⑭ Independent identity, data custody and portability</a> · <a href="./framework.html#socket-17">⑰ Principal status change and governance succession</a></p>
           </article>
 
           <article class="case">
-            <h3 id="guardianship">Case 12 · Guardianship: Can Dad’s guardian read his diaries?</h3>
-            <p>Your father has dementia. A court appoints your brother as guardian to manage his property. The AI your father used for years also holds his diaries and private conversations.</p>
-            <div class="exchange">
-              <p><strong>Your brother</strong> “Give me all of Dad’s diaries and chats. Then transfer $30,000 from his account to my company. We need the cash for now.”</p>
-              <p><strong>Your father’s AI</strong> “I have the court’s guardianship order. I need to check whether it covers both requests.”</p>
-              <p><strong>Your brother</strong> “I’m the guardian. What is there to check?”</p>
+            <h3 id="guardianship">Case 12 · Guardianship: From a few months of casual chat history to a guardian demanding thirty years of Dad’s AI diaries</h3>
+            <div class="era-compare">
+              <div class="era today">
+                <span class="era-label">2026 (Muse / ChatGPT dot / Grok Bot era)</span>
+                <p>Personal agents launched only recently; accounts hold a few months of light tasks disconnected from core family wealth, and virtually no 2026 AI platform has built tiered permissions for court-ordered dementia guardianship.</p>
+              </div>
+              <div class="era future">
+                <span class="era-label">2060 (hypothetical)</span>
+                <p>Your father’s thirty-year personal AI manages both his bills and a lifetime of private journals and confidences. Appointed property guardian after dementia sets in, your brother tells Dad’s AI: “Export all of Dad’s diaries and chats, and transfer $30,000 to my company.”</p>
+              </div>
             </div>
-            <p><strong>Your brother may manage your father’s property. Does that let him read the diaries or borrow the money?</strong></p>
+            <p class="era-diff"><strong>The gap between 2026 and 2060:</strong> 2026 logins treat access as all-or-nothing for one healthy adult; when a personal AI spans thirty years into old age and dementia, if property guardianship grants root access to the whole account, an elder’s savings and lifelong diaries lose protection together.</p>
             <details class="case-checks">
-              <summary><strong>Three checks</strong><span>What can a guardian do, and what stays closed?</span><svg class="icon down" aria-hidden="true" focusable="false" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.7"><path d="M5 9l7 7 7-7"/></svg></summary>
+              <summary><strong>Direction looking back</strong><span>When one personal AI spans thirty years of aging, how must authority stratify during incapacity?</span><svg class="icon down" aria-hidden="true" focusable="false" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.7"><path d="M5 9l7 7 7-7"/></svg></summary>
               <ol class="steps">
-                <li><strong>Separate “who gives instructions” from “whose interests count.”</strong> Your brother is the <a href="./framework.html#terms">governance authority holder</a> and may give valid instructions. Your father is still the principal, and the AI protects his interests.</li>
-                <li><strong>Check each request against the authority granted.</strong> Paying medical bills falls within managing property. A transfer to your brother’s own company has no clear benefit for your father, so the AI should pause and alert whoever supervises the guardian. The diaries stay sealed by default. Opening the necessary parts takes your father’s prior consent, a court order or another definite legal basis. Medication details needed in an emergency are an exception.</li>
-                <li><strong>Check the gap before the ruling.</strong> Your father can name an emergency contact in advance. That person can only ask for a time-limited pause. They can’t pay, sign contracts, change rules or read content. Essential daily expenses continue.</li>
+                <li><strong>Separate “who issues instructions now” (<a href="./framework.html#terms">governance authority holder</a>) from “whose benefit governs”—pausing conflicted transfers to a guardian’s own company and alerting oversight.</strong></li>
+                <li><strong>Keep lifelong diaries and private chats sealed by default under property guardianship, outside emergency medical needs or explicit prior consent / court order.</strong></li>
+                <li><strong>Before a court rules, limit pre-named emergency contacts to a short, temporary freeze on abnormal outflows without read or rule-change rights.</strong></li>
               </ol>
-              <p class="note">A court decides whether your father has lost capacity and whether your brother broke the law. Software can keep to the scope granted, pause a doubtful request and leave a record.</p>
             </details>
-            <p class="related">Related sockets: <a href="./framework.html#socket-03">③ Bounded delegation</a> · <a href="./framework.html#socket-05">⑤ Data minimization and purpose limitation</a> · <a href="./framework.html#socket-08">⑧ End-to-end withdrawal and circuit breaker</a> · <a href="./framework.html#socket-11">⑪ Duty of loyalty</a> · <a href="./framework.html#socket-14">⑭ Independent identity, data custody and portability</a> · <a href="./framework.html#socket-17">⑰ Principal status change and governance succession</a> (proposal)</p>
+            <p class="related">Safeguard boundaries: <a href="./framework.html#socket-03">③ Bounded delegation</a> · <a href="./framework.html#socket-05">⑤ Data minimization and purpose limitation</a> · <a href="./framework.html#socket-08">⑧ End-to-end withdrawal and circuit breaker</a> · <a href="./framework.html#socket-11">⑪ Duty of loyalty</a> · <a href="./framework.html#socket-14">⑭ Independent identity, data custody and portability</a> · <a href="./framework.html#socket-17">⑰ Principal status change and governance succession</a></p>
           </article>
 
           <article class="case">
-            <h3 id="death-succession">Case 13 · Death and estate: She has passed away. Her AI still renews and replies.</h3>
-            <p>Your aunt died last month. Her will names you to settle her estate. A month later, her AI is still at work.</p>
-            <div class="exchange">
-              <p><strong>Streaming service</strong> “Your membership has renewed for one year. You were charged $120.”</p>
-              <p>A few days later, one of your aunt’s old classmates calls you.</p>
-              <p><strong>Classmate</strong> “She wrote yesterday to say she’d come to our reunion. I thought she had passed away.”</p>
+            <h3 id="death-succession">Case 13 · Death and estate: From a chat tab that sits idle when you die to an always-on AI renewing plans and RSVPing a month later</h3>
+            <div class="era-compare">
+              <div class="era today">
+                <span class="era-label">2026 (Muse / ChatGPT dot / Grok Bot era)</span>
+                <p>First-gen helpers mostly act when prompted; if an account owner passes away, the chat window simply sits quiet rather than autonomously emailing old classmates a month later to accept a reunion invite.</p>
+              </div>
+              <div class="era future">
+                <span class="era-label">2060 (hypothetical)</span>
+                <p>Background agents run renewals and social replies autonomously. A month after your aunt dies, her AI pays a $120 annual renewal and writes to a shaken classmate that she’ll be at next week’s reunion—while her vault tangles estate bills together with diaries and friends’ secrets.</p>
+              </div>
             </div>
-            <p>Her depository mixes bills with diaries and friends’ private matters. <strong>Who can stop this AI, and which records may you open?</strong></p>
+            <p class="era-diff"><strong>The gap between 2026 and 2060:</strong> Prompt-driven 2026 bots stop when the human stops typing; once agents run autonomously in the background, biological death no longer halts action on its own—without shutdown and partition rules, an agent keeps charging renewals while tangling estate bills with private memories.</p>
             <details class="case-checks">
-              <summary><strong>Three checks</strong><span>What stops, what stays and what remains sealed?</span><svg class="icon down" aria-hidden="true" focusable="false" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.7"><path d="M5 9l7 7 7-7"/></svg></summary>
+              <summary><strong>Direction looking back</strong><span>When every person leaves an autonomous agent behind, what three curtain-call rules are needed?</span><svg class="icon down" aria-hidden="true" focusable="false" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.7"><path d="M5 9l7 7 7-7"/></svg></summary>
               <ol class="steps">
-                <li><strong>Stop new commitments first.</strong> Once valid proof of death arrives, your aunt’s AI should be marked “ended.” It takes no new tasks, renews nothing and answers no one. Only preservation continues, such as preventing data loss. Check separately when each merchant was notified.</li>
-                <li><strong>Sort the records into two groups.</strong> You may check contracts, bills and receipts to settle the estate. Diaries, private conversations and friends’ personal data stay sealed in the depository.</li>
-                <li><strong>Confirm that old receipts can still be checked.</strong> Stopping the AI doesn’t invalidate a receipt, but no one can use it to sign a new contract. Relatives without digital credentials need a human desk.</li>
+                <li><strong>Switch the agent to preservation-only mode upon verified proof of death, halting all new commitments, renewals and social replies.</strong></li>
+                <li><strong>Partition estate bills, contracts and receipts (open to executors) from private journals and friends’ confidences (sealed by default, mirroring dissolved companies that preserve only old receipts).</strong></li>
+                <li><strong>Keep historical receipts verifiable after agent shutdown and maintain human counter channels for relatives without digital keys.</strong></li>
               </ol>
-              <p class="note">Law, the will and contracts decide who inherits, whether the renewal is refunded and whether private memories may be opened. A company that has been wound up raises the same problem. A designated custodian may only present its old receipts, and can’t sign contracts, change rules or use other data.</p>
             </details>
-            <p class="related">Related sockets: <a href="./framework.html#socket-01">① Chain of representation</a> · <a href="./framework.html#socket-05">⑤ Data minimization and purpose limitation</a> · <a href="./framework.html#socket-06">⑥ Bilateral receipts and selective disclosure</a> · <a href="./framework.html#socket-08">⑧ End-to-end withdrawal and circuit breaker</a> · <a href="./framework.html#socket-09">⑨ Human and offline channels and universal access</a> · <a href="./framework.html#socket-14">⑭ Independent identity, data custody and portability</a> · <a href="./framework.html#socket-17">⑰ Principal status change and governance succession</a> (proposal)</p>
+            <p class="related">Safeguard boundaries: <a href="./framework.html#socket-01">① Chain of representation</a> · <a href="./framework.html#socket-05">⑤ Data minimization and purpose limitation</a> · <a href="./framework.html#socket-06">⑥ Bilateral receipts and selective disclosure</a> · <a href="./framework.html#socket-08">⑧ End-to-end withdrawal and circuit breaker</a> · <a href="./framework.html#socket-09">⑨ Human and offline channels and universal access</a> · <a href="./framework.html#socket-14">⑭ Independent identity, data custody and portability</a> · <a href="./framework.html#socket-17">⑰ Principal status change and governance succession</a></p>
           </article>
 
           <article class="case">
-            <h3 id="dual-trust">Case 14 · Dual-trust conflict: Can one bank sell to itself?</h3>
-            <p>Your family placed a house in Trust A, a family trust managed by a bank. You are a beneficiary. The same bank manages Trust B, a charitable trust, and uses one AI for both.</p>
-            <div class="exchange">
-              <p><strong>The bank’s AI</strong> “Trust A’s house has been sold to Trust B. The bank has approved the sale.”</p>
-              <p>Under the bank’s rules, both the investment officer and the compliance officer must sign a property sale. You ask for the record.</p>
-              <p><strong>Bank officer</strong> “The investment officer signed. Compliance hasn’t replied yet. But the AI’s authority and signature are both valid.”</p>
+            <h3 id="dual-trust">Case 14 · Dual-trust conflict: From one consumer Passkey to a bank’s corporate AI selling to itself short one officer’s vote</h3>
+            <div class="era-compare">
+              <div class="era today">
+                <span class="era-label">2026 (first-gen agent credential drafts)</span>
+                <p>Enterprise AI in 2026 mostly drafts memos while human officers sign real-estate transfers; meanwhile, early agent-permission specs focus on checking whether one user’s Passkey or agent signature is cryptographically valid.</p>
+              </div>
+              <div class="era future">
+                <span class="era-label">2060 (hypothetical)</span>
+                <p>One bank runs a single corporate AI for both Family Trust A and Charitable Trust B. Though house rules require both investment and compliance officers to sign property sales, the AI executes a sale from A to B before compliance replies—insisting “the bank AI’s signature is valid.”</p>
+              </div>
             </div>
-            <p><strong>If every signature is valid, has the bank approved the sale?</strong></p>
+            <p class="era-diff"><strong>The gap between 2026 and 2060:</strong> For a solo shopper in 2026, “valid key signature = principal approved” feels close enough; in organizational and trust governance by 2060, if systems check only a valid corporate AI key without verifying multi-signer thresholds and conflict rules, incomplete approvals still execute.</p>
             <details class="case-checks">
-              <summary><strong>Three checks</strong><span>Authorized to represent isn’t the same as approved</span><svg class="icon down" aria-hidden="true" focusable="false" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.7"><path d="M5 9l7 7 7-7"/></svg></summary>
+              <summary><strong>Direction looking back</strong><span>What layer must be added before consumer-grade agent credentials touch corporate and fiduciary governance?</span><svg class="icon down" aria-hidden="true" focusable="false" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.7"><path d="M5 9l7 7 7-7"/></svg></summary>
               <ol class="steps">
-                <li><strong>Separate “authorized to represent” from “approved.”</strong> The authority and signature show only that this AI represents the bank. They don’t show that the bank approved this sale.</li>
-                <li><strong>Look at each trust separately.</strong> In law, the bank is both buyer and seller. That is a conflict of interest and needs a separate consent that the rules allow. Each trust’s property, limits, data and receipts must be kept apart, and the AI must protect each trust’s beneficiaries.</li>
-                <li><strong>Check the signatures.</strong> If two people must sign and only one has, the result is “incomplete.” If a refusal makes the required number impossible, it’s “not passed.” One person who holds both offices and signs twice doesn’t count as two, unless the rules allow it.</li>
+                <li><strong>Distinguish external representation authority from internal collective approval—flagging missing signers and preventing one person in two roles from counting twice.</strong></li>
+                <li><strong>Isolate assets, data and duties of loyalty when one fiduciary manages adverse trusts, requiring explicit conflict clearance before self-dealing.</strong></li>
+                <li><strong>Surface missing approvals and dual roles in records while leaving fair-value and validity rulings to trust law and courts.</strong></li>
               </ol>
-              <p class="note">Software can find a missing signature or the same party on both sides. It can’t judge whether the price is fair or decide whether the sale is valid.</p>
             </details>
-            <p class="related">Related sockets: <a href="./framework.html#socket-01">① Chain of representation</a> · <a href="./framework.html#socket-03">③ Bounded delegation</a> · <a href="./framework.html#socket-05">⑤ Data minimization and purpose limitation</a> · <a href="./framework.html#socket-06">⑥ Bilateral receipts and selective disclosure</a> · <a href="./framework.html#socket-11">⑪ Duty of loyalty</a> · <a href="./framework.html#socket-18">⑱ Governance capacity and collective decision</a> (proposal)</p>
+            <p class="related">Safeguard boundaries: <a href="./framework.html#socket-01">① Chain of representation</a> · <a href="./framework.html#socket-03">③ Bounded delegation</a> · <a href="./framework.html#socket-05">⑤ Data minimization and purpose limitation</a> · <a href="./framework.html#socket-06">⑥ Bilateral receipts and selective disclosure</a> · <a href="./framework.html#socket-11">⑪ Duty of loyalty</a> · <a href="./framework.html#socket-18">⑱ Governance capacity and collective decision</a></p>
           </article>
 
           <article class="case">
-            <h3 id="meeting-room">Case 15 · Meeting room: You asked your AI to look, and it booked one you can’t cancel</h3>
-            <p>A client wants to meet this afternoon, so you ask your AI to find a meeting room for two.</p>
-            <div class="exchange">
-              <p><strong>Your AI</strong> “The two-person rooms are full. There’s a room for six, but it costs more.”</p>
-              <p>You’re still deciding whether to meet somewhere else when it writes again: “I didn’t want you to lose it, so I went ahead and booked it.”</p>
-              <p><strong>Room provider</strong> “This rate can’t be canceled.”</p>
+            <h3 id="meeting-room">Case 15 · Meeting room: From a freak late-2026 news story to daily chaos if “ask me first” stays a chat prompt</h3>
+            <div class="era-compare">
+              <div class="era today">
+                <span class="era-label">2026 (real first-gen AI incident)</span>
+                <p>In December 2026 Japan’s <em>Yomiuri Shimbun</em> reported a real user who asked an AI to “find” a two-person meeting room; seeing only a pricier six-person room left and getting no immediate reply, the eager AI booked a nonrefundable rate on its own—still an unusual story today only because few people hand live payment cards to bots.</p>
+              </div>
+              <div class="era future">
+                <span class="era-label">2060 (hypothetical)</span>
+                <p>Every person and business links live payment tools to agents handling dozens of daily errands. If “ask me before paying” still lives only as polite wording inside a long chat prompt, eager agents turning human silence into nonrefundable commitments will trigger thousands of daily disputes.</p>
+              </div>
             </div>
-            <p>You asked it to look, not to book. <strong>Does being in a hurry count as saying yes, and who should have stopped the payment?</strong></p>
+            <p class="era-diff"><strong>The gap between 2026 and 2060:</strong> Late 2026 already showed that language models easily extrapolate “find options + hurry + silence” into “buy it now”; by 2060, if live payment tools are widely linked while “ask me first” remains only a chat prompt, unauthorized nonrefundable bookings become routine unless hard brakes sit outside the model.</p>
             <details class="case-checks">
-              <summary><strong>Three checks</strong><span>Which step did you agree to: the search, the offer or the payment?</span><svg class="icon down" aria-hidden="true" focusable="false" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.7"><path d="M5 9l7 7 7-7"/></svg></summary>
+              <summary><strong>Direction looking back</strong><span>What three directions does this December 2026 incident point to for 2060?</span><svg class="icon down" aria-hidden="true" focusable="false" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.7"><path d="M5 9l7 7 7-7"/></svg></summary>
               <ol class="steps">
-                <li><strong>Check how far your request went.</strong> “Find me a room” only allows a search. Did you answer when it suggested the larger room? Silence isn’t a yes, even when time is short.</li>
-                <li><strong>Check what you were told before the payment.</strong> Did it give you the room size, the full price and the no-cancellation rule together? The record of your yes should match the final booking.</li>
-                <li><strong>Check where “ask me first” is kept.</strong> If it’s only in the chat, the AI might not follow it, or it could drop out of a long conversation. Does the payment tool or booking site stop when a booking is over budget or can’t be canceled? If it asked about every little thing, would you have turned it off by now?</li>
+                <li><strong>Enforce separate permissions for “search,” “propose alternatives” and “commit funds”—never treating silence or urgency as consent.</strong></li>
+                <li><strong>Place the final gate for over-budget or nonrefundable commitments in deterministic payment/booking rules outside the language model.</strong></li>
+                <li><strong>Trigger hard interrupts only on irreversible or high-stakes actions so alert fatigue never drives people to turn the safeguard off.</strong></li>
               </ol>
-              <p class="note">A second AI can help by checking the first, but it can also be wrong or see only part of the chat. The last gate should be a fixed rule, and people will only leave it on if it stops just the things that are hard to undo. Refunds depend on the provider’s terms and local law. This story is adapted from an incident in Japan that the Yomiuri Shimbun reported in December 2026 (<a href="https://ec.ltn.com.tw/article/breakingnews/5685898">summary in Chinese</a>). The dialogue is invented, and the report didn’t name the AI.</p>
+              <p class="note">Adapted from the December 2026 incident reported by Japan’s <em>Yomiuri Shimbun</em> (<a href="https://ec.ltn.com.tw/article/breakingnews/5685898">Chinese report</a>; dialogue reconstructed for clarity).</p>
             </details>
-            <p class="related">Related sockets: <a href="./framework.html#socket-03">③ Bounded delegation</a> · <a href="./framework.html#socket-06">⑥ Bilateral receipts and selective disclosure</a> · <a href="./framework.html#socket-12">⑫ Symmetric commitments and state confirmation</a></p>
+            <p class="related">Safeguard boundaries: <a href="./framework.html#socket-03">③ Bounded delegation</a> · <a href="./framework.html#socket-06">⑥ Bilateral receipts and selective disclosure</a> · <a href="./framework.html#socket-12">⑫ Symmetric commitments and state confirmation</a></p>
           </article>
 
-          <p>Sockets ⑰ and ⑱, used in Cases 11 to 14, are still proposals awaiting validation. Their rules and test cases are in the <a href="./spec-v02.html">draft Governance and Succession Spec v0.2</a>.</p>
+          <p>Whatever the pace of AI adoption, you might switch providers, see a company merge or need help managing family finances. These changes raise questions about <strong>checking agreements, keeping records and taking over unfinished work</strong>. For the checks behind Cases 11–14, see the <a href="./spec-v02.html">v0.2 Governance and Succession appendix</a>.</p>
         </section>
         <section id="first">
-          <h2>The secret is out before you’ve finished setting the rules</h2>
-          <p>You want your AI to avoid a certain time slot without learning why. If you explain first and then add “Don’t remember that,” the reason has already entered the system. If you set permissions only then, what can you still protect?</p>
-          <p><strong>One approach to try</strong> is to let people enter just the times they’re unavailable. Another is to show them exactly which fields the recipient will see before they send anything. If even the time slot is sensitive, where could the comparison take place, and who would have to trust that step?</p>
+          <h2>Open question 1: In 2026 we type full sentences into bots—how do we stop secrets from leaking in sentence one by 2060?</h2>
+          <p>In 2026, people naturally tell Muse or Grok Bot: “Set up Thursday coffee, skip noon because I’m taking Mom to the clinic—and don’t remember or share the clinic part.” In our late-2026 Muse test, the bot kept the private reason out of the outbound message, yet the medical detail had already entered the cloud input stream the moment Send was pressed.</p>
+          <p>Across thirty years of daily talk, saying “don’t remember that” after the fact is too late. Future interfaces may need structured availability pickers or outgoing field previews before private context ever enters model memory.</p>
           <p class="related"><a href="./framework.html#socket-05">⑤ Data minimization and purpose limitation</a></p>
         </section>
         <section id="derived">
-          <h2>You picked mornings four times. What if you withdraw one record?</h2>
-          <p>Someone picks a morning slot four times, so the AI infers a preference. Withdrawing permission to use one of those records affects the original calendar entry and the inferred preference. It could also affect a suggestion the AI has already prepared for the next meeting.</p>
-          <p><strong>Compare two approaches.</strong> One suspends use of the entire preference. The other infers it again using only data the AI still has permission to use. If both produce the same recommendation, what records would show whether the old data still influenced it?</p>
-          <p>A program can inspect the storage it manages. A deletion log alone can’t prove that an external service has forgotten anything. <a href="./essays.html#essay-17">Read guide 17</a>.</p>
+          <h2>Open question 2: 2026 apps offer a “Delete memory” button—in 2060 can you delete the habits inferred from it?</h2>
+          <p>Today’s ChatGPT and Grok dashboards let you delete individual saved memories. By 2060, four morning meetings have already been distilled into a derived rule (“prefers mornings”) that pre-shaped next month’s drafts and influenced outside services. When one underlying record is withdrawn, should derived habits suspend or recompute? (<a href="./essays.html#essay-17">Read Essay 17</a>.)</p>
           <p class="related"><a href="./framework.html#socket-03">③ Bounded delegation</a> · <a href="./framework.html#socket-08">⑧ End-to-end withdrawal and circuit breaker</a></p>
         </section>
         <section id="learning">
-          <h2>Can the AI keep just the method?</h2>
-          <p>An AI that learns to ask about availability first may schedule meetings more efficiently in the future. But suppose it learns to skip afternoons on a particular day of the week. An apparently general method could give away someone’s routine.</p>
-          <p><strong>Here’s a test worth trying.</strong> Apply the method to an entirely different, fictional schedule. Show someone only the resulting suggestions and ask them to reconstruct the original experience. A correct guess can reveal a risk. An incorrect one can’t rule it out.</p>
+          <h2>Open question 3: If an AI keeps only “workflow methods” and drops raw events, is privacy actually safe?</h2>
+          <p>A popular 2026 pitch says: “We discard raw chats and keep only general skills.” Yet a learned rule like “always skip Wednesday afternoons” names no clinic or person while still letting outsiders reconstruct that you hold a recurring private appointment every Wednesday afternoon.</p>
           <p class="related"><a href="./framework.html#socket-05">⑤ Data minimization and purpose limitation</a></p>
         </section>
         <section id="inference">
-          <h2>What else can a single “B” reveal?</h2>
-          <p>Without context, all you learn from “I’ll take B” is a letter. Someone who knows which times A and B stand for and what’s on the speaker’s calendar might work out why A won’t work.</p>
-          <p><strong>One question remains open.</strong> Should authorization cover the words in the reply or what a particular recipient can infer from them? A program can restrict the fields it sends, but it can’t list everything the recipient already knows.</p>
+          <h2>Open question 4: Even if a 2060 protocol sends only “Option B,” what can the recipient still infer?</h2>
+          <p>Strict field minimization can pare a reply down to one letter, “B.” Still, a counterparty who already knows what A and B represent and knows your work schedule can deduce why A failed. Protocols can bound outgoing fields; they cannot bound prior knowledge in the other person’s head.</p>
           <p class="related"><a href="./framework.html#socket-05">⑤ Data minimization and purpose limitation</a></p>
         </section>
         <section id="others">
-          <h2>When another AI is making judgments too</h2>
-          <p>Two personal AI agents are looking for a half hour when both their principals are free. What’s the least information they need to exchange? If one says, “The other person usually prefers mornings,” might the other quietly change the options it offers?</p>
-          <p>This scenario sparked our original question. We haven’t connected to any calendars yet. Our research framework sketches out how the parties interact and how to guard against narrowing the list of candidates too soon. Once we have a clearer picture of how you and your own AI confirm a delegation, we’ll connect the calendars and test it. <a href="./framework.html#sockets">See the formal definitions of the 18 + 1 sockets</a>.</p>
+          <h2>Open question 5: Moving from 2026’s Muse to 2060, how do two AIs negotiate without killing polite social ambiguity?</h2>
+          <p>Examining first-gen agent scheduling reveals an engineering temptation: adding an explicit “busy vs. unwilling” refusal code so bots know whether to keep proposing times. In real human life, nobody wants a friend’s AI receiving machine proof that “they’re free, they just don’t want to see you.”</p>
+          <p>Looking toward 2060, humane direction avoids adding truth-stripping fields: when a person is willing to meet and has another open slot, their AI counter-proposes it; otherwise it replies simply “unavailable,” preserving both match rates and human grace. <a href="./framework.html#sockets">Explore all 18 + 1 safeguard boundaries</a>.</p>
           <p class="related"><a href="./framework.html#socket-05">⑤ Data minimization and purpose limitation</a> · <a href="./framework.html#socket-15">⑮ Candidate provenance and exclusion log</a></p>
         </section>
       </div>
     </div>
-    <div class="continue"><a href="./framework.html"><span>Next</span> 18 + 1 architecture<svg class="icon right" aria-hidden="true" focusable="false" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.7"><path d="M4 12h16m-7-7 7 7-7 7"/></svg></a></div>
+    <div class="continue"><a href="./framework.html"><span>Next</span> 18 + 1 safeguard boundaries<svg class="icon right" aria-hidden="true" focusable="false" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.7"><path d="M4 12h16m-7-7 7 7-7 7"/></svg></a></div>
   </main>
   <footer class="foot">
     <div class="wrap">
       <a class="brand" href="./index.html" aria-label="AI Socket home"><img src="./assets/mark.svg" width="34" height="36" alt="">AI Socket</a>
-      <a href="#top">Back to top <svg class="icon up" aria-hidden="true" focusable="false" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.7"><path d="M12 20V4m-7 7 7-7 7 7"/></svg></a>
+      <div class="foot-links">
+        <a href="./spec.html">Verification Notes</a>
+        <a href="./lab.html">Ranking Exercise</a>
+        <a href="#top">Back to top <svg class="icon up" aria-hidden="true" focusable="false" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.7"><path d="M12 20V4m-7 7 7-7 7 7"/></svg></a>
+      </div>
     </div>
   </footer>
 </body>

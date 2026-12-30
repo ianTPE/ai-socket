@@ -4,7 +4,7 @@
 
 **Author** Ian (ianTPE) · **Primary text** English · [繁體中文](ai-socket-governance-and-succession-v0.2.zh-TW.md)
 
-Copyright (c) 2026 Ian (ianTPE). AI Socket Original Research. All rights reserved.
+Copyright (c) 2026 Ian (ianTPE). AI Socket Original Research. Licensed under CC BY-NC-ND 4.0.
 
 ## 1. Scope and status
 

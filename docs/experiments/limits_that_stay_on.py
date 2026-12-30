@@ -1,5 +1,7 @@
 """Research model for docs/limits-that-stay-on.md. No accounts, payments or real user data.
 
+Copyright (c) 2026 Ian (ianTPE). AI Socket Original Research. Licensed under CC BY-NC-ND 4.0.
+
 Three separate parts:
 1. A candidate rule for when an agent acts and when it asks, with expected answers.
 2. A count of event orders in which a lifted limit lets a different action through.

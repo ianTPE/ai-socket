@@ -39,6 +39,7 @@
 - **[v0.2 治理與接續驗算](zh-tw/spec-v02.html)**（[英文主版](spec/ai-socket-governance-and-succession-v0.2.md) · [繁體中文版](spec/ai-socket-governance-and-succession-v0.2.zh-TW.md) · [47 案架構壓力測試](docs/architecture-stress-test.zh-TW.md) · [覆蓋與減法診斷](docs/test-vector-subtraction-analysis.zh-TW.md)）— 驗算破產、監護、身故、合併、更換受託人、多人連署與利益衝突迴避（對應邊界 ⑰ 與 ⑱）；附 [122 組正向／72 組錯誤輸入](spec/test-vectors-v0.2.json)與 [1,081 組正向／214 組錯誤輸入的擴充集](spec/test-vectors-v0.2-extended.json)。
 - **[v0.3 保管與遷移驗算](zh-tw/spec-v03.html)**（[英文主版](spec/ai-socket-data-custody-and-portability-v0.3.md) · [繁體中文版](spec/ai-socket-data-custody-and-portability-v0.3.zh-TW.md)）— 驗算保管、閱讀、使用與出示四權分離、備份復原不復活已撤權限、復原版本比對與共同控制揭露；附 [53 組正向／30 組錯誤輸入](spec/test-vectors-v0.3.json)。
 - **[排序算例（`zh-tw/lab.html`）](zh-tw/lab.html#ranking)** — 以四堂攝影課窮舉 81 組評分組合，離線說明候選篩選與推論採用權切換的差異。
+- **`docs/` 早期推導工作筆記** — 收錄 2026 年 12 月推導過程中撰寫的三份專題研究稿與離線實驗碼：三十年尺度下的保管人更換（[`docs/portability-2056.zh-TW.md`](docs/portability-2056.zh-TW.md)）、跨代理人未結退款接續（[`docs/agent-continuity-v0.4.zh-TW.md`](docs/agent-continuity-v0.4.zh-TW.md)）與人們願意持續開啟的煞車限制（[`docs/limits-that-stay-on.zh-TW.md`](docs/limits-that-stay-on.zh-TW.md)）。
 
 可用 Python 3 或 Node.js 離線執行附錄驗算程式：
 
@@ -89,4 +90,8 @@ python3 -B tools/check.py
 2. 在 GitHub 專案的 **Settings -> Pages -> Deploy from a branch** 選擇 `gh-pages` 與 `/ (root)`。
 3. 部署後開啟雙語首頁，抽測語言切換、圖片與 `questions.html#dual-trust`、`framework.html#adoption`、`essays.html#essay-22`、`lab.html#ranking`、`spec.html#section-11`、`spec-v02.html#section-12`、`spec-v03.html#section-9` 等既有錨點，確保舊連結持續有效。
 
-Copyright (c) 2026 Ian (ianTPE). AI Socket Original Research. All rights reserved.
+## 獨立研究聲明與授權條款
+
+**獨立個人研究聲明**：AI Socket 為作者 Ian（`ianTPE`）於 2026 年 12 月獨立構思與完成之個人研究，未受任何雇主、客戶或機構資助或指示，亦不代表任何現任或未來任職機構之立場或資產。
+
+Copyright (c) 2026 Ian (ianTPE). AI Socket Original Research. 本專案依 [CC BY-NC-ND 4.0](LICENSE)（姓名標示—非商業性—禁止改作 4.0 國際）公開供閱讀與引用；商業使用與改作權利均由作者保留。

@@ -2,7 +2,9 @@
 
 [English](architecture-stress-test.md)
 
-**研究報告 · 2026-12-27 · 第二版：已獲 agy、Codex、Kimi、Kilo 交叉複核（見第 7 節），未經法律專業人士複核**
+**作者** Ian (ianTPE) · **研究報告 · 2026-12-27 · 第二版：已獲 agy、Codex、Kimi、Kilo 交叉複核（見第 7 節），未經法律專業人士複核**
+
+Copyright (c) 2026 Ian (ianTPE). AI Socket Original Research. Licensed under CC BY-NC-ND 4.0.
 
 **題目**：agy 擬定 28 案。**分析與裁決**：Claude。**第二輪審閱**：Codex、Kimi、Kilo，由 agy 提問與彙整。**受測版本**：`main` 的 `aaeae0c`，以 [`zh-tw/framework.html`](../zh-tw/framework.html) 與 [`spec` v0.1](../spec/ai-socket-evidence-verification-v0.1.zh-TW.md) 的現行文字為準。第 8 節另以 `18＋1` 版本（`b41ffa5`）測試 16 個新領域。
 

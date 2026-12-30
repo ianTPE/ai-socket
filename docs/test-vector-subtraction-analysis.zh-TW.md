@@ -1,7 +1,9 @@
 # 測試向量覆蓋與減法診斷
 [English primary edition](test-vector-subtraction-analysis.md)
 
-**研究報告 · 2026-12-27 · 第一版，未經法律專業人士複核**
+**作者** Ian (ianTPE) · **研究報告 · 2026-12-27 · 第一版，未經法律專業人士複核**
+
+Copyright (c) 2026 Ian (ianTPE). AI Socket Original Research. Licensed under CC BY-NC-ND 4.0.
 
 **目的**：先把測試案例加到一千組以上，再用這張測試網判斷規格、插座與網站各有哪些地方可以刪。本報告只列清單，沒有動手刪減。
 **對象**：[規格 v0.1](../spec/ai-socket-evidence-verification-v0.1.zh-TW.md)、[規格 v0.2](../spec/ai-socket-governance-and-succession-v0.2.zh-TW.md)、[架構頁](../zh-tw/framework.html)、[首頁](../zh-tw/index.html)與[案例頁](../zh-tw/questions.html)。

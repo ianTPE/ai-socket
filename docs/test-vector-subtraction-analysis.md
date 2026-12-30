@@ -2,7 +2,9 @@
 
 **Primary text** English · [Traditional Chinese (繁體中文)](test-vector-subtraction-analysis.zh-TW.md)
 
-**Research report · 2026-12-27 · First edition, not yet reviewed by legal professionals**
+**Author** Ian (ianTPE) · **Research report · 2026-12-27 · First edition, not yet reviewed by legal professionals**
+
+Copyright (c) 2026 Ian (ianTPE). AI Socket Original Research. Licensed under CC BY-NC-ND 4.0.
 
 **Purpose** We expanded the test suite to more than 1,000 cases, then used it to assess what we could remove from the specifications, socket descriptions and website. This report lists candidates for removal. We have made no cuts.<br>
 **Scope** [AI Socket Evidence Verification v0.1](../spec/ai-socket-evidence-verification-v0.1.md), [AI Socket Governance and Succession v0.2](../spec/ai-socket-governance-and-succession-v0.2.md), the [architecture page](../framework.html), the [home page](../index.html) and the [cases page](../questions.html).

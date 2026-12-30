@@ -1,5 +1,5 @@
 // AI Socket Governance and Succession v0.2 — independent Node.js evaluator.
-// Copyright (c) 2026 Ian (ianTPE). AI Socket Original Research. All rights reserved.
+// Copyright (c) 2026 Ian (ianTPE). AI Socket Original Research. Licensed under CC BY-NC-ND 4.0.
 import { readFileSync } from 'node:fs';
 import { pathToFileURL } from 'node:url';
 

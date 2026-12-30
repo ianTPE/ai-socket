@@ -1,6 +1,8 @@
 # Your AI agent changed. Should the new one send the request again?
 
-[繁體中文](agent-continuity-v0.4.zh-TW.md) · 2026-12-28 · Cross-agent task continuity and follow-up · Research candidate for v0.4 · Previous round `8eac233`
+[繁體中文](agent-continuity-v0.4.zh-TW.md) · **Author** Ian (ianTPE) · 2026-12-28 · Cross-agent task continuity and follow-up · Working research note (uses 2056 as an initial 30-year horizon, rounded to 2060 on the main site)
+
+Copyright (c) 2026 Ian (ianTPE). AI Socket Original Research. Licensed under CC BY-NC-ND 4.0.
 
 ## 1. The missing workshop refund
 

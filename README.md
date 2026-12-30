@@ -39,6 +39,7 @@ Three dated verification drafts and one ranking exercise record how the project 
 - **[v0.2 Governance and Succession](spec-v02.html)** ([English source](spec/ai-socket-governance-and-succession-v0.2.md) · [Traditional Chinese](spec/ai-socket-governance-and-succession-v0.2.zh-TW.md) · [47-case stress test](docs/architecture-stress-test.md) · [subtraction report](docs/test-vector-subtraction-analysis.md)) — Tests principal status changes (insolvency, guardianship, death, merger, trustee replacement), multi-signer thresholds and conflicted signers for Sockets ⑰ and ⑱. Checked against [122 positive cases and 72 malformed inputs](spec/test-vectors-v0.2.json), plus an [extended set](spec/test-vectors-v0.2-extended.json) of 1,081 positive cases and 214 malformed inputs.
 - **[v0.3 Data Custody and Portability](spec-v03.html)** ([English source](spec/ai-socket-data-custody-and-portability-v0.3.md) · [Traditional Chinese](spec/ai-socket-data-custody-and-portability-v0.3.zh-TW.md)) — Tests separation among storing, reading, using and presenting data, ensuring backup recovery does not revive revoked grants, comparing recovered versions against last confirmed deposits, and flagging disclosed common control across [53 positive cases and 30 malformed inputs](spec/test-vectors-v0.3.json).
 - **[Ranking Exercise (`lab.html`)](lab.html#ranking)** — Exhaustively enumerates 81 scoring combinations on four photography classes to illustrate candidate filtering and inference-adoption toggles without network calls.
+- **Additional working notes in `docs/`** — Earlier December 2026 reasoning notes and offline scripts exploring custodian migration under a 30-year horizon ([`docs/portability-2056.md`](docs/portability-2056.md)), cross-agent refund continuity ([`docs/agent-continuity-v0.4.md`](docs/agent-continuity-v0.4.md)) and approval-prompt fatigue ([`docs/limits-that-stay-on.md`](docs/limits-that-stay-on.md)).
 
 Run individual scratchpad verifiers offline with Python 3 or Node.js:
 
@@ -89,4 +90,8 @@ In `ianTPE/ai-socket`, keep sources, research notes and tools on `main`, and pub
 2. In **Settings -> Pages -> Deploy from a branch**, select `gh-pages` and `/ (root)`.
 3. After deployment, test both homepages, language switches, images, and links to `questions.html#dual-trust`, `framework.html#adoption`, `essays.html#essay-22`, `lab.html#ranking`, `spec.html#section-11`, `spec-v02.html#section-12` and `spec-v03.html#section-9` in both languages. Preserve relative paths and existing anchors so shared links keep working.
 
-Copyright (c) 2026 Ian (ianTPE). AI Socket Original Research. All rights reserved.
+## Independent research & license
+
+**Independent personal research:** AI Socket was conceived and written independently by Ian (`ianTPE`) in December 2026 without funding, resources or direction from any employer, client or institution, and does not represent the views or assets of any current or future employer.
+
+Copyright (c) 2026 Ian (ianTPE). AI Socket Original Research. Released for public reading and citation under [CC BY-NC-ND 4.0](LICENSE) (Creative Commons Attribution-NonCommercial-NoDerivatives 4.0 International; commercial use and derivative works reserved).

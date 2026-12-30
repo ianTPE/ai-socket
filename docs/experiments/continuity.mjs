@@ -1,4 +1,5 @@
 // Second implementation of the decision rules for normalized lab inputs only.
+// Copyright (c) 2026 Ian (ianTPE). AI Socket Original Research. Licensed under CC BY-NC-ND 4.0.
 // python3 -B docs/experiments/continuity.py --cases | node docs/experiments/continuity.mjs
 import assert from "node:assert/strict"
 import { readFileSync } from "node:fs"

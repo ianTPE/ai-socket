@@ -15,6 +15,7 @@ from preview import FILES, NAV_PAGES, PAGES, PREFIX, ROOT, SITE_PAGES, Preview
 
 
 LANGUAGES = {"": "en", "zh-tw/": "zh-Hant-TW"}
+ARCHIVE_DOI = "https://doi.org/10.5281/zenodo.25789427"
 PRODUCT_SOURCES = {"about.fb.com", "muse.ai", "support.google.com"}
 SPEC_SOURCES = {"datatracker.ietf.org", "agentliaisonprotocol.org", "github.com"}
 TIMESTAMP_REFERENCES = {"https://opentimestamps.org/", "https://www.rfc-editor.org/rfc/rfc3161.html"}
@@ -151,7 +152,7 @@ class Page(HTMLParser):
             # External material is only a source that readers can open. Every loaded asset must be local.
             url = urlsplit(attrs["href"])
             allowed = SPECS[self.name][2] if self.name in SPECS else PRODUCT_SOURCES
-            listed = url.geturl() in PAGE_REFERENCES.get(self.name, ())
+            listed = url.geturl() == ARCHIVE_DOI or url.geturl() in PAGE_REFERENCES.get(self.name, ())
             assert listed or (url.netloc in allowed and url.path), url
             self.sources.append(attrs["href"])
         elif tag in ("a", "link"):
@@ -218,6 +219,7 @@ def check_site():
             assert page.ids == pages[PREFIX + other + name].ids, name
             assert page.nav == ["./" + item for item in NAV_PAGES], page.path
             assert page.current == (["./" + name] if name in NAV_PAGES else []), page.path
+            assert ARCHIVE_DOI in page.sources, page.path
         check_edition(localized, lang)
     check_moved_cases()
     print(f"{len(pages)} pages passed, with {links:,} internal links and asset references, including {anchors} anchor links.")
@@ -329,7 +331,7 @@ def check_spec(page, lang):
     source, count, sources = SPECS[page.name]
     assert page.sections == [f"section-{n}" for n in range(1, count + 1)]
     assert all("#" + section in page.links for section in page.sections)
-    assert {urlsplit(url).netloc for url in page.sources} == sources
+    assert {urlsplit(url).netloc for url in page.sources} == sources | {"doi.org"}
     switch = (ROOT / page.path.removeprefix(PREFIX)).read_text(encoding="utf-8").split(
         '<div class="spec-switch"', 1)[1].split('</div>', 1)[0]
     assert re.findall(r'<a href="\./([^"]+)" aria-current="page">', switch) == [page.name], page.path

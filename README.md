@@ -1,5 +1,7 @@
 [Traditional Chinese README](README.zh-TW.md) · [English website](https://iantpe.github.io/ai-socket/) · [Traditional Chinese website](https://iantpe.github.io/ai-socket/zh-tw/)
 
+[![DOI](https://zenodo.org/badge/DOI/10.5281/zenodo.25789427.svg)](https://doi.org/10.5281/zenodo.25789427)
+
 # AI Socket — Looking Back at Today from 2060
 
 [Overview](https://iantpe.github.io/ai-socket/) · [15 Future Cases](https://iantpe.github.io/ai-socket/questions.html) · [18 + 1 Safeguard Boundaries](https://iantpe.github.io/ai-socket/framework.html) · [22 Working Essays](https://iantpe.github.io/ai-socket/essays.html) · [Verification Appendix](https://iantpe.github.io/ai-socket/spec.html)
@@ -93,5 +95,7 @@ In `ianTPE/ai-socket`, keep sources, research notes and tools on `main`, and pub
 ## Independent research & license
 
 **Independent personal research:** AI Socket was conceived and written independently by Ian (`ianTPE`) in December 2026 without funding, resources or direction from any employer, client or institution, and does not represent the views or assets of any current or future employer.
+
+**Permanent archive (`v2026.12`):** [DOI: 10.5281/zenodo.25789427](https://doi.org/10.5281/zenodo.25789427) (archived on Zenodo on December 30, 2026).
 
 Copyright (c) 2026 Ian (ianTPE). AI Socket Original Research. Released for public reading and citation under [CC BY-NC-ND 4.0](LICENSE) (Creative Commons Attribution-NonCommercial-NoDerivatives 4.0 International; commercial use and derivative works reserved).

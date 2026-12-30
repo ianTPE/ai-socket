@@ -1,5 +1,7 @@
 [English README](README.md) · [繁體中文網站](https://iantpe.github.io/ai-socket/zh-tw/) · [English website](https://iantpe.github.io/ai-socket/)
 
+[![DOI](https://zenodo.org/badge/DOI/10.5281/zenodo.25789427.svg)](https://doi.org/10.5281/zenodo.25789427)
+
 # AI Socket｜從 2060 年往回看今天
 
 [首頁總覽](https://iantpe.github.io/ai-socket/zh-tw/) · [15 個未來案例](https://iantpe.github.io/ai-socket/zh-tw/questions.html) · [18＋1 道防範邊界](https://iantpe.github.io/ai-socket/zh-tw/framework.html) · [22 篇思考隨筆](https://iantpe.github.io/ai-socket/zh-tw/essays.html) · [驗算附錄](https://iantpe.github.io/ai-socket/zh-tw/spec.html)
@@ -93,5 +95,7 @@ python3 -B tools/check.py
 ## 獨立研究聲明與授權條款
 
 **獨立個人研究聲明**：AI Socket 為作者 Ian（`ianTPE`）於 2026 年 12 月獨立構思與完成之個人研究，未受任何雇主、客戶或機構資助或指示，亦不代表任何現任或未來任職機構之立場或資產。
+
+**永久封存紀錄（`v2026.12`）**：[DOI: 10.5281/zenodo.25789427](https://doi.org/10.5281/zenodo.25789427)（於 2026 年 12 月 30 日封存於 Zenodo）。
 
 Copyright (c) 2026 Ian (ianTPE). AI Socket Original Research. 本專案依 [CC BY-NC-ND 4.0](LICENSE)（姓名標示—非商業性—禁止改作 4.0 國際）公開供閱讀與引用；商業使用與改作權利均由作者保留。

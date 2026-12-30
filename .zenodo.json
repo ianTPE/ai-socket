@@ -2,10 +2,10 @@
   "title": "AI Socket: Looking Back at Today from 2060 — Safeguard Boundaries and Institutional Gaps for Ubiquitous AI Agents",
   "upload_type": "publication",
   "publication_type": "workingpaper",
-  "description": "<p>AI Socket is independent personal research by Ian (ianTPE), completed in December 2026 without employer, client, or institutional funding. Rather than proposing a commercial software product or protocol system, it borrows the roughly thirty-year historical timescale of household electrical plug standardization (1904–1931) to compare 2026 first-generation AI agents (such as Muse, ChatGPT dot, and Grok Bot) against hypothetical 2060 scenarios across 15 everyday and organizational cases. From these comparisons it maps 18 + 1 safeguard boundaries covering consent, pre-filtering, social ambiguity, separation of action from data custody, cross-agent task handoffs, and natural-person or legal-entity life cycles (insolvency, guardianship, bereavement, and collective fiduciary governance), accompanied by reproducible consistency scratchpads (v0.1–v0.3) and working notes.</p>",
+  "description": "<p>AI Socket is independent personal research by Ian Chou (ianTPE), completed in December 2026 without employer, client, or institutional funding. Rather than proposing a commercial software product or protocol system, it borrows the roughly thirty-year historical timescale of household electrical plug standardization (1904–1931) to compare 2026 first-generation AI agents (such as Muse, ChatGPT dot, and Grok Bot) against hypothetical 2060 scenarios across 15 everyday and organizational cases. From these comparisons it maps 18 + 1 safeguard boundaries covering consent, pre-filtering, social ambiguity, separation of action from data custody, cross-agent task handoffs, and natural-person or legal-entity life cycles (insolvency, guardianship, bereavement, and collective fiduciary governance), accompanied by reproducible consistency scratchpads (v0.1–v0.3) and working notes.</p>",
   "creators": [
     {
-      "name": "Ian (ianTPE)"
+      "name": "Chou, Ian"
     }
   ],
   "access_right": "open",

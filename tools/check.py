@@ -29,6 +29,8 @@ SPECS = {
 # Extra full URLs allowed on individual pages.
 PAGE_REFERENCES = {
     "index.html": {
+        "https://www.sparkmuseum.org/the-story-of-the-invention-of-the-electrical-plug/",
+        "https://www2.census.gov/library/publications/1975/compendia/hist_stats_colonial-1970/hist_stats_colonial-1970p2-chS.pdf#page=17",
         "https://about.fb.com/news/2026/12/muse-network-connect-your-muses-and-get-more-done-together/",
         "https://openai.com/index/introducing-dots/",
         "https://docs.grok.com/grok-bot/overview",
@@ -215,7 +217,7 @@ def check_site():
             assert page.switches == [(target, LANGUAGES[other], LANGUAGES[other])], page.path
             assert page.ids == pages[PREFIX + other + name].ids, name
             assert page.nav == ["./" + item for item in NAV_PAGES], page.path
-            assert page.current == ["./spec.html" if name in SPECS else "./" + name], page.path
+            assert page.current == (["./" + name] if name in NAV_PAGES else []), page.path
         check_edition(localized, lang)
     check_moved_cases()
     print(f"{len(pages)} pages passed, with {links:,} internal links and asset references, including {anchors} anchor links.")
@@ -246,15 +248,15 @@ def check_socket_names(folder):
 
 
 def check_home(page, folder):
-    """The home page introduces the project, links to every part of the site and states the test totals correctly."""
+    """Both editions connect the history of plugs to a 2060 scenario and link to the rest of the site."""
+    assert page.sections == ["gaps", "why", "results"], (page.path, page.sections)
     assert page.tags.count("section") == 4, page.path
     assert PAGE_REFERENCES["index.html"] <= set(page.sources), page.path
     assert HOME_TARGETS <= {link.split("#")[0] for link in page.main_links}, page.path
     assert {"./questions.html#hotel", "./questions.html#custody", "./framework.html#responsibilities",
             "./framework.html#sockets", "./framework.html#portability"} <= set(page.main_links), page.path
     text = (ROOT / (folder + "index.html")).read_text(encoding="utf-8")
-    for total in (sum(suite[2] for suite in VECTOR_SUITES), sum(suite[3] for suite in VECTOR_SUITES)):
-        assert f" {total:,} " in text, (page.path, total)
+    assert "2060" in text, page.path
 
 
 def check_cases(page, folder):
@@ -269,7 +271,8 @@ def check_cases(page, folder):
     for number, (anchor, case) in enumerate(zip(CASE_ANCHORS, cases), 1):
         heading = re.search(r'<h3 id="([\w-]+)">\D+(\d\d)', case)
         assert heading and heading.groups() == (anchor, f"{number:02}"), (path, number)
-        for part in ('<div class="exchange">', '<details class="case-checks"', '<ol class="steps">', '<p class="related">'):
+        for part in ('<div class="era-compare">', '<div class="era today">', '<div class="era future">',
+                     '<p class="era-diff">', '<details class="case-checks"', '<ol class="steps">', '<p class="related">'):
             assert case.count(part) == 1, (path, anchor, part)
         assert case.count("<li>") == 3, (path, anchor)
     # The two-traveler test belongs to Case 05, and the stories never point back to the home page.
@@ -393,6 +396,10 @@ def check_vectors(runs):
         suite = json.loads((ROOT / "spec" / name).read_text(encoding="utf-8"))
         assert (len(suite["cases"]), len(suite.get("malformed", []))) == (cases, malformed), name
     totals = [sum(row[i] for row in VECTOR_SUITES) for i in (2, 3)]
+    for readme in ("README.md", "README.zh-TW.md"):
+        doc = (ROOT / readme).read_text(encoding="utf-8")
+        for total in totals:
+            assert f"{total:,}" in doc, (readme, total)
     print(f"All test vectors passed: {totals[0]:,} positive cases and {totals[1]} malformed inputs.")
 
 

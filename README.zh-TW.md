@@ -1,128 +1,92 @@
 [English README](README.md) · [繁體中文網站](https://iantpe.github.io/ai-socket/zh-tw/) · [English website](https://iantpe.github.io/ai-socket/)
 
-# AI Socket｜AI 插座
+# AI Socket｜從 2060 年往回看今天
 
-[生活案例](https://iantpe.github.io/ai-socket/zh-tw/questions.html) · [研究架構](https://iantpe.github.io/ai-socket/zh-tw/framework.html) · [互動實驗](https://iantpe.github.io/ai-socket/zh-tw/lab.html) · [證據查驗規格 v0.1](https://iantpe.github.io/ai-socket/zh-tw/spec.html) · [治理與接續規格 v0.2](https://iantpe.github.io/ai-socket/zh-tw/spec-v02.html) · [資料自主保管與遷移規格 v0.3](https://iantpe.github.io/ai-socket/zh-tw/spec-v03.html) · [隨筆導讀](https://iantpe.github.io/ai-socket/zh-tw/essays.html)
+[首頁總覽](https://iantpe.github.io/ai-socket/zh-tw/) · [15 個未來案例](https://iantpe.github.io/ai-socket/zh-tw/questions.html) · [18＋1 道防範邊界](https://iantpe.github.io/ai-socket/zh-tw/framework.html) · [22 篇思考隨筆](https://iantpe.github.io/ai-socket/zh-tw/essays.html) · [驗算附錄](https://iantpe.github.io/ai-socket/zh-tw/spec.html)
 
-AI Socket 是 Ian 的獨立研究，探討 AI 代理人之間的共同規則。往後個人和公司都可能有自己的 AI，替自己溝通、訂約、辦事。這項研究要回答：誰有權替本人作主、哪些紀錄應該讓雙方和第三方都能查驗、更換服務商或原公司歇業時怎麼帶走收據，並劃清哪些事能由軟體查驗、哪些事須交給契約和法律。[首頁](zh-tw/index.html)用一頁介紹整個專案。
+## 為什麼是 2060 年？
 
-你應該能分別選擇 AI 小幫手和資料保管人。資料可以自己保管，也可以交給獨立機構。[插座 ⑭](zh-tw/framework.html#portability) 探討如何只換其中一方，保留另一方。
+1926 年，美國[近六成住宅通了電](https://www2.census.gov/library/publications/1975/compendia/hist_stats_colonial-1970/hist_stats_colonial-1970p2-chS.pdf#page=17)，不同廠牌的插頭已大致通用。從 Harvey Hubbell 在 1904 年取得可分離式插頭專利，到 1931 年牆上插座普及，這段[插頭與插座的發展史](https://www.sparkmuseum.org/the-story-of-the-invention-of-the-electrical-plug/)跨了約 27 年。
 
-## 飯店當初答應了什麼？
+**如果也給 AI 三十年呢？** AI Socket 是 Ian 的獨立研究，**並不是要研發一套待商用的軟體系統**。[首頁](zh-tw/index.html)借用這段歷史的時間尺度，想像到了 2060 年，請 AI 替你辦事就像用電一樣平常，再回頭看 2026 年有哪些共同規則與制度邊界值得現在就談。AI 可能走得更快、更慢，或走向不同的未來。
 
-想像你請自己的 AI 聯絡飯店的 AI，訂一間去 San Jose 出差要住的房間。你的 AI 說每晚 280 美元，房費已預付，最晚在入住前 72 小時取消可以全額退款。離入住還有兩週，你請它取消，飯店的 AI 卻說不能退。
+## 為什麼叫 AI Socket？
 
-你手上有兩個說法，以及一份只有日期和房價的摘要。**你能取回當時的紀錄，交給自己信任的人查證嗎？**
+換個廠牌的電風扇，家裡原有的插座還能用。換一家 AI 公司呢？假設新竹一家五人公司替你管理 AI，另一家機構保管你的行事曆與收據。小公司歇業後，你能否只換 AI，讓新代理人接著追一筆還沒退完的款項？
 
-[這個假想案例](zh-tw/questions.html#hotel)是**十五個日常與商業案例**的第一案。全部案例集中在同一頁，依「訂單與付款」「日常幫忙」「誰訂規則」「誰能作主」分成四組（訂房退費、咖啡邀約、折疊鍵盤、五個便當、機場改道、換商追款、盜刷止血、排序驟降、手機摔壞、停業命令、破產接管、失智監護、身故繼承、雙信託交易、會議室），完整涵蓋 18＋1 個插座。雙方的收據可以用來核對各自確認過哪些條件，飯店的訂單則記下系統實際訂了哪種方案。兩者都可能缺漏。只憑 AI 的轉述，無法判斷該不該退款。
+每個「插座」代表一道責任邊界。研究會追問誰有權替你辦事、誰能保管和閱讀紀錄、哪些事實可以查驗，以及哪些爭議仍須由契約、監理與法院處理。
 
-假設替你管理個人 AI 的是新竹一家五人公司，你可以另選機構保管收據，也可以找別人查驗。即使原來的公司歇業，仍希望你能只帶走與這筆爭議有關的資料。這是研究目標。
+## 從假想的 2060 年，回頭問今天的五個問題
 
-## 從哪裡開始閱讀
+1. **點頭與事前篩選** — Passkey 與數位簽章能證明「動作出自哪個帳號」，卻不能證明本人親自看過最終條件。今天的慣例很少區分「本人點頭」與「AI 照長期規則代答」（[案例 02：咖啡邀約](zh-tw/questions.html#coffee)），也查不到進入比較前 AI 先悄悄濾掉了哪些選項（[邊界 ⑮](zh-tw/framework.html#socket-15)）。
+2. **協商與社交模糊** — 跨代理通訊協定能交換任務狀態，但人類不會為了約半小時而攤開家人的回診紀錄，也不願被迫在協定裡標明「我是真沒空，還是不想見你」（[第一句私話](zh-tw/questions.html#first)）；臨時改心意與外部訂位之間的時間差，也需要明確的緊急斷路（[邊界 ⑧](zh-tw/framework.html#socket-08)）。
+3. **辦事與保管分家** — 使用者能否自管資料或另選保管人？授權保管時，能否保留閱讀權？復原舊備份後，怎麼確保已撤回的舊權限不會跟著恢復（[邊界 ⑭](zh-tw/framework.html#portability)）？
+4. **半途交接與雙邊對帳** — 想像你的 AI 回報 San Jose 出差訂房在入住前 72 小時可全額退費，兩週前取消時飯店 AI 卻拒絕退款（[案例 01：訂房退費](zh-tw/questions.html#hotel)），或是退款退到一半原本的 AI 公司歇業了（[案例 06：換商追款](zh-tw/questions.html#handoff)）。如果沒有任何一家平台同時握有兩邊紀錄，單方對話截圖就對不出真相，雙方須各自留存可局部揭露的收據（[邊界 ⑥](zh-tw/framework.html#socket-06)）；換新 AI 接手未結款項時也需要對稱的狀態核對，才不會重複扣款或漏追差額（[邊界 ⑫](zh-tw/framework.html#socket-12)）。
+5. **人與組織的生老病死** — 在數十年間，人會失智、身故或由家人共管，公司會破產、合併或發生雙信託利益衝突（[案例 11–14](zh-tw/questions.html#insolvency-takeover)）。制度需要治理權接續機制來擋下失效舊憑證、移交帳務並預設封存私人記憶（[邊界 ⑰ 與 ⑱](zh-tw/framework.html#sockets)），同時保留不用 AI 時的人工管道（[邊界 ⑨](zh-tw/framework.html#socket-09)）。
 
-- [十五個生活案例與未解問題](zh-tw/questions.html#cases)每個故事只寫一次，後面接三步查證：該向誰要哪些紀錄，哪些事須由契約和制度處理。另有 [Muse 雙帳號單次實測紀要](zh-tw/spec.html#section-8)。
-- [18＋1 插座正式定義](zh-tw/framework.html#sockets)說明每個插座的適用範圍，並各附一個案例。⑰「主體變動與治理權接續」與 ⑱「治理資格與集體決議」是待驗證的提案。[整體架構](zh-tw/framework.html#blueprint)定義主體與角色，自然人與法人適用同一套對稱模型，並區分哪些事項可由軟體檢查、哪些須由法律與制度配合。跨層標準治理架構（＋1）涵蓋標準版本、公開測試與查驗成本。
-- [攝影課排序實驗](zh-tw/lab.html#ranking)讓你親手改變排序器能用的資料。[三輯 22 篇導讀](zh-tw/essays.html#contents)保留問題的研究脈絡。
-- [收據保管與時間存證](zh-tw/questions.html#custody)討論鏈下保管原文、區塊鏈或時間戳記機構提供存證等選項。數位指紋無法還原遺失的收據，存證也無法單獨證明飯店同意過。v0.1 尚未實作這些存證方式。
+## 網站閱讀結構
 
-## AI Socket 證據查驗規格 v0.1
+- **[首頁總覽（`zh-tw/index.html`）](zh-tw/index.html)** — 從插頭通用的歷史談起，並排比較假想的 2060 年和 2026 年的做法。
+- **[15 個「2026 第一代 AI vs. 2060」案例（`zh-tw/questions.html`）](zh-tw/questions.html#cases)** — 依「訂單與付款」「日常幫忙」「誰訂規則」「誰能作主」分成四組共十五個日常與組織情境（訂房退費、咖啡邀約、折疊鍵盤、五個便當、機場改道、換商追款、盜刷止血、排序驟降、手機摔壞、停業命令、破產接管、失智監護、身故繼承、雙信託交易、會議室）。每案並排比較「2026 年用 Muse、ChatGPT dot、Grok Bot 這一代小幫手是什麼情況」與「假如 2060 年 AI 像電力一樣普及，哪些做法還管用」，再點出三個往回看的方向；另收錄[收據保管與時間存證](zh-tw/questions.html#custody)、私密資訊、衍生記憶與社交模糊討論。
+- **[18＋1 道防範邊界（`zh-tw/framework.html`）](zh-tw/framework.html#sockets)** — 自然人與法人共用的對稱角色定義、五個治理作用域、18 道防範邊界與跨層標準治理原則（＋1）、六項爭端取捨、四種授權維度與 48 個邊界檢查項。
+- **[22 篇思考隨筆（`zh-tw/essays.html`）](zh-tw/essays.html#contents)** — 分三輯保留這份研究如何從「兩個私人 AI 替主人喬出半小時」出發，一步步追問到記憶、推論與決定權邊界的思考過程。
 
-[繁體中文網頁](zh-tw/spec.html) · [英文網頁](spec.html)
+## 驗算附錄：邏輯自洽草稿
 
-[英文主版](spec/ai-socket-evidence-verification-v0.1.md) 與[完整繁體中文版](spec/ai-socket-evidence-verification-v0.1.zh-TW.md) 是從整體架構抽出的第一份可機械查驗規格，分開查驗登記憑證的答覆與獨立確認流程的佐證，並檢查 AI 的回報是否超出當時可取得的證據。執行 `python3 -B spec/verify.py` 即可離線驗算 [19 個測試案例](spec/test-vectors-v0.1.json)、打亂紀錄順序及重複加入紀錄。全站驗證也會執行這套檢查。程式以來源已驗證、格式已整理的資料為前提，無法驗證原始簽章，也無法判斷按下核准的是誰。
+三份驗算草稿與一個排序算例記錄了這份研究如何測試假設。Python 與 JavaScript 兩套程式結果一致，只表示它們對這些輸入得出了相同的判讀。這些結果無法證明未來會怎麼發展，也不構成法律意見。
 
-[擴充測試集](spec/test-vectors-v0.1-extended.json)另有 209 組正向案例與 51 組錯誤輸入，原本的 V01–V19 維持不變。
+- **[v0.1 核准證據驗算](zh-tw/spec.html)**（[英文主版](spec/ai-socket-evidence-verification-v0.1.md) · [繁體中文版](spec/ai-socket-evidence-verification-v0.1.zh-TW.md)，第 8 節附 2026-12-25 Muse 雙帳號單次實測紀要）— 分開檢驗登記憑證答覆與獨立確認流程佐證，標出超出當時證據的轉述；附 [19 組基礎案例](spec/test-vectors-v0.1.json)與 [209 組正向／51 組錯誤輸入的擴充集](spec/test-vectors-v0.1-extended.json)。
+- **[v0.2 治理與接續驗算](zh-tw/spec-v02.html)**（[英文主版](spec/ai-socket-governance-and-succession-v0.2.md) · [繁體中文版](spec/ai-socket-governance-and-succession-v0.2.zh-TW.md) · [47 案架構壓力測試](docs/architecture-stress-test.zh-TW.md) · [覆蓋與減法診斷](docs/test-vector-subtraction-analysis.zh-TW.md)）— 驗算破產、監護、身故、合併、更換受託人、多人連署與利益衝突迴避（對應邊界 ⑰ 與 ⑱）；附 [122 組正向／72 組錯誤輸入](spec/test-vectors-v0.2.json)與 [1,081 組正向／214 組錯誤輸入的擴充集](spec/test-vectors-v0.2-extended.json)。
+- **[v0.3 保管與遷移驗算](zh-tw/spec-v03.html)**（[英文主版](spec/ai-socket-data-custody-and-portability-v0.3.md) · [繁體中文版](spec/ai-socket-data-custody-and-portability-v0.3.zh-TW.md)）— 驗算保管、閱讀、使用與出示四權分離、備份復原不復活已撤權限、復原版本比對與共同控制揭露；附 [53 組正向／30 組錯誤輸入](spec/test-vectors-v0.3.json)。
+- **[排序算例（`zh-tw/lab.html`）](zh-tw/lab.html#ranking)** — 以四堂攝影課窮舉 81 組評分組合，離線說明候選篩選與推論採用權切換的差異。
 
-```sh
-python3 -B spec/verify.py spec/test-vectors-v0.1-extended.json
-node spec/verify.mjs spec/test-vectors-v0.1-extended.json
-```
-
-## AI Socket 治理與接續規格 v0.2（草案）
-
-[繁體中文網頁](zh-tw/spec-v02.html) · [英文網頁](spec-v02.html)
-
-[英文主版](spec/ai-socket-governance-and-succession-v0.2.md) · [完整繁體中文版](spec/ai-socket-governance-and-succession-v0.2.zh-TW.md) · [測試向量](spec/test-vectors-v0.2.json)
-
-v0.1 假設本人一直存在，簽署的人也有權決定。v0.2 處理這些假設不成立的情況，例如破產、監護、死亡、合併、更換受託人，以及決定須由多人簽署或涉及利益衝突。它對應插座 ⑰ 與 ⑱，兩者都是待驗證的提案。兩者的由來見 47 案的[架構壓力測試報告](docs/architecture-stress-test.zh-TW.md)（[英文版](docs/architecture-stress-test.md)）。
-
-測試向量包含 122 組正向案例與 72 組必須拒絕的錯誤輸入。兩套獨立撰寫的查驗程式會各自執行全部測試，並檢查紀錄順序、重複紀錄與無關欄位都不影響結果。
+可用 Python 3 或 Node.js 離線執行附錄驗算程式：
 
 ```sh
-python3 -B spec/verify_v02.py
-node spec/verify_v02.mjs
-```
-
-[擴充測試集](spec/test-vectors-v0.2-extended.json)另有 1,081 組正向案例與 214 組錯誤輸入。[覆蓋與減法診斷報告](docs/test-vector-subtraction-analysis.zh-TW.md)（[英文版](docs/test-vector-subtraction-analysis.md)）說明測試保護了什麼、沒有保護什麼，以及最小核心案例。
-
-```sh
-python3 -B spec/verify_v02.py spec/test-vectors-v0.2-extended.json
-node spec/verify_v02.mjs spec/test-vectors-v0.2-extended.json
-```
-
-兩套程式結果一致，表示規格可以被一致地實作，不表示規則合法或已涵蓋所有情況。本草案補充 v0.1，不取代 v0.1，也不構成法律意見。
-
-## AI Socket 資料自主保管與遷移規格 v0.3（草案）
-
-[繁體中文網頁](zh-tw/spec-v03.html) · [英文網頁](spec-v03.html)
-
-[英文主版](spec/ai-socket-data-custody-and-portability-v0.3.md) · [完整繁體中文版](spec/ai-socket-data-custody-and-portability-v0.3.zh-TW.md) · [測試向量](spec/test-vectors-v0.3.json)
-
-受託保管密封收據，就可以打開來看嗎？保管授權只涵蓋保管。v0.3 草案依據另行核實的現行授權，逐項檢查誰可以保管、閱讀、使用或出示指定資料。復原備份也不能讓已撤回的權限重新生效。另外兩項查驗會比對實際復原的版本和最後確認存入的版本，並檢查業者揭露的資料中有無共同控制關係。結果取決於提供的紀錄，無法證明業者公正。
-
-兩套查驗器各自驗算六種情境中的 53 組案例，並拒絕 30 組錯誤輸入。
-
-```sh
+python3 -B spec/verify.py && python3 -B spec/verify.py spec/test-vectors-v0.1-extended.json
+python3 -B spec/verify_v02.py && python3 -B spec/verify_v02.py spec/test-vectors-v0.2-extended.json
 python3 -B spec/verify_v03.py
-node spec/verify_v03.mjs
+node spec/verify.mjs && node spec/verify_v02.mjs && node spec/verify_v03.mjs
 ```
 
 ## 本機預覽
 
-可以直接用瀏覽器開啟 `zh-tw/index.html`（繁中）或 `index.html`（英文）。若要模擬 GitHub Pages 的專案子路徑，請在專案根目錄執行下列指令。預覽工具只需要 Python 3 標準函式庫。
+可直接用瀏覽器開啟 `zh-tw/index.html` 或 `index.html`；若要模擬 GitHub Pages 子路徑，請在專案根目錄執行（僅需 Python 3 標準函式庫）：
 
 ```sh
 python3 tools/preview.py
 ```
 
-開啟[繁中首頁](http://127.0.0.1:8000/ai-socket/zh-tw/)或[英文首頁](http://127.0.0.1:8000/ai-socket/)，按 `Ctrl+C` 停止。連接埠若已被使用，可執行 `python3 tools/preview.py --port 8080`，改用指令輸出的網址。預覽只監聽本機，僅提供下表中的網頁和資產。
+開啟[繁中首頁](http://127.0.0.1:8000/ai-socket/zh-tw/)或[英文首頁](http://127.0.0.1:8000/ai-socket/)，按 `Ctrl+C` 停止；若連接埠忙碌可加上 `--port 8080`。預覽伺服器只監聽本機，僅提供白名單內的靜態檔案。
 
 | 檔案 | 用途 |
 | --- | --- |
-| `index.html` | 一頁介紹：AI Socket 是什麼、為什麼需要、目前的成果與界線，以及各類讀者從哪裡開始 |
-| `assets/cases.js` | 把首頁的舊書籤（`index.html#case-01` 至 `#case-14`、`#case-picker`、`#records`）轉到 `questions.html` 的對應案例 |
-| `framework.html` | 主體與角色的正式定義、五個治理作用域、18 個插座與跨層標準治理架構（＋1）、多家 AI 兩輪挑錯後的六項爭端取捨、四種授權與 48 個檢查項 |
-| `spec.html` | v0.1 證據查驗規格全文（共 11 節，含雙軸判讀、防超譯檢查與 2026-12-25 Muse 實測紀要） |
-| `spec-v02.html` | v0.2 治理與接續規格全文（共 12 節） |
-| `spec-v03.html` | v0.3 資料自主保管與遷移規格全文（共 9 節）。主選單的「規格」連到 v0.1，三份規格可在頁首互相切換 |
-| `lab.html`、`assets/lab.js` | 清單篩選、推論採用權切換與 81 組評分組合的窮舉驗算 |
-| `questions.html` | 十五個案例分成四組，每案包含故事、可展開的三步查證與相關插座。另有收據保管與存證、產品實測對照、私密資訊、衍生記憶與反推風險 |
-| `essays.html` | 分輯目錄與 22 篇導讀，可用 `#essay-01` 到 `#essay-22` 定位 |
-| `zh-tw/` | 上述八個 HTML 頁面的繁體中文版，共用根目錄的 `assets/` |
-| `assets/site.css`、`assets/mark.svg`、`assets/hero.webp` | 全站版面、手機與列印樣式、站台識別與首頁插圖 |
+| `index.html` | 插座普及的歷史、2060 對照 2026 的五個問題、插座邊界比喻與閱讀入口 |
+| `questions.html` | 四組共十五個「2026 第一代 AI（Muse / dot / Grok Bot）vs. 2060」並排對照案例與三個制度方向，另含收據保管、時間存證、私密資訊與社交模糊討論 |
+| `framework.html` | 自然人與法人對稱角色定義、五個治理作用域、18＋1 道防範邊界、六項取捨、四種授權維度與 48 個檢查項 |
+| `essays.html` | 三輯共 22 篇思考隨筆導讀（`#essay-01` 至 `#essay-22`） |
+| `spec.html`、`spec-v02.html`、`spec-v03.html` | 頁尾驗算附錄：v0.1 核准證據（11 節）、v0.2 治理與接續（12 節）、v0.3 保管與遷移（9 節） |
+| `lab.html`、`assets/lab.js` | 頁尾排序算例：清單篩選、推論採用權切換與 81 組評分組合窮舉 |
+| `assets/cases.js` | 將首頁舊案例書籤（`index.html#case-01` 至 `#case-14`、`#case-picker`、`#records`）轉向 `questions.html` |
+| `zh-tw/` | 上述八個 HTML 頁面的繁體中文版，共用根目錄 `assets/` |
+| `assets/site.css`、`assets/mark.svg`、`assets/hero.webp` | 全站響應式與列印樣式、站台識別與首頁插圖 |
 
-網站提供英文與繁體中文兩個版本，使用站內相對路徑和本機資產，無建置步驟、外部套件或追蹤器。關閉 JavaScript 仍可閱讀導讀、架構、規格與實驗結果。
+中英文網站皆使用相對路徑與本機資產，無建置步驟、外部套件或追蹤器；關閉 JavaScript 仍可完整閱讀各頁內容。
 
-## 驗證
+## 全站驗證
 
 ```sh
 python3 -B tools/check.py
 ```
 
-這個離線檢查涵蓋中英文共 16 頁與雙向語言切換，也會逐字比對 v0.1、v0.2、v0.3 三份規格的中英文網頁與各自的 Markdown 正文，確認案例分組與十五案的結構完整、舊案例書籤轉到正確位置、連往插座定義的文字與架構頁的正式名稱一致，並以 `spec/verify.py`、`spec/verify_v02.py` 與 `spec/verify_v03.py` 執行全部五份測試向量（1,484 組有效案例與 367 組錯誤輸入）。Node.js 版本須另外執行 `node spec/verify.mjs`、`node spec/verify_v02.mjs` 與 `node spec/verify_v03.mjs`。v0.1 與 v0.2 的擴充測試集請依上方指令執行。程式會在記憶體中向預覽程式送出 HTTP 請求，檢查子路徑、檔案回應、站內連結、錨點、18＋1 索引、導讀與檢查項數量，並用 Python 獨立枚舉課表和評分。外部資料來源只核對 HTTPS 網址與網域，不連線、不啟動瀏覽器。新增頁面或資產時，請同步更新 `tools/preview.py` 中的 `SITE_PAGES` 或 `FILES`。主選單項目則列在 `NAV_PAGES`。
-
-### 操作驗收
-
-1. 用手機和桌面寬度開啟中英文各頁，檢查導覽、語言切換與標題沒有被截斷。在案例頁從各組各跳到一個案例，打開三步查證。開啟 `index.html#case-11`，確認會跳到 `questions.html#insolvency-takeover`。在規格頁切換 v0.1、v0.2、v0.3，並開啟 v0.3 第 7 節的範例。從第二輯目錄跳到第 17 篇，再用「回篇目」返回。關閉 JavaScript 後確認各頁仍可閱讀。
-2. 在「互動實驗」逐步套用條件，清單數量依序為 64、19、2、1（ABCD）。未授權採用推論時兩組範例皆維持 ABC（讀取評分 0 次）；勾選授權後依序為 BDC 與 BDA（各讀取 4 次）；同分時皆為 ABC 但讀取次數不同。
-3. 按「逐組驗算並看分布」，81 組中應有 66 組改變、15 組相同、共 23 種排法，未授權與授權累計分別讀取 0 次與 324 次。
+此離線檢查會在記憶體中測試預覽伺服器與中英文共 16 個頁面，核對四項主選單（`NAV_PAGES`）、雙向語言切換、站內連結與錨點、18＋1 邊界索引及正式名稱一致性、四組十五案結構與舊書籤轉址，逐字比對三份驗算附錄網頁與 Markdown 原稿，獨立枚舉排序算例，並以 `spec/verify.py`、`spec/verify_v02.py`、`spec/verify_v03.py` 跑完五份測試向量（共 1,484 組正向案例與 367 組錯誤輸入）。外部連結僅檢查 HTTPS 與允許網域，不發送網路請求。
 
 ## GitHub Pages 發布方式
 
-專案為 `ianTPE/ai-socket`。`main` 保存原始碼、說明和本機工具，`gh-pages` 只放公開網站。兩個分支分開更新。本機預覽與驗證都不需要 GitHub 帳號。
+專案為 `ianTPE/ai-socket`：`main` 保存原始碼、研究紀錄與檢查工具，`gh-pages` 僅放公開靜態網站。
 
-1. 先在 `main` 完成驗證並提交變更。將根目錄的八個英文 HTML、`zh-tw/` 下的八個繁中 HTML、`assets/` 與 `.nojekyll` 同步到 `gh-pages` 的根目錄，確認差異後提交並推送該分支。
-2. 首次設定時，在專案的 Settings → Pages 選擇 Deploy from a branch，指定 `gh-pages` 與 `/ (root)`，再儲存。
-3. 部署完成後，從上方的網站連結開啟首頁，重測 `questions.html#dual-trust`、`framework.html#adoption`、`essays.html#essay-22`、`lab.html#ranking`、`spec.html#section-11`、`spec-v02.html#section-12`、`spec-v03.html#section-9` 與圖片載入，並檢查繁中對應頁面與語言切換。保留相對路徑和既有錨點，讓分享過的連結持續有效。
+1. 先在 `main` 通過驗證並提交變更；將根目錄八個英文 HTML、`zh-tw/` 下八個繁中 HTML、`assets/` 與 `.nojekyll` 同步至 `gh-pages` 根目錄，確認差異後推送。
+2. 在 GitHub 專案的 **Settings -> Pages -> Deploy from a branch** 選擇 `gh-pages` 與 `/ (root)`。
+3. 部署後開啟雙語首頁，抽測語言切換、圖片與 `questions.html#dual-trust`、`framework.html#adoption`、`essays.html#essay-22`、`lab.html#ranking`、`spec.html#section-11`、`spec-v02.html#section-12`、`spec-v03.html#section-9` 等既有錨點，確保舊連結持續有效。
 
 Copyright (c) 2026 Ian (ianTPE). AI Socket Original Research. All rights reserved.

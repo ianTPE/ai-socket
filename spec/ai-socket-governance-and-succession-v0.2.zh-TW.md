@@ -2,9 +2,9 @@
 
 **獨立研究技術規格 · 工作草案 · 2026-12-27**
 
-**作者** Ian (ianTPE) · **繁體中文完整對照版** · [英文主版](ai-socket-governance-and-succession-v0.2.md)
+**作者** Ian Chou (ianTPE) · **繁體中文完整對照版** · [英文主版](ai-socket-governance-and-succession-v0.2.md)
 
-Copyright (c) 2026 Ian (ianTPE). AI Socket Original Research. Licensed under CC BY-NC-ND 4.0.
+Copyright (c) 2026 Ian Chou (ianTPE). AI Socket Original Research. Licensed under CC BY-NC-ND 4.0.
 
 ## 1. 範圍與狀態
 
@@ -50,7 +50,7 @@ Copyright (c) 2026 Ian (ianTPE). AI Socket Original Research. Licensed under CC 
 ## 4. 共通的值規則
 
 1. **物件**的成員必須與規定完全一致，所列成員一律必填。唯一的例外是 `context` 的成員（第 5.2 節）。其他情況下，缺少或多出成員都必須拒絕。
-2. **識別值與文字**是 JSON 字串，至少包含一個非空白字元。比對時逐字區分大小寫，不刪除頭尾空白，也不作正規化。
+2. **識別值與文字**是 JSON 字串，至少包含一個不屬於 Unicode `White_Space` 與 `U+001C`–`U+001F` 的字元。比對時逐字區分大小寫，不刪除頭尾空白，也不作正規化。
 3. **時間**是同一時間基準上的非負 JSON 整數。**次數**與**世代**是至少為 1 的 JSON 整數。布林值、帶小數或指數寫法的數字都必須拒絕。
 4. **可為空值**的成員接受 JSON `null` 或所列型別。其他成員一律不接受 `null`。
 5. 以 `from`／`until` 表示的**期間**包含 `from`，不包含 `until`。`until` 為 `null` 表示沒有記錄結束時間。`until` 未大於 `from` 的期間必須拒絕。
@@ -272,7 +272,7 @@ Copyright (c) 2026 Ian (ianTPE). AI Socket Original Research. Licensed under CC 
 - 行為是 `halt`，且行為人對該單位的指定可用時，回傳 `permitted`、`designated_contact`、`[]`。
 - 行為是 `read_receipt`，且某筆受益人紀錄的 `unit` 與查詢相同並列有行為人時，回傳 `permitted`、`beneficiary`、`[]`。
 
-**步驟 3. 有爭議的接續。** 只有在治理單位處於爭議中，且行為是 `commit`、`change_rules`、`read_general` 或 `use_data` 時，才適用本步驟。檢查行為人是否在確定狀態中持有該權限，或在有爭議事件所建立、單位與權限都相符的項目中列為 `holder`。
+**步驟 3. 有爭議的接續。** 只有在治理單位處於爭議中，且行為是 `commit`、`change_rules`、`read_general`、`read_private` 或 `use_data` 時，才適用本步驟。檢查行為人是否在確定狀態中持有該權限，或在有爭議事件所建立、單位與權限都相符的項目中列為 `holder`。
 
 - 若是，回傳 `suspended`、`disputed_succession`，以及涉及該單位的所有有爭議事件的 `event_id`。
 - 若否，回傳 `refused`、`no_authority`、`[]`。
@@ -510,6 +510,7 @@ node spec/verify_v02.mjs
 - **已經讀過的內容。** 終止權限無法使人忘記已讀內容。查驗器不能證明副本、衍生偏好或模型記憶已經清除，也不處理共同衍生記憶的分割。
 - **歸屬。** 收據的承受紀錄只顯示哪些事件影響了所屬的治理單位，不決定由哪個承受方負擔義務。
 - **長期規則。** 本草案不判讀前任主管設定的規則是否繼續有效。機關決議的規則，與主管依個人裁量設定的規則，可能需要不同處理。
+- **暫停範圍與爭議覆核。** 第 6.6 節的暫停以整個治理單位為範圍，未細分單一標的或時段，且不同 `hold_id` 各自計算期限；同一事由重複送件的併案、核對誰批准 `lifted_at`，以及他人提出衝突文件導致在世本人 `read_private` 暫停時的快速覆核，須由外圍程序落實。
 - **涵蓋範圍。** 這些測試來自一次壓力測試與一輪審閱。通過測試，不表示已涵蓋自然人與法人的所有情況。
 
 ## 12. 本草案檢驗的架構問題

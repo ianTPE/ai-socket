@@ -1,5 +1,5 @@
 // AI Socket Evidence Verification v0.1 — independent Node.js implementation.
-// Copyright (c) 2026 Ian (ianTPE). AI Socket Original Research. Licensed under CC BY-NC-ND 4.0.
+// Copyright (c) 2026 Ian Chou (ianTPE). AI Socket Original Research. Licensed under CC BY-NC-ND 4.0.
 import { readFileSync } from 'node:fs';
 import { resolve } from 'node:path';
 import { fileURLToPath } from 'node:url';

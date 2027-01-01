@@ -2,9 +2,9 @@
 
 **獨立研究技術規格 · 工作草案 · 2026-12-26**
 
-**作者** Ian (ianTPE) · **繁體中文完整對照版** · [英文主版](ai-socket-evidence-verification-v0.1.md)
+**作者** Ian Chou (ianTPE) · **繁體中文完整對照版** · [英文主版](ai-socket-evidence-verification-v0.1.md)
 
-Copyright (c) 2026 Ian (ianTPE). AI Socket Original Research. Licensed under CC BY-NC-ND 4.0.
+Copyright (c) 2026 Ian Chou (ianTPE). AI Socket Original Research. Licensed under CC BY-NC-ND 4.0.
 
 ## 1. AI 插座的原創架構與本規格的由來
 

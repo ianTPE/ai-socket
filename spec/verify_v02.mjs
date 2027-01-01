@@ -1,5 +1,5 @@
 // AI Socket Governance and Succession v0.2 — independent Node.js evaluator.
-// Copyright (c) 2026 Ian (ianTPE). AI Socket Original Research. Licensed under CC BY-NC-ND 4.0.
+// Copyright (c) 2026 Ian Chou (ianTPE). AI Socket Original Research. Licensed under CC BY-NC-ND 4.0.
 import { readFileSync } from 'node:fs';
 import { pathToFileURL } from 'node:url';
 
@@ -113,7 +113,7 @@ const byUnit = (x, y) => compare(x.principal, y.principal) || compare(x.epoch, y
 // §5. Validators throw on the first violation. All context records, including
 // unused records, pass through the same validators before query evaluation.
 const string = x => requireInput(typeof x === 'string', 'Expected a string');
-const text = x => requireInput(typeof x === 'string' && /\P{White_Space}/u.test(x), 'Blank or invalid text');
+const text = x => requireInput(typeof x === 'string' && /[^\p{White_Space}\u001c-\u001f]/u.test(x), 'Blank or invalid text');
 const time = x => requireInput(integer(x) && x >= 0, 'Invalid time');
 const count = x => requireInput(integer(x) && x >= 1, 'Invalid count or epoch');
 const bool = x => requireInput(typeof x === 'boolean', 'Expected a boolean');
@@ -388,7 +388,7 @@ function evaluateAction(c, q) {
 
   const { sources, loss } = authority(c, state, unit, actor, action);
   const contested = state.disputes.filter(e => touches(e, unit));
-  if (contested.length && ['commit', 'change_rules', 'read_general', 'use_data'].includes(action)) {
+  if (contested.length && ['commit', 'change_rules', 'read_general', 'read_private', 'use_data'].includes(action)) {
     if (sources.length || contested.some(e => e.establishes.some(x => grants(x, unit, actor, action)))) {
       return result('suspended', 'disputed_succession', contested.map(e => e.event_id));
     }

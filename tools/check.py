@@ -59,7 +59,7 @@ SOCKET_COUNT = 18
 VECTOR_SUITES = (
     ("verify.py", "test-vectors-v0.1.json", 19, 0),
     ("verify.py", "test-vectors-v0.1-extended.json", 209, 51),
-    ("verify_v02.py", "test-vectors-v0.2.json", 122, 72),
+    ("verify_v02.py", "test-vectors-v0.2.json", 125, 76),
     ("verify_v02.py", "test-vectors-v0.2-extended.json", 1081, 214),
     ("verify_v03.py", "test-vectors-v0.3.json", 53, 30),
 )

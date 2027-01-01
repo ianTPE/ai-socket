@@ -1,6 +1,6 @@
 """Offline cross-agent continuity study. Only generated, normalized fixtures.
 
-Copyright (c) 2026 Ian (ianTPE). AI Socket Original Research. Licensed under CC BY-NC-ND 4.0.
+Copyright (c) 2026 Ian Chou (ianTPE). AI Socket Original Research. Licensed under CC BY-NC-ND 4.0.
 No account access, external services, payments or reservations.
 Run with --cases to stream the shared test cases to continuity.mjs.
 """

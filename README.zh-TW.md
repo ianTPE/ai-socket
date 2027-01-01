@@ -10,7 +10,7 @@
 
 1926 年，美國[近六成住宅通了電](https://www2.census.gov/library/publications/1975/compendia/hist_stats_colonial-1970/hist_stats_colonial-1970p2-chS.pdf#page=17)，不同廠牌的插頭已大致通用。從 Harvey Hubbell 在 1904 年取得可分離式插頭專利，到 1931 年牆上插座普及，這段[插頭與插座的發展史](https://www.sparkmuseum.org/the-story-of-the-invention-of-the-electrical-plug/)跨了約 27 年。
 
-**如果也給 AI 三十年呢？** AI Socket 是 Ian 的獨立研究，**並不是要研發一套待商用的軟體系統**。[首頁](zh-tw/index.html)借用這段歷史的時間尺度，想像到了 2060 年，請 AI 替你辦事就像用電一樣平常，再回頭看 2026 年有哪些共同規則與制度邊界值得現在就談。AI 可能走得更快、更慢，或走向不同的未來。
+**如果也給 AI 三十年呢？** AI Socket 是 Ian Chou 的獨立研究，**並不是要研發一套待商用的軟體系統**。[首頁](zh-tw/index.html)借用這段歷史的時間尺度，想像到了 2060 年，請 AI 替你辦事就像用電一樣平常，再回頭看 2026 年有哪些共同規則與制度邊界值得現在就談。AI 可能走得更快、更慢，或走向不同的未來。
 
 ## 為什麼叫 AI Socket？
 
@@ -38,7 +38,7 @@
 三份驗算草稿與一個排序算例記錄了這份研究如何測試假設。Python 與 JavaScript 兩套程式結果一致，只表示它們對這些輸入得出了相同的判讀。這些結果無法證明未來會怎麼發展，也不構成法律意見。
 
 - **[v0.1 核准證據驗算](zh-tw/spec.html)**（[英文主版](spec/ai-socket-evidence-verification-v0.1.md) · [繁體中文版](spec/ai-socket-evidence-verification-v0.1.zh-TW.md)，第 8 節附 2026-12-25 Muse 雙帳號單次實測紀要）— 分開檢驗登記憑證答覆與獨立確認流程佐證，標出超出當時證據的轉述；附 [19 組基礎案例](spec/test-vectors-v0.1.json)與 [209 組正向／51 組錯誤輸入的擴充集](spec/test-vectors-v0.1-extended.json)。
-- **[v0.2 治理與接續驗算](zh-tw/spec-v02.html)**（[英文主版](spec/ai-socket-governance-and-succession-v0.2.md) · [繁體中文版](spec/ai-socket-governance-and-succession-v0.2.zh-TW.md) · [47 案架構壓力測試](docs/architecture-stress-test.zh-TW.md) · [覆蓋與減法診斷](docs/test-vector-subtraction-analysis.zh-TW.md)）— 驗算破產、監護、身故、合併、更換受託人、多人連署與利益衝突迴避（對應邊界 ⑰ 與 ⑱）；附 [122 組正向／72 組錯誤輸入](spec/test-vectors-v0.2.json)與 [1,081 組正向／214 組錯誤輸入的擴充集](spec/test-vectors-v0.2-extended.json)。
+- **[v0.2 治理與接續驗算](zh-tw/spec-v02.html)**（[英文主版](spec/ai-socket-governance-and-succession-v0.2.md) · [繁體中文版](spec/ai-socket-governance-and-succession-v0.2.zh-TW.md) · [47 案架構壓力測試](docs/architecture-stress-test.zh-TW.md) · [覆蓋與減法診斷](docs/test-vector-subtraction-analysis.zh-TW.md)）— 驗算破產、監護、身故、合併、更換受託人、多人連署與利益衝突迴避（對應邊界 ⑰ 與 ⑱）；附 [125 組正向／76 組錯誤輸入](spec/test-vectors-v0.2.json)與 [1,081 組正向／214 組錯誤輸入的擴充集](spec/test-vectors-v0.2-extended.json)。
 - **[v0.3 保管與遷移驗算](zh-tw/spec-v03.html)**（[英文主版](spec/ai-socket-data-custody-and-portability-v0.3.md) · [繁體中文版](spec/ai-socket-data-custody-and-portability-v0.3.zh-TW.md)）— 驗算保管、閱讀、使用與出示四權分離、備份復原不復活已撤權限、復原版本比對與共同控制揭露；附 [53 組正向／30 組錯誤輸入](spec/test-vectors-v0.3.json)。
 - **[排序算例（`zh-tw/lab.html`）](zh-tw/lab.html#ranking)** — 以四堂攝影課窮舉 81 組評分組合，離線說明候選篩選與推論採用權切換的差異。
 - **`docs/` 早期推導工作筆記** — 收錄 2026 年 12 月推導過程中撰寫的三份專題研究稿與離線實驗碼：三十年尺度下的保管人更換（[`docs/portability-2056.zh-TW.md`](docs/portability-2056.zh-TW.md)）、跨代理人未結退款接續（[`docs/agent-continuity-v0.4.zh-TW.md`](docs/agent-continuity-v0.4.zh-TW.md)）與人們願意持續開啟的煞車限制（[`docs/limits-that-stay-on.zh-TW.md`](docs/limits-that-stay-on.zh-TW.md)）。
@@ -82,7 +82,7 @@ python3 tools/preview.py
 python3 -B tools/check.py
 ```
 
-此離線檢查會在記憶體中測試預覽伺服器與中英文共 16 個頁面，核對四項主選單（`NAV_PAGES`）、雙向語言切換、站內連結與錨點、18＋1 邊界索引及正式名稱一致性、四組十五案結構與舊書籤轉址，逐字比對三份驗算附錄網頁與 Markdown 原稿，獨立枚舉排序算例，並以 `spec/verify.py`、`spec/verify_v02.py`、`spec/verify_v03.py` 跑完五份測試向量（共 1,484 組正向案例與 367 組錯誤輸入）。外部連結僅檢查 HTTPS 與允許網域，不發送網路請求。
+此離線檢查會在記憶體中測試預覽伺服器與中英文共 16 個頁面，核對四項主選單（`NAV_PAGES`）、雙向語言切換、站內連結與錨點、18＋1 邊界索引及正式名稱一致性、四組十五案結構與舊書籤轉址，逐字比對三份驗算附錄網頁與 Markdown 原稿，獨立枚舉排序算例，並以 `spec/verify.py`、`spec/verify_v02.py`、`spec/verify_v03.py` 跑完五份測試向量（共 1,487 組正向案例與 371 組錯誤輸入）。外部連結僅檢查 HTTPS 與允許網域，不發送網路請求。
 
 ## GitHub Pages 發布方式
 
@@ -94,8 +94,8 @@ python3 -B tools/check.py
 
 ## 獨立研究聲明與授權條款
 
-**獨立個人研究聲明**：AI Socket 為作者 Ian（`ianTPE`）於 2026 年 12 月獨立構思與完成之個人研究，未受任何雇主、客戶或機構資助或指示，亦不代表任何現任或未來任職機構之立場或資產。
+**獨立個人研究聲明**：AI Socket 為作者 Ian Chou（`ianTPE`）於 2026 年 12 月獨立構思與完成之個人研究，未受任何雇主、客戶或機構資助或指示，亦不代表任何現任或未來任職機構之立場或資產。
 
 **永久封存紀錄（`v2026.12`）**：[DOI: 10.5281/zenodo.25789427](https://doi.org/10.5281/zenodo.25789427)（於 2026 年 12 月 30 日封存於 Zenodo）。
 
-Copyright (c) 2026 Ian (ianTPE). AI Socket Original Research. 本專案依 [CC BY-NC-ND 4.0](LICENSE)（姓名標示—非商業性—禁止改作 4.0 國際）公開供閱讀與引用；商業使用與改作權利均由作者保留。
+Copyright (c) 2026 Ian Chou (ianTPE). AI Socket Original Research. 本專案依 [CC BY-NC-ND 4.0](LICENSE)（姓名標示—非商業性—禁止改作 4.0 國際）公開供閱讀與引用；商業使用與改作權利均由作者保留。

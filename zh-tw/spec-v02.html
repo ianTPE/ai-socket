@@ -29,8 +29,8 @@
     <header class="intro">
       <p class="eyebrow"><strong>驗算附錄 · 邏輯自洽草稿 · 2026-12-27</strong></p>
       <h1>AI Socket（AI 插座）治理權與主體接續規格 v0.2</h1>
-      <p><strong>作者</strong> Ian (ianTPE) · <strong>繁體中文完整對照版</strong> · <a href="../spec-v02.html">英文主版</a></p>
-      <p class="rights">Copyright (c) 2026 Ian (ianTPE). AI Socket Original Research. Licensed under CC BY-NC-ND 4.0.</p>
+      <p><strong>作者</strong> Ian Chou (ianTPE) · <strong>繁體中文完整對照版</strong> · <a href="../spec-v02.html">英文主版</a></p>
+      <p class="rights">Copyright (c) 2026 Ian Chou (ianTPE). AI Socket Original Research. Licensed under CC BY-NC-ND 4.0.</p>
       <div class="spec-switch" role="group" aria-labelledby="spec-switch-label">
         <p id="spec-switch-label">三份驗算筆記各自檢驗一道從 2060 年反推的邊界假說（非商用系統規格）。</p>
         <a href="./spec.html"><strong>v0.1 證據查驗</strong> <span>有什麼證據支持「本人已核准」？</span></a>
@@ -108,7 +108,7 @@
           <h2><span class="num">4.</span> 共通的值規則</h2>
           <ol>
             <li><strong>物件</strong>的成員必須與規定完全一致，所列成員一律必填。唯一的例外是 <code>context</code> 的成員（第 5.2 節）。其他情況下，缺少或多出成員都必須拒絕。</li>
-            <li><strong>識別值與文字</strong>是 JSON 字串，至少包含一個非空白字元。比對時逐字區分大小寫，不刪除頭尾空白，也不作正規化。</li>
+            <li><strong>識別值與文字</strong>是 JSON 字串，至少包含一個不屬於 Unicode <code>White_Space</code> 與 <code>U+001C</code>–<code>U+001F</code> 的字元。比對時逐字區分大小寫，不刪除頭尾空白，也不作正規化。</li>
             <li><strong>時間</strong>是同一時間基準上的非負 JSON 整數。<strong>次數</strong>與<strong>世代</strong>是至少為 1 的 JSON 整數。布林值、帶小數或指數寫法的數字都必須拒絕。</li>
             <li><strong>可為空值</strong>的成員接受 JSON <code>null</code> 或所列型別。其他成員一律不接受 <code>null</code>。</li>
             <li>以 <code>from</code>／<code>until</code> 表示的<strong>期間</strong>包含 <code>from</code>，不包含 <code>until</code>。<code>until</code> 為 <code>null</code> 表示沒有記錄結束時間。<code>until</code> 未大於 <code>from</code> 的期間必須拒絕。</li>
@@ -312,7 +312,7 @@
             <li>行為是 <code>halt</code>，且行為人對該單位的指定可用時，回傳 <code>permitted</code>、<code>designated_contact</code>、<code>[]</code>。</li>
             <li>行為是 <code>read_receipt</code>，且某筆受益人紀錄的 <code>unit</code> 與查詢相同並列有行為人時，回傳 <code>permitted</code>、<code>beneficiary</code>、<code>[]</code>。</li>
           </ul>
-          <p><strong>步驟 3. 有爭議的接續。</strong> 只有在治理單位處於爭議中，且行為是 <code>commit</code>、<code>change_rules</code>、<code>read_general</code> 或 <code>use_data</code> 時，才適用本步驟。檢查行為人是否在確定狀態中持有該權限，或在有爭議事件所建立、單位與權限都相符的項目中列為 <code>holder</code>。</p>
+          <p><strong>步驟 3. 有爭議的接續。</strong> 只有在治理單位處於爭議中，且行為是 <code>commit</code>、<code>change_rules</code>、<code>read_general</code>、<code>read_private</code> 或 <code>use_data</code> 時，才適用本步驟。檢查行為人是否在確定狀態中持有該權限，或在有爭議事件所建立、單位與權限都相符的項目中列為 <code>holder</code>。</p>
           <ul>
             <li>若是，回傳 <code>suspended</code>、<code>disputed_succession</code>，以及涉及該單位的所有有爭議事件的 <code>event_id</code>。</li>
             <li>若否，回傳 <code>refused</code>、<code>no_authority</code>、<code>[]</code>。</li>
@@ -532,6 +532,7 @@
             <li><strong>已經讀過的內容。</strong> 終止權限無法使人忘記已讀內容。查驗器不能證明副本、衍生偏好或模型記憶已經清除，也不處理共同衍生記憶的分割。</li>
             <li><strong>歸屬。</strong> 收據的承受紀錄只顯示哪些事件影響了所屬的治理單位，不決定由哪個承受方負擔義務。</li>
             <li><strong>長期規則。</strong> 本草案不判讀前任主管設定的規則是否繼續有效。機關決議的規則，與主管依個人裁量設定的規則，可能需要不同處理。</li>
+            <li><strong>暫停範圍與爭議覆核。</strong> 第 6.6 節的暫停以整個治理單位為範圍，未細分單一標的或時段，且不同 <code>hold_id</code> 各自計算期限；同一事由重複送件的併案、核對誰批准 <code>lifted_at</code>，以及他人提出衝突文件導致在世本人 <code>read_private</code> 暫停時的快速覆核，須由外圍程序落實。</li>
             <li><strong>涵蓋範圍。</strong> 這些測試來自一次壓力測試與一輪審閱。通過測試，不表示已涵蓋自然人與法人的所有情況。</li>
           </ul>
         </section>

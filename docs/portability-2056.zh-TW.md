@@ -1,8 +1,8 @@
 # 到了 2056 年，換一家保管公司後，原來的行事曆還能用嗎？
 
-[English](portability-2056.md) · **作者** Ian (ianTPE) · 2026-12-28 · 早期推導工作筆記（文中暫以 2056 年代表三十年尺度，主站其後統一取整為 2060 年） · [重跑實驗][lab]
+[English](portability-2056.md) · **作者** Ian Chou (ianTPE) · 2026-12-28 · 早期推導工作筆記（文中暫以 2056 年代表三十年尺度，主站其後統一取整為 2060 年） · [重跑實驗][lab]
 
-Copyright (c) 2026 Ian (ianTPE). AI Socket Original Research. Licensed under CC BY-NC-ND 4.0.
+Copyright (c) 2026 Ian Chou (ianTPE). AI Socket Original Research. Licensed under CC BY-NC-ND 4.0.
 
 ## 1. 一張「完成」通知，能說明什麼？
 

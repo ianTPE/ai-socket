@@ -1,6 +1,6 @@
 """Offline reference verifier for AI Socket Governance and Succession v0.2 (working draft).
 
-Copyright (c) 2026 Ian (ianTPE). AI Socket Original Research. Licensed under CC BY-NC-ND 4.0.
+Copyright (c) 2026 Ian Chou (ianTPE). AI Socket Original Research. Licensed under CC BY-NC-ND 4.0.
 """
 
 import argparse
@@ -48,8 +48,12 @@ def frozen(value):
     return json.dumps(value, sort_keys=True)
 
 
+BLANK_CHARS = ("\t\n\v\f\r \x1c\x1d\x1e\x1f\u0085\u00a0\u1680"
+               + "".join(map(chr, range(0x2000, 0x200b))) + "\u2028\u2029\u202f\u205f\u3000")
+
+
 def text(value, label):
-    require(isinstance(value, str) and value.strip(), f"{label}: expected nonblank text")
+    require(isinstance(value, str) and value.strip(BLANK_CHARS), f"{label}: expected nonblank text")
 
 
 def integer(minimum):
@@ -356,7 +360,7 @@ def evaluate_action(query, context):
 
     powers = {"present_receipt", "read_general"} if action == "read_receipt" else {action}
     sources, loss = state.authority(target, actor, powers)
-    if frozen(target) in state.contested and action in ("commit", "change_rules", "read_general", "use_data"):
+    if frozen(target) in state.contested and action in ("commit", "change_rules", "read_general", "read_private", "use_data"):
         rivals = [event for event in state.effective if event["event_id"] in state.disputed]
         claimed = any(row["unit"] == target and row["holder"] == actor and action in row["powers"]
                       for event in rivals for row in event["establishes"])

@@ -2,9 +2,9 @@
 
 **Independent research specification · Working draft · 2026-12-27**
 
-**Author** Ian (ianTPE) · **Primary text** English · [繁體中文](ai-socket-governance-and-succession-v0.2.zh-TW.md)
+**Author** Ian Chou (ianTPE) · **Primary text** English · [繁體中文](ai-socket-governance-and-succession-v0.2.zh-TW.md)
 
-Copyright (c) 2026 Ian (ianTPE). AI Socket Original Research. Licensed under CC BY-NC-ND 4.0.
+Copyright (c) 2026 Ian Chou (ianTPE). AI Socket Original Research. Licensed under CC BY-NC-ND 4.0.
 
 ## 1. Scope and status
 
@@ -50,7 +50,7 @@ The result must depend only on the input. The order of records, the order of ele
 ## 4. Common value rules
 
 1. **Objects** have exactly the members stated. Every stated member is required. The only exceptions are the members of `context` (§5.2). Reject any other missing or additional member.
-2. **Identifiers and text** are JSON strings that contain at least one non-whitespace character. Compare them exactly and case-sensitively, without trimming or normalization.
+2. **Identifiers and text** are JSON strings that contain at least one character outside Unicode `White_Space` and `U+001C`–`U+001F`. Compare them exactly and case-sensitively, without trimming or normalization.
 3. **Times** are nonnegative JSON integers on one shared clock. **Counts** and **epochs** are JSON integers of at least 1. Reject booleans, and reject numbers written with a fraction or an exponent.
 4. **Nullable** members accept JSON `null` or the stated type. Every other member rejects `null`.
 5. **Intervals** written `from`/`until` include `from` and exclude `until`. A `null` `until` means no recorded end. Reject an interval whose `until` is not greater than its `from`.
@@ -272,7 +272,7 @@ The output has exactly three members, `outcome`, `reason` and `basis`. `basis` i
 - For `halt`, if the actor's designation for the unit is available, return `permitted`, `designated_contact`, `[]`.
 - For `read_receipt`, if a beneficiary record has the queried `unit` and names the actor, return `permitted`, `beneficiary`, `[]`.
 
-**Step 3. Disputed succession.** This step applies only if the unit is contested and the action is `commit`, `change_rules`, `read_general` or `use_data`. Check whether the actor holds the power in the settled state, or appears as `holder` in an entry established by a disputed event with that unit and power.
+**Step 3. Disputed succession.** This step applies only if the unit is contested and the action is `commit`, `change_rules`, `read_general`, `read_private` or `use_data`. Check whether the actor holds the power in the settled state, or appears as `holder` in an entry established by a disputed event with that unit and power.
 
 - If so, return `suspended`, `disputed_succession`, and the `event_id` of every disputed event that touches the unit.
 - If not, return `refused`, `no_authority`, `[]`.
@@ -510,6 +510,7 @@ Each accepts an optional path to another complete vector file. Each exits zero o
 - **What was already read.** Ending authority cannot make anyone forget. The evaluator does not show that a copy, a derived preference or a model's memory was erased, and it does not divide shared derived memories.
 - **Allocation.** The succession of a receipt shows which events affected its owner. It does not decide which successor owes the obligation.
 - **Standing rules.** This draft does not evaluate whether a rule set by a former officer continues. A rule adopted by an organ of the entity and one set at an officer's own discretion may need different treatment.
+- **Holds and contested claims.** A hold in §6.6 applies to the whole governance unit rather than one asset or time slot, and separate `hold_id` records are evaluated independently; consolidating repeated stops on the same grounds, checking who approved `lifted_at`, and providing rapid intake review when competing filings suspend a living principal's `read_private` access belong to the surrounding procedure.
 - **Coverage.** The tests come from one stress test and one round of review. Passing them does not show that every situation of natural persons and legal entities is covered.
 
 ## 12. What this draft tests in the architecture

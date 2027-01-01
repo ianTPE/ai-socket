@@ -29,8 +29,8 @@
     <header class="intro">
       <p class="eyebrow"><strong>Verification Appendix · Consistency Draft · 2026-12-27</strong></p>
       <h1>AI Socket Governance and Succession v0.2</h1>
-      <p><strong>Author</strong> Ian (ianTPE) · <strong>Primary text</strong> English · <a href="./zh-tw/spec-v02.html">繁體中文</a></p>
-      <p class="rights">Copyright (c) 2026 Ian (ianTPE). AI Socket Original Research. Licensed under CC BY-NC-ND 4.0.</p>
+      <p><strong>Author</strong> Ian Chou (ianTPE) · <strong>Primary text</strong> English · <a href="./zh-tw/spec-v02.html">繁體中文</a></p>
+      <p class="rights">Copyright (c) 2026 Ian Chou (ianTPE). AI Socket Original Research. Licensed under CC BY-NC-ND 4.0.</p>
       <div class="spec-switch" role="group" aria-labelledby="spec-switch-label">
         <p id="spec-switch-label">Three verification notes test key boundaries inferred from 2060 (not commercial product specs).</p>
         <a href="./spec.html"><strong>v0.1 Evidence Verification</strong> <span>What evidence supports approval?</span></a>
@@ -108,7 +108,7 @@
           <h2><span class="num">4.</span> Common value rules</h2>
           <ol>
             <li><strong>Objects</strong> have exactly the members stated. Every stated member is required. The only exceptions are the members of <code>context</code> (§5.2). Reject any other missing or additional member.</li>
-            <li><strong>Identifiers and text</strong> are JSON strings that contain at least one non-whitespace character. Compare them exactly and case-sensitively, without trimming or normalization.</li>
+            <li><strong>Identifiers and text</strong> are JSON strings that contain at least one character outside Unicode <code>White_Space</code> and <code>U+001C</code>–<code>U+001F</code>. Compare them exactly and case-sensitively, without trimming or normalization.</li>
             <li><strong>Times</strong> are nonnegative JSON integers on one shared clock. <strong>Counts</strong> and <strong>epochs</strong> are JSON integers of at least 1. Reject booleans, and reject numbers written with a fraction or an exponent.</li>
             <li><strong>Nullable</strong> members accept JSON <code>null</code> or the stated type. Every other member rejects <code>null</code>.</li>
             <li><strong>Intervals</strong> written <code>from</code>/<code>until</code> include <code>from</code> and exclude <code>until</code>. A <code>null</code> <code>until</code> means no recorded end. Reject an interval whose <code>until</code> is not greater than its <code>from</code>.</li>
@@ -312,7 +312,7 @@
             <li>For <code>halt</code>, if the actor's designation for the unit is available, return <code>permitted</code>, <code>designated_contact</code>, <code>[]</code>.</li>
             <li>For <code>read_receipt</code>, if a beneficiary record has the queried <code>unit</code> and names the actor, return <code>permitted</code>, <code>beneficiary</code>, <code>[]</code>.</li>
           </ul>
-          <p><strong>Step 3. Disputed succession.</strong> This step applies only if the unit is contested and the action is <code>commit</code>, <code>change_rules</code>, <code>read_general</code> or <code>use_data</code>. Check whether the actor holds the power in the settled state, or appears as <code>holder</code> in an entry established by a disputed event with that unit and power.</p>
+          <p><strong>Step 3. Disputed succession.</strong> This step applies only if the unit is contested and the action is <code>commit</code>, <code>change_rules</code>, <code>read_general</code>, <code>read_private</code> or <code>use_data</code>. Check whether the actor holds the power in the settled state, or appears as <code>holder</code> in an entry established by a disputed event with that unit and power.</p>
           <ul>
             <li>If so, return <code>suspended</code>, <code>disputed_succession</code>, and the <code>event_id</code> of every disputed event that touches the unit.</li>
             <li>If not, return <code>refused</code>, <code>no_authority</code>, <code>[]</code>.</li>
@@ -532,6 +532,7 @@
             <li><strong>What was already read.</strong> Ending authority cannot make anyone forget. The evaluator does not show that a copy, a derived preference or a model's memory was erased, and it does not divide shared derived memories.</li>
             <li><strong>Allocation.</strong> The succession of a receipt shows which events affected its owner. It does not decide which successor owes the obligation.</li>
             <li><strong>Standing rules.</strong> This draft does not evaluate whether a rule set by a former officer continues. A rule adopted by an organ of the entity and one set at an officer's own discretion may need different treatment.</li>
+            <li><strong>Holds and contested claims.</strong> A hold in §6.6 applies to the whole governance unit rather than one asset or time slot, and separate <code>hold_id</code> records are evaluated independently; consolidating repeated stops on the same grounds, checking who approved <code>lifted_at</code>, and providing rapid intake review when competing filings suspend a living principal's <code>read_private</code> access belong to the surrounding procedure.</li>
             <li><strong>Coverage.</strong> The tests come from one stress test and one round of review. Passing them does not show that every situation of natural persons and legal entities is covered.</li>
           </ul>
         </section>

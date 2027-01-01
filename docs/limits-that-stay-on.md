@@ -1,8 +1,8 @@
 # What kind of limit will people leave switched on?
 
-[繁體中文](limits-that-stay-on.zh-TW.md) · **Author** Ian (ianTPE) · 2026-12-28 · Working research note · [Reproduce the experiment][lab]
+[繁體中文](limits-that-stay-on.zh-TW.md) · **Author** Ian Chou (ianTPE) · 2026-12-28 · Working research note · [Reproduce the experiment][lab]
 
-Copyright (c) 2026 Ian (ianTPE). AI Socket Original Research. Licensed under CC BY-NC-ND 4.0.
+Copyright (c) 2026 Ian Chou (ianTPE). AI Socket Original Research. Licensed under CC BY-NC-ND 4.0.
 
 ## 1. The limit that lasted one day
 

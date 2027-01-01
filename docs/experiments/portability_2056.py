@@ -1,6 +1,6 @@
 """Research fixtures for docs/portability-2056.md. No real transfers or user data.
 
-Copyright (c) 2026 Ian (ianTPE). AI Socket Original Research. Licensed under CC BY-NC-ND 4.0.
+Copyright (c) 2026 Ian Chou (ianTPE). AI Socket Original Research. Licensed under CC BY-NC-ND 4.0.
 
 The v0.3 decisions come from the existing reference implementation. The
 receipt comparison and the calendar probe are separate experiments.

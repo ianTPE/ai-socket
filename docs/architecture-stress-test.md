@@ -2,9 +2,9 @@
 
 [Traditional Chinese](architecture-stress-test.zh-TW.md)
 
-**Author** Ian (ianTPE) · **Research report · 2026-12-27 · Second edition: cross-reviewed by agy, Codex, Kimi and Kilo (see Section 7), not reviewed by a legal professional**
+**Author** Ian Chou (ianTPE) · **Research report · 2026-12-27 · Second edition: cross-reviewed by agy, Codex, Kimi and Kilo (see Section 7), not reviewed by a legal professional**
 
-Copyright (c) 2026 Ian (ianTPE). AI Socket Original Research. Licensed under CC BY-NC-ND 4.0.
+Copyright (c) 2026 Ian Chou (ianTPE). AI Socket Original Research. Licensed under CC BY-NC-ND 4.0.
 
 **Cases**: 28 cases drafted by agy. **Analysis and rulings**: Claude. **Second-round review**: Codex, Kimi and Kilo, with questions and compilation by agy. **Version tested**: commit `aaeae0c` on `main`, judged on the wording of [`framework.html`](../framework.html) and [`spec` v0.1](../spec/ai-socket-evidence-verification-v0.1.md) at that commit. Section 8 separately tests 16 new areas against the `18+1` version (`b41ffa5`).
 

@@ -1,8 +1,8 @@
 # 什麼樣的限制，人會願意一直開著？
 
-[English](limits-that-stay-on.md) · **作者** Ian (ianTPE) · 2026-12-28 · 推導工作筆記 · [重跑實驗][lab]
+[English](limits-that-stay-on.md) · **作者** Ian Chou (ianTPE) · 2026-12-28 · 推導工作筆記 · [重跑實驗][lab]
 
-Copyright (c) 2026 Ian (ianTPE). AI Socket Original Research. Licensed under CC BY-NC-ND 4.0.
+Copyright (c) 2026 Ian Chou (ianTPE). AI Socket Original Research. Licensed under CC BY-NC-ND 4.0.
 
 ## 1. 第二天就被關掉的限制
 

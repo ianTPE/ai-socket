@@ -1,8 +1,8 @@
 # 換了 AI，上一筆申請要不要再送一次？
 
-[English](agent-continuity-v0.4.md) · **作者** Ian (ianTPE) · 2026-12-28 · 跨代理人任務接續與未結事項追蹤 · 早期推導工作筆記（文中暫以 2056 年代表三十年尺度，主站其後統一取整為 2060 年）
+[English](agent-continuity-v0.4.md) · **作者** Ian Chou (ianTPE) · 2026-12-28 · 跨代理人任務接續與未結事項追蹤 · 早期推導工作筆記（文中暫以 2056 年代表三十年尺度，主站其後統一取整為 2060 年）
 
-Copyright (c) 2026 Ian (ianTPE). AI Socket Original Research. Licensed under CC BY-NC-ND 4.0.
+Copyright (c) 2026 Ian Chou (ianTPE). AI Socket Original Research. Licensed under CC BY-NC-ND 4.0.
 
 ## 1. 查不到的攝影課退款
 
